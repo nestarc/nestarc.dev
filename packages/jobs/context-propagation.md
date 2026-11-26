@@ -68,7 +68,7 @@ Payloads must not contain `__nestarcCtx` or `__nestarcJob`. Both are reserved fo
 
 ## Why this matters for `@nestarc/tenancy`
 
-`TenancyContext.run()` restores the tenant in AsyncLocalStorage. For database work, use the tenancy Prisma extension for ordinary model queries or `tenancyTransaction()` to open a tenant-scoped transaction. If the handler calls an audit transaction owner, pass `tenancyTransactionCallback()` from tenancy 0.16.4 to that owner. PostgreSQL evaluates the deployed RLS policies on the restricted runtime connection after the tenant setting is applied. See [Tenancy installation](/packages/tenancy/installation#interactive-transactions).
+`TenancyContext.run()` restores the tenant in AsyncLocalStorage. For database work, use the tenancy Prisma extension for ordinary model queries or `tenancyTransaction()` to open a tenant-scoped transaction. If the handler calls an audit transaction owner, pass `tenancyTransactionCallback()` from tenancy 0.16.4 or later to that owner. PostgreSQL evaluates the deployed RLS policies on the restricted runtime connection after the tenant setting is applied. See [Tenancy installation](/packages/tenancy/installation#interactive-transactions).
 
 ## Portable values in 0.4
 

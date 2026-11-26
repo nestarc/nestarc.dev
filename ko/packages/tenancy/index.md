@@ -1,17 +1,25 @@
 ---
 title: NestJS 멀티테넌시와 PostgreSQL RLS
-description: "NestJS에서 @nestarc/tenancy 0.16.4로 PostgreSQL RLS를 적용하고, audit-log가 연 Prisma 트랜잭션에서 삭제·복구와 감사 기록을 함께 처리하는 방법입니다."
+description: "NestJS에서 @nestarc/tenancy 0.16.5로 PostgreSQL RLS를 적용할 때의 JWT 인증 순서, 사용자별 캐시 키, 감사 트랜잭션 연동 방법을 설명합니다."
 ---
 
 # NestJS 멀티테넌시와 PostgreSQL RLS
 
-`@nestarc/tenancy` **0.16.4**는 권한을 확인한 테넌트의 ID를 Prisma 트랜잭션에 전달합니다. PostgreSQL은 해당 ID와 RLS 정책에 따라 애플리케이션 역할이 읽거나 변경할 수 있는 행을 결정합니다.
+`@nestarc/tenancy` **0.16.5**는 권한을 확인한 테넌트의 ID를 Prisma 트랜잭션에 전달합니다. PostgreSQL은 해당 ID와 RLS 정책에 따라 애플리케이션 역할이 읽거나 변경할 수 있는 행을 결정합니다.
+
+## 0.16.5 업그레이드
+
+0.16.4에서 올릴 때는 기존 설정, 데이터베이스 스키마와 캐시 키를 그대로 사용할 수 있습니다. 이번 패치는 `tenancy init`의 JWT 설정 예제와 패키지 문서에서 인증 순서, 캐시 키, 트랜잭션 연동 조건을 명확히 했습니다. [0.16.5 릴리스 노트](https://github.com/nestarc/nestjs-tenancy/releases/tag/v0.16.5)
+
+- **JWT 인증** — `app.init()` 또는 `app.listen()` 전에 `app.use(authenticate)`를 등록하세요. 이 미들웨어에서 추출기가 읽을 토큰의 서명, 발급자, 대상과 유효 기간을 검증하고, 테넌트 데이터에 접근하기 전에 사용자의 소속을 확인하세요. 추출기 자체는 숫자형 `exp`가 만료됐거나 숫자형 `nbf`가 미래이면 `null`을 반환합니다. [JWT 추출기와 인증 예제](/packages/tenancy/extractors#jwt-claim)
+- **사용자별 응답** — 같은 테넌트의 사용자는 기본적으로 같은 경로의 캐시를 공유합니다. 내 프로필처럼 호출자에 따라 달라지는 응답은 캐시를 건너뛰거나, 기본 캐시 키에 인증된 사용자 ID와 응답을 바꾸는 권한을 포함하세요. [캐시 설정 예제](/packages/tenancy/caching#responses-that-vary-by-user)
+- **Prisma 트랜잭션** — 직접 열 때는 `tenancyTransaction()`을 쓰고, 다른 구성 요소가 열 때는 `tenancyTransactionCallback()`을 전달하세요. 후자의 트랜잭션 클라이언트를 감싸는 경우 `$executeRaw`가 반환한 행 수를 숫자로 그대로 전달해야 합니다. 테넌트 설정 결과가 정확히 한 행일 때만 업무 콜백이 실행됩니다. [트랜잭션 예제](/packages/tenancy/installation#use-a-transaction-opened-by-audit-log)
 
 ## 0.16.4에서 삭제·복구와 감사 기록을 함께 처리하기
 
-`audit-log@0.8.0`과 `soft-delete@0.7.6`를 함께 쓰면 `withAuditTransaction()`이 트랜잭션을 엽니다. 여기에 새 함수 `tenancyTransactionCallback(tenancyService, work)`를 콜백으로 전달하세요. `work`가 실행되기 전에 같은 연결에 현재 테넌트가 설정됩니다. 감사 기록을 저장하는 데 실패하면 앞서 실행한 업무 변경과 감사 기록도 함께 롤백됩니다.
+`audit-log@0.8.0`과 `soft-delete@0.7.6`을 함께 쓰면 `withAuditTransaction()`이 트랜잭션을 엽니다. 여기에 0.16.4에서 추가된 `tenancyTransactionCallback(tenancyService, work)`를 전달하세요. `work`가 실행되기 전에 같은 연결에 현재 테넌트가 설정됩니다. 감사 기록을 저장하는 데 실패하면 앞서 실행한 업무 변경과 감사 기록도 함께 롤백됩니다.
 
-audit-log 0.8.0을 추가하기 전에 soft-delete를 0.7.6으로 올리세요. 0.7.5 이하의 peer 범위는 audit-log 0.8.0을 포함하지 않습니다. 최신 조합은 Node.js 22.23.4/24.22.1과 Prisma 6.19.3/7.10.1에서 PostgreSQL RLS 격리와 롤백 검증을 통과했습니다. [검증 코드](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.6/test/consumer-audit-lifecycle/verify.mjs)
+audit-log 0.8.0을 추가하기 전에 soft-delete를 0.7.6으로 올리세요. 0.7.5 이하의 peer 범위는 audit-log 0.8.0을 포함하지 않습니다. PostgreSQL RLS 격리와 롤백을 검증한 조합은 tenancy 0.16.4, audit-log 0.8.0, soft-delete 0.7.6입니다. 테스트는 Node.js 22.23.4/24.22.1과 Prisma 6.19.3/7.10.1에서 실행했습니다. [검증 코드](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.6/test/consumer-audit-lifecycle/verify.mjs)
 
 일반 조회용 클라이언트에는 기존 tenancy 확장을 적용합니다. 감사용 클라이언트는 같은 기본 Prisma 클라이언트에 audit 확장과 soft-delete 확장을 순서대로 적용해 만드세요. 하나의 트랜잭션에서는 권한을 확인한 테넌트 하나만 사용하고, 행을 추가할 때는 테넌트 필드를 명시하세요. [통합 가이드](/guide/prisma-extension-chaining) · [0.16.4 트랜잭션 예제](/packages/tenancy/installation#use-a-transaction-opened-by-audit-log)
 

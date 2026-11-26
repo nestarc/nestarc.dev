@@ -11,11 +11,11 @@ Version history for all nestarc packages. Each package follows [Semantic Version
 
 These are releases of **nestarc's NestJS libraries**. For the NestJS framework itself, use the [NestJS release history](https://github.com/nestjs/nest/releases).
 
-The catalog versions of all **15 published packages** (14 SaaS libraries and one Labs tool) matched npm's `latest` tags on **2026-11-15**. Publication dates below use UTC. **Documented version** identifies this site's API scope. Review each package's migration guidance before upgrading, especially idempotency 1.0's coordinated storage cutover.
+The catalog versions of all **15 published packages** (14 SaaS libraries and one Labs tool) matched npm's `latest` tags on **2026-11-26**. Publication dates below use UTC. **Documented version** identifies this site's API scope. Review each package's migration guidance before upgrading, especially idempotency 1.0's coordinated storage cutover.
 
 | Package and history | npm latest · published | Documented version | Covered changes and next step |
 |---|---|---|---|
-| [tenancy](#nestarc-tenancy) | [0.16.4](https://www.npmjs.com/package/@nestarc/tenancy/v/0.16.4) · 2026-11-14 | 0.16.4 | Bind the active tenant inside an audit-owned transaction. [Audit and soft-delete setup](/guide/prisma-extension-chaining) |
+| [tenancy](#nestarc-tenancy) | [0.16.5](https://www.npmjs.com/package/@nestarc/tenancy/v/0.16.5) · 2026-11-26 | 0.16.5 | Updated JWT setup, personalized response caching, and Prisma transaction wrapper guidance. [Upgrade from 0.16.4](/packages/tenancy/migration#upgrade-to-0-16-5) |
 | [safe-response](#nestarc-safe-response) | [0.16.0](https://www.npmjs.com/package/@nestarc/safe-response/v/0.16.0) · 2026-10-02 | 0.16.0 | Corrected payload, OpenAPI, status, and deprecation contracts; [setup](./packages/safe-response/installation) |
 | [pagination](#nestarc-pagination) | [0.3.2](https://www.npmjs.com/package/@nestarc/pagination/v/0.3.2) · 2026-10-27 | 0.3.2 | Corrected keyset traversal, filtered totals, and count-free offset navigation; [upgrade](./packages/pagination/installation#upgrading-to-0-3-2) |
 | [soft-delete](#nestarc-soft-delete) | [0.7.6](https://www.npmjs.com/package/@nestarc/soft-delete/v/0.7.6) · 2026-11-15 | 0.7.6 | Audit-log 0.8.0 / tenancy 0.16.4 compatibility with PostgreSQL isolation and rollback checks; [upgrade](./packages/soft-delete/installation#compatibility) |
@@ -35,6 +35,16 @@ The Labs tool [@nestarc/mcp-guard 0.2.0](https://www.npmjs.com/package/@nestarc/
 The entries below preserve selected release history. The [package catalog](/packages/) describes adoption order and support scope; [mcp-guard history](#nestarc-mcp-guard) is listed separately as tooling.
 
 ## @nestarc/tenancy
+
+### 0.16.5 — 2026-11-26
+
+The upgrade from 0.16.4 requires only the package update. Existing configuration, database policies, and cache keys continue to work.
+
+- The JWT extractor's API docs and the `tenancy init` example now show where to register authentication middleware. Verify the same bearer token before tenant extraction, then authorize the principal for the selected tenant. The extractor checks numeric `exp` and `nbf` claims. [JWT setup](/packages/tenancy/extractors#jwt-claim)
+- The default response cache is shared by members of a tenant. For personalized routes, skip caching or include the verified user and relevant permissions in the base cache key. [Response caching](/packages/tenancy/caching#responses-that-vary-by-user)
+- Use `tenancyTransaction()` to open a transaction on the base Prisma client. If another component opens it, pass the owner `tenancyTransactionCallback()`. A wrapper around the owner's transaction client must return the numeric row count from `$executeRaw`. The callback runs only when the tenant binding reports exactly one row. [Callback API](/api/tenancy/#api-tenancytransactioncallback)
+
+The installation guide now covers adding tenancy to an existing PostgreSQL/Prisma app and running the example from the matching release tag. [Installation](/packages/tenancy/installation) · [Release source](https://github.com/nestarc/nestjs-tenancy/releases/tag/v0.16.5)
 
 ### 0.16.4 — 2026-11-14
 

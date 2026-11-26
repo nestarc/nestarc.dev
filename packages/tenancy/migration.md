@@ -1,10 +1,10 @@
 ---
-description: "Upgrade @nestarc/tenancy through 0.16.4, including audit-owned transactions, async diagnostic hooks, patched Node runtimes, and PostgreSQL RLS."
+description: "Upgrade @nestarc/tenancy through 0.16.5, including HTTP authentication, personalized caches, Prisma transaction wrappers, and PostgreSQL RLS."
 ---
 
 # Migration Guide
 
-This guide covers the supported release path from 0.11.x through 0.16.4. Start with [Upgrade to 0.16.4](#upgrade-to-0-16-4) for audit-owned transactions. When skipping versions, also review the intervening changes, including the [0.16.2 runtime and resource-key requirements](#upgrade-to-0-16-2).
+If you run 0.16.4, start with the [0.16.5 patch notes](#upgrade-to-0-16-5). For earlier releases back to 0.11.x, follow the intervening changes, including the [0.16.2 runtime and resource-key requirements](#upgrade-to-0-16-2) and [0.16.4 audit transaction setup](#upgrade-to-0-16-4).
 
 The 0.12–0.15 release notes do not declare a tenancy-owned database migration. The 0.14 Prisma 7 work changes client generation and runtime construction, while 0.15 adds verification and integration boundaries without changing tenant columns or PostgreSQL RLS policies. Keep application schema migrations separate and run the tenancy drift check and live doctor before and after deployment.
 
@@ -20,13 +20,14 @@ The 0.12–0.15 release notes do not declare a tenancy-owned database migration.
 | 0.16.2 | `^22.23.4 \|\| ^24.22.1` | `^6.0.0 \|\| ^7.0.0` | 10 or 11 | Patch the deployed runtime and application HTTP parsers; migrate empty or ASCII-digit-only resource-key separators before upgrading. No schema/RLS migration from 0.16.1. |
 | 0.16.3 | `^22.23.4 \|\| ^24.22.1` | `^6.0.0 \|\| ^7.0.0` | 10 or 11 | Return asynchronous work from diagnostic hooks and event listeners so tenancy can log rejected promises. |
 | 0.16.4 | `^22.23.4 \|\| ^24.22.1` | `^6.0.0 \|\| ^7.0.0` | 10 or 11 | For audit-owned transactions, pass `tenancyTransactionCallback()` to the transaction owner. |
+| 0.16.5 | `^22.23.4 \|\| ^24.22.1` | `^6.0.0 \|\| ^7.0.0` | 10 or 11 | Package update only from 0.16.4. |
 
-The earlier rows record historical engine declarations. Patch the actual runtime and HTTP parser graph even if the application temporarily retains an older tenancy artifact. Node 26 support is not declared for 0.16.4.
+The earlier rows record historical engine declarations. Patch the actual runtime and HTTP parser graph even if the application temporarily retains an older tenancy artifact. The 0.16.5 engine range covers Node 22 and 24.
 
 Prisma 6 remains supported through 0.16. If you are upgrading both tenancy and Prisma, the lowest-risk sequence is:
 
-1. Upgrade the runtime to Node `^22.23.4 || ^24.22.1` for the 0.16.4 target, and update the application's HTTP parser graph.
-2. Upgrade `@nestarc/tenancy` through 0.16.4 while staying on Prisma 6, reviewing the 0.16 RLS upgrade and any 0.16.2 resource-key migration separately.
+1. Upgrade the runtime to Node `^22.23.4 || ^24.22.1` for the 0.16.5 target, and update the application's HTTP parser graph.
+2. Upgrade `@nestarc/tenancy` through 0.16.5 while staying on Prisma 6, reviewing the 0.16 RLS upgrade and any 0.16.2 resource-key migration separately.
 3. Verify tenant isolation.
 4. Migrate Prisma 6 to Prisma 7 as a separate deployment.
 
@@ -554,3 +555,15 @@ Applications using `tenancyTransaction()` continue to open tenant-scoped transac
 0.16.4 adds no tenancy schema or RLS policy migration from 0.16.3. If rolling back after adopting the callback, restore the previous application and package versions together. [Client setup and typed example](./installation#use-a-transaction-opened-by-audit-log) · [Current composition test](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.6/test/consumer-audit-lifecycle/verify.mjs)
 
 The original [tenancy 0.16.4 release fixture](https://github.com/nestarc/nestjs-tenancy/blob/v0.16.4/test/ecosystem/audit-lifecycle/verify.mjs) used audit-log 0.7.0 and soft-delete 0.7.5. Soft-delete 0.7.6 subsequently added the audit-log 0.8.0 peer range and verified the current composition on Node.js 22.23.4/24.22.1 with Prisma 6.19.3/7.10.1. Existing supported combinations remain available.
+
+## Upgrade to 0.16.5
+
+```bash
+npm install --save-exact @nestarc/tenancy@0.16.5
+```
+
+Upgrading from 0.16.4 requires no configuration change, database migration, or cache-key rotation. The patch corrects the JWT documentation and CLI template and adds regression tests for existing behavior. [0.16.5 release notes](https://github.com/nestarc/nestjs-tenancy/releases/tag/v0.16.5)
+
+- **HTTP authentication.** If you copied the earlier JWT setup, register token verification with `app.use(authenticate)` before `app.init()` or `app.listen()`. The extractor checks numeric `exp` and `nbf` claims. Authentication middleware verifies the token, and the application authorizes the caller for the selected tenant. [JWT extraction and authentication](./extractors#jwt-claim)
+- **Response caching.** Tenant members can share a cached response for a route. Skip caching when the result is private to the caller, or include the verified user and relevant permissions in the base cache key. [Personalized responses](./caching#responses-that-vary-by-user)
+- **Prisma transactions.** Use `tenancyTransaction()` when your code opens the transaction on the raw root client. When another component opens it, pass `tenancyTransactionCallback()` to the owner. Any wrapper around its transaction client must forward the numeric row count from `$executeRaw`. Business work starts only when binding reports exactly one row. [Transaction examples](./installation#interactive-transactions)

@@ -105,7 +105,7 @@ only for that crawler.
 
 Keep `packages/tenancy/`, its agent guide, `public/llms.txt`, and the package repository's README/JSDoc aligned. Source examples linked from `main` can be newer than the published release; publish their source before deploying links to new paths, and state the applicable package version.
 
-Generate the tenancy 0.16.4 API from the catalog's immutable published tag, including the root export `tenancyTransactionCallback()`. Run generation on Node.js `^22.23.4 || ^24.22.1` to satisfy the release's engine requirement. The `.generated.json` file records the exact package version, tag, and commit used by TypeDoc.
+Generate the tenancy 0.16.5 API from the catalog's immutable published tag to include the corrected JWT extractor and transaction helper documentation. Run generation on Node.js `^22.23.4 || ^24.22.1` to satisfy the release's engine requirement. The `.generated.json` file records the exact package version, tag, and commit used by TypeDoc.
 
 ```bash
 # Regenerate tenancy only after its npm version and immutable tag are public:

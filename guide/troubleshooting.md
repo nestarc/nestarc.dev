@@ -194,7 +194,7 @@ AuditLogModule.forRoot({
 
 These two `tenantRequired` options do not have identical failure semantics. In `atomic-required`, a missing tenant throws and rolls back the tracked business mutation. In explicit `best-effort`, it skips/reports the audit row and returns the business result. Module-side manual `log()` and tenant-scoped query methods throw when their required context is missing. Keep tenancy/RLS as the business data boundary.
 
-For RLS and automatic audit tracking together, keep ordinary queries on a tenancy client and use an audit client built from the same base. With tenancy 0.16.4, bind the authorized tenant on the audit transaction's connection:
+For RLS and automatic audit tracking together, keep ordinary queries on a tenancy client and use an audit client built from the same base. Bind the authorized tenant on the audit transaction's connection:
 
 ```typescript
 import { createAuditedClient } from '@nestarc/audit-log';
@@ -218,7 +218,7 @@ await auditedClient.withAuditTransaction(tenancyTransactionCallback(
 ));
 ```
 
-Check that the callback uses `tx` for every model operation. The `queryClient` is for work outside the audit transaction. Verify that the RLS setting configured for tenancy matches the PostgreSQL policies and that the runtime role is subject to those policies.
+If the transaction owner wraps `tx`, check that its `$executeRaw` returns Prisma’s numeric row count. The business callback runs only when the tenant-binding statement reports exactly one row. Inside the callback, use `tx` for every model operation. The `queryClient` is for work outside the audit transaction. Verify that the RLS setting configured for tenancy matches the PostgreSQL policies and that the runtime role is subject to those policies.
 
 
 ---

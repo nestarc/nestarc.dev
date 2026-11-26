@@ -51,7 +51,7 @@ By default, the Prisma extension uses batch transactions internally. `set_config
 Choose the helper that matches the transaction owner:
 
 - For an application-owned transaction, call `tenancyTransaction(basePrisma, tenancyService, callback)`.
-- For an audit-owned transaction with tenancy 0.16.4, pass `tenancyTransactionCallback(tenancyService, callback)` directly to `withAuditTransaction()`. Build the audited client from the base client and keep the per-query tenancy extension on a separate client. Use the supplied transaction client for model operations.
+- For an audit-owned transaction, pass `tenancyTransactionCallback(tenancyService, callback)` directly to `withAuditTransaction()`. Build the audited client from the base client and keep the per-query tenancy extension on a separate client. Use the supplied transaction client for model operations. If the owner wraps that client, its `$executeRaw` must return Prisma’s numeric row count. The callback runs only when binding the tenant reports one row.
 
 See [Installation](/packages/tenancy/installation#interactive-transactions) for details.
 

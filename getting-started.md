@@ -14,23 +14,29 @@ Not sure which module to adopt first? Start with the [package comparison](/packa
 |------|---------|
 | Node.js | `^22.23.4` or `^24.22.1` |
 | NestJS | 10 or 11 |
-| Prisma | 7 recommended; 6 supported by tenancy |
+| Prisma | 7.10.1 in this example. Tenancy supports Prisma 6 and 7. |
 | PostgreSQL | 14+ |
 
-These prerequisites cover tenancy **0.16.4** and standalone audit-log 0.9.0; use the intersection of every installed package's runtime and peer ranges. Verify the actual Node runtime and the application's HTTP parser dependencies before deployment; see the [0.16.2 security upgrade](/packages/tenancy/migration#upgrade-to-0-16-2).
-
-::: tip Already configured these dependencies?
-Skip to [Step 2](#step-2-enable-rls) only if `@nestarc/tenancy`, the Prisma 7 PostgreSQL adapter, `prisma.config.ts`, and the generated client are already in place.
-:::
+These prerequisites cover tenancy **0.16.5** and standalone audit-log 0.9.0; use the intersection of every installed package's runtime and peer ranges. Verify the actual Node runtime and the application's HTTP parser dependencies before deployment; see the [0.16.2 security upgrade](/packages/tenancy/migration#upgrade-to-0-16-2).
 
 ## Step 1: Install
 
+If your NestJS app already uses PostgreSQL and a supported Prisma client, add tenancy and check the installed versions.
+
 ```bash
-npm install @nestarc/tenancy@0.16.4 @prisma/client @prisma/adapter-pg pg dotenv
-npm install --save-dev prisma
+npm install --save-exact @nestarc/tenancy@0.16.5
+npm ls @nestarc/tenancy @nestjs/core @prisma/client prisma
 ```
 
-This quick start assumes the generated client and `prisma.config.ts` are configured as shown in [Prisma 7 Setup](/guide/prisma-7).
+If you are adding Prisma to the app, install the client, PostgreSQL adapter, and CLI versions used below.
+
+```bash
+npm install --save-exact @nestarc/tenancy@0.16.5 @prisma/client@7.10.1 @prisma/adapter-pg@7.10.1
+npm install --save-dev --save-exact prisma@7.10.1
+npm install pg dotenv
+```
+
+The following steps use the Prisma 7 generated client and `prisma.config.ts`. To run the complete example with authentication and two seeded tenants, use the matching release tag. [Prisma 7 setup](/guide/prisma-7) · [v0.16.5 runnable example](https://github.com/nestarc/nestjs-tenancy/tree/v0.16.5/examples/quickstart)
 
 ## Step 2: Enable RLS
 
@@ -102,7 +108,7 @@ export class AppModule {}
 ```
 
 ::: warning Authenticate tenant selection in production
-The raw `X-Tenant-Id` header keeps this local example short, but it does not prove that a caller may access that tenant. In production, derive the tenant from an authenticated JWT claim or [cross-check the header against one](/packages/tenancy/lifecycle-hooks#tenant-id-forgery-prevention).
+This local example trusts the `X-Tenant-Id` header. In production, register authentication middleware with `app.use()` before `app.init()` or `app.listen()`. Verify the caller’s credentials and check their membership in the selected tenant before allowing tenant-scoped work. [Authentication and tenant selection](/packages/tenancy/extractors#authentication-before-tenant-extraction)
 :::
 
 ## Step 4: Extend Prisma

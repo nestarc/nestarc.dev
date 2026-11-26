@@ -2,7 +2,7 @@
   "package": "@nestarc/tenancy",
   "slug": "tenancy",
   "repository": "nestjs-tenancy",
-  "version": "0.16.4",
-  "tag": "v0.16.4",
-  "commit": "fbe021aa6f01c0214eefb1144fb10e741fe6b93f"
+  "version": "0.16.5",
+  "tag": "v0.16.5",
+  "commit": "8f2393e9417efab5385c76f97bb00c35a08159bc"
 }

@@ -3,8 +3,8 @@ title: 5 Common Multi-Tenancy Pitfalls in NestJS (and How to Avoid Them)
 date: 2026-04-06
 description: Avoid data leaks, broken RLS policies, and race conditions when building multi-tenant NestJS APIs with PostgreSQL and Prisma.
 author: nestarc
-reviewed: 2026-11-14
-versionScope: "@nestarc/tenancy 0.16.4, NestJS 10/11, Prisma 6/7, and PostgreSQL"
+reviewed: 2026-11-26
+versionScope: "@nestarc/tenancy 0.16.5, NestJS 10/11, Prisma 6/7, and PostgreSQL"
 ---
 
 # 5 Common Multi-Tenancy Pitfalls in NestJS (and How to Avoid Them)
@@ -30,7 +30,7 @@ ALTER TABLE tasks FORCE ROW LEVEL SECURITY;
 **Fix:** Always pair `ENABLE` with `FORCE`. Better yet, use `@nestarc/tenancy`'s CLI to scaffold RLS policies — it generates both statements automatically:
 
 ```bash
-npx nestarc-tenancy init --schema prisma/schema.prisma
+npx @nestarc/tenancy init
 ```
 
 ## 2. Setting Tenant Context Outside a Transaction
@@ -58,7 +58,7 @@ const tenancyPrisma = basePrisma.$extends(
 await tenancyPrisma.task.findMany();
 ```
 
-When another component opens the transaction, set the tenant on its callback client before issuing the first business query. With tenancy 0.16.4, pass `tenancyTransactionCallback(tenancyService, work)` directly to that component's transaction method. The [audit and soft-delete example](/guide/prisma-extension-chaining) uses this path so a failed audit insert also rolls back the deletion.
+When another component opens the transaction, set the tenant on its callback client before issuing the first business query. Pass `tenancyTransactionCallback(tenancyService, work)` directly to that component's transaction method. The [audit and soft-delete example](/guide/prisma-extension-chaining) uses this path so a failed audit insert also rolls back the deletion.
 
 ## 3. Not Validating the Tenant ID
 
@@ -81,7 +81,7 @@ TenancyModule.forRoot({
 })
 ```
 
-Keep the UUID default unless your identifier scheme requires something else. An existence check can additionally reject unknown but well-formed IDs.
+Keep the UUID default unless your identifier scheme requires something else. An existence check can additionally reject unknown but well-formed IDs. Before allowing tenant-scoped work, check that the authenticated caller belongs to the selected tenant. When using a JWT, register middleware that verifies the same token before Nest initializes tenant extraction. [Authentication and tenant selection](/packages/tenancy/extractors#authentication-before-tenant-extraction)
 
 ## 4. Leaking Tenant Context in Background Jobs
 
@@ -149,4 +149,4 @@ it('should not leak data between tenants', async () => {
 - [Testing Utilities](/packages/tenancy/testing) — mock tenant context in unit tests
 - [PostgreSQL Row Security Policies](https://www.postgresql.org/docs/current/ddl-rowsecurity.html) — owner bypass, `FORCE ROW LEVEL SECURITY`, and policy behavior
 
-Tenancy **0.16.4** requires Node.js `^22.23.4 || ^24.22.1` and rejects empty or ASCII-digit-only resource-key separators. Review the [0.16.2 upgrade](/packages/tenancy/migration#upgrade-to-0-16-2), including application-owned HTTP parser updates. Applications upgrading from 0.15 or earlier must also apply the [0.16 RLS and lifecycle changes](/packages/tenancy/migration#upgrade-to-0-16).
+Tenancy **0.16.5** requires Node.js `^22.23.4 || ^24.22.1` and rejects empty or ASCII-digit-only resource-key separators. Review the [0.16.2 upgrade](/packages/tenancy/migration#upgrade-to-0-16-2), including application-owned HTTP parser updates. Applications upgrading from 0.15 or earlier must also apply the [0.16 RLS and lifecycle changes](/packages/tenancy/migration#upgrade-to-0-16).

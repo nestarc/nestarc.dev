@@ -17,7 +17,7 @@ Start with the [multi-tenant SaaS implementation guide](/guide/multi-tenant-saas
 ::: tip
 Current package version: <PackageVersion slug="tenancy" />
 
-**0.16.4** adds `tenancyTransactionCallback()` for operations where another component opens the Prisma transaction. With `audit-log@0.8.0` and `soft-delete@0.7.6`, the callback binds the authorized tenant before a delete or restore so the business change and its audit record commit or roll back together. [Audit transaction setup](./installation#use-a-transaction-opened-by-audit-log)
+**0.16.5** corrects the JWT extractor documentation and `tenancy init` example. Register authentication middleware before Nest initialization, then check the user's access to the selected tenant. The patch also documents how to scope personalized response caches and how to wrap a Prisma transaction client. [Upgrade from 0.16.4](./migration#upgrade-to-0-16-5)
 
 The runtime and resource-key requirements introduced in 0.16.2 still apply. Use Node.js `^22.23.4 || ^24.22.1`, update the application's HTTP parser dependencies, and migrate empty or ASCII-digit-only `TenantResourceKey` separators. [Security upgrade guide](./migration#upgrade-to-0-16-2)
 
@@ -59,7 +59,7 @@ Use the [benchmark procedure](./benchmark) to compare the extension with a manua
 
 ## Prerequisites
 
-- Node.js `^22.23.4 || ^24.22.1` for tenancy 0.16.4
+- Node.js `^22.23.4 || ^24.22.1` for tenancy 0.16.5
 - NestJS 10 or 11
 - Prisma 7 (recommended) or Prisma 6
 - PostgreSQL (with RLS support)

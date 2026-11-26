@@ -107,12 +107,13 @@ test('the tenancy reference and audit lifecycle guide use the released callback'
     read('guide/adoption-roadmap.md'),
   ])
   const provenance = JSON.parse(metadata)
-  assert.equal(provenance.version, '0.16.4')
-  assert.equal(provenance.tag, 'v0.16.4')
+  assert.equal(provenance.version, packageCatalog.find(({ slug }) => slug === 'tenancy').version)
+  assert.equal(provenance.tag, `v${provenance.version}`)
   const callback = api.split('<a id="api-tenancytransactioncallback"></a>')[1]?.split('\n<a id="api-')[0]
   assert.ok(callback, 'missing generated callback reference')
   assert.match(callback, /function tenancyTransactionCallback<TTx, TResult>\([\s\S]*?\(tx\) => Promise<TResult>/)
   assert.ok(callback.includes(`/blob/${provenance.commit}/src/prisma/tenancy-transaction.ts#`))
+  assert.match(callback, /\$executeRaw[\s\S]*?exactly one row/)
 
   for (const guide of [chaining, roadmap]) {
     assert.match(guide, /\btenancy`?[@ ]0\.16\.4\b/i)
@@ -209,7 +210,7 @@ test('current releases retain tenancy safeguards and share Prisma 6/7 auth suppo
   const rbacGuide = await read('guide/rbac-access-control.md')
   const changelog = await read('changelog.md')
 
-  assert.equal(packageCatalog.find(({ slug }) => slug === 'tenancy')?.version, '0.16.4')
+  assert.equal(packageCatalog.find(({ slug }) => slug === 'tenancy')?.version, '0.16.5')
   assert.equal(packageCatalog.find(({ slug }) => slug === 'jobs')?.version, '0.4.2')
   assert.equal(packageCatalog.find(({ slug }) => slug === 'api-keys')?.version, '0.4.0')
 
@@ -633,7 +634,13 @@ test('tenancy guides preserve authentication, RLS, and identifier boundaries', a
   assert.match(installation, /removes the tenant field from `upsert\.update`/)
   assert.match(installation, /nested writes are not traversed/)
   assert.match(installation, /does not make a required tenant field optional/)
-  assert.ok(extractors.indexOf('app.use(authenticate)') < extractors.indexOf('await app.listen(3000)'))
+  const bootstrap = [...extractors.matchAll(/^```(?:typescript|ts)\n([\s\S]*?)^```/gm)]
+    .map(([, code]) => code)
+    .find((code) => code.includes('NestFactory.create('))
+  assert.ok(bootstrap, 'Include the runnable authentication bootstrap sequence')
+  const register = bootstrap.search(/^\s*\w+\.use\([^\n]*(?:auth|session)/im)
+  const initialize = bootstrap.search(/^\s*(?:await\s+)?\w+\.(?:init|listen)\s*\(/m)
+  assert.ok(register >= 0 && initialize > register, 'Register authentication before the first app.init() or app.listen()')
   assert.doesNotMatch(extractors, /imported before `TenancyModule`, it will run first|req\.user\?\./)
   assert.match(extractors, /From \*\*0\.16\.1\*\*[\s\S]*?falls back to `request\.url`/)
   for (const heading of ['## Path Parameter', '## Composite (Fallback Chain)']) {
@@ -648,13 +655,44 @@ test('tenancy guides preserve authentication, RLS, and identifier boundaries', a
   assert.match(benchmark, /--allow-fixture-reset --output/)
   assert.match(benchmark, /raw timing samples/)
   assert.doesNotMatch(benchmark, /2\.372ms|1\.779ms|overhead \(avg\):/)
-  assert.match(agent, /@nestarc\/tenancy 0\.16\.4/)
+  const tenancyVersion = packageCatalog.find(({ slug }) => slug === 'tenancy').version
+  assert.ok(agent.includes(`@nestarc/tenancy ${tenancyVersion}`))
+  assert.ok(llms.includes(`## @nestarc/tenancy ${tenancyVersion}\n`))
   assert.match(agent, /npm ls @nestarc\/tenancy/)
   assert.match(agent, /doctor --json/)
   assert.match(llms, /https:\/\/nestarc\.dev\/packages\/tenancy\/agent-guide/)
   assert.match(llms, /not a ranking or citation signal/)
 })
 
+
+test('the tenancy JWT guide distinguishes numeric time checks from authentication', async () => {
+  const extractors = await read('packages/tenancy/extractors.md')
+  const jwt = extractors.split(/^## JWT Claim\s*$/m)[1]?.split(/^## /m)[0]
+  assert.ok(jwt, 'Keep the JWT extractor contract in its usage guide')
+  for (const term of [/\bexp\b/, /\bnbf\b/, /\b(?:numeric|number|NumericDate)\b/i, /signature/i, /issuer/i, /audience/i]) {
+    assert.match(jwt, term)
+  }
+  assert.doesNotMatch(jwt, /does\s+(?:\*\*)?not(?:\*\*)?\s+verify[^.\n]*\bor expiry\b/i)
+})
+
+test('the tenancy guide illustrates authorizing a tenant selected with a verified session', async () => {
+  const extractors = await read('packages/tenancy/extractors.md')
+  const examples = [...extractors.matchAll(/^```(?:typescript|ts)\n([\s\S]*?)^```/gm)]
+  const sessionExample = examples.some(([, code]) =>
+    /cookies?/i.test(code) && /session/i.test(code) && /tenant/i.test(code)
+    && /(?:verif|authenticat|requireSession|validateSession)\w*\s*\(/i.test(code)
+    && /(?:\.(?:includes|has)|\w*(?:member|authori[sz])\w*)\s*\(/i.test(code))
+  assert.ok(sessionExample, 'Show session verification and membership authorization for the selected tenant in the cookie example')
+})
+
+test('the tenancy cache guide explains handling responses that vary by user permissions', async () => {
+  const caching = await read('packages/tenancy/caching.md')
+  const sections = caching.split(/^#{2,3} /m)
+  const hasGuidance = sections.some((section) =>
+    /tenant/i.test(section) && /\b(?:users?|principals?|roles?|permissions?|personalized)\b/i.test(section)
+    && /getBaseCacheKey|(?:skip|disable|omit|avoid|opt out of) (?:response )?cach(?:e|ing)|do not cache/i.test(section))
+  assert.ok(hasGuidance, 'Explain how to skip caching personalized responses or scope their base key to the verified caller')
+})
 
 test('feature-flag consumer docs describe released fixes and rollout upgrade behavior', async () => {
   const [landing, install, agent, cache, custom, admin, benchmark, llms, config] = await Promise.all([

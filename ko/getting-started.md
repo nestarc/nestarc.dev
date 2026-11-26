@@ -14,23 +14,29 @@ description: "@nestarc/tenancy, Prisma, PostgreSQL RLS를 사용해 5분 만에 
 |------|------|
 | Node.js | `^22.23.4` 또는 `^24.22.1` |
 | NestJS | 10 또는 11 |
-| Prisma | 7 권장; tenancy는 6 지원 |
+| Prisma | 이 예제는 7.10.1 사용 (tenancy는 6과 7 지원) |
 | PostgreSQL | 14+ |
 
-이 빠른 시작은 [`@nestarc/tenancy`](/ko/packages/tenancy/) **0.16.4** 기준입니다. 배포 시 실제 Node 실행 파일과 애플리케이션의 HTTP 파서 의존성을 함께 확인하세요. 기존 설치를 갱신한다면 [0.16.2 보안 업그레이드](/packages/tenancy/migration#upgrade-to-0-16-2)를 먼저 확인하세요.
-
-::: tip 필요한 의존성 구성이 이미 끝났나요?
-`@nestarc/tenancy`, Prisma 7 PostgreSQL adapter, `prisma.config.ts`, generated client까지 모두 구성된 경우에만 [2단계](#enable-rls)로 이동하세요.
-:::
+이 빠른 시작은 **@nestarc/tenancy 0.16.5** 기준입니다. 0.16.1 이하에서 올린다면 실제 Node 실행 파일과 애플리케이션의 HTTP 파서 의존성부터 확인하세요. [0.16.5 변경사항](/ko/packages/tenancy/) · [0.16.2 보안 업그레이드](/packages/tenancy/migration#upgrade-to-0-16-2)
 
 ## 1단계: 설치
 
+NestJS 앱에서 PostgreSQL과 Prisma 6 또는 7을 이미 사용한다면 tenancy만 설치하고 실제 의존성 버전을 확인하세요.
+
 ```bash
-npm install @nestarc/tenancy@0.16.4 @prisma/client @prisma/adapter-pg pg dotenv
-npm install --save-dev prisma
+npm install --save-exact @nestarc/tenancy@0.16.5
+npm ls @nestarc/tenancy @nestjs/core @prisma/client prisma
 ```
 
-이 빠른 시작은 [Prisma 7 설정](/guide/prisma-7)에 따라 generated client와 `prisma.config.ts`를 구성한 환경을 기준으로 합니다.
+Prisma를 처음 도입한다면 이 예제와 같은 버전의 클라이언트, PostgreSQL 어댑터, CLI를 설치하세요.
+
+```bash
+npm install --save-exact @nestarc/tenancy@0.16.5 @prisma/client@7.10.1 @prisma/adapter-pg@7.10.1
+npm install --save-dev --save-exact prisma@7.10.1
+npm install pg dotenv
+```
+
+아래 코드는 Prisma 7의 생성 클라이언트와 `prisma.config.ts`를 사용합니다. 인증 미들웨어와 두 테넌트의 샘플 데이터까지 포함한 앱을 실행하려면 설치한 버전과 같은 태그를 사용하세요. [Prisma 7 설정](/guide/prisma-7) · [v0.16.5 실행 예제](https://github.com/nestarc/nestjs-tenancy/tree/v0.16.5/examples/quickstart)
 
 ## 2단계: 테이블에 RLS 활성화 {#enable-rls}
 
@@ -101,8 +107,8 @@ import { UsersService } from './users/users.service';
 export class AppModule {}
 ```
 
-::: warning 운영 환경에서는 tenant 선택을 인증하세요
-이 로컬 예제는 간결함을 위해 원본 `X-Tenant-Id` 헤더를 신뢰하지만, 헤더만으로 호출자의 tenant 접근 권한이 증명되지는 않습니다. 운영 환경에서는 인증된 JWT claim에서 tenant를 가져오거나 [헤더 값을 JWT와 교차 검증](/packages/tenancy/lifecycle-hooks#tenant-id-forgery-prevention)하세요.
+::: warning 운영 환경에서는 테넌트 접근 권한을 확인하세요
+이 로컬 예제는 요청의 `X-Tenant-Id`를 그대로 사용합니다. 운영 환경에서는 `app.init()` 또는 `app.listen()` 전에 `app.use(authenticate)`를 등록해 호출자를 인증하고, 선택한 테넌트에 접근할 권한을 확인하세요. JWT에서 테넌트를 읽는다면 추출기가 읽을 토큰을 같은 미들웨어에서 검증하세요. [인증 미들웨어 예제](/packages/tenancy/extractors#authentication-before-tenant-extraction) · [헤더와 JWT 교차 검증](/packages/tenancy/lifecycle-hooks#tenant-id-forgery-prevention)
 :::
 
 ## 4단계: Prisma 확장

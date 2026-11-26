@@ -15,6 +15,8 @@ This generates:
 - `tenancy-setup.sql` — PostgreSQL RLS policies, tenant indexes, roles, and grants
 - `tenancy.module-setup.ts` — NestJS module registration code
 
+If you select **JWT Claim**, the 0.16.5 template shows where to register `app.use(authenticate)` before `app.init()` or `app.listen()`. Implement that middleware to verify the token's signature, issuer, audience, and lifetime. Check the authenticated user's membership in the selected tenant before allowing tenant-scoped work. [Authentication and authorization example](./extractors#authentication-before-tenant-extraction)
+
 ## Preview without writing files
 
 ```bash

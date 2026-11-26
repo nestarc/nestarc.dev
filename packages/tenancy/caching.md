@@ -50,6 +50,12 @@ export class ProductsController {
 
 By default, the interceptor turns Nest's base cache key into `tenant:{tenantIdLength}:{tenantId}:{baseCacheKey}`. The length prefix keeps tenant IDs containing `:` or another configured separator from colliding with opaque Nest cache keys. The base cache key is the same key Nest's `CacheInterceptor` would have used, including any `@CacheKey()` override.
 
+## Responses that vary by user
+
+Members of the same tenant share the default cache entry for a given route key. For a route such as `GET /profile` that returns the signed-in user's profile, skip response caching. With route-level registration, leave the interceptor off that route. With a global interceptor, a subclass can return `undefined` from `getBaseCacheKey(context)` for that route to skip both cache lookup and storage.
+
+If you do cache a personalized response, include the verified user's ID and any authorization scope that changes the response in the base key. Preserve Nest's route key when overriding `getBaseCacheKey()` so different resources stay distinct. The interceptor adds the tenant prefix. Invalidate affected entries when permissions change, or include a permission revision in the key. With `@nestjs/cache-manager` 2.x, keep the key calculation synchronous.
+
 ## Shared Cache Entries
 
 For routes where the response is intentionally public or shared across tenants, opt in with `@SharedTenantCache()` from `@nestarc/tenancy/cache`:

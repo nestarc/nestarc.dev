@@ -124,7 +124,7 @@ export class PrismaService implements OnModuleInit {
 }
 ```
 
-The callback resolves the tenant at invocation and calls `set_config()` on the supplied transaction before `work`. It rejects a missing tenant, a root Prisma client, and an attempt to rebind the same setting to another tenant. Keep one authorized tenant throughout the callback, use its `tx` for every business query, and supply tenant fields explicitly on inserts. Transaction options, commit and rollback belong to audit-log. See the [released callback implementation](https://github.com/nestarc/nestjs-tenancy/blob/v0.16.4/src/prisma/tenancy-transaction.ts).
+The callback resolves the tenant at invocation and calls `set_config()` on the supplied transaction before `work`. It rejects a missing tenant, a root Prisma client, and an attempt to rebind the same setting to another tenant. Keep one authorized tenant throughout the callback, use its `tx` for every business query, and supply tenant fields explicitly on inserts. If your transaction owner wraps Prisma’s client, forward the numeric row count returned by `$executeRaw`. The binding statement must report exactly one row before `work` runs. Transaction options, commit and rollback belong to audit-log. See the [released callback implementation](https://github.com/nestarc/nestjs-tenancy/blob/v0.16.4/src/prisma/tenancy-transaction.ts).
 
 ### Register the lifecycle client with Nest
 
