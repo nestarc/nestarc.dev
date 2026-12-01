@@ -4,20 +4,25 @@ description: "Scaffold and validate RLS policies, then audit an applied PostgreS
 
 # CLI
 
-Scaffold RLS policies and module configuration from your Prisma schema:
+From the application directory containing `schema.prisma` or `prisma/schema.prisma`, run the setup wizard in an interactive terminal.
 
 ```bash
 npx @nestarc/tenancy init
+test -s tenancy-setup.sql && test -s tenancy.module-setup.ts
 ```
 
-This generates:
+Review both generated files before integrating them.
 
 - `tenancy-setup.sql` — PostgreSQL RLS policies, tenant indexes, roles, and grants
 - `tenancy.module-setup.ts` — NestJS module registration code
 
-If you select **JWT Claim**, the 0.16.5 template shows where to register `app.use(authenticate)` before `app.init()` or `app.listen()`. Implement that middleware to verify the token's signature, issuer, audience, and lifetime. Check the authenticated user's membership in the selected tenant before allowing tenant-scoped work. [Authentication and authorization example](./extractors#authentication-before-tenant-extraction)
+With closed standard input, published 0.16.5 can exit successfully before creating either file. Generate the files interactively once, then keep the reviewed SQL with the schema so CI can run `check` without prompts.
+
+The default 0.16.5 header template reads `X-Tenant-Id`. Register verified authentication with `app.use(authenticate)` before `app.init()` or `app.listen()`, and add your application's `onTenantResolved` membership check to the module configuration. For **JWT Claim**, the authentication middleware must verify the signature, issuer, audience, and lifetime of the same token the extractor reads. [Authentication and authorization example](./extractors#authentication-before-tenant-extraction)
 
 ## Preview without writing files
+
+The preview also prompts for setup choices. It prints both generated files to the terminal.
 
 ```bash
 npx @nestarc/tenancy init --dry-run
@@ -31,7 +36,7 @@ npx @nestarc/tenancy check
 npx @nestarc/tenancy check --db-setting-key=custom.tenant_key
 ```
 
-Validates table coverage, FORCE ROW LEVEL SECURITY, isolation/insert policies, and setting key consistency across all policies. Exits with code 0 (in sync) or 1 (drift detected).
+`check` reads `tenancy-setup.sql` from the current directory and looks for `schema.prisma` there, then in `prisma/`. Its only CLI option is `--db-setting-key`. It validates the generated SQL for table coverage, FORCE ROW LEVEL SECURITY, isolation/insert policies, and setting key consistency. It exits with code 0 when the files are in sync and 1 when they are missing or show drift.
 
 ## Audit the live database
 
@@ -72,4 +77,4 @@ Use `--db-setting-key` and `--tenant-column` when your schema differs from the d
 
 `init`, `check`, and `doctor` now agree on TEXT versus native UUID tenant predicates and a restrictive non-empty-context guard. Scaffolding rejects an invalid tenant-column mapping before writing files. Generated SQL uses an explicit transaction, qualifies default-schema tables as `public`, and derives collision-resistant names within PostgreSQL's 63-byte limit.
 
-Apply with `psql -v ON_ERROR_STOP=1 "$DATABASE_URL" -f tenancy-setup.sql`. Sequential reapplication is supported, but existing same-name policies are preserved for drift review. An intentional replacement needs an explicit drop in a reviewed transaction. Inspect the [0.16 migration](./migration#upgrade-to-0-16) before regenerating an existing deployment; both old policy names and missing restrictive guards can require action.
+Run `psql -v ON_ERROR_STOP=1 "$MIGRATION_DATABASE_URL" -f tenancy-setup.sql` with the migration connection to apply the reviewed SQL. Sequential reapplication is supported, but existing same-name policies are preserved for drift review. An intentional replacement needs an explicit drop in a reviewed transaction. Inspect the [0.16 migration](./migration#upgrade-to-0-16) before regenerating an existing deployment; both old policy names and missing restrictive guards can require action.

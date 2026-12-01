@@ -664,6 +664,37 @@ test('tenancy guides preserve authentication, RLS, and identifier boundaries', a
   assert.match(llms, /not a ranking or citation signal/)
 })
 
+test('tenancy installation checks the generated policy file before applying it', async () => {
+  const installation = await read('packages/tenancy/installation.md')
+  const commands = Array.from(installation.matchAll(/^```bash\n([\s\S]*?)^```/gm), match => match[1])
+    .join('\n').split(/&&|\n/).map(command => command.trim())
+  const generate = commands.indexOf('npx @nestarc/tenancy init')
+  const check = commands.indexOf('npx @nestarc/tenancy check')
+  const apply = commands.findIndex(command => /^psql\b.*-f\s+tenancy-setup\.sql\b/.test(command))
+  assert.ok(generate >= 0 && generate < check && check < apply,
+    'Use init, check, and then apply its tenancy-setup.sql in the installation instructions')
+  for (const file of ['tenancy-setup.sql', 'tenancy.module-setup.ts']) {
+    assert.ok(commands.slice(generate + 1, check).includes(`test -s ${file}`), `Check that init produced ${file}`)
+  }
+})
+
+test('tenancy installation keeps the root client inside its scoped transaction provider', async () => {
+  const installation = await read('packages/tenancy/installation.md')
+  const examples = Array.from(installation.matchAll(/^```(?:ts|typescript)\n([\s\S]*?)^```/gm), match => match[1])
+  const provider = examples.find(code => code.includes('class PrismaService'))
+  assert.ok(provider, 'Show the PrismaService used by request handlers')
+  assert.match(provider, /private readonly base\s*:\s*PrismaClient/)
+  assert.match(provider, /tenancyTransaction\(\s*this\.base\s*,\s*this\.tenancyService\s*,/)
+  const callers = examples.filter(code => code !== provider).join('\n')
+  assert.match(callers, /\.withTenantTransaction\(async \(tx\)/)
+  assert.doesNotMatch(callers, /\bprisma\.base\b/)
+})
+
+test('Korean tenancy readers have a direct link to the English agent guide', async () => {
+  const korean = await read('ko/packages/tenancy/index.md')
+  assert.match(korean, /\[[^\]\n]+\]\(\/packages\/tenancy\/agent-guide\)/)
+})
+
 
 test('the tenancy JWT guide distinguishes numeric time checks from authentication', async () => {
   const extractors = await read('packages/tenancy/extractors.md')

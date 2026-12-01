@@ -47,39 +47,34 @@ Authenticate the caller before tenant extraction and verify their membership in 
 
 ### 1. Enable RLS on your PostgreSQL tables
 
-Every table that needs tenant isolation must have a required tenant column and an RLS policy. The SQL below is a TEXT-column example. On populated tables, backfill a tenant value before adding `NOT NULL`; for native UUID or mapped columns, use [CLI-generated schema-aware policies](./cli).
+Add a required tenant field to each tenant-scoped Prisma model. This example maps `User.tenantId` to the PostgreSQL TEXT column `public.users.tenant_id`. On populated tables, backfill each row with its tenant before enforcing `NOT NULL`.
 
-```sql
--- Ensure your table has a tenant_id column
-ALTER TABLE users ADD COLUMN tenant_id TEXT NOT NULL;
-CREATE INDEX users_tenant_id_idx ON users (tenant_id);
+```prisma
+model User {
+  id       String @id @default(uuid()) @db.Uuid
+  tenantId String @map("tenant_id")
 
--- Enable RLS (FORCE ensures table owners also obey policies)
-ALTER TABLE users ENABLE ROW LEVEL SECURITY;
-ALTER TABLE users FORCE ROW LEVEL SECURITY;
-
--- Create isolation policy
-CREATE POLICY tenant_isolation ON users
-  USING (tenant_id = current_setting('app.current_tenant', true)::text);
-
-CREATE POLICY tenant_context_guard_users ON users
-  AS RESTRICTIVE
-  USING (NULLIF(current_setting('app.current_tenant', true), '') IS NOT NULL)
-  WITH CHECK (NULLIF(current_setting('app.current_tenant', true), '') IS NOT NULL);
-
--- The `true` parameter means missing_ok: returns NULL instead of error when unset.
--- With these policies, missing-context reads match no rows and inserts fail RLS.
--- The default client check also rejects unscoped model operations.
--- Repeat for each tenant-scoped table
+  @@map("users")
+}
 ```
 
-> **Critical:** RLS is bypassed by superusers and (without `FORCE ROW LEVEL SECURITY`) by table owners. Have a database administrator or provisioning process create a dedicated application role that does **not** own the tables; `CREATE ROLE` requires PostgreSQL `CREATEROLE` or superuser privilege. The migration owner can apply the RLS policies and grants afterward:
-> ```sql
-> CREATE ROLE app_user LOGIN NOSUPERUSER NOBYPASSRLS PASSWORD 'your_password';
-> GRANT USAGE ON SCHEMA public TO app_user;
-> GRANT SELECT, INSERT, UPDATE, DELETE ON users TO app_user;
-> ```
-> Use this role's connection string in your application. Never grant it superuser or `BYPASSRLS`; either capability silently bypasses RLS.
+From the project directory containing `schema.prisma` or `prisma/schema.prisma`, run the interactive generator. For this example select header extraction, UUID tenant IDs, the default `app.current_tenant` setting and no shared models. Check the two generated files and validate the SQL against the same schema.
+
+```bash
+npx @nestarc/tenancy init &&
+  test -s tenancy-setup.sql &&
+  test -s tenancy.module-setup.ts &&
+  npx @nestarc/tenancy check
+```
+
+Review the generated `tenancy-setup.sql`. For `public.users` it enables and forces RLS, creates an index and grants application access. The generated policies are `tenant_isolation_users`, `tenant_insert_users`, and `tenant_context_guard_users`. The last policy requires non-empty tenant context. [CLI and policy checks](./cli)
+
+Apply your schema migration first so the tables and columns exist. Have a database administrator provision `app_user` as a non-owner login with `NOSUPERUSER`, `NOBYPASSRLS`, and credentials appropriate for the application. Use the schema-owner connection to apply the reviewed SQL. Set `DATABASE_URL` to the application role's connection for the subsequent live check. Run `doctor` for each tenant-scoped table.
+
+```bash
+psql -X -v ON_ERROR_STOP=1 "$MIGRATION_DATABASE_URL" -f tenancy-setup.sql &&
+  npx @nestarc/tenancy doctor --json --table=public.users --role=app_user
+```
 
 ### 2. Register the module
 
@@ -130,40 +125,48 @@ export default defineConfig({
 
 Use a schema-owner `MIGRATION_DATABASE_URL` for CLI migrations. The runtime adapter below reads `DATABASE_URL`, which must use the non-owner, `NOBYPASSRLS` application role created above.
 
-Run `npx prisma generate`, then extend the generated client:
+Run `npx prisma generate`, then extend the generated client in `src/prisma.service.ts`.
 
 ```typescript
 import 'dotenv/config';
 import { Injectable, OnModuleInit } from '@nestjs/common';
 import { PrismaPg } from '@prisma/adapter-pg';
-import { PrismaClient } from './generated/prisma/client';
-import { TenancyService, createPrismaTenancyExtension } from '@nestarc/tenancy';
+import { PrismaClient, type Prisma } from './generated/prisma/client';
+import {
+  TenancyService, createPrismaTenancyExtension, tenancyTransaction,
+  type TenancyTransactionOptions,
+} from '@nestarc/tenancy';
 
 @Injectable()
 export class PrismaService implements OnModuleInit {
-  public readonly base: PrismaClient;
-  public readonly client;
+  private readonly base: PrismaClient;
+  readonly client;
 
   constructor(private readonly tenancyService: TenancyService) {
     const adapter = new PrismaPg({
       connectionString: process.env.DATABASE_URL!,
     });
     this.base = new PrismaClient({ adapter });
-    this.client = this.base.$extends(
+    const scoped = this.base.$extends(
       createPrismaTenancyExtension(tenancyService),
     );
+    this.client = { user: scoped.user };
   }
 
   async onModuleInit() {
     await this.base.$connect();
   }
+
+  withTenantTransaction<T>(
+    work: (tx: Prisma.TransactionClient) => Promise<T>,
+    options?: TenancyTransactionOptions,
+  ): Promise<T> {
+    return tenancyTransaction(this.base, this.tenancyService, work, options);
+  }
 }
 ```
 
-Application queries use `client`. Keep `base` private to infrastructure paths
-that must open a transaction before the tenancy extension runs, such as the
-public `tenancyTransaction()` helper below; never expose it to request handlers
-as a way to bypass tenant scoping.
+Application code uses `client.user` for model queries and `withTenantTransaction()` for a group of operations on the same connection. Expose additional model delegates from `scoped` as needed. The provider owns the raw client.
 
 Prisma 6 consumers can keep their existing `@prisma/client` import and client construction. See [Prisma 7 Setup](/guide/prisma-7) for the shared migration checklist.
 
@@ -171,6 +174,7 @@ Prisma 6 consumers can keep their existing `@prisma/client` import and client co
 
 ```typescript
 import { Injectable } from '@nestjs/common';
+import { PrismaService } from './prisma.service';
 
 @Injectable()
 export class UsersService {
@@ -191,7 +195,7 @@ curl http://localhost:3000/users \
   -H "X-Tenant-Id: 550e8400-e29b-41d4-a716-446655440000"
 ```
 
-Tenant-scoped model operations through `client` receive transaction-local context. For raw SQL, open a transaction with `tenancyTransaction()` on `base` or pass `tenancyTransactionCallback()` to the component opening the transaction. Run parameterized SQL on the transaction client supplied to your callback. Register `PrismaService`, `UsersService`, and your controller as providers/controllers in your application module.
+Tenant-scoped model operations through `client` receive transaction-local context. For raw SQL, use the provider's `withTenantTransaction()` method and bind values on the callback client. When another component owns the transaction, pass it `tenancyTransactionCallback()`. Register `PrismaService`, `UsersService`, and your controller as providers/controllers in your application module.
 
 To measure the cost of setting tenant context, [compare the extension with a manual RLS transaction](./benchmark) using the same database role and rows.
 
@@ -227,24 +231,20 @@ The ordinary tenancy client wraps each model operation in a batch transaction. F
 
 ### Open a tenant-scoped transaction
 
-Uses only public Prisma APIs and works with tenancy's supported Prisma 6 and 7 releases. Pass the raw, non-extended Prisma client as the first argument; passing a tenancy-extended client re-enters the batch wrapper that this helper is designed to avoid.
+The provider above calls `tenancyTransaction()` on its private root client. Application code calls the provider method with a typed callback. For example, these two reads see the same PostgreSQL snapshot and tenant.
 
 ```typescript
-import { tenancyTransaction } from '@nestarc/tenancy';
-
-await tenancyTransaction(basePrisma, tenancyService, async (tx) => {
-  const tenantId = tenancyService.getCurrentTenantOrThrow();
-  const user = await tx.user.findFirstOrThrow();
-  await tx.order.create({ data: { userId: user.id, tenantId } });
-}, {
+const result = await prisma.withTenantTransaction(async (tx) => ({
+  total: await tx.user.count(),
+  users: await tx.user.findMany({ orderBy: { id: 'asc' }, take: 25 }),
+}), {
   maxWait: 2_000,
   timeout: 5_000,
-  isolationLevel: 'Serializable',
-  dbSettingKey: 'app.current_tenant',
+  isolationLevel: 'RepeatableRead',
 });
 ```
 
-The helper forwards Prisma's public `maxWait`, `timeout`, and `isolationLevel` transaction options, resolves the tenant before opening the transaction, and applies transaction-local `set_config()` before your callback. Prisma 7.10.1 with `PrismaPg` and Prisma 6.19.3's native engine enforce `maxWait` under pool contention. Prisma 6.19.3 with `PrismaPg` accepts the option but does not enforce it under adapter-pool contention; enforce admission outside the helper or use the native engine when that bound is required.
+The helper forwards Prisma's public `maxWait`, `timeout`, and `isolationLevel` transaction options, resolves the tenant before opening the transaction, and applies transaction-local `set_config()` before your callback. Use `tx` for each operation and supply the authorized tenant field explicitly on inserts. Prisma 7.10.1 with `PrismaPg` and Prisma 6.19.3's native engine enforce `maxWait` under pool contention. Prisma 6.19.3 with `PrismaPg` accepts the option but does not enforce it under adapter-pool contention; enforce admission outside the helper or use the native engine when that bound is required.
 
 ### Use a transaction opened by audit-log
 

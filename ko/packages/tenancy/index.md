@@ -7,6 +7,8 @@ description: "NestJS에서 @nestarc/tenancy 0.16.5로 PostgreSQL RLS를 적용�
 
 `@nestarc/tenancy` **0.16.5**는 권한을 확인한 테넌트의 ID를 Prisma 트랜잭션에 전달합니다. PostgreSQL은 해당 ID와 RLS 정책에 따라 애플리케이션 역할이 읽거나 변경할 수 있는 행을 결정합니다.
 
+코딩 에이전트로 기존 NestJS 앱에 적용할 때는 설치 버전 확인부터 두 테넌트의 격리 검증까지 순서대로 따라갈 수 있습니다. [AI 에이전트 사용 가이드(영문)](/packages/tenancy/agent-guide)
+
 ## 0.16.5 업그레이드
 
 0.16.4에서 올릴 때는 기존 설정, 데이터베이스 스키마와 캐시 키를 그대로 사용할 수 있습니다. 이번 패치는 `tenancy init`의 JWT 설정 예제와 패키지 문서에서 인증 순서, 캐시 키, 트랜잭션 연동 조건을 명확히 했습니다. [0.16.5 릴리스 노트](https://github.com/nestarc/nestjs-tenancy/releases/tag/v0.16.5)
