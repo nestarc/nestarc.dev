@@ -325,6 +325,11 @@ import PackageCards from './.vitepress/theme/components/PackageCards.vue'
     <div class="problem">One noisy tenant's backlog starves every other tenant's jobs in a plain FIFO queue.</div>
     <div class="solution">Weighted in-memory fairness plus durable BullMQ retry, Redis-backed dedupe, restart-safe status, and first-party outbox delivery.</div>
   </div>
+  <div class="pain-card">
+    <div class="label">Knowledge Retrieval</div>
+    <div class="problem">Two tenants can have different answers to the same question in their support manuals.</div>
+    <div class="solution"><a href="/packages/rag/">Search the reader’s authorized knowledge bases</a> and cite the exact passage and document revision in each answer.</div>
+  </div>
 </div>
 
 <div class="before-after">

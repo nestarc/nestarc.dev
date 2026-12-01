@@ -25,6 +25,7 @@ const packageLandingTitles = {
   jobs: 'Tenant-Aware Background Jobs for NestJS',
   outbox: 'NestJS Transactional Outbox with Prisma',
   pagination: 'NestJS Prisma Pagination with @nestarc/pagination',
+  rag: 'Multi-Tenant RAG for NestJS with PostgreSQL and pgvector',
   rbac: 'Tenant-Aware NestJS RBAC with @nestarc/rbac',
   'safe-response': 'Standardized NestJS API Responses with @nestarc/safe-response',
   'soft-delete': 'Prisma Soft Delete for NestJS with @nestarc/soft-delete',

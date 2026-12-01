@@ -1,6 +1,6 @@
 ---
 title: "NestJS SaaS Backend Adoption Roadmap"
-description: "Choose an adoption order for nestarc packages, from multi-tenant API foundations through data safety, operations, async delivery, privacy, and access control."
+description: "Choose an adoption order for nestarc packages, from multi-tenant API foundations through data safety, operations, async delivery, privacy, access control, and knowledge retrieval."
 ---
 
 <script setup>
@@ -148,6 +148,16 @@ Add this when your app has multiple roles, machine clients, service accounts, or
 <AdoptionStagePackages :step="6" />
 
 [Production Access-Control Recipe →](/guide/rbac-access-control) · [Guards & Permissions →](/packages/rbac/guards-permissions)
+
+---
+
+## Step 7: Knowledge Retrieval
+
+Add RAG when customers need to search their own manuals or when an assistant needs passages it can cite. Your application supplies the embedder and identifies the tenant and knowledge bases each caller may read.
+
+<AdoptionStagePackages :step="7" />
+
+Run the two-tenant example to check your first integration. The same refund question should return a different policy for each tenant, with a revision and location you can trace back to that tenant’s manual. [RAG guide](/packages/rag/) · [Runnable example](https://github.com/nestarc/nestjs-rag/blob/v0.1.0/examples/quickstart.mjs)
 
 ---
 

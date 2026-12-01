@@ -241,7 +241,7 @@ import PackageCards from '../.vitepress/theme/components/PackageCards.vue'
 
 <PackageCards locale="ko" />
 
-새로운 [트랜잭셔널 인박스](/ko/packages/inbox/)는 수신 이벤트를 PostgreSQL에 저장하고 비즈니스 변경과 처리 완료를 같은 트랜잭션으로 커밋합니다. 웹훅과 broker의 재전달을 처리하는 **0.2.0 Preview** 패키지입니다.
+새 패키지 **@nestarc/rag 0.1.0**을 Preview로 추가했습니다. [한국어 가이드](/ko/packages/rag/)에서 같은 환불 질문에 대해 고객별 정책을 검색하고 답변에 원문을 인용하는 예제를 확인하세요.
 
 <div class="package-actions">
   <a class="primary" href="/packages/">모든 패키지 비교</a>
@@ -321,6 +321,11 @@ import PackageCards from '../.vitepress/theme/components/PackageCards.vue'
     <div class="label">백그라운드 작업</div>
     <div class="problem">한 테넌트의 과도한 backlog가 일반 FIFO 큐에서 다른 테넌트의 작업을 굶길 수 있습니다.</div>
     <div class="solution">in-memory weighted fairness와 함께 BullMQ의 durable retry, Redis 기반 dedupe, 재시작 후 상태 조회, first-party outbox 전달을 제공합니다.</div>
+  </div>
+  <div class="pain-card">
+    <div class="label">RAG 문서 검색</div>
+    <div class="problem">고객마다 환불 정책이 다르면 같은 질문에도 다른 문서를 인용해야 합니다.</div>
+    <div class="solution"><a href="/ko/packages/rag/">테넌트별 RAG 검색</a>으로 사용자에게 허용된 지식 베이스에서 근거 구절과 원문 위치를 찾습니다.</div>
   </div>
 </div>
 

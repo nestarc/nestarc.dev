@@ -31,7 +31,11 @@ export function contentDependencyDates(cwd) {
   const catalogRoutes = new Set(['/', '/ko/', '/api/', '/packages/', '/community/', '/guide/adoption-roadmap'])
   return function lastUpdated(route, pageDate) {
     const apiSlug = route.match(/^\/api\/([^/]+)\//)?.[1]
-    if (apiSlug) return Math.max(pageDate || 0, apiRenderer, apiDirectories.get(apiSlug) || 0) || undefined
+    if (apiSlug) {
+      // New pages use their initial sitemap date until they have Git history.
+      if (!pageDate) return undefined
+      return Math.max(pageDate, apiRenderer, apiDirectories.get(apiSlug) || 0)
+    }
     if (catalogRoutes.has(route)) return Math.max(pageDate || 0, catalog) || undefined
     return pageDate
   }

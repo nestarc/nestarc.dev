@@ -264,6 +264,7 @@ Your NestJS App
 |-- Request/API layer: safe-response, pagination, idempotency, api-keys
 |-- Domain/data layer: tenancy, audit-log, soft-delete, feature-flag, rbac
 |-- Events/workers: outbox, inbox, webhook, data-subject, jobs
+|-- Knowledge retrieval: rag (PostgreSQL + pgvector)
 `-- PostgreSQL + Prisma
 ```
 
@@ -283,6 +284,7 @@ Your NestJS App
 | [@nestarc/rbac](/packages/rbac/) | Tenant-aware roles, permissions, and resource-scoped guards |
 | [@nestarc/data-subject](/packages/data-subject/) | GDPR/CCPA export and erase workflows |
 | [@nestarc/jobs](/packages/jobs/) | Tenant-aware jobs with in-memory fairness, durable BullMQ retry/dedupe, and first-party outbox publishing |
+| [@nestarc/rag](/packages/rag/) | Search authorized knowledge bases and return passages with source revisions and citation offsets |
 
 For inbound webhooks or broker consumers, start with [Inbox installation](/packages/inbox/installation). Inbox 0.2.0 requires NestJS `^11.2.8` and Prisma `^7.10.1`; authenticate the sender and acknowledge only after durable acceptance. Its [processing contract](/packages/inbox/processing) explains how retained message identities protect committed database work independently of an HTTP response-cache TTL.
 

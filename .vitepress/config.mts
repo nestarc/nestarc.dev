@@ -345,6 +345,25 @@ const sidebar: Record<string, SidebarGroup[]> = {
       ],
     },
   ],
+  '/packages/rag/': [
+    {
+      text: 'rag',
+      items: [
+        { text: 'Introduction', link: '/packages/rag/' },
+        { text: 'Installation', link: '/packages/rag/installation' },
+      ],
+    },
+  ],
+  '/ko/packages/rag/': [
+    {
+      text: 'rag',
+      items: [
+        { text: '한국어 개요', link: '/ko/packages/rag/' },
+        { text: '설치 (English)', link: '/packages/rag/installation' },
+        { text: 'API 참조 (English)', link: '/api/rag/' },
+      ],
+    },
+  ],
   '/tools/': [
     {
       text: 'Tooling',
@@ -485,6 +504,10 @@ export default defineConfig({
         ['/api/inbox/', '2026-10-28'],
         ['/api/inbox/modules', '2026-10-28'],
         ['/api/inbox/testing', '2026-10-28'],
+        ['/ko/packages/rag/', '2026-12-02'],
+        ['/packages/rag/', '2026-12-02'],
+        ['/packages/rag/installation', '2026-12-02'],
+        ['/api/rag/', '2026-12-02'],
         ['/ko/packages/outbox/', '2026-08-19'],
         ['/ko/packages/feature-flag/', '2026-09-10'],
         ['/packages/tenancy/non-http-resources', '2026-08-24'],

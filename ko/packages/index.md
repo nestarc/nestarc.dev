@@ -1,6 +1,6 @@
 ---
 title: nestarc 핵심 패키지 한국어 가이드
-description: 멀티테넌시, 멱등성, 트랜잭셔널 인박스·아웃박스, 기능 플래그, 웹훅 발송을 한국어로 검토하고 공식 패키지 문서로 이동하세요.
+description: 멀티테넌시, 멱등성, 트랜잭셔널 인박스·아웃박스, 기능 플래그, 웹훅 발송, 테넌트별 RAG 검색을 한국어로 살펴보세요.
 ---
 
 # 핵심 패키지 한국어 가이드
@@ -13,5 +13,6 @@ description: 멀티테넌시, 멱등성, 트랜잭셔널 인박스·아웃박스
 - [트랜잭셔널 아웃박스](/ko/packages/outbox/)
 - [데이터베이스 기반 기능 플래그](/ko/packages/feature-flag/)
 - [웹훅 발송과 PostgreSQL 전달 큐](/ko/packages/webhook/)
+- [테넌트별 RAG 문서 검색과 출처 인용](/ko/packages/rag/)
 
 패키지별 지원 상태와 전체 목록은 [Packages](/packages/)에서 확인할 수 있습니다.

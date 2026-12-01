@@ -11,7 +11,7 @@ Version history for all nestarc packages. Each package follows [Semantic Version
 
 These are releases of **nestarc's NestJS libraries**. For the NestJS framework itself, use the [NestJS release history](https://github.com/nestjs/nest/releases).
 
-The catalog versions of all **15 published packages** (14 SaaS libraries and one Labs tool) matched npm's `latest` tags on **2026-11-26**. Publication dates below use UTC. **Documented version** identifies this site's API scope. Review each package's migration guidance before upgrading, especially idempotency 1.0's coordinated storage cutover.
+The catalog versions of all **16 published packages** (15 SaaS libraries and one Labs tool) matched npm's `latest` tags on **2026-12-02**. Publication dates below use UTC. **Documented version** identifies this site's API scope. Review each package's migration guidance before upgrading, especially idempotency 1.0's coordinated storage cutover.
 
 | Package and history | npm latest · published | Documented version | Covered changes and next step |
 |---|---|---|---|
@@ -29,10 +29,21 @@ The catalog versions of all **15 published packages** (14 SaaS libraries and one
 | [jobs](#nestarc-jobs) | [0.4.2](https://www.npmjs.com/package/@nestarc/jobs/v/0.4.2) · 2026-10-31 | 0.4.2 | Outbox 0.4 support and verified stop-before-close composition; [setup](./packages/jobs/installation) |
 | [webhook](#nestarc-webhook) | [0.13.3](https://www.npmjs.com/package/@nestarc/webhook/v/0.13.3) · 2026-10-29 | 0.13.3 | Correct signing-key provisioning with encrypting vaults; [endpoint setup](./packages/webhook/endpoint-management) |
 | [data-subject](#nestarc-data-subject) | [0.3.0](https://www.npmjs.com/package/@nestarc/data-subject/v/0.3.0) · 2026-10-11 | 0.3.0 | Allowlisted export, verified erasure, signed previews, and durable recovery; [upgrade](./packages/data-subject/migration), [execution paths](./packages/data-subject/execution) |
+| [rag](#nestarc-rag) | [0.1.0](https://www.npmjs.com/package/@nestarc/rag/v/0.1.0) · 2026-12-01 | 0.1.0 | Tenant-scoped passage retrieval with citations from versioned documents. [Package guide](/packages/rag/) |
 
 The Labs tool [@nestarc/mcp-guard 0.2.0](https://www.npmjs.com/package/@nestarc/mcp-guard/v/0.2.0), published 2026-05-10 UTC, also matches npm latest. Its [tool guide](/tools/mcp-guard/) covers configuration scanning and discovery; it uses Apache-2.0 rather than the SaaS packages' MIT license.
 
 The entries below preserve selected release history. The [package catalog](/packages/) describes adoption order and support scope; [mcp-guard history](#nestarc-mcp-guard) is listed separately as tooling.
+
+## @nestarc/rag
+
+### 0.1.0 — 2026-12-01
+
+- Search text and Markdown in the caller's authorized knowledge bases using PostgreSQL and pgvector. Each hit identifies the source revision and the offsets of the matching passage.
+- Index documents in the background with BullMQ and Redis or an application-provided queue. Readers can search the active revision while its replacement is indexing.
+- Delete a document together with its revisions and vectors. Jobs already in the queue cannot recreate a deleted source.
+
+[Release notes](https://github.com/nestarc/nestjs-rag/blob/v0.1.0/CHANGELOG.md) · [RAG installation](/packages/rag/installation)
 
 ## @nestarc/tenancy
 

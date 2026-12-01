@@ -21,6 +21,10 @@ export const packageCategories = [
     id: 'privacy-compliance',
     label: 'Privacy and compliance',
   },
+  {
+    id: 'knowledge-retrieval',
+    label: 'Knowledge retrieval',
+  },
 ]
 
 export const adoptionStages = [
@@ -54,6 +58,11 @@ export const adoptionStages = [
     label: 'Access control',
     useWhen: 'Controllers and services need consistent tenant-aware authorization and resource scopes.',
   },
+  {
+    step: 7,
+    label: 'Knowledge retrieval',
+    useWhen: 'Users need to search documents they can read and cite the passages in an answer.',
+  },
 ]
 
 export const packageNavGroups = [
@@ -61,6 +70,7 @@ export const packageNavGroups = [
   { label: 'Data safety', labelKo: '데이터 안전', categories: ['data-safety'] },
   { label: 'Operations & auth', labelKo: '운영 및 인증', categories: ['operations-auth'] },
   { label: 'Async & compliance', labelKo: '비동기 및 컴플라이언스', categories: ['async-integration', 'privacy-compliance'] },
+  { label: 'Knowledge retrieval', labelKo: '지식 검색', categories: ['knowledge-retrieval'] },
 ]
 
 export const packageCatalog = [
@@ -315,6 +325,26 @@ export const packageCatalog = [
     startHere: 'Privacy requests touch invoices, audit logs, tax records, and tenant data.',
     requiresCodeChanges: 'Yes (policies + adapters)',
     dependsOn: 'Optional: outbox',
+  },
+  {
+    slug: 'rag',
+    repository: 'nestjs-rag',
+    version: '0.1.0',
+    // Require SLSA before enabling generation. The initial staged npm release
+    // has neither a gitHead nor an attestation.
+    releaseProvenance: 'slsa',
+    supportStatus: 'Preview',
+    apiStatus: 'Curated',
+    category: 'knowledge-retrieval',
+    adoptionStage: 7,
+    homeSummary: {
+      en: 'Index text and Markdown with pgvector and retrieve passages users can read, with the source revision and offsets for each citation.',
+      ko: '텍스트와 Markdown 문서를 pgvector로 색인하고, 사용자에게 허용된 지식 베이스에서 구절을 찾아 출처 문서의 버전과 인용 위치를 반환합니다.',
+    },
+    solves: 'Versioned document indexing and tenant-scoped retrieval with citations to the original passages.',
+    startHere: 'Your search or RAG application needs to cite documents the current user can read.',
+    requiresCodeChanges: 'Yes (migration, embedder, queue, and authorization scope)',
+    dependsOn: 'NestJS 11, PostgreSQL with pgvector, pg 8, and an indexing queue (BullMQ with Redis or a custom adapter)',
   },
 ]
 

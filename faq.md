@@ -16,7 +16,9 @@ No other Nestarc package is required for standalone use. Optional integrations s
 Support is package-specific. API Keys 0.4, RBAC 0.2.2, and Outbox 0.4 accept NestJS 12; tenancy, jobs, and webhook still share NestJS 10/11. `@nestarc/audit-log` 0.9 supports NestJS 10, 11, and 12.0.1+;
 NestJS 12.0.0 is excluded because its published framework peer metadata was corrected in 12.0.1.
 Inbox 0.2.0 requires NestJS `^11.2.8`; it does not declare NestJS 10 or 12 support.
-See the [compatibility matrix](/guide/prisma-7#compatibility-matrix) for each package's tested lanes.
+See the tested combinations for packages that use Prisma. [Compatibility matrix](/guide/prisma-7#compatibility-matrix)
+
+RAG 0.1.0 requires NestJS 11 and Node.js `^24.22.3 || >=26.13.1`. It uses the `pg` driver and PostgreSQL with pgvector. [RAG installation](/packages/rag/installation)
 
 ### Which Prisma versions are supported?
 
@@ -24,7 +26,7 @@ Support is package-specific. tenancy supports Prisma 6/7; soft-delete, audit-log
 
 ### Which licenses apply?
 
-The 14 SaaS backend packages and this documentation site use MIT. The Labs tool `@nestarc/mcp-guard` 0.2.0 uses Apache-2.0. Check the `license` field and bundled `LICENSE` in the version you install; the website footer describes the site's license.
+The SaaS backend packages and this documentation site use MIT. The Labs tool `@nestarc/mcp-guard` 0.2.0 uses Apache-2.0. Check the `license` field and bundled `LICENSE` in the version you install. The website footer describes the site's license.
 
 ### Do you support both Express and Fastify?
 

@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
 import { pathToFileURL } from 'node:url'
-import { prepareContentHistory } from '../.vitepress/content-history.mjs'
+import { contentDependencyDates, prepareContentHistory } from '../.vitepress/content-history.mjs'
 import {
   packageCatalog,
 } from '../data/package-catalog.mjs'
@@ -558,6 +558,12 @@ test('SEO metadata remains route-reactive and excludes generated changelogs', as
   assert.doesNotMatch(config, /<h\[1-6\]/)
   assert.match(config, /editorialLastUpdatedForPage/)
   assert.match(config, /editorialLastmod\.get\(itemPath\) \?\? withContentDependencies\(itemPath, item\.lastmod\)/)
+})
+
+test('new API pages use their initial date before their first commit', () => {
+  const lastUpdated = contentDependencyDates(rootDir)
+  assert.equal(lastUpdated('/api/rag/', undefined), undefined)
+  assert.equal(lastUpdated('/api/rag/', NaN), undefined)
 })
 
 test('a redirect-only deployment retains the earlier document date in a shallow checkout', async (t) => {

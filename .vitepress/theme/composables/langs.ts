@@ -62,6 +62,8 @@ const translatedRoutes: Record<string, Record<string, string>> = {
     root: '/packages/tenancy/',
     ko: '/ko/packages/tenancy/',
   },
+  'packages/rag/index.md': { root: '/packages/rag/', ko: '/ko/packages/rag/' },
+  'ko/packages/rag/index.md': { root: '/packages/rag/', ko: '/ko/packages/rag/' },
 }
 
 export function useLangs() {

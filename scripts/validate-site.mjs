@@ -816,6 +816,7 @@ async function main() {
     'inbox',
     'jobs',
     'data-subject',
+    'rag',
   ]) {
     catalogSurfaces.push({
       pathname: `/packages/${slug}/`,
@@ -853,6 +854,8 @@ async function main() {
     { pathname: '/ko/packages/outbox/', target: '/packages/outbox/', label: 'English outbox locale switch' },
     { pathname: '/packages/inbox/', target: '/ko/packages/inbox/', label: 'Korean inbox locale switch' },
     { pathname: '/ko/packages/inbox/', target: '/packages/inbox/', label: 'English inbox locale switch' },
+    { pathname: '/packages/rag/', target: '/ko/packages/rag/', label: 'Korean RAG locale switch' },
+    { pathname: '/ko/packages/rag/', target: '/packages/rag/', label: 'English RAG locale switch' },
     { pathname: '/packages/outbox/', target: '/packages/inbox/', label: 'outbox consumer inbox discovery' },
     { pathname: '/packages/idempotency/', target: '/packages/inbox/', label: 'HTTP replay durable inbox discovery' },
     { pathname: '/packages/webhook/', target: '/packages/inbox/', label: 'webhook receiver inbox discovery' },

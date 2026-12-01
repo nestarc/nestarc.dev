@@ -95,16 +95,12 @@ test('accepts the checked-in catalog and does not mutate its input', () => {
   assert.equal(Object.isFrozen(packageCatalog), true)
   assert.equal(Object.isFrozen(packageCatalog[0]), true)
   assert.equal(Object.isFrozen(packageCatalog[0].homeSummary), true)
-  assert.equal(packageCatalog.find(({ slug }) => slug === 'jobs').releaseProvenance, 'slsa')
-  assert.equal(packageCatalog.find(({ slug }) => slug === 'audit-log').releaseProvenance, 'slsa')
-  for (const slug of ['api-keys', 'rbac', 'outbox', 'safe-response', 'idempotency', 'inbox']) {
-    assert.equal(packageCatalog.find((pkg) => pkg.slug === slug).releaseProvenance, 'slsa')
-  }
-  assert.equal(
+  assert.deepEqual(
     packageCatalog
-      .filter(({ slug }) => !['audit-log', 'jobs', 'api-keys', 'rbac', 'outbox', 'safe-response', 'idempotency', 'inbox'].includes(slug))
-      .every(({ releaseProvenance }) => releaseProvenance === 'gitHead'),
-    true,
+      .filter(({ releaseProvenance }) => releaseProvenance === 'slsa')
+      .map(({ slug }) => slug)
+      .sort(),
+    ['api-keys', 'audit-log', 'idempotency', 'inbox', 'jobs', 'outbox', 'rag', 'rbac', 'safe-response'],
   )
 })
 
