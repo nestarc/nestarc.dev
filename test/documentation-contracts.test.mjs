@@ -283,6 +283,14 @@ test('package matrix is static searchable Markdown generated from the catalog', 
   assert.match(generated, /Tenant context, PostgreSQL TEXT\/UUID RLS/)
 })
 
+test('llms.txt links every SaaS package by task before the version-specific guides', async () => {
+  const llms = await read('public/llms.txt')
+  const [overview] = llms.split(/^## @nestarc\//m)
+  const packageLinks = overview.matchAll(/^- .+ \[@nestarc\/([\w-]+)\]\(https:\/\/nestarc\.dev\/packages\/\1\/\)$/gm)
+  const linkedSlugs = Array.from(packageLinks, ([, slug]) => slug).sort()
+  assert.deepEqual(linkedSlugs, packageCatalog.map(({ slug }) => slug).sort())
+})
+
 test('catalog tables are keyboard focusable and locale switches drop stale anchors', async () => {
   const tableComponents = [
     'AdoptionPathTable.vue',

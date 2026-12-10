@@ -16,6 +16,8 @@ nestarc publishes independent NestJS packages for production SaaS backends. Inst
 
 Use the [build-vs-buy guide](/blog/build-vs-buy-saas-backend-modules) to decide which backend capabilities should stay custom and which are better adopted as maintained modules.
 
+The [plain-text package index for agents](/llms.txt) lists each package by use case and links to its documentation.
+
 ::: info Current scope
 <CatalogScopeSummary />
 :::

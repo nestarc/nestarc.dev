@@ -7,6 +7,24 @@ Organization: https://nestarc.dev/about
 GitHub: https://github.com/nestarc
 npm: https://www.npmjs.com/org/nestarc
 
+## Find a SaaS package by task
+
+- Isolate each tenant's data with PostgreSQL row-level security and tenant-scoped Prisma transactions. [@nestarc/tenancy](https://nestarc.dev/packages/tenancy/)
+- Give API clients consistent response and error formats across controllers. [@nestarc/safe-response](https://nestarc.dev/packages/safe-response/)
+- Add cursor, keyset, or offset pagination to filtered and sorted Prisma queries. [@nestarc/pagination](https://nestarc.dev/packages/pagination/)
+- Hide deleted Prisma records from reads and restore or purge them later. [@nestarc/soft-delete](https://nestarc.dev/packages/soft-delete/)
+- Deduplicate HTTP requests by Idempotency-Key and replay the stored response on retry. [@nestarc/idempotency](https://nestarc.dev/packages/idempotency/)
+- Record who changed a business record and query its audit history by tenant. [@nestarc/audit-log](https://nestarc.dev/packages/audit-log/)
+- Issue, authorize, and rotate tenant-scoped API keys for customer integrations. [@nestarc/api-keys](https://nestarc.dev/packages/api-keys/)
+- Roll out features gradually and override a flag for an individual tenant. [@nestarc/feature-flag](https://nestarc.dev/packages/feature-flag/)
+- Enforce role-based permissions and resource scopes in NestJS controllers and services. [@nestarc/rbac](https://nestarc.dev/packages/rbac/)
+- Save an outgoing event in the same transaction as a business change and retry publication. [@nestarc/outbox](https://nestarc.dev/packages/outbox/)
+- Deduplicate incoming webhooks and broker messages, then commit database changes together with processing completion. [@nestarc/inbox](https://nestarc.dev/packages/inbox/)
+- Run typed background jobs locally or on Redis-backed BullMQ workers. [@nestarc/jobs](https://nestarc.dev/packages/jobs/)
+- Sign and deliver outgoing webhooks to customer endpoints with retries and replay. [@nestarc/webhook](https://nestarc.dev/packages/webhook/)
+- Export a person's allowlisted data and verify erasure within the tenant's scope. [@nestarc/data-subject](https://nestarc.dev/packages/data-subject/)
+- Search authorized documents with pgvector and cite each passage by source revision and offsets. [@nestarc/rag](https://nestarc.dev/packages/rag/)
+
 ## Start here
 
 - https://nestarc.dev/getting-started

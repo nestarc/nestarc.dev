@@ -11,6 +11,10 @@ description: "@nestarc/inbox 0.2.0으로 NestJS·Prisma·PostgreSQL에서 웹훅
 
 [영문 사용 문서](/packages/inbox/) · [설치](/packages/inbox/installation) · [API 참조](/api/inbox/) · [npm 패키지](https://www.npmjs.com/package/@nestarc/inbox) · [0.2.0 소스](https://github.com/nestarc/inbox/tree/v0.2.0)
 
+## NestJS에서 웹훅이 재전송될 때 주문이 두 번 처리되는 것을 어떻게 막나요? {#prevent-duplicate-webhook-orders}
+
+발신자의 이벤트 ID를 `messageId`로 사용하고, 재전송 때도 `scope`, `source`, `consumer`를 동일하게 유지하세요. 핸들러가 `context.tx`로 주문을 저장하면 주문 변경과 처리 완료 기록이 함께 커밋됩니다. 수신 기록이 남아 있는 동안에는 같은 이벤트가 다시 와도 그 변경이 한 번만 반영됩니다. [웹훅을 두 번 받아도 주문이 한 번만 반영되는지 확인하는 테스트(영문)](/blog/nestjs-inbox-duplicate-webhooks#_5-verify-two-deliveries-produce-one-database-effect)
+
 ## 어떤 문제를 해결하나요?
 
 이벤트를 받자마자 HTTP 성공 응답이나 ACK를 보낸 뒤 프로세스가 종료되면, 처리되지 않은 이벤트를 잃을 수 있습니다. 반대로 DB 변경 후 ACK 전에 종료되면 같은 이벤트를 다시 받습니다. Inbox는 **수신 기록의 커밋**과 **비즈니스 처리의 커밋**을 분리하고 각각의 복구 경계를 관리합니다.

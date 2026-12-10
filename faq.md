@@ -188,6 +188,10 @@ Pass `tenancyTransactionCallback(tenancyService, callback)` directly to `withAud
 
 ## @nestarc/inbox
 
+### How do I stop NestJS from processing an order twice when a webhook is retried?
+
+Pass the sender's original event ID to `InboxService.accept()` as `messageId` and keep the scope, source, and consumer the same on redelivery. Write the order through the handler's `context.tx` so that the order change and receipt completion commit together. While the receipt is retained, a retry of the same event cannot repeat that committed change. If the sender issues two different event IDs for the same order operation, enforce a business key for that operation as well. [See the test that sends one event twice and checks for one order row.](/blog/nestjs-inbox-duplicate-webhooks#_5-verify-two-deliveries-produce-one-database-effect)
+
 ### Does upgrading from 0.1.0 to 0.2.0 require a migration?
 
 No. SQL schema v2 and the runtime processing contracts are unchanged. Version 0.2.0 adds application-testing helpers and operational recovery validation. Fresh installations still apply the packaged creation SQL; local schema v1 installations still need the [v1-to-v2 migration](/packages/inbox/installation#upgrade-a-local-schema-v1-installation).

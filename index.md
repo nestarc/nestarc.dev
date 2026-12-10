@@ -244,6 +244,7 @@ import PackageCards from './.vitepress/theme/components/PackageCards.vue'
 <div class="package-actions">
   <a class="primary" href="/packages/">Compare all packages</a>
   <a href="/guide/adoption-roadmap">Read the adoption roadmap</a>
+  <a href="/llms.txt">Package index for agents</a>
 </div>
 
 </div>
