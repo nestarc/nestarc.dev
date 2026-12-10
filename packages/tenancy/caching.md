@@ -93,7 +93,10 @@ import { TenancyModule } from '@nestarc/tenancy';
 import {
   TENANT_CACHE_INTERCEPTOR_OPTIONS,
   TenantCacheInterceptor,
+  type TenantCacheInterceptorOptions,
 } from '@nestarc/tenancy/cache';
+
+const responseSchema = 'v2';
 
 @Module({
   imports: [
@@ -106,14 +109,22 @@ import {
     { provide: APP_INTERCEPTOR, useClass: TenantCacheInterceptor },
     {
       provide: TENANT_CACHE_INTERCEPTOR_OPTIONS,
-      useValue: { hashTenantId: true },
+      useValue: {
+        hashTenantId: true,
+        tenantPrefix: `products-tenant-${responseSchema}`,
+        sharedPrefix: `products-shared-${responseSchema}`,
+      } satisfies TenantCacheInterceptorOptions,
     },
   ],
 })
 export class AppModule {}
 ```
 
-Cache invalidation remains application- and store-specific. Invalidate every tenant-scoped key shape your application writes, including any shared cache keys you opt into.
+## Rolling deployments
+
+When a response schema changes and old and new instances share a cache store, give each schema its own `tenantPrefix` and `sharedPrefix`, as in the provider above. Instances serving v2 use the same pair of prefixes. Requests handled by a v1 instance continue to read its own entries. The shared prefix covers routes marked with `@SharedTenantCache()`, including public catalog responses.
+
+If an update invalidates cached data during the rollout, expire the affected entries for each schema version still serving traffic. [Tagged cache configuration example](https://github.com/nestarc/nestjs-tenancy/blob/v0.16.6/README.md#separating-response-caches-during-a-rolling-deployment)
 
 ## Missing tenant context
 

@@ -77,7 +77,7 @@ export const packageCatalog = [
   {
     slug: 'tenancy',
     repository: 'nestjs-tenancy',
-    version: '0.16.5',
+    version: '0.16.6',
     releaseProvenance: 'gitHead',
     supportStatus: 'Supported',
     apiStatus: 'Generated',

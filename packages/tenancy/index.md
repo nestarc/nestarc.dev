@@ -17,7 +17,7 @@ Start with the [multi-tenant SaaS implementation guide](/guide/multi-tenant-saas
 ::: tip
 Current package version: <PackageVersion slug="tenancy" />
 
-**0.16.5** corrects the JWT extractor documentation and `tenancy init` example. Register authentication middleware before Nest initialization, then check the user's access to the selected tenant. The patch also documents how to scope personalized response caches and how to wrap a Prisma transaction client. [Upgrade from 0.16.4](./migration#upgrade-to-0-16-5)
+**0.16.6** requires a terminal for `tenancy init`, including previews. Run `tenancy check` in CI with the reviewed SQL and Prisma schema. The generated HTTP setup now checks tenant membership, and `tenancyTransactionCallback()` reports when a transaction wrapper returns an invalid row count. [Upgrade from 0.16.5](./migration#upgrade-to-0-16-6)
 
 The runtime and resource-key requirements introduced in 0.16.2 still apply. Use Node.js `^22.23.4 || ^24.22.1`, update the application's HTTP parser dependencies, and migrate empty or ASCII-digit-only `TenantResourceKey` separators. [Security upgrade guide](./migration#upgrade-to-0-16-2)
 
@@ -55,11 +55,11 @@ The earlier 0.16.0 changes add schema-derived TEXT/UUID policies, a restrictive 
 
 ## Performance
 
-Use the [benchmark procedure](./benchmark) to compare the extension with a manual RLS transaction under the same role, policies, and row count. No timing guarantee is made; retain each run’s environment and raw samples when evaluating cost.
+In four warm, sequential benchmark runs for 0.16.6, the extension added an average of 0.022 ms to a primary-key read and 0.149 ms to a 402-row list compared with a hand-written Prisma transaction using the same RLS policies. [Measurement conditions, raw data, and reproduction steps](./benchmark)
 
 ## Prerequisites
 
-- Node.js `^22.23.4 || ^24.22.1` for tenancy 0.16.5
+- Node.js `^22.23.4 || ^24.22.1` for tenancy 0.16.6
 - NestJS 10 or 11
 - Prisma 7 (recommended) or Prisma 6
 - PostgreSQL (with RLS support)

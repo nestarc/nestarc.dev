@@ -17,28 +17,30 @@ description: "@nestarc/tenancy, Prisma, PostgreSQL RLS를 사용해 5분 만에 
 | Prisma | 이 예제는 7.10.1 사용 (tenancy는 6과 7 지원) |
 | PostgreSQL | 14+ |
 
-이 빠른 시작은 **@nestarc/tenancy 0.16.5** 기준입니다. 0.16.1 이하에서 올린다면 실제 Node 실행 파일과 애플리케이션의 HTTP 파서 의존성부터 확인하세요. [0.16.5 변경사항](/ko/packages/tenancy/) · [0.16.2 보안 업그레이드](/packages/tenancy/migration#upgrade-to-0-16-2)
+이 빠른 시작은 **@nestarc/tenancy 0.16.6** 기준입니다. 0.16.1 이하에서 올린다면 실제 Node 실행 파일과 애플리케이션의 HTTP 파서 의존성부터 확인하세요. [0.16.6 변경사항](/ko/packages/tenancy/) · [0.16.2 보안 업그레이드](/packages/tenancy/migration#upgrade-to-0-16-2)
 
 ## 1단계: 설치
 
 NestJS 앱에서 PostgreSQL과 Prisma 6 또는 7을 이미 사용한다면 tenancy만 설치하고 실제 의존성 버전을 확인하세요.
 
 ```bash
-npm install --save-exact @nestarc/tenancy@0.16.5
+npm install --save-exact @nestarc/tenancy@0.16.6
 npm ls @nestarc/tenancy @nestjs/core @prisma/client prisma
 ```
 
 Prisma를 처음 도입한다면 이 예제와 같은 버전의 클라이언트, PostgreSQL 어댑터, CLI를 설치하세요.
 
 ```bash
-npm install --save-exact @nestarc/tenancy@0.16.5 @prisma/client@7.10.1 @prisma/adapter-pg@7.10.1
+npm install --save-exact @nestarc/tenancy@0.16.6 @prisma/client@7.10.1 @prisma/adapter-pg@7.10.1
 npm install --save-dev --save-exact prisma@7.10.1
 npm install pg dotenv
 ```
 
-아래 코드는 Prisma 7의 생성 클라이언트와 `prisma.config.ts`를 사용합니다. 인증 미들웨어와 두 테넌트의 샘플 데이터까지 포함한 앱을 실행하려면 설치한 버전과 같은 태그를 사용하세요. [Prisma 7 설정](/guide/prisma-7) · [v0.16.5 실행 예제](https://github.com/nestarc/nestjs-tenancy/tree/v0.16.5/examples/quickstart)
+아래 코드는 Prisma 7의 생성 클라이언트와 `prisma.config.ts`를 사용합니다. 인증 미들웨어와 두 테넌트의 샘플 데이터까지 포함한 앱을 실행하려면 설치한 버전과 같은 태그를 사용하세요. [Prisma 7 설정](/guide/prisma-7) · [v0.16.6 실행 예제](https://github.com/nestarc/nestjs-tenancy/tree/v0.16.6/examples/quickstart)
 
 ## 2단계: 테이블에 RLS 활성화 {#enable-rls}
+
+아래 예제는 RLS 정책을 직접 작성합니다. CLI로 정책을 관리한다면 이 단계를 설치 가이드의 절차로 대체하세요. 터미널에서 `npx @nestarc/tenancy init`으로 SQL을 생성하고 검토한 뒤, CI에서는 `tenancy-setup.sql`과 Prisma 스키마가 있는 프로젝트 디렉터리에서 `npx @nestarc/tenancy check`를 실행합니다. [CLI로 RLS 설정하기](/packages/tenancy/installation)
 
 이 예제는 아래 모델과 동일하지만 `tenant_id`만 없고 아직 데이터가 없는 `users` 테이블을 가정합니다. 스키마 소유자 권한으로 tenant 열, 인덱스, RLS를 추가합니다.
 

@@ -3,8 +3,8 @@ title: 5 Common Multi-Tenancy Pitfalls in NestJS (and How to Avoid Them)
 date: 2026-04-06
 description: Avoid data leaks, broken RLS policies, and race conditions when building multi-tenant NestJS APIs with PostgreSQL and Prisma.
 author: nestarc
-reviewed: 2026-11-26
-versionScope: "@nestarc/tenancy 0.16.5, NestJS 10/11, Prisma 6/7, and PostgreSQL"
+reviewed: 2026-12-10
+versionScope: "@nestarc/tenancy 0.16.6, NestJS 10/11, Prisma 6/7, and PostgreSQL"
 ---
 
 # 5 Common Multi-Tenancy Pitfalls in NestJS (and How to Avoid Them)
@@ -32,6 +32,8 @@ ALTER TABLE tasks FORCE ROW LEVEL SECURITY;
 ```bash
 npx @nestarc/tenancy init
 ```
+
+Run the wizard in a terminal. Review and commit the generated `tenancy-setup.sql` alongside the Prisma schema, then run `npx @nestarc/tenancy check` in CI to detect drift. Both `init` and `init --dry-run` require interactive input in 0.16.6.
 
 ## 2. Setting Tenant Context Outside a Transaction
 
@@ -149,4 +151,4 @@ it('should not leak data between tenants', async () => {
 - [Testing Utilities](/packages/tenancy/testing) — mock tenant context in unit tests
 - [PostgreSQL Row Security Policies](https://www.postgresql.org/docs/current/ddl-rowsecurity.html) — owner bypass, `FORCE ROW LEVEL SECURITY`, and policy behavior
 
-Tenancy **0.16.5** requires Node.js `^22.23.4 || ^24.22.1` and rejects empty or ASCII-digit-only resource-key separators. Review the [0.16.2 upgrade](/packages/tenancy/migration#upgrade-to-0-16-2), including application-owned HTTP parser updates. Applications upgrading from 0.15 or earlier must also apply the [0.16 RLS and lifecycle changes](/packages/tenancy/migration#upgrade-to-0-16).
+Tenancy **0.16.6** requires Node.js `^22.23.4 || ^24.22.1` and rejects empty or ASCII-digit-only resource-key separators. Review the [0.16.2 upgrade](/packages/tenancy/migration#upgrade-to-0-16-2), including application-owned HTTP parser updates. Applications upgrading from 0.15 or earlier must also apply the [0.16 RLS and lifecycle changes](/packages/tenancy/migration#upgrade-to-0-16).

@@ -3,8 +3,8 @@ title: "RLS vs Application-Level Tenancy: Which One Should You Choose?"
 date: 2026-04-06
 description: "Compare PostgreSQL Row Level Security with application-level WHERE clauses for multi-tenant NestJS apps — security, performance, and complexity trade-offs."
 author: nestarc
-reviewed: 2026-11-26
-versionScope: "@nestarc/tenancy 0.16.5, NestJS 10/11, Prisma 6/7, and PostgreSQL"
+reviewed: 2026-12-10
+versionScope: "@nestarc/tenancy 0.16.6, NestJS 10/11, Prisma 6/7, and PostgreSQL"
 ---
 
 # RLS vs Application-Level Tenancy: Which One Should You Choose?
@@ -28,6 +28,8 @@ Both work. But they fail differently, and that difference matters when customer 
 | **Debugging** | Straightforward — query is explicit | Harder — invisible filter on queries |
 | **Schema complexity** | Tenant fields, relations, and indexes | Tenant schema plus enabled policies and explicit role/owner behavior |
 | **Cross-tenant queries** | Separately authorized application path | Separately authorized role or policy path; keep it outside normal request handling |
+
+The 0.16.6 candidate benchmark measured the added cost of the Prisma extension over a hand-written transaction that set the tenant and ran the same read under RLS. Across four local runs, a primary-key read averaged 2.183 ms with the extension and 2.161 ms by hand. A 402-row list averaged 2.840 ms and 2.691 ms respectively. These figures cover warm, sequential database reads on PostgreSQL 16.15 and Prisma 7.10.1. [Benchmark setup and results](https://github.com/nestarc/nestjs-tenancy/blob/v0.16.6/README.md#performance)
 
 This comparison assumes an application role that is neither superuser nor `BYPASSRLS`, with RLS enabled and tenant policies deployed on every tenant-owned table. Table owners normally bypass RLS unless `FORCE ROW LEVEL SECURITY` applies; `FORCE` does not constrain superusers or `BYPASSRLS`. See [PostgreSQL's role and policy rules](https://www.postgresql.org/docs/current/ddl-rowsecurity.html). A tenant identifier must come from an authenticated, authorized context, not an unverified header.
 
@@ -115,4 +117,4 @@ Choose **RLS** (with `@nestarc/tenancy`) if:
 - [Multi-Tenant NestJS Guide](/guide/multi-tenant-saas#start-with-a-working-example) — pinned authenticated example, runtime roles, and isolation tests
 - [PostgreSQL Row Security Policies](https://www.postgresql.org/docs/current/ddl-rowsecurity.html) — authoritative policy and owner-bypass behavior
 
-Tenancy **0.16.5** requires Node.js `^22.23.4 || ^24.22.1` and rejects empty or ASCII-digit-only resource-key separators. Review the [0.16.2 upgrade](/packages/tenancy/migration#upgrade-to-0-16-2), including application-owned HTTP parser updates. Applications upgrading from 0.15 or earlier must also apply the [0.16 RLS and lifecycle changes](/packages/tenancy/migration#upgrade-to-0-16).
+Tenancy **0.16.6** requires Node.js `^22.23.4 || ^24.22.1` and rejects empty or ASCII-digit-only resource-key separators. Review the [0.16.2 upgrade](/packages/tenancy/migration#upgrade-to-0-16-2), including application-owned HTTP parser updates. Applications upgrading from 0.15 or earlier must also apply the [0.16 RLS and lifecycle changes](/packages/tenancy/migration#upgrade-to-0-16).

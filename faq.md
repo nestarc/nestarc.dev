@@ -44,7 +44,7 @@ Most common causes:
 2. **Missing FORCE ROW LEVEL SECURITY** — Without it, table owners also bypass RLS. Run `ALTER TABLE ... FORCE ROW LEVEL SECURITY`.
 3. **Missing tenant_id column** — The table must have a `tenant_id` column, and the `current_setting` key in the RLS policy must match the extension configuration.
 
-Run `npx @nestarc/tenancy check` to detect drift between your Prisma schema and SQL policies.
+Run `npx @nestarc/tenancy check` to compare your Prisma schema with the reviewed `tenancy-setup.sql`. After applying the SQL, use `doctor --active` with the runtime role and two tenant IDs that each have rows to verify live visibility. [CLI commands and required flags](/packages/tenancy/cli)
 
 ### set_config does not work inside interactive transactions
 
@@ -53,7 +53,9 @@ By default, the Prisma extension uses batch transactions internally. `set_config
 Choose the helper that matches the transaction owner:
 
 - For an application-owned transaction, call `tenancyTransaction(basePrisma, tenancyService, callback)`.
-- For an audit-owned transaction, pass `tenancyTransactionCallback(tenancyService, callback)` directly to `withAuditTransaction()`. Build the audited client from the base client and keep the per-query tenancy extension on a separate client. Use the supplied transaction client for model operations. If the owner wraps that client, its `$executeRaw` must return Prisma’s numeric row count. The callback runs only when binding the tenant reports one row.
+- For an audit-owned transaction, pass `tenancyTransactionCallback(tenancyService, callback)` directly to `withAuditTransaction()`. Build the audited client from the base client and keep the per-query tenancy extension on a separate client. Use the supplied transaction client for model operations.
+
+If the owner wraps the transaction client, return Prisma’s numeric row count from `$executeRaw`. A count of `1` runs the callback. A count of `0` means the transaction is already bound to another tenant. In 0.16.6, any other value, including `undefined` or the string `"1"`, raises `Invalid tenant binding row count`. A database error propagates to the owner.
 
 See [Installation](/packages/tenancy/installation#interactive-transactions) for details.
 

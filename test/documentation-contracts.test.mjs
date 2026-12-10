@@ -113,7 +113,9 @@ test('the tenancy reference and audit lifecycle guide use the released callback'
   assert.ok(callback, 'missing generated callback reference')
   assert.match(callback, /function tenancyTransactionCallback<TTx, TResult>\([\s\S]*?\(tx\) => Promise<TResult>/)
   assert.ok(callback.includes(`/blob/${provenance.commit}/src/prisma/tenancy-transaction.ts#`))
-  assert.match(callback, /\$executeRaw[\s\S]*?exactly one row/)
+  assert.match(callback, /\$executeRaw[\s\S]*?1 runs the callback/)
+  assert.match(callback, /0 reports a\s+conflicting tenant/)
+  assert.match(callback, /any other result reports an invalid binding row count/)
 
   for (const guide of [chaining, roadmap]) {
     assert.match(guide, /\btenancy`?[@ ]0\.16\.4\b/i)
@@ -210,7 +212,7 @@ test('current releases retain tenancy safeguards and share Prisma 6/7 auth suppo
   const rbacGuide = await read('guide/rbac-access-control.md')
   const changelog = await read('changelog.md')
 
-  assert.equal(packageCatalog.find(({ slug }) => slug === 'tenancy')?.version, '0.16.5')
+  assert.equal(packageCatalog.find(({ slug }) => slug === 'tenancy')?.version, '0.16.6')
   assert.equal(packageCatalog.find(({ slug }) => slug === 'jobs')?.version, '0.4.2')
   assert.equal(packageCatalog.find(({ slug }) => slug === 'api-keys')?.version, '0.4.0')
 

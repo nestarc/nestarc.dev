@@ -71,7 +71,7 @@ CREATE POLICY tenant_context_guard_your_table_name ON your_table_name
 npx @nestarc/tenancy check
 ```
 
-This detects drift between your Prisma schema and SQL policies.
+Run this from the project directory with the Prisma schema and the reviewed `tenancy-setup.sql`. To test the applied policies, connect as the runtime role and run `doctor --active` with the fully qualified table, the expected role, and two distinct tenants that both have rows. It checks visibility in both tenant contexts and cleanup after commit and rollback. [CLI commands and arguments](/packages/tenancy/cli)
 
 ---
 
@@ -218,7 +218,9 @@ await auditedClient.withAuditTransaction(tenancyTransactionCallback(
 ));
 ```
 
-If the transaction owner wraps `tx`, check that its `$executeRaw` returns Prisma’s numeric row count. The business callback runs only when the tenant-binding statement reports exactly one row. Inside the callback, use `tx` for every model operation. The `queryClient` is for work outside the audit transaction. Verify that the RLS setting configured for tenancy matches the PostgreSQL policies and that the runtime role is subject to those policies.
+If the transaction owner wraps `tx`, return the numeric result of Prisma’s `$executeRaw`. In tenancy 0.16.6, `1` runs the business callback and `0` signals that a different tenant is already bound. Any other result, including `undefined` or the string `"1"`, raises `Invalid tenant binding row count`. Database errors propagate to the transaction owner.
+
+Inside the callback, use `tx` for every model operation. The `queryClient` is for work outside the audit transaction. Verify that the RLS setting configured for tenancy matches the PostgreSQL policies and that the runtime role is subject to those policies.
 
 
 ---

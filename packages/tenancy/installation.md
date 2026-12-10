@@ -4,21 +4,21 @@ description: "Install and configure @nestarc/tenancy — enable PostgreSQL RLS, 
 
 # Installation
 
-Select Node.js `^22.23.4 || ^24.22.1` before installing tenancy **0.16.5**.
+Select Node.js `^22.23.4 || ^24.22.1` before installing tenancy **0.16.6**.
 
 ## Add tenancy to an existing app
 
 In a NestJS 10 or 11 application already using Prisma 6 or 7 with PostgreSQL, add tenancy and check the resolved versions.
 
 ```bash
-npm install --save-exact @nestarc/tenancy@0.16.5
+npm install --save-exact @nestarc/tenancy@0.16.6
 npm ls @nestarc/tenancy @nestjs/core @prisma/client prisma
 ```
 
 If you are adding Prisma to the application, install the versions used by the runnable example.
 
 ```bash
-npm install --save-exact @nestarc/tenancy@0.16.5 @prisma/client@7.10.1 @prisma/adapter-pg@7.10.1
+npm install --save-exact @nestarc/tenancy@0.16.6 @prisma/client@7.10.1 @prisma/adapter-pg@7.10.1
 npm install pg dotenv
 npm install --save-dev --save-exact prisma@7.10.1
 ```
@@ -29,17 +29,17 @@ Before upgrading an existing deployment, review [the 0.16.2 deployment sequence]
 
 ## Run the tagged example
 
-To try the complete HTTP example with two seeded tenants, start Docker and run the repository scripts from the release tag matching your installed package. For 0.16.5, use the following commands.
+To try the complete HTTP example with two seeded tenants, start Docker and run the repository scripts from the release tag matching your installed package. For 0.16.6, use the following commands.
 
 ```bash
-git clone --branch v0.16.5 --depth 1 https://github.com/nestarc/nestjs-tenancy.git
+git clone --branch v0.16.6 --depth 1 https://github.com/nestarc/nestjs-tenancy.git
 cd nestjs-tenancy
 npm ci
 npm run example:quickstart:setup
 npm run example:quickstart:start
 ```
 
-The example includes a request that reads Alice's project, a cross-tenant request that returns 403, and a request without valid credentials that returns 401. [Quickstart requests and cleanup](https://github.com/nestarc/nestjs-tenancy/tree/v0.16.5/examples/quickstart)
+The example includes a request that reads Alice's project, a cross-tenant request that returns 403, and a request without valid credentials that returns 401. [Quickstart requests and cleanup](https://github.com/nestarc/nestjs-tenancy/tree/v0.16.6/examples/quickstart)
 
 ## Quick Start
 
@@ -69,12 +69,16 @@ npx @nestarc/tenancy init &&
 
 Review the generated `tenancy-setup.sql`. For `public.users` it enables and forces RLS, creates an index and grants application access. The generated policies are `tenant_isolation_users`, `tenant_insert_users`, and `tenant_context_guard_users`. The last policy requires non-empty tenant context. [CLI and policy checks](./cli)
 
+Keep the reviewed SQL alongside the Prisma schema. In CI, run `npx @nestarc/tenancy check` from that project directory. The wizard requires interactive standard input, including for `init --dry-run`.
+
 Apply your schema migration first so the tables and columns exist. Have a database administrator provision `app_user` as a non-owner login with `NOSUPERUSER`, `NOBYPASSRLS`, and credentials appropriate for the application. Use the schema-owner connection to apply the reviewed SQL. Set `DATABASE_URL` to the application role's connection for the subsequent live check. Run `doctor` for each tenant-scoped table.
 
 ```bash
 psql -X -v ON_ERROR_STOP=1 "$MIGRATION_DATABASE_URL" -f tenancy-setup.sql &&
   npx @nestarc/tenancy doctor --json --table=public.users --role=app_user
 ```
+
+Once two distinct tenants have rows, add `--active`, `--tenant-a=<id>`, and `--tenant-b=<id>` to `doctor` to verify row visibility and context cleanup after commit and rollback. [Live database checks](./cli#audit-the-live-database)
 
 ### 2. Register the module
 
@@ -263,7 +267,7 @@ await lifecycle.withAuditTransaction(tenancyTransactionCallback(
 
 The wrapper reads the authorized tenant when the owner invokes it, sets the transaction-local RLS key before running `work`, and passes through the owner's transaction client. Missing tenant context, a root Prisma client, or a setting already bound to a different tenant causes rejection before `work` runs. Use one authorized tenant throughout the callback, perform database work through its `tx`, and supply tenant fields explicitly on inserts. Pass timeout and isolation options to the transaction owner. It controls commit and rollback. [Released composition and client typing](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.6/README.md#atomic-audit-log-integration) · [Callback API](/api/tenancy/#api-tenancytransactioncallback)
 
-If the owner wraps Prisma's transaction client, its `$executeRaw` method must forward Prisma's numeric row count. The binding statement must report exactly one row before the callback runs. A wrapper that awaits the statement and discards its result prevents the callback from running.
+If the owner wraps Prisma's transaction client, return Prisma's numeric row count from `$executeRaw`. A count of `1` runs the business callback. A count of `0` rejects with a tenant conflict. In 0.16.6, any other result (including `undefined` or the string `"1"`) rejects with `Invalid tenant binding row count`. If the binding query throws, the original database error reaches the transaction owner.
 
 ### Migrate from transparent transaction detection
 
@@ -281,7 +285,7 @@ const prisma = basePrisma.$extends(
 
 The pooler verification lane introduced in 0.15 verifies PgBouncer transaction mode with `pool_mode = transaction` and `max_prepared_statements = 200`. Use a direct PostgreSQL URL for Prisma CLI and migrations, and route runtime application queries through the pooler URL. With the pinned PgBouncer 1.25.2 configuration, do not add the legacy `pgbouncer=true` URL parameter.
 
-The pinned lane uses PostgreSQL 16.14, PgBouncer 1.25.2 transaction mode, Prisma 6.19.3, and Prisma 7.10.1. This lane exercises `tenancyTransaction()` on the base client. The release matrix covers reused and replaced physical backends, tenant A → tenant B → no-context isolation, commit, callback/database rollback, timeout, pool contention, and concurrent clients on both Prisma 6 and 7. Managed poolers and custom settings are outside that exact contract, so reproduce the same isolation suite with your production configuration before rollout. [Release CI matrix](https://github.com/nestarc/nestjs-tenancy/blob/v0.16.5/.github/workflows/ci.yml#L147-L167)
+The pinned lane uses PostgreSQL 16.14, PgBouncer 1.25.2 transaction mode, Prisma 6.19.3, and Prisma 7.10.1. This lane exercises `tenancyTransaction()` on the base client. The release matrix covers reused and replaced physical backends, tenant A → tenant B → no-context isolation, commit, callback/database rollback, timeout, pool contention, and concurrent clients on both Prisma 6 and 7. Managed poolers and custom settings are outside that exact contract, so reproduce the same isolation suite with your production configuration before rollout. [Release CI matrix](https://github.com/nestarc/nestjs-tenancy/blob/v0.16.6/.github/workflows/ci.yml#L147-L167)
 
 ## Current RLS and setting-key contract
 

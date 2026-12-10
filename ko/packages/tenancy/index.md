@@ -1,13 +1,21 @@
 ---
 title: NestJS 멀티테넌시와 PostgreSQL RLS
-description: "NestJS에서 @nestarc/tenancy 0.16.5로 PostgreSQL RLS를 적용할 때의 JWT 인증 순서, 사용자별 캐시 키, 감사 트랜잭션 연동 방법을 설명합니다."
+description: "NestJS에서 @nestarc/tenancy 0.16.6으로 PostgreSQL RLS를 적용하는 방법과 CLI의 CI 설정, 테넌트 접근 권한 검사, Prisma 트랜잭션 연동 변경사항을 설명합니다."
 ---
 
 # NestJS 멀티테넌시와 PostgreSQL RLS
 
-`@nestarc/tenancy` **0.16.5**는 권한을 확인한 테넌트의 ID를 Prisma 트랜잭션에 전달합니다. PostgreSQL은 해당 ID와 RLS 정책에 따라 애플리케이션 역할이 읽거나 변경할 수 있는 행을 결정합니다.
+`@nestarc/tenancy` **0.16.6**은 권한을 확인한 테넌트의 ID를 Prisma 트랜잭션에 전달합니다. PostgreSQL은 해당 ID와 RLS 정책에 따라 애플리케이션 역할이 읽거나 변경할 수 있는 행을 결정합니다.
 
 코딩 에이전트로 기존 NestJS 앱에 적용할 때는 설치 버전 확인부터 두 테넌트의 격리 검증까지 순서대로 따라갈 수 있습니다. [AI 에이전트 사용 가이드(영문)](/packages/tenancy/agent-guide)
+
+## 0.16.6 업그레이드
+
+- **CI 설정** — `tenancy init`과 `tenancy init --dry-run`은 표준 입력이 터미널에 연결되어 있어야 합니다. CI처럼 대화형 입력이 없는 환경에서는 종료 코드 1을 반환합니다. 터미널에서 `init`을 실행해 생성한 `tenancy-setup.sql`을 검토하세요. CI에서는 이 파일과 Prisma 스키마가 있는 프로젝트 디렉터리에서 `npx @nestarc/tenancy check`를 실행하세요. [CLI 사용법](/packages/tenancy/cli)
+- **HTTP 접근 권한** — 이제 모든 HTTP 추출기 예제에 테넌트 소속 검사가 포함됩니다. `app.init()` 또는 `app.listen()` 전에 인증 미들웨어를 등록하고, 인증된 사용자의 소속 목록을 `request.user.allowedTenantIds`에 채우세요. 생성된 `onTenantResolved` 훅은 선택한 테넌트가 목록에 없으면 요청을 거부합니다. JWT를 쓸 때는 추출기가 읽는 토큰을 검증하세요. [추출기와 인증 예제](/packages/tenancy/extractors#authentication-before-tenant-extraction)
+- **Prisma 트랜잭션** — `tenancyTransactionCallback()`에 넘기는 클라이언트가 `$executeRaw`를 감싼다면 숫자형 반환값을 그대로 전달하세요. `1`이면 업무 콜백이 실행되고, `0`이면 이미 다른 테넌트에 연결된 트랜잭션이라는 오류가 발생합니다. 그 밖의 값(`undefined`, 문자열 `"1"` 등)은 잘못된 행 수 오류로 구분합니다. 데이터베이스 오류는 트랜잭션을 연 쪽으로 전달됩니다. [0.16.6 마이그레이션](/packages/tenancy/migration#upgrade-to-0-16-6)
+
+응답 스키마가 다른 버전을 동시에 배포할 때는 `tenantPrefix`와 `sharedPrefix` 양쪽에 스키마 버전을 넣으세요. 그래야 테넌트별 경로와 공유 경로 모두 해당 버전의 응답을 캐시에서 읽습니다. [캐시 가이드](/packages/tenancy/caching) · [0.16.6 릴리스 노트](https://github.com/nestarc/nestjs-tenancy/blob/v0.16.6/CHANGELOG.md)
 
 ## 0.16.5 업그레이드
 
@@ -41,7 +49,7 @@ Node.js `^22.23.4 || ^24.22.1`이 필요하며 NestJS 10/11과 Prisma 6/7 지원
 - `TenancyModule.forRoot()` 등록만으로 Prisma 쿼리가 격리되지는 않습니다. `createPrismaTenancyExtension()`으로 만든 확장 클라이언트를 사용해야 합니다.
 - 테이블 소유자 우회를 막아야 한다면 `FORCE ROW LEVEL SECURITY`와 운영 DB 역할을 함께 검토합니다.
 - 배치와 큐 작업은 HTTP 요청 밖에서 실행되므로 `TenancyContext.run()`으로 컨텍스트를 명시하고, `missingContext: { policy: 'warn' | 'throw' }`로 누락을 관찰하거나 차단합니다.
-- 배포 전후 `npx @nestarc/tenancy check`로 생성 SQL을 검사하고, 실제 애플리케이션 DB 역할로 `npx @nestarc/tenancy doctor`를 실행합니다.
+- 배포 전에 `npx @nestarc/tenancy check`로 생성 SQL과 스키마를 대조합니다. 적용 후에는 실제 애플리케이션 DB 역할로 `doctor`를 실행합니다. `doctor --active`를 실행할 때는 검사할 테이블에 데이터가 있는 서로 다른 두 테넌트의 ID를 `--tenant-a`와 `--tenant-b`로 지정하세요. 행 격리와 커밋·롤백 후 컨텍스트 해제까지 검사합니다. [실행 예제](/packages/tenancy/cli#audit-the-live-database)
 - tenancy가 트랜잭션을 열 때는 `tenancyTransaction()`에 `maxWait`, `timeout`, 격리 수준을 전달할 수 있습니다. audit-log가 열 때는 `withAuditTransaction()`에서 트랜잭션 옵션을 설정합니다.
 
 [전체 설치 문서](/packages/tenancy/installation) · [CLI와 live doctor](/packages/tenancy/cli) · [비HTTP 리소스 보호](/packages/tenancy/non-http-resources) · [PostgreSQL RLS 공식 문서](https://www.postgresql.org/docs/current/ddl-rowsecurity.html)
