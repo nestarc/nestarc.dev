@@ -276,3 +276,17 @@ test('staging cannot submit a sixth delivery even after daily quota cleanup', as
   assert.equal(f.sent.length, 5)
   assert.equal(f.sql.prepare("SELECT status FROM support_mail_outbox ORDER BY rowid DESC LIMIT 1").get().status, 'failed')
 })
+
+test('a STOP reply above a wrapped Gmail attribution cancels delivery without adding a message', async t => {
+  const f = fixture(t)
+  const { path, subject } = await conversation(f)
+  await reply(f, path)
+  const sent = f.sent.length
+  const body = 'STOP\n\nOn Sat, Dec 12, 2026 at 8:55 PM Nestarc\n<support-test@nestarc.dev> wrote:\n\n> Agent response'
+  assert.equal((await f.receive({ subject, body })).rejected, undefined)
+  await f.flush()
+  const detail = await (await f.request(1, path)).json()
+  assert.equal(detail.mail.state, 'none')
+  assert.equal(detail.messages.length, 3)
+  assert.equal(f.sent.length, sent)
+})

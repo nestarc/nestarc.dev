@@ -169,6 +169,10 @@ function plainReply(text) {
     const start = line.trim();
     if (/^(?:>|On .{1,500} wrote:|[- ]{2,}(?:Original Message|Forwarded message|원본 메시지)|(?:From|보낸 사람): .+@)/i.test(start)) return true;
     // Gmail wraps its localized attribution across lines on narrow screens.
+    if (/^On\s/i.test(start)) {
+      const attribution = lines.slice(index, index + 3).map(text => text.trim()).join(" ");
+      return /^On .{1,500}<support(?:-test)?@nestarc\.dev>\s+wrote:/i.test(attribution);
+    }
     if (!/^\d{4}년\s*\d{1,2}월\s*\d{1,2}일/.test(start)) return false;
     const attribution = lines.slice(index, index + 3).map(text => text.trim()).join(" ");
     return /<support(?:-test)?@nestarc\.dev>\s*님이\s*작성\s*:/i.test(attribution);

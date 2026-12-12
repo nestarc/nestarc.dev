@@ -151,3 +151,18 @@ test("bounds declared size and actual streamed bytes, headers, body and subject"
   assert.equal(mail.subject.length, 300);
   assert.equal(mail.body.length, 5000);
 });
+
+test("removes wrapped English Gmail attributions only for Nestarc replies", async () => {
+  for (const text of ["Reply received", "STOP"]) {
+    for (const header of [
+      "On Sat, Dec 12, 2026 at 8:55 PM Nestarc\n<support@nestarc.dev> wrote:",
+      "On Sat, Dec 12, 2026 at 8:55 PM\nNestarc <support@nestarc.dev>\nwrote:",
+      "On Sat, Dec 12, 2026 at 8:55 PM Nestarc <support-test@nestarc.dev>\nwrote:",
+    ]) {
+      const parsed = await parseMail(incoming({}, text + "\n\n" + header + "\n\n> Previous message"));
+      assert.equal(parsed.body, text);
+    }
+  }
+  const normal = "On second thought, I need help.\nI sent the logs to <support@nestarc.dev>.";
+  assert.equal((await parseMail(incoming({}, normal))).body, normal);
+});
