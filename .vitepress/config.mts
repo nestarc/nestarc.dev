@@ -518,6 +518,10 @@ export default defineConfig({
         ['/ko/support/', '2026-12-12'],
         ['/support/privacy', '2026-12-12'],
         ['/ko/support/privacy', '2026-12-12'],
+        ['/terms', '2026-12-12'],
+        ['/ko/terms', '2026-12-12'],
+        ['/privacy', '2026-12-12'],
+        ['/ko/privacy', '2026-12-12'],
         ['/guide/retry-failed-outbox-events', '2026-12-12'],
         ['/ko/guide/retry-failed-outbox-events', '2026-12-12'],
         ['/about', '2026-08-19'],
@@ -623,6 +627,7 @@ export default defineConfig({
       title: 'nestarc',
       description: '멀티테넌트 SaaS를 위한 오픈소스 NestJS reliability 빌딩 블록',
       themeConfig: {
+        outline: { label: '목차' },
         nav: [
           { text: '시작하기', link: '/ko/getting-started' },
           { text: '한국어 핵심 가이드', link: '/ko/packages/' },
@@ -643,10 +648,6 @@ export default defineConfig({
           },
         ],
         sidebar,
-        footer: {
-          message: '이 문서 사이트는 MIT 라이선스입니다. 패키지별 라이선스를 확인하세요.',
-          copyright: 'Copyright &copy; 2026 nestarc',
-        },
       },
     },
   },
@@ -685,11 +686,6 @@ export default defineConfig({
           _splitIntoSections: splitGeneratedApiForSearch,
         },
       },
-    },
-
-    footer: {
-      message: 'Documentation site: MIT License. Check each package for its license.',
-      copyright: 'Copyright &copy; 2026 nestarc',
     },
   },
 })

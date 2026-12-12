@@ -451,6 +451,14 @@ async function main() {
     if (reason) fail(`${route}: ${reason}`)
 
     if (route !== '/404.html') {
+      const footer = extractElementByClass(html, 'footer', 'site-footer')
+      const policies = footer && extractElementByClass(footer, 'nav', 'site-legal')
+      const policyLinks = policies ? extractAttributes(policies, 'href') : []
+      const prefix = route.startsWith('/ko/') ? '/ko' : ''
+      if (policyLinks.length !== 2 || !['/terms', '/privacy'].every(path => policyLinks.includes(prefix + path))) {
+        fail(`${route}: missing or incorrect localized site policy links in footer`)
+      }
+
       const canonicalTags = tagsWithAttribute(html, 'link', 'rel', 'canonical')
       const expectedCanonical = new URL(route, siteOrigin).href
       const canonicalUrls = canonicalTags.flatMap((tag) => extractAttributes(tag, 'href'))
@@ -512,6 +520,10 @@ async function main() {
             ['/ko/support/', 'ContactPage'],
             ['/support/privacy', 'WebPage'],
             ['/ko/support/privacy', 'WebPage'],
+            ['/terms', 'WebPage'],
+            ['/ko/terms', 'WebPage'],
+            ['/privacy', 'WebPage'],
+            ['/ko/privacy', 'WebPage'],
             ['/tools/', 'CollectionPage'],
           ])
           const expectedType = route === '/' || route === '/ko/'
@@ -866,7 +878,7 @@ async function main() {
   }
 
   for (const contract of [
-    ...['/products/', '/products/outbox-console/', '/products/outbox-console/docs/', '/pricing/', '/support/', '/support/privacy', '/guide/retry-failed-outbox-events']
+    ...['/products/', '/products/outbox-console/', '/products/outbox-console/docs/', '/pricing/', '/support/', '/support/privacy', '/terms', '/privacy', '/guide/retry-failed-outbox-events']
       .flatMap(pathname => [
         { pathname, target: '/ko' + pathname, label: 'Korean locale switch' },
         { pathname: '/ko' + pathname, target: pathname, label: 'English locale switch' },

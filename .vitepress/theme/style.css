@@ -188,3 +188,24 @@ html[lang='ko'] .VPHero .tagline {
     content: none;
   }
 }
+
+.site-policy .vp-doc {
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+:lang(ko).site-policy .vp-doc {
+  word-break: keep-all;
+}
+
+.site-policy .vp-doc :is(li, p) {
+  line-height: 1.8;
+}
+
+.site-policy .vp-doc td:first-child {
+  min-width: 7rem;
+}
+
+html:not(.dark) .site-policy .vp-doc a {
+  color: var(--vp-c-brand-2);
+}

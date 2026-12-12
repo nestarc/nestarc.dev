@@ -221,6 +221,20 @@ test('legacy crawler URLs permanently redirect to published canonical pages', as
   )
 })
 
+test('site policies have localized WebPage metadata with their own canonical URLs', () => {
+  for (const name of ['terms', 'privacy']) {
+    for (const prefix of ['', 'ko/']) {
+      const policy = structuredDataForPage({
+        relativePath: prefix + name + '.md', title: name, description: 'Nestarc website policies',
+      })
+      assert.equal(policy['@type'], 'WebPage')
+      assert.equal(policy.inLanguage, prefix ? 'ko' : 'en')
+      assert.equal(policy.url, 'https://nestarc.dev/' + prefix + name)
+      assert.equal(policy.breadcrumb.itemListElement.at(-1).item, policy.url)
+    }
+  }
+})
+
 test('console pages identify the product, pricing, support and installation guide in both locales', () => {
   for (const prefix of ['', 'ko/']) {
     const data = path => structuredDataForPage({

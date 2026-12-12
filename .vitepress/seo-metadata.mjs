@@ -230,6 +230,15 @@ export function structuredDataForPage(pageData) {
     }
   }
 
+  if (/^(?:ko\/)?(?:terms|privacy)\.md$/.test(relativePath)) {
+    return {
+      ...common,
+      '@type': 'WebPage',
+      publisher: organization(),
+      inLanguage: relativePath.startsWith('ko/') ? 'ko' : 'en',
+    }
+  }
+
   if (relativePath === 'about.md') {
     return {
       ...common,

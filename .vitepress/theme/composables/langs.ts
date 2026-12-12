@@ -73,6 +73,8 @@ for (const route of [
   '/pricing/',
   '/support/',
   '/support/privacy',
+  '/terms',
+  '/privacy',
   '/guide/retry-failed-outbox-events',
 ]) {
   const file = route.slice(1) + (route.endsWith('/') ? 'index.md' : '.md')
