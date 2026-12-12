@@ -95,7 +95,20 @@ const toolingNavKo = buildToolingNav('ko')
 type SidebarItem = { text: string; link: string }
 type SidebarGroup = { text: string; items: SidebarItem[] }
 
+function productLinks(locale: 'en' | 'ko') {
+  const ko = locale === 'ko'
+  const base = ko ? '/ko' : ''
+  return [
+    { text: ko ? '제품 목록' : 'All products', link: base + '/products/' },
+    { text: 'Outbox Console', link: base + '/products/outbox-console/' },
+    { text: ko ? '설치 안내' : 'Installation', link: base + '/products/outbox-console/docs/' },
+    { text: ko ? '가격 및 라이선스' : 'Pricing and licensing', link: base + '/pricing/' },
+  ]
+}
+
 const sidebar: Record<string, SidebarGroup[]> = {
+  '/products/': [{ text: 'Products', items: productLinks('en') }],
+  '/ko/products/': [{ text: '제품', items: productLinks('ko') }],
   '/packages/': [
     {
       text: 'Packages',
@@ -393,6 +406,7 @@ const sidebar: Record<string, SidebarGroup[]> = {
         { text: 'Production Access Control', link: '/guide/rbac-access-control' },
         { text: 'Feature Flags for Gradual Rollout', link: '/guide/feature-flags-rollout' },
         { text: 'Async Delivery Reference Workflow', link: '/guide/async-delivery-workflow' },
+        { text: 'Retry Failed Outbox Events', link: '/guide/retry-failed-outbox-events' },
         { text: 'Prisma 7 Setup', link: '/guide/prisma-7' },
         { text: 'Prisma Extension Chaining', link: '/guide/prisma-extension-chaining' },
         { text: 'Quick Start: safe-response', link: '/guide/safe-response-quick-start' },
@@ -491,6 +505,16 @@ export default defineConfig({
     lastmodDateOnly: true,
     transformItems(items) {
       const initialLastmod = new Map([
+        ['/products/', '2026-12-12'],
+        ['/ko/products/', '2026-12-12'],
+        ['/products/outbox-console/', '2026-12-12'],
+        ['/ko/products/outbox-console/', '2026-12-12'],
+        ['/products/outbox-console/docs/', '2026-12-12'],
+        ['/ko/products/outbox-console/docs/', '2026-12-12'],
+        ['/pricing/', '2026-12-12'],
+        ['/ko/pricing/', '2026-12-12'],
+        ['/guide/retry-failed-outbox-events', '2026-12-12'],
+        ['/ko/guide/retry-failed-outbox-events', '2026-12-12'],
         ['/about', '2026-08-19'],
         ['/ko/packages/', '2026-08-19'],
         ['/ko/packages/tenancy/', '2026-08-19'],
@@ -598,6 +622,7 @@ export default defineConfig({
           { text: '시작하기', link: '/ko/getting-started' },
           { text: '한국어 핵심 가이드', link: '/ko/packages/' },
           { text: '패키지', items: packagesNavKo, activeMatch: '^/packages/' },
+          { text: '제품', items: productLinks('ko'), activeMatch: '^/ko/(products|pricing)/' },
           { text: '도구', items: toolingNavKo, activeMatch: '^/tools/' },
           { text: '가이드', link: '/guide/' },
           { text: '블로그', link: '/blog/' },
@@ -625,6 +650,7 @@ export default defineConfig({
     nav: [
       { text: 'Getting Started', link: '/getting-started' },
       { text: 'Packages', items: packagesNav, activeMatch: '^/packages/' },
+      { text: 'Products', items: productLinks('en'), activeMatch: '^/(products|pricing)/' },
       { text: 'Tooling', items: toolingNav, activeMatch: '^/tools/' },
       { text: 'Guide', link: '/guide/' },
       { text: 'Blog', link: '/blog/' },

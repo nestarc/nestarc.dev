@@ -66,6 +66,18 @@ const translatedRoutes: Record<string, Record<string, string>> = {
   'ko/packages/rag/index.md': { root: '/packages/rag/', ko: '/ko/packages/rag/' },
 }
 
+for (const route of [
+  '/products/',
+  '/products/outbox-console/',
+  '/products/outbox-console/docs/',
+  '/pricing/',
+  '/guide/retry-failed-outbox-events',
+]) {
+  const file = route.slice(1) + (route.endsWith('/') ? 'index.md' : '.md')
+  const locales = { root: route, ko: '/ko' + route }
+  translatedRoutes[file] = translatedRoutes['ko/' + file] = locales
+}
+
 export function useLangs() {
   const { site, localeIndex, page } = useData()
   const currentLang = computed(() => ({

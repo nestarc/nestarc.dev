@@ -18,6 +18,10 @@ description: "@nestarc/outbox 0.4.1의 필수 polling, 정밀한 관리 cursor, 
 
 [패키지 개요](/packages/outbox/) · [동작 원리](/packages/outbox/how-it-works) · [재시도와 backoff](/packages/outbox/retry-backoff)
 
+## 실패한 이벤트 조사하기
+
+패키지에 포함된 관리 API로 [응답 시간이 초과된 이벤트를 확인하고 한 건만 재시도하는 방법](/ko/guide/retry-failed-outbox-events)을 살펴보세요. 자체 서버에 운영 화면을 설치하려면 [Outbox Console](/ko/products/outbox-console/?src=docs)을 확인하세요. 권한이 있는 테넌트의 실패 원인과 재시도 요청자, 사유를 확인할 수 있습니다.
+
 ## 0.4 업그레이드
 
 0.4.0에서 0.4.1로 올리면 자동 종료 hook도 drain 미완료 시 오류를 반환합니다. 기존의 경고 로그 후 반환 동작에 의존하지 말고, `OutboxShutdownError`를 처리하면서 작업 의존성을 유지하세요.

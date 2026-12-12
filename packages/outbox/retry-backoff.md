@@ -124,6 +124,8 @@ switch (result.outcome) {
 
 Only `FAILED` rows move to `PENDING`. Retry preserves the lifetime counter, clears error/completion fields, and makes the row due now. `markFailed()` accepts only `PENDING`; admin operations never cancel an active `PROCESSING` callback. See [Admin setup](./installation#_6-operate-failed-events-with-the-admin-api).
 
+When a receiver times out, [check whether it already processed the event](/guide/retry-failed-outbox-events) before retrying. For a tenant-scoped UI with a history of retry requests, see [Outbox Console](/products/outbox-console/?src=docs).
+
 ## Monitoring
 
 Query failed events to detect systemic issues:

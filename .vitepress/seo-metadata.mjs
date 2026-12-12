@@ -12,6 +12,8 @@ const collectionPageTypes = new Map([
   ['community/index.md', 'CollectionPage'],
   ['guide/index.md', 'CollectionPage'],
   ['packages/index.md', 'CollectionPage'],
+  ['products/index.md', 'CollectionPage'],
+  ['ko/products/index.md', 'CollectionPage'],
   ['tools/index.md', 'CollectionPage'],
 ])
 
@@ -203,6 +205,18 @@ export function structuredDataForPage(pageData) {
     }
   }
 
+  if (relativePath.replace(/^ko\//, '') === 'products/outbox-console/index.md') {
+    return {
+      ...common,
+      '@type': 'SoftwareApplication',
+      author: organization(),
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Cross-platform',
+      softwareRequirements: 'NestJS 11, Express, PostgreSQL, @nestarc/outbox 0.4.1',
+      screenshot: siteOrigin + '/outbox-console-preview.png',
+    }
+  }
+
   if (relativePath === 'tools/mcp-guard/index.md') {
     const repository = toolCatalog.find((item) => item.slug === 'mcp-guard')?.repository
     return {
@@ -224,7 +238,7 @@ export function structuredDataForPage(pageData) {
     }
   }
 
-  if (relativePath === 'faq.md') {
+  if (['faq.md', 'pricing/index.md', 'ko/pricing/index.md'].includes(relativePath)) {
     return {
       ...common,
       '@type': 'WebPage',
@@ -248,6 +262,10 @@ function breadcrumbName(path, title) {
     ['/ko/', '한국어'],
     ['/ko/packages/', '패키지'],
     ['/packages/', 'Packages'],
+    ['/products/', 'Products'],
+    ['/ko/products/', '제품'],
+    ['/products/outbox-console/', 'Outbox Console'],
+    ['/ko/products/outbox-console/', 'Outbox Console'],
     ['/tools/', 'Developer Tools'],
   ])
   if (names.has(path)) return names.get(path)
@@ -269,6 +287,12 @@ function breadcrumbParentPaths(canonicalPath) {
     if (['api', 'packages'].includes(segments[0]) && segments.length > 1) {
       parents.push(`/${segments[0]}/${segments[1]}/`)
     }
+  }
+
+  const productRoot = segments[0] === 'ko' ? '/ko/products/' : '/products/'
+  if (canonicalPath.startsWith(productRoot)) {
+    parents.push(productRoot)
+    if (canonicalPath.startsWith(productRoot + 'outbox-console/')) parents.push(productRoot + 'outbox-console/')
   }
 
   return [...new Set(parents)].filter((path) => path !== canonicalPath)

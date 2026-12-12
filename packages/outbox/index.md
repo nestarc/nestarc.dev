@@ -40,6 +40,10 @@ rows. External delivery remains at least once; receivers deduplicate by tenant a
 - **Graceful shutdown** — call `OutboxPoller.stop({ timeoutMs })` before closing Jobs or other transport dependencies. It fences new work, awaits active delivery and DB completion, and rejects an incomplete drain. See [shutdown setup](./installation#enable-graceful-shutdown).
 - **Schema-free integration** — use bundled raw SQL instead of adding an outbox model to `schema.prisma`; fresh-install and unified 0.1/0.2 upgrade migrations are included.
 
+## Investigate a failed event
+
+Use the built-in admin API to [check a timed-out delivery and retry one event](/guide/retry-failed-outbox-events). If your support team needs a self-hosted UI, [Outbox Console](/products/outbox-console/?src=docs) lets authorized operators inspect failures by tenant and review who requested a retry and why.
+
 ## Delivery modes
 
 `local` is the backward-compatible default. It invokes registered `@OnOutboxEvent()` handlers; an event with no matching handler is marked `FAILED` so a registration mistake cannot silently lose work.

@@ -496,17 +496,23 @@ async function main() {
       } else {
         try {
           const structuredData = JSON.parse(structuredDataScripts[0])
-          const collectionTypes = new Map([
+          const routeTypes = new Map([
             ['/api/', 'CollectionPage'],
             ['/blog/', 'Blog'],
             ['/community/', 'CollectionPage'],
             ['/guide/', 'CollectionPage'],
             ['/packages/', 'CollectionPage'],
+            ['/products/', 'CollectionPage'],
+            ['/ko/products/', 'CollectionPage'],
+            ['/products/outbox-console/', 'SoftwareApplication'],
+            ['/ko/products/outbox-console/', 'SoftwareApplication'],
+            ['/pricing/', 'WebPage'],
+            ['/ko/pricing/', 'WebPage'],
             ['/tools/', 'CollectionPage'],
           ])
           const expectedType = route === '/' || route === '/ko/'
             ? 'WebSite'
-            : collectionTypes.get(route)
+            : routeTypes.get(route)
               ?? (route.startsWith('/blog/') && route !== '/blog/'
                 ? 'BlogPosting'
                 : route.startsWith('/api/')
@@ -842,6 +848,11 @@ async function main() {
   }
 
   for (const contract of [
+    ...['/products/', '/products/outbox-console/', '/products/outbox-console/docs/', '/pricing/', '/guide/retry-failed-outbox-events']
+      .flatMap(pathname => [
+        { pathname, target: '/ko' + pathname, label: 'Korean locale switch' },
+        { pathname: '/ko' + pathname, target: pathname, label: 'English locale switch' },
+      ]),
     { pathname: '/getting-started', target: '/ko/getting-started', label: 'Korean locale switch' },
     { pathname: '/ko/getting-started', target: '/getting-started', label: 'English locale switch' },
     { pathname: '/packages/', target: '/ko/packages/', label: 'Korean packages locale switch' },

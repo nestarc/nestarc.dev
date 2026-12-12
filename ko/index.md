@@ -295,7 +295,7 @@ import PackageCards from '../.vitepress/theme/components/PackageCards.vue'
   <div class="pain-card">
     <div class="label">트랜잭션 outbox</div>
     <div class="problem">DB 쓰기와 이벤트 발행이 어긋나면 이벤트가 유실되거나 중복될 수 있습니다.</div>
-    <div class="solution">Prisma 네이티브 outbox가 polling, SKIP LOCKED, backoff 재시도를 처리합니다.</div>
+    <div class="solution"><a href="/ko/packages/outbox/">트랜잭션 아웃박스</a>로 이벤트를 전달하고 <a href="/ko/products/outbox-console/?src=home">Outbox Console</a>에서 테넌트별 실패 원인을 확인하세요.</div>
   </div>
   <div class="pain-card">
     <div class="label">Webhook 전달</div>

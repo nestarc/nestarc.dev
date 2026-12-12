@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import test from 'node:test'
+import { displayOffer, visitOffer, visitSource } from '../.vitepress/theme/console-offer.mjs'
 import {
   extractAttributes,
   extractSrcsetUrls,
@@ -218,4 +219,93 @@ test('legacy crawler URLs permanently redirect to published canonical pages', as
     new Set([...sources].filter((source) => !source.startsWith('/ko/'))),
     observedEnglishLegacyUrls,
   )
+})
+
+test('console pages identify the product, pricing and installation guide in both locales', () => {
+  for (const prefix of ['', 'ko/']) {
+    const data = path => structuredDataForPage({
+      relativePath: prefix + path + '/index.md', title: 'Example', description: 'Example description',
+    })
+    assert.equal(data('products')['@type'], 'CollectionPage')
+    assert.equal(data('products/outbox-console')['@type'], 'SoftwareApplication')
+    assert.equal(data('pricing')['@type'], 'WebPage')
+    const chain = data('products/outbox-console/docs').breadcrumb.itemListElement
+    assert.deepEqual(chain.slice(-3).map(item => item.item), [
+      'https://nestarc.dev/' + prefix + 'products/',
+      'https://nestarc.dev/' + prefix + 'products/outbox-console/',
+      'https://nestarc.dev/' + prefix + 'products/outbox-console/docs/',
+    ])
+  }
+})
+
+const offer = {
+  available: true, amount: 12345, currency: 'usd',
+  terms: 'https://example.org/terms', refund: 'https://example.org/refund', privacy: 'https://example.org/privacy',
+}
+
+test('only complete offers display a price, using the currency minor unit', () => {
+  for (const [currency, price] of [['usd', '123.45'], ['krw', '12,345'], ['kwd', '12.345']]) {
+    const formatted = displayOffer({ ...offer, currency }, 'en-US')
+    assert.equal(formatted.price.replace(/\s/g, ''), currency.toUpperCase() + price)
+  }
+  for (const invalid of [{ available: false }, { amount: -1 }, { amount: 1.5 }, { terms: '' }, { privacy: 'data:text/plain,x' }]) {
+    assert.equal(displayOffer({ ...offer, ...invalid }, 'ko-KR'), null)
+  }
+})
+
+test('HTTP policies require the exact loopback sandbox origin and matching policy paths', async t => {
+  const sandboxOffer = origin => ({
+    ...offer, sandbox: true,
+    terms: origin + '/sandbox/terms', refund: origin + '/sandbox/refund', privacy: origin + '/sandbox/privacy',
+  })
+  for (const origin of ['http://127.0.0.1:54321', 'http://localhost:8080', 'http://[::1]:8080']) {
+    const local = sandboxOffer(origin)
+    assert.equal(displayOffer(local, 'ko-KR', origin).sandbox, true)
+    assert.equal(displayOffer(local, 'ko-KR'), null)
+    for (const invalid of [
+      { sandbox: false }, { sandbox: 'true' }, { terms: local.refund },
+      { refund: local.refund + '/' }, { privacy: local.privacy + '?q=1' },
+      { terms: local.terms + '#section' }, { refund: origin + '/sandbox/../sandbox/refund' },
+    ]) {
+      assert.equal(displayOffer({ ...local, ...invalid }, 'ko-KR', origin), null)
+    }
+  }
+  for (const origin of ['http://console.example.org', 'http://localhost.example.org', 'http://127.0.0.1:8080/other']) {
+    assert.equal(displayOffer(sandboxOffer(origin), 'en-US', origin), null)
+  }
+  const origin = 'http://127.0.0.1:54321'
+  assert.equal(displayOffer(sandboxOffer(origin), 'en-US', 'http://127.0.0.1:54322'), null)
+  assert.equal(displayOffer(sandboxOffer(origin), 'en-US', 'https://console.example.org'), null)
+  t.mock.method(globalThis, 'fetch', async url => url === origin + '/offer'
+    ? Response.json(sandboxOffer(origin)) : new Response(null, { status: 204 }))
+  const shown = await visitOffer(origin, 'pricing', 'direct', 'en-US')
+  assert.equal(shown.terms, sandboxOffer(origin).terms)
+  assert.equal(shown.price, displayOffer(offer, 'en-US').price)
+})
+
+test('each console visit sends only an allowed source and event, independently of checkout availability', async t => {
+  assert.equal(visitSource('?src=alice%40example.org'), 'direct')
+  assert.equal(visitSource('?src=github&src=guide'), 'direct')
+  assert.equal(visitSource('', 'products'), 'products')
+  assert.equal(visitSource('?src=github', 'direct', 'https://www.npmjs.com/'), 'npm')
+  assert.equal(visitSource('?src=github', 'direct', 'https://github.com/'), 'github')
+  assert.equal(visitSource('', 'direct', 'https://www.google.com/search?q=private'), 'search')
+  assert.equal(visitSource('', 'direct', 'https://www.google.com.example.org/'), 'direct')
+  const origin = 'https://console.example.org'
+  const events = []
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    if (url === origin + '/events') {
+      events.push({ method: options.method, body: JSON.parse(options.body), credentials: options.credentials,
+        referrerPolicy: options.referrerPolicy })
+      throw new Error('Analytics unavailable')
+    }
+    return Response.json(offer)
+  })
+  for (const page of ['product', 'pricing']) {
+    const source = visitSource('?src=github&email=private')
+    assert.equal((await visitOffer(origin, page, source, 'en-US')).terms, offer.terms)
+  }
+  assert.deepEqual(events, ['product_view', 'pricing_view'].map(event => ({
+    method: 'POST', body: { event, source: 'github' }, credentials: 'omit', referrerPolicy: 'no-referrer',
+  })))
 })
