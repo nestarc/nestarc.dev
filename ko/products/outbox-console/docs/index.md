@@ -15,7 +15,7 @@ import ConsoleActions from '../../../../.vitepress/theme/components/ConsoleActio
 
 ## 1. 배포 파일 확인과 설치
 
-같은 버전으로 받은 비공개 `.tgz` 파일과 `SHA256SUMS`를 한 폴더에 둡니다. 이 예시에서는 앱 루트 아래의 `vendor/outbox-console/`을 사용합니다. 해당 폴더에서 운영체제에 맞는 명령을 실행하세요.
+먼저 <ConsoleActions page="docs" />에서 같은 버전의 비공개 `.tgz` 파일과 `SHA256SUMS`를 받아 한 폴더에 둡니다. 이 예시에서는 앱 루트 아래의 `vendor/outbox-console/`을 사용합니다. 해당 폴더에서 운영체제에 맞는 명령을 실행하세요.
 
 ::: code-group
 ```sh [macOS]
@@ -122,6 +122,6 @@ app.setGlobalPrefix('api', { exclude: [OUTBOX_CONSOLE_API_PREFIX_EXCLUSION] })
 
 설치한 패키지의 `README.md`에는 업그레이드와 복구 절차가, `OPERATIONS.ko.md`에는 운영자 안내가, `example/README.md`에는 로컬 예제 실행 방법이 있습니다.
 
-도움이 필요하면 <ConsoleActions page="docs" />을 이용하세요. 콘솔과 호스트 버전, 실패한 단계, HTTP 상태와 진단 코드만 정리해 주세요. 인증 정보, 개인정보, 이벤트 원문과 원본 로그는 제외하세요.
+[Nestarc 고객 지원](/ko/support/?product=outbox-console)에 문의할 때는 콘솔과 호스트 버전, 실패한 단계, HTTP 상태와 진단 코드만 정리해 주세요. 인증 정보, 개인정보, 이벤트 원문과 원본 로그는 제외하세요.
 
 [Outbox Console 소개](/ko/products/outbox-console/?src=docs) · [English installation guide](/products/outbox-console/docs/)

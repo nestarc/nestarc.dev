@@ -103,6 +103,7 @@ function productLinks(locale: 'en' | 'ko') {
     { text: 'Outbox Console', link: base + '/products/outbox-console/' },
     { text: ko ? '설치 안내' : 'Installation', link: base + '/products/outbox-console/docs/' },
     { text: ko ? '가격 및 라이선스' : 'Pricing and licensing', link: base + '/pricing/' },
+    { text: ko ? '고객 지원' : 'Support', link: base + '/support/' },
   ]
 }
 
@@ -513,6 +514,10 @@ export default defineConfig({
         ['/ko/products/outbox-console/docs/', '2026-12-12'],
         ['/pricing/', '2026-12-12'],
         ['/ko/pricing/', '2026-12-12'],
+        ['/support/', '2026-12-12'],
+        ['/ko/support/', '2026-12-12'],
+        ['/support/privacy', '2026-12-12'],
+        ['/ko/support/privacy', '2026-12-12'],
         ['/guide/retry-failed-outbox-events', '2026-12-12'],
         ['/ko/guide/retry-failed-outbox-events', '2026-12-12'],
         ['/about', '2026-08-19'],
@@ -622,7 +627,7 @@ export default defineConfig({
           { text: '시작하기', link: '/ko/getting-started' },
           { text: '한국어 핵심 가이드', link: '/ko/packages/' },
           { text: '패키지', items: packagesNavKo, activeMatch: '^/packages/' },
-          { text: '제품', items: productLinks('ko'), activeMatch: '^/ko/(products|pricing)/' },
+          { text: '제품', items: productLinks('ko'), activeMatch: '^/ko/(products|pricing|support)/' },
           { text: '도구', items: toolingNavKo, activeMatch: '^/tools/' },
           { text: '가이드', link: '/guide/' },
           { text: '블로그', link: '/blog/' },
@@ -650,7 +655,7 @@ export default defineConfig({
     nav: [
       { text: 'Getting Started', link: '/getting-started' },
       { text: 'Packages', items: packagesNav, activeMatch: '^/packages/' },
-      { text: 'Products', items: productLinks('en'), activeMatch: '^/(products|pricing)/' },
+      { text: 'Products', items: productLinks('en'), activeMatch: '^/(products|pricing|support)/' },
       { text: 'Tooling', items: toolingNav, activeMatch: '^/tools/' },
       { text: 'Guide', link: '/guide/' },
       { text: 'Blog', link: '/blog/' },

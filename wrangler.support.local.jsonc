@@ -1,0 +1,10 @@
+{
+  // Only for "wrangler d1 migrations apply --local" and local fixtures.
+  "d1_databases": [
+    {
+      "binding": "SUPPORT_DB",
+      "database_name": "nestarc-support-local",
+      "database_id": "SUPPORT_DB"
+    }
+  ]
+}

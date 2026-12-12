@@ -28,4 +28,4 @@ You can use [@nestarc/outbox](/packages/outbox/) on its own. The console require
 
 ## Purchasing and existing orders
 
-For a company purchase, share your deployment needs and purchasing requirements through the sales link above. Existing customers can use the portal to access their downloads and request help. Keep the private archive and its checksum together.
+For a quote or help with an existing order, [contact Nestarc support](/support/?product=outbox-console). For company purchases, include your deployment needs and any required paperwork. Use the customer portal to download the private archive and its checksum. Keep both files together.

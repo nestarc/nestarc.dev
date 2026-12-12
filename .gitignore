@@ -155,3 +155,8 @@ docs/seo-reports/
 api/data-subject/_media/
 **/p2-support-proposal.md
 **/market-positioning-roadmap.md
+
+# Local Pages secrets, D1 databases and R2 objects
+.dev.vars
+.dev.vars.*
+.wrangler/

@@ -71,6 +71,8 @@ for (const route of [
   '/products/outbox-console/',
   '/products/outbox-console/docs/',
   '/pricing/',
+  '/support/',
+  '/support/privacy',
   '/guide/retry-failed-outbox-events',
 ]) {
   const file = route.slice(1) + (route.endsWith('/') ? 'index.md' : '.md')

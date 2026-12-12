@@ -238,6 +238,15 @@ export function structuredDataForPage(pageData) {
     }
   }
 
+  if (['support/index.md', 'ko/support/index.md', 'support/privacy.md', 'ko/support/privacy.md'].includes(relativePath)) {
+    return {
+      ...common,
+      '@type': relativePath.endsWith('privacy.md') ? 'WebPage' : 'ContactPage',
+      publisher: organization(),
+      inLanguage: relativePath.startsWith('ko/') ? 'ko' : 'en',
+    }
+  }
+
   if (['faq.md', 'pricing/index.md', 'ko/pricing/index.md'].includes(relativePath)) {
     return {
       ...common,
@@ -262,6 +271,8 @@ function breadcrumbName(path, title) {
     ['/ko/', '한국어'],
     ['/ko/packages/', '패키지'],
     ['/packages/', 'Packages'],
+    ['/support/', 'Support'],
+    ['/ko/support/', '고객 지원'],
     ['/products/', 'Products'],
     ['/ko/products/', '제품'],
     ['/products/outbox-console/', 'Outbox Console'],
@@ -289,6 +300,8 @@ function breadcrumbParentPaths(canonicalPath) {
     }
   }
 
+  if (canonicalPath === '/support/privacy') parents.push('/support/')
+  if (canonicalPath === '/ko/support/privacy') parents.push('/ko/support/')
   const productRoot = segments[0] === 'ko' ? '/ko/products/' : '/products/'
   if (canonicalPath.startsWith(productRoot)) {
     parents.push(productRoot)

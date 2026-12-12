@@ -277,7 +277,7 @@ function validateRequiredEntryLink({ routeToPage, pathname, target, scope }) {
   }
 
   const hasTarget = extractAttributes(html, 'href').some((href) =>
-    canonicalRouteFromHref(href, pathname) === target)
+    target.includes('?') ? href === target : canonicalRouteFromHref(href, pathname) === target)
   if (!hasTarget) {
     fail(`${pathname}: ${scope} must link to ${target}`)
   }
@@ -508,6 +508,10 @@ async function main() {
             ['/ko/products/outbox-console/', 'SoftwareApplication'],
             ['/pricing/', 'WebPage'],
             ['/ko/pricing/', 'WebPage'],
+            ['/support/', 'ContactPage'],
+            ['/ko/support/', 'ContactPage'],
+            ['/support/privacy', 'WebPage'],
+            ['/ko/support/privacy', 'WebPage'],
             ['/tools/', 'CollectionPage'],
           ])
           const expectedType = route === '/' || route === '/ko/'
@@ -562,6 +566,13 @@ async function main() {
           if (expectedType === 'SoftwareSourceCode'
             && !/^https:\/\/github\.com\/nestarc\/[a-z0-9-]+$/.test(structuredData.codeRepository ?? '')) {
             fail(`${route}: SoftwareSourceCode JSON-LD is missing the package repository`)
+          }
+          if (expectedType === 'ContactPage') {
+            const heading = route === '/ko/support/' ? '고객 지원' : 'Support'
+            const headings = [...html.matchAll(/<h1\b[^>]*>(.*?)<\/h1>/gis)]
+            if (headings.length !== 1 || normalizeVisibleText(headings[0][1]) !== heading) {
+              fail(`${route}: expected a single server-rendered h1 with text "${heading}"`)
+            }
           }
           if (expectedType === 'BlogPosting') {
             for (const field of ['author', 'datePublished', 'dateModified', 'about', 'image', 'mainEntityOfPage']) {
@@ -839,6 +850,13 @@ async function main() {
   }
 
   for (const contract of [
+    ...['', '/ko'].flatMap(prefix =>
+      ['/products/', '/products/outbox-console/', '/products/outbox-console/docs/', '/pricing/']
+        .map(pathname => ({
+          pathname: prefix + pathname,
+          target: prefix + '/support/?product=outbox-console',
+          scope: 'Outbox Console support',
+        }))),
     { pathname: '/guide/', target: '/guide/async-delivery-workflow', scope: 'landing' },
     { pathname: '/guide/adoption-roadmap', target: '/guide/async-delivery-workflow', scope: 'adoption' },
     { pathname: '/community/', target: '/guide/async-delivery-workflow', scope: 'roadmap' },
@@ -848,7 +866,7 @@ async function main() {
   }
 
   for (const contract of [
-    ...['/products/', '/products/outbox-console/', '/products/outbox-console/docs/', '/pricing/', '/guide/retry-failed-outbox-events']
+    ...['/products/', '/products/outbox-console/', '/products/outbox-console/docs/', '/pricing/', '/support/', '/support/privacy', '/guide/retry-failed-outbox-events']
       .flatMap(pathname => [
         { pathname, target: '/ko' + pathname, label: 'Korean locale switch' },
         { pathname: '/ko' + pathname, target: pathname, label: 'English locale switch' },

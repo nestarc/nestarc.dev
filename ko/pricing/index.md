@@ -28,4 +28,4 @@ import ConsoleActions from '../../.vitepress/theme/components/ConsoleActions.vue
 
 ## 기업 구매 및 구매 후 지원
 
-견적이나 사내 구매 절차가 필요하면 위의 기업 구매 문의를 통해 배포 환경과 필요한 서류를 알려 주세요. 이미 구매했다면 고객 포털에서 배포 파일을 받거나 지원을 요청하세요. 비공개 패키지 파일과 체크섬은 함께 보관하세요.
+견적이 필요하거나 기존 주문에 관한 질문이 있으면 [Nestarc 고객 지원](/ko/support/?product=outbox-console)에 문의하세요. 기업 구매 시에는 배포 환경과 필요한 서류도 알려 주세요. 고객 포털에서 받은 비공개 패키지 파일과 체크섬은 함께 보관하세요.

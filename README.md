@@ -118,3 +118,132 @@ npm run docs:check
 ```
 
 For tenancy, the generated README is a short navigation page linking to the immutable source README and the maintained usage guides. TypeDoc does not copy the full consumer documentation into `_media`; API signatures and their source links are generated from the release itself. The documentation contract tests run in `docs:check` and the existing build workflow.
+
+## Customer support
+
+The English and Korean pages at `/support/` and `/ko/support/` share one private case inbox.
+The customer signs in with GitHub and can open a case, search their own open and closed cases,
+reply, attach a file, close a case or reopen it. Staff use the same screens with an all-cases
+queue and an indicator for cases awaiting a reply. A visible inbox polls for counts once per minute. Open a case to acknowledge a reply.
+The support role does not grant access to the separate commercial download portal.
+
+The Pages handler at `functions/support-api/[[path]].js` serves only `/support-api/*`.
+The public `/api/` package references stay static. GitHub login uses the
+[OAuth web flow](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps)
+with state and PKCE. Keep a dedicated OAuth app for each environment. No repository scope
+is requested. GitHub access tokens are discarded after account lookup. An HTTP-only session
+cookie expires after 12 hours. D1 holds its hash, account ID, login and expiry. Changing the
+numeric administrator allowlist takes effect on the next authenticated request.
+
+### Local preview
+
+Use Node.js 22.13+ or 24. Create a development GitHub OAuth app with homepage
+`http://127.0.0.1:8788` and callback `http://127.0.0.1:8788/support-api/callback`.
+Set `SUPPORT_GITHUB_CLIENT_ID`, `SUPPORT_GITHUB_CLIENT_SECRET` and `SUPPORT_ADMIN_IDS`
+in an ignored `.dev.vars` at the repository root. Keep secrets out of `VITE_*` values.
+Administrator IDs are comma-separated numeric GitHub account IDs. An empty list grants
+no administrator access. Do not run a public development server with local secrets.
+
+```sh
+npm ci
+npm run support:test
+npm run docs:build
+npm run support:migrate:local
+npm run support:preview
+```
+
+Open [local support](http://127.0.0.1:8788/support/). The two local commands use pinned
+Wrangler and local D1 and R2 state under `.wrangler/`. VitePress preview on its own serves
+static pages only. Run `npm run docs:check` to include the support tests in site validation.
+The tests use in-memory SQLite, a file store fixture and simulated GitHub responses.
+For an end-to-end check, submit a case with a redacted text attachment, reply using the
+staff account in another browser profile, then check the customer can read the reply,
+download the attachment and close and reopen the case. A different customer must not
+see it in lists or be able to fetch the case or attachment by URL.
+
+### Cloudflare Pages configuration
+
+Keep the existing build output at `.vitepress/dist`. Use a Pages Functions compatibility
+date of 2026-06-01 or newer. Configure [Pages bindings](https://developers.cloudflare.com/pages/functions/bindings/)
+separately for each environment and allow only its intended HTTPS origin.
+
+| Name | Configuration |
+| --- | --- |
+| `SUPPORT_DB` | D1 database with the versioned SQL files in `migrations/` applied in order |
+| `SUPPORT_FILES` | Dedicated private R2 bucket with public access disabled |
+| `SUPPORT_GITHUB_CLIENT_ID` | GitHub OAuth app client ID |
+| `SUPPORT_GITHUB_CLIENT_SECRET` | Encrypted Pages secret for the same app |
+| `SUPPORT_ADMIN_IDS` | Server-side numeric GitHub account IDs for staff |
+| `SUPPORT_ORIGIN` | Defaults to `https://nestarc.dev`. Use an exact origin without a trailing slash for a separate preview site. |
+
+Register the same origin plus `/support-api/callback` as the OAuth callback.
+Use a separate stable preview hostname and preview bindings for testing. Keep production
+secrets out of untrusted preview builds. The file `wrangler.support.local.jsonc` is for
+local migrations only. For a new remote database, run the SQL files once in order in
+that database's D1 console, or use a private Wrangler configuration with the real database
+ID and D1 migration tracking. Confirm the selected target before applying any migrations.
+Check the signed-out session endpoint returns `{"user":null}` and the login flow succeeds
+before opening support. Missing bindings or OAuth credentials cause a 503 response.
+
+For a dedicated Pages staging project, use the stable project hostname. Build with
+`VITE_CONSOLE_ORIGIN` pointing to the sandbox console. Set `X-Robots-Tag: noindex, nofollow`
+on staging pages and keep these overrides out of the production build. Register a separate
+[GitHub OAuth app](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app)
+with the staging origin as its homepage. Leave device flow disabled. Configure the project
+bindings and encrypted client secret, then deploy the Functions and static site together.
+
+Replace the example hostname below with the staging project origin. Run the first check
+before configuring OAuth and the second after redeploying with the credentials.
+
+```sh
+npm run support:check:staging -- https://example.pages.dev --unconfigured
+npm run support:check:staging -- https://example.pages.dev
+```
+
+These checks cover both locales, signed-out access, request origins, the OAuth redirect,
+PKCE and cancellation. They need no credentials and do not follow redirects to GitHub.
+Complete the separate customer and staff checks above to verify actual sign-in and storage.
+
+### Support operations
+
+Apply every numbered D1 migration, including the retention, inbox and purchase tables, before
+deploying the Functions. Use separate, private storage and credentials for each environment.
+The customer-facing [data notice](support/privacy.md) is also available in [Korean](ko/support/privacy.md).
+Each message accepts one PNG, JPEG, UTF-8 TXT or LOG up to 5 MiB. Treat downloads as untrusted.
+The server limits authenticated writes to 12 per account per minute. Customer quotas are 30 new
+cases and 50 MiB of attachments per rolling 24 hours. R2 object keys contain opaque IDs.
+The owner and staff can read the case. Only the owner can request deletion or cancel a pending
+request. Staff approval locks the conversation until cleanup. The audit table stores action,
+case ID, actor ID and time without message text or credentials.
+
+Copy `wrangler.support-retention.example.jsonc` outside version control for each environment.
+Give the worker a unique name and the same database and bucket as its corresponding Pages site.
+Keep public routes and preview URLs disabled. Deploy with `SUPPORT_RETENTION_APPLY` set to
+`"false"` to inspect aggregate counts without deleting anything. After verifying both target
+resources and the retention policy, set it to `"true"` only where approved. The scheduled handler
+runs at 03:17 UTC daily, purges expired sessions and stale write counters, detaches files after
+90 days closed, and removes cases after 12 calendar months closed or explicit approval. Reopening
+resets the clock for retained content. The job bounds work per run, retries failed R2 deletions
+by opaque key and cascades deletion to case audit and purchase rows. Check queue length and
+schedule more frequent runs if a backlog develops. After a restore, reconcile deleted data
+and outstanding file removals before exposing the restored database.
+
+The staff-only `/support-api/health` checks D1, R2 and the optional sales connection.
+Set `SUPPORT_RETENTION_START_MS` to the initial live cleanup rollout time in Unix milliseconds.
+A missing or stale success record is flagged after 36 hours. Check the scheduled Worker logs
+for aggregate results and failures. Do not log HTTP query strings, OAuth codes or request bodies.
+
+### Optional purchase verification
+
+The customer generates a one-time code in the paid portal and enters it in an existing Outbox
+case. A code lasts ten minutes and is distinct from a download key. Keep `SUPPORT_SALES_SECRET`
+in encrypted server settings on both sides, with a dedicated random value per environment.
+Explicitly set `SUPPORT_ORIGIN` even on production and set `SUPPORT_SALES_ORIGIN` to the
+matching sales site. Purchase verification requires both origins and the secret. Without
+this configuration, customers can still request help. Never put a secret in
+the URL, source tree, public build variables or case text.
+
+Only an opaque purchase reference is stored with the case. On each read the sales server
+checks the current entitlement and the support period. Only staff see a transaction ID.
+An unavailable sales server leaves the thread usable and displays an unverified status.
+Test paid, expired, revoked and reused codes in isolation before enabling real purchases.

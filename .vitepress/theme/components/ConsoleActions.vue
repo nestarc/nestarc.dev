@@ -53,13 +53,13 @@ onBeforeUnmount(() => request.abort())
           </p>
         </template>
         <p v-else-if="loading">{{ ko ? '판매 가격 확인 중…' : 'Checking the current price…' }}</p>
-        <p v-else>{{ ko ? '현재 온라인 결제를 이용할 수 없습니다. 기업 구매 문의에서 가격과 구매 절차를 확인하세요.' : 'Online checkout is currently unavailable. Contact sales for pricing and purchase options.' }}</p>
+        <p v-else>{{ ko ? '현재 온라인 결제를 이용할 수 없습니다. 가격과 구매 절차는 고객 지원에 문의하세요.' : 'Online checkout is currently unavailable. Contact support for pricing and purchase options.' }}</p>
       </div>
-      <p>
-        <a :href="link('/contact')" rel="noreferrer">{{ ko ? '기업 구매 문의' : 'Contact sales' }}</a> ·
-        <a :href="link('/portal')" rel="noreferrer">{{ ko ? '고객 포털' : 'Customer portal' }}</a>
-      </p>
     </template>
+    <p>
+      <a :href="base + '/support/?product=outbox-console'">{{ ko ? '구매 문의 및 고객 지원' : 'Sales and support' }}</a> ·
+      <a :href="link('/portal')" rel="noreferrer">{{ ko ? '고객 포털에서 다운로드' : 'Download from the customer portal' }}</a>
+    </p>
   </template>
 </template>
 

@@ -12,8 +12,12 @@
     "docs:build": "npm run public:validate && vitepress build",
     "docs:validate": "node scripts/validate-site.mjs",
     "docs:validate:live": "node scripts/validate-live-sitemap.mjs",
-    "docs:check": "npm run public:validate && npm run catalog:validate && npm run api:validate && npm run docs:build && npm run docs:validate",
-    "docs:preview": "vitepress preview"
+    "docs:check": "npm run support:test && npm run public:validate && npm run catalog:validate && npm run api:validate && npm run docs:build && npm run docs:validate",
+    "docs:preview": "vitepress preview",
+    "support:test": "node --test test/support-*.test.mjs",
+    "support:check:staging": "node scripts/verify-support-staging.mjs",
+    "support:migrate:local": "npx --yes wrangler@4.162.0 d1 migrations apply SUPPORT_DB --local --config wrangler.support.local.jsonc",
+    "support:preview": "npx --yes wrangler@4.162.0 pages dev .vitepress/dist --ip 127.0.0.1 --port 8788 --compatibility-date=2026-06-01 --d1 SUPPORT_DB --r2 SUPPORT_FILES"
   },
   "overrides": {
     "postcss": "8.5.26",

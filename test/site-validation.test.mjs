@@ -221,7 +221,7 @@ test('legacy crawler URLs permanently redirect to published canonical pages', as
   )
 })
 
-test('console pages identify the product, pricing and installation guide in both locales', () => {
+test('console pages identify the product, pricing, support and installation guide in both locales', () => {
   for (const prefix of ['', 'ko/']) {
     const data = path => structuredDataForPage({
       relativePath: prefix + path + '/index.md', title: 'Example', description: 'Example description',
@@ -229,6 +229,16 @@ test('console pages identify the product, pricing and installation guide in both
     assert.equal(data('products')['@type'], 'CollectionPage')
     assert.equal(data('products/outbox-console')['@type'], 'SoftwareApplication')
     assert.equal(data('pricing')['@type'], 'WebPage')
+    const support = data('support')
+    assert.equal(support['@type'], 'ContactPage')
+    assert.equal(support.url, 'https://nestarc.dev/' + prefix + 'support/')
+    assert.equal(support.inLanguage, prefix ? 'ko' : 'en')
+    assert.equal(support.breadcrumb.itemListElement.at(-1).item, support.url)
+    const privacy = structuredDataForPage({
+      relativePath: prefix + 'support/privacy.md', title: 'Privacy', description: 'Support data',
+    })
+    assert.equal(privacy['@type'], 'WebPage')
+    assert.equal(privacy.breadcrumb.itemListElement.at(-2).item, support.url)
     const chain = data('products/outbox-console/docs').breadcrumb.itemListElement
     assert.deepEqual(chain.slice(-3).map(item => item.item), [
       'https://nestarc.dev/' + prefix + 'products/',

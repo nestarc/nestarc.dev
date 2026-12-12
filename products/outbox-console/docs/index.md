@@ -15,7 +15,7 @@ Start with a staging application that uses **Express**, **PostgreSQL**, and [`@n
 
 ## 1. Verify and install the archive
 
-Keep the private `.tgz` and `SHA256SUMS` from the same release together. This example uses `vendor/outbox-console/` under your application root. From that directory, run the command for your system.
+Download the private `.tgz` and `SHA256SUMS` for the same release from the <ConsoleActions page="docs" />. Keep the files together. This example uses `vendor/outbox-console/` under your application root. From that directory, run the command for your system.
 
 ::: code-group
 ```sh [macOS]
@@ -120,6 +120,8 @@ For `202 unconfirmed` or a lost response, use the original account and tenant. O
 | Context returns HTML or `404` | Check the proxy mount and the global prefix exclusion. |
 | `503 UNAVAILABLE` | Inspect `error.diagnostic` when present. For `HISTORY_*`, check the migration, grants and writable pool. For `OUTBOX_*`, check the tenant service and its database connection. |
 
-The installed package includes upgrade and rollback instructions in `README.md` and a local example in `example/README.md`. For help, use the <ConsoleActions page="docs" />. Include the console and host versions, the step that failed, HTTP status and diagnostic code. Omit credentials, personal information, event payloads and raw logs.
+The installed package includes upgrade and rollback instructions in `README.md` and a local example in `example/README.md`.
+
+When you [contact Nestarc support](/support/?product=outbox-console), include the console and host versions, the step that failed, HTTP status and diagnostic code. Omit credentials, personal information, event payloads and raw logs.
 
 [Outbox Console overview](/products/outbox-console/?src=docs) · [한국어 설치 안내](/ko/products/outbox-console/docs/)

@@ -1,0 +1,100 @@
+<script setup>
+import { ref } from 'vue'
+import { supportProducts } from '../../../data/support-products.mjs'
+import { useData } from 'vitepress'
+
+const props = defineProps({ creating: Boolean, busy: Boolean, sending: Boolean, salesEnabled: Boolean, product: String, error: String })
+const emit = defineEmits(['submit', 'cancel'])
+const { lang } = useData()
+const t = (en, ko) => lang.value === 'ko' ? ko : en
+const file = ref(null)
+const selectedProduct = ref(props.product || 'outbox-console')
+const validation = ref('')
+const body = ref('')
+const subject = ref('')
+
+function pick(event) {
+  const input = event.target
+  const selected = input.files[0]
+  if (!selected) return
+  if (!selected.size || selected.size > 5 * 1024 * 1024 || !/\.(png|jpe?g|txt|log)$/i.test(selected.name)) {
+    validation.value = t('Choose a PNG, JPEG, TXT or LOG file up to 5 MB.', '5MB 이하의 PNG, JPEG, TXT, LOG 파일을 선택하세요.')
+    file.value = null
+  } else {
+    validation.value = ''
+    file.value = selected
+  }
+  input.value = ''
+}
+
+function submit(event) {
+  if (props.busy) return
+  if (!body.value.trim() || (props.creating && !subject.value.trim())) {
+    validation.value = t('Complete all required fields.', '필수 항목을 입력하세요.')
+    return
+  }
+  const fields = new FormData(event.target)
+  if (file.value) fields.set('file', file.value)
+  validation.value = ''
+  emit('submit', fields)
+}
+</script>
+
+<template>
+  <form class="sc-composer" :class="{ 'sc-new': creating }" @submit.prevent="submit">
+    <template v-if="creating">
+      <h2>{{ t('New case', '새 문의') }}</h2>
+      <div class="sc-choices">
+        <label>{{ t('Product', '제품') }}
+          <select v-model="selectedProduct" name="product" required>
+            <option v-for="[key, label] of supportProducts" :key="key" :value="key">{{ label }}</option>
+            <option value="other">{{ t('Other Nestarc products', '기타 Nestarc 제품') }}</option>
+          </select>
+        </label>
+        <label>{{ t('Category', '문의 유형') }}
+          <select name="category" required>
+            <option value="technical">{{ t('Technical support', '기술 지원') }}</option>
+            <option value="purchase">{{ t('Purchase & billing', '구매 및 결제') }}</option>
+            <option value="license">{{ t('License & downloads', '라이선스 및 다운로드') }}</option>
+            <option value="other">{{ t('Other', '기타') }}</option>
+          </select>
+        </label>
+      </div>
+      <p v-if="selectedProduct === 'outbox-console'" class="sc-muted sc-hint">
+        {{ t('No purchase is required to ask. Outbox Console includes 12 months of technical support.', '구매 전에도 문의할 수 있습니다. Outbox Console 구매 시 12개월간 기술 지원을 제공합니다.') }}
+        <template v-if="salesEnabled">{{ t('You can link your purchase after submitting.', '문의를 등록한 뒤 구매 내역을 연결할 수 있습니다.') }}</template>
+      </p>
+      <label>{{ t('Subject', '제목') }}
+        <input v-model="subject" name="subject" maxlength="120" required
+          :placeholder="t('Summarize the issue', '문의 제목을 입력하세요')">
+      </label>
+    </template>
+    <label>
+      <span :class="{ 'sc-visually-hidden': !creating }">{{ creating ? t('Description', '문의 내용') : t('Reply', '답변') }}</span>
+      <textarea v-model="body" name="body" :rows="creating ? 6 : 3" maxlength="5000" required
+        :placeholder="creating ? t('What happened? Include versions and steps to reproduce.', '발생한 문제와 사용 버전, 재현 방법을 알려주세요.')
+          : t('Write a reply', '답변을 입력하세요')" />
+    </label>
+    <p v-if="creating || file" class="sc-muted sc-hint">
+      {{ t('Remove secrets, keys and personal data from your message and file.', '본문과 첨부파일에서 비밀번호, 키, 개인정보를 지워주세요.') }}
+      {{ t('One PNG, JPEG, TXT or LOG up to 5 MB.', 'PNG, JPEG, TXT, LOG 중 한 개, 최대 5MB') }}
+    </p>
+    <p v-if="validation || error" class="sc-warning" role="alert">{{ validation || error }}</p>
+    <div class="sc-compose-actions">
+      <button v-if="file" class="sc-attachment" type="button" :disabled="busy" @click="file = null">
+        {{ file.name }} · {{ t('Remove', '삭제') }}
+      </button>
+      <label v-else class="sc-attachment">
+        <input class="sc-visually-hidden" type="file" accept=".png,.jpg,.jpeg,.txt,.log" :disabled="busy" @change="pick">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="m20 11-8.5 8.5A6 6 0 0 1 3 11l8.5-8.5a4 4 0 0 1 5.7 5.7l-8.5 8.5a2 2 0 0 1-2.8-2.8L14 5.8"/>
+        </svg>
+        {{ t('Attach file', '파일 첨부') }}
+      </label>
+      <button v-if="creating" type="button" class="sc-secondary" :disabled="busy" @click="emit('cancel')">{{ t('Cancel', '취소') }}</button>
+      <button class="sc-primary" type="submit" :disabled="busy || !body.trim() || (creating && !subject.trim())">
+        {{ sending ? t('Sending…', '등록 중…') : creating ? t('Submit case', '문의 등록') : t('Send reply', '답변 보내기') }}
+      </button>
+    </div>
+  </form>
+</template>
