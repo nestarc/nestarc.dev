@@ -4,6 +4,10 @@ import { useData } from 'vitepress'
 import { supportProducts, supportProduct } from '../../../data/support-products.mjs'
 import SupportComposer from './SupportComposer.vue'
 import SupportCaseActions from './SupportCaseActions.vue'
+import SupportCaseMail from './SupportCaseMail.vue'
+import SupportMailbox from './SupportMailbox.vue'
+import SupportMailConfirm from './SupportMailConfirm.vue'
+import SupportGuestDeletion from './SupportGuestDeletion.vue'
 import './support.css'
 
 const { lang } = useData()
@@ -17,10 +21,14 @@ const formError = ref('')
 const actionError = ref('')
 const saving = ref('')
 const busy = computed(() => !!saving.value)
+const mailEnabled = ref(false)
+const mailboxEnabled = ref(false)
+const mailIntakeOnly = ref(false)
+const mailAddress = ref('')
 const salesEnabled = ref(false)
 const portalUrl = ref(null)
 const privacy = computed(() => lang.value === 'ko' ? '/ko/support/privacy' : '/support/privacy')
-const emptyCounts = () => ({ open: 0, awaiting: 0, unread: 0, deletion: 0 })
+const emptyCounts = () => ({ open: 0, awaiting: 0, unread: 0, deletion: 0, email: 0 })
 const counts = ref(emptyCounts())
 const notice = ref('')
 const health = ref(null)
@@ -42,6 +50,7 @@ const reading = ref(false)
 const messages = ref(null)
 const detail = ref(null)
 const selected = computed(() => thread.value?.ticket)
+const canEmailReply = computed(() => mailEnabled.value && user.value?.admin && thread.value?.mail?.state === 'verified')
 const login = computed(() => base + '/login?lang=' + (lang.value === 'ko' ? 'ko' : 'en') +
   (product.value ? '&product=' + product.value : ''))
 const tabs = computed(() => [
@@ -51,6 +60,7 @@ const tabs = computed(() => [
 const queues = computed(() => user.value?.admin ? [
   { key: 'awaiting', label: t('Awaiting reply', '답변 대기') },
   { key: 'deletion', label: t('Deletion requests', '삭제 요청') },
+  ...(mailEnabled.value ? [{ key: 'email', label: t('Email', '이메일') }] : []),
 ] : [{ key: 'unread', label: t('Unread replies', '읽지 않은 답변') }])
 const emptyLabel = computed(() => ({
   open: t('No open cases.', '진행 중인 문의가 없습니다.'),
@@ -58,6 +68,7 @@ const emptyLabel = computed(() => ({
   awaiting: t('No cases awaiting a reply.', '답변을 기다리는 문의가 없습니다.'),
   unread: t('All replies read.', '읽지 않은 답변이 없습니다.'),
   deletion: t('No pending deletion requests.', '대기 중인 삭제 요청이 없습니다.'),
+  email: t('No open email inquiries.', '진행 중인 이메일 문의가 없습니다.'),
 })[filter.value])
 let searchTimer
 let pollTimer
@@ -106,7 +117,9 @@ function clearSession() {
   clearTimeout(searchTimer)
   user.value = null
   counts.value = emptyCounts()
-  salesEnabled.value = more.value = false
+  mailboxEnabled.value = mailEnabled.value = salesEnabled.value = more.value = false
+  mailIntakeOnly.value = false
+  mailAddress.value = ''
   filter.value = 'open'
   portalUrl.value = null
   saving.value = notice.value = actionError.value = formError.value = ''
@@ -149,6 +162,11 @@ async function connect() {
     const session = await api('/session')
     if (version !== sessionVersion) return
     user.value = session.user
+    mailboxEnabled.value = session.mailboxEnabled === true
+    mailEnabled.value = session.mailEnabled === true
+    mailIntakeOnly.value = !mailEnabled.value && session.mailIntakeOnly === true
+    mailAddress.value = (mailEnabled.value || mailIntakeOnly.value) && typeof session.mailAddress === 'string' &&
+      /^[\w.+-]+@[\w.-]+\.[a-z]{2,}$/i.test(session.mailAddress) ? session.mailAddress : ''
     salesEnabled.value = session.salesEnabled === true
     portalUrl.value = salesEnabled.value ? session.portalUrl : null
     phase.value = user.value ? 'ready' : 'guest'
@@ -160,6 +178,22 @@ async function connect() {
     if (version === sessionVersion) phase.value = 'unavailable'
   }
 }
+async function confirmInquiry(token, link) {
+  if (busy.value || !mailEnabled.value) throw 409
+  const version = sessionVersion
+  saving.value = 'confirm'
+  try {
+    await api('/email/confirm', { token, link })
+    if (version !== sessionVersion) throw 401
+    if (link) {
+      clearTimeout(searchTimer)
+      filter.value = 'open'
+      query.value = ''
+      await list()
+    }
+  } finally { if (version === sessionVersion) saving.value = '' }
+}
+
 async function logout() {
   saving.value = 'logout'
   try {
@@ -285,8 +319,9 @@ async function write(fields, action = 'message') {
   saving.value = action
   error.value = formError.value = actionError.value = ''
   try {
-    const { id } = await api(path, fields)
+    const response = await api(path, fields)
     if (session !== sessionVersion) return
+    const id = action === 'email' ? selected.value.id : response.id
     clearTimeout(searchTimer)
     if (action === 'message' || action === 'status') {
       query.value = ''
@@ -299,6 +334,12 @@ async function write(fields, action = 'message') {
   } catch (code) {
     if (session !== sessionVersion) return
     if (action === 'message') formError.value = problem(code)
+    else if (action === 'email' && code === 429)
+      actionError.value = t('Too many email attempts. Try again later.', '이메일 요청이 많습니다. 잠시 후 다시 시도하세요.')
+    else if (action === 'email' && [400, 410, 422].includes(code))
+      actionError.value = fields.action === 'verify'
+        ? t('The code is invalid or expired. Check it or turn off email and request another code.', '인증 코드가 틀렸거나 만료되었습니다. 코드를 확인하거나 수신 해제 후 다시 요청하세요.')
+        : t('Check your email address and try again.', '이메일 주소를 확인한 후 다시 시도하세요.')
     else if (action === 'purchase' && [400, 409].includes(code))
       actionError.value = code === 400
         ? t('Check the one-time code or get a new one from the portal.', '일회용 코드를 확인하거나 포털에서 새로 발급받으세요.')
@@ -367,10 +408,30 @@ onBeforeUnmount(() => {
         <span aria-hidden="true">+</span> {{ t('New case', '새 문의') }}
       </button>
     </header>
+    <SupportMailbox v-if="user?.admin && mailboxEnabled" :api="api" />
+    <SupportMailConfirm :enabled="mailEnabled" :user="user" :busy="busy" :confirm="confirmInquiry" />
+    <div v-if="mailIntakeOnly" class="sc-intake sc-muted">
+      <p>
+        <strong>{{ t('Staging · Receive-only email test', '스테이징 · 이메일 수신 전용 테스트') }}</strong>
+        <span v-if="mailAddress && !user?.admin"> · {{ mailAddress }}</span>
+      </p>
+      <p>{{ t('We send no outgoing emails. Test messages do not create confirmed support cases.', '이메일을 발송하지 않습니다. 테스트로 받은 메일은 정식 문의로 접수되지 않습니다.') }}</p>
+      <p v-if="user?.admin && Number.isSafeInteger(counts.intake) && counts.intake >= 0" role="status">
+        {{ t('Unconfirmed emails', '미확인 이메일') }} <strong>{{ counts.intake }}</strong> ·
+        {{ t('Retained for up to 24 hours', '최대 24시간 보관') }}
+      </p>
+    </div>
+    <p v-else-if="mailEnabled && mailAddress && !user?.admin && !focused" class="sc-mail-contact sc-muted">
+      <strong v-if="mailAddress === 'support-test@nestarc.dev'">{{ t('Test mailbox · Approved sender only.', '테스트용 · 지정된 발신자만 이용 가능합니다.') }}</strong>
+      {{ t('Prefer email? Write to', '이메일 문의는') }}
+      <a :href="'mailto:' + mailAddress">{{ mailAddress }}</a>{{ t(' and confirm the link we send you.', '로 보내고 회신으로 받은 링크에서 문의를 확인하세요.') }}
+    </p>
+    <SupportGuestDeletion :enabled="mailEnabled" :show-entry="!user?.admin && !focused" :api="api" />
     <div v-if="user" role="status" aria-live="polite">
       <div v-if="notice" class="sc-notice">
         <span v-if="notice === 'unread'">{{ t('New replies in your inbox.', '새 답변이 도착했습니다.') }}</span>
         <span v-else-if="notice === 'awaiting'">{{ t('New cases or replies to review.', '확인할 새 문의 또는 답변이 있습니다.') }}</span>
+        <span v-else-if="notice === 'email'">{{ t('New email inquiries.', '새 이메일 문의가 있습니다.') }}</span>
         <span v-else>{{ t('New deletion requests to review.', '새로운 삭제 요청이 있습니다.') }}</span>
         <button type="button" :disabled="busy || loading || reading" @click="refresh">{{ t('Refresh', '새로고침') }}</button>
       </div>
@@ -381,7 +442,7 @@ onBeforeUnmount(() => {
         <h2>{{ t('Your private support inbox', '나만의 비공개 문의함') }}</h2>
         <p>{{ t('Ask about a product, get help with a license or troubleshoot an integration. Read replies here with the same GitHub account.', '제품 구매부터 라이선스, 설치와 연동까지 문의하세요. 같은 GitHub 계정으로 로그인하면 문의 내역과 답변을 확인할 수 있습니다.') }}</p>
         <p>{{ t('You can ask a question before you buy.', '구매 전에도 문의할 수 있습니다.') }}</p>
-        <button v-if="phase === 'guest'" class="sc-primary" @click="signIn">
+        <button v-if="phase === 'guest'" class="sc-primary" :disabled="busy" @click="signIn">
           <span class="vpi-social-github" aria-hidden="true" />{{ t('Sign in with GitHub', 'GitHub로 로그인') }}
         </button>
         <p v-else-if="phase === 'loading'" role="status">{{ t('Checking your session…', '로그인 확인 중…') }}</p>
@@ -412,7 +473,7 @@ onBeforeUnmount(() => {
         <div class="sc-queues">
           <button v-for="queue in queues" :key="queue.key" :aria-pressed="filter === queue.key"
             :disabled="busy" @click="changeFilter(queue.key)">
-            {{ queue.label }} <span class="sc-count" :class="{ 'sc-positive': counts[queue.key] }">{{ counts[queue.key] }}</span>
+            {{ queue.label }} <span class="sc-count" :class="{ 'sc-positive': counts[queue.key] }">{{ counts[queue.key] ?? 0 }}</span>
           </button>
         </div>
         <label class="sc-search">
@@ -432,7 +493,7 @@ onBeforeUnmount(() => {
             <small v-if="user.admin && !row.deletionApprovedAt && row.status === 'open' && row.lastRole === 'customer'" class="sc-staff">
               {{ t('Awaiting reply', '답변 대기') }}
             </small>
-            <span><span>{{ productName(row.product) }}<template v-if="user.admin"> · @{{ row.author }}</template></span>
+            <span><span>{{ productName(row.product) }}<template v-if="row.channel === 'email'"> · {{ t('Email', '이메일') }}</template><template v-else-if="user.admin"> · @{{ row.author }}</template></span>
               <time :datetime="new Date(row.updatedAt).toISOString()">{{ dateLabel(row.updatedAt) }}</time>
             </span>
           </button>
@@ -453,7 +514,10 @@ onBeforeUnmount(() => {
             <strong :class="{ 'sc-active': selected.status === 'open' }">{{ selected.status === 'open' ? t('Open', '진행 중') : t('Closed', '종료') }}</strong>
           </div>
           <div class="sc-meta">
-            <span>{{ productName(selected.product) }} · {{ categoryName(selected.category) }} · @{{ selected.author }}</span>
+            <span>{{ productName(selected.product) }} · {{ categoryName(selected.category) }}
+              <template v-if="selected.channel !== 'email'"> · @{{ selected.author }}</template>
+              <template v-else-if="!user.admin"> · {{ t('Email inquiry', '이메일 문의') }}</template>
+            </span>
             <div class="sc-meta-actions">
               <button type="button" :disabled="busy || reading" @click="refresh">{{ t('Refresh', '새로고침') }}</button>
               <button v-if="!selected.deletionApprovedAt" :disabled="busy || reading"
@@ -465,11 +529,14 @@ onBeforeUnmount(() => {
           <SupportCaseActions :key="selected.id" :ticket="selected" :purchase="thread.purchase"
             :admin="user.admin" :busy="busy || reading" :sales-enabled="salesEnabled" :portal-url="portalUrl"
             @change="write" />
+          <SupportCaseMail v-if="mailEnabled && !selected.deletionApprovedAt" :key="'mail-' + selected.id"
+            :mail="thread.mail" :channel="selected.channel" :admin="user.admin" :open="selected.status === 'open'"
+            :busy="busy || reading" @change="write" />
           <p v-if="actionError" class="sc-warning" role="alert">{{ actionError }}</p>
           <div ref="messages" class="sc-messages">
             <article v-for="message in thread.messages" :key="message.id">
               <header>
-                <strong :class="{ 'sc-staff': message.role === 'admin' }">{{ message.role === 'admin' ? t('Nestarc Support', 'Nestarc 지원팀') : '@' + message.author }}</strong>
+                <strong :class="{ 'sc-staff': message.role === 'admin' }">{{ message.role === 'admin' ? t('Nestarc Support', 'Nestarc 지원팀') : selected.channel === 'email' ? t('Customer', '문의자') : '@' + message.author }}</strong>
                 <time :datetime="new Date(message.createdAt).toISOString()" :title="new Date(message.createdAt).toLocaleString()">{{ dateLabel(message.createdAt) }}</time>
               </header>
               <p>{{ message.body }}</p>
@@ -479,7 +546,12 @@ onBeforeUnmount(() => {
               </a>
             </article>
           </div>
-          <SupportComposer v-if="selected.status === 'open' && !selected.deletionApprovedAt"
+          <p v-if="selected.status === 'open' && !selected.deletionApprovedAt && selected.emailOnly && !canEmailReply"
+            class="sc-muted" role="status">
+            {{ t('This customer can only receive email replies. Email delivery is currently unavailable.', '이 고객은 이메일로만 답변을 받을 수 있습니다. 현재 이메일을 보낼 수 없습니다.') }}
+          </p>
+          <SupportComposer v-else-if="selected.status === 'open' && !selected.deletionApprovedAt"
+            :email-reply="canEmailReply" :email-only="selected.emailOnly"
             :key="'reply-' + selected.id" :busy="busy || reading" :sending="saving === 'message'" :error="formError" @submit="write" />
           <p v-else-if="!selected.deletionApprovedAt" class="sc-muted">
             {{ salesEnabled && !user.admin && selected.product === 'outbox-console' && !thread.purchase

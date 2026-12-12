@@ -1,4 +1,9 @@
 import { supportProduct } from '../data/support-products.mjs'
+import { intakeOnly, mailConfig } from './mail-common.js'
+import { mailboxApi } from './mailbox-api.js'
+import { mailboxEnabled } from './mailbox-storage.js'
+import { confirmMail } from './mail-api.js'
+import { manageGuestDeletion } from './mail-deletion.js'
 import { cases } from './cases.js'
 import { salesSettings } from './purchase.js'
 import { checkHealth } from './health.js'
@@ -167,13 +172,22 @@ async function route(request, env, fetchGitHub) {
     return new Response(null, { status: 204, headers: { 'Set-Cookie': cookies.set('support', '', 0) } })
   }
   const user = await currentUser(env, token)
-  if (read && path === '/session')
-    return Response.json(user
-      ? { user: { name: user.name, admin: user.admin }, ...salesSettings(env) }
-      : { user: null })
+  const operator = user?.admin && user.id === 'github:' + env.SUPPORT_MAILBOX_ADMIN_ID && mailboxEnabled(env)
+  if (read && path === '/session') {
+    const mail = mailConfig(env)
+    const info = user ? { user: { name: user.name, admin: user.admin }, ...salesSettings(env) } : { user: null }
+    if (operator) info.mailboxEnabled = true
+    if (intakeOnly(env)) return Response.json({ ...info, mailIntakeOnly: true, mailAddress: env.SUPPORT_MAIL_ADDRESS })
+    return Response.json(mail ? { ...info, mailEnabled: true, mailAddress: mail.address } : info)
+  }
+  if (!read && (path === '/email/deletion/start' || path === '/email/deletion/confirm'))
+    return manageGuestDeletion(request, env, path)
+  if (!read && path === '/email/confirm') return confirmMail(request, env, user)
   if (!user) return error(401)
   if (read && path === '/health') return user.admin ? checkHealth(env) : error(403)
   if (!read && !await allowWrite(env.SUPPORT_DB, user.id)) return error(429)
+  if (path === '/mailbox' || path.startsWith('/mailbox/'))
+    return operator ? mailboxApi(request, env, user, path) : error(403)
   return cases(request, env, user, path)
 }
 

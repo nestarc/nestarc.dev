@@ -174,7 +174,7 @@ separately for each environment and allow only its intended HTTPS origin.
 | `SUPPORT_GITHUB_CLIENT_ID` | GitHub OAuth app client ID |
 | `SUPPORT_GITHUB_CLIENT_SECRET` | Encrypted Pages secret for the same app |
 | `SUPPORT_ADMIN_IDS` | Server-side numeric GitHub account IDs for staff |
-| `SUPPORT_ORIGIN` | Defaults to `https://nestarc.dev`. Use an exact origin without a trailing slash for a separate preview site. |
+| `SUPPORT_ORIGIN` | The support API defaults to `https://nestarc.dev`. For preview sites and for purchase verification in every environment, set the exact site origin explicitly without a trailing slash. |
 
 Register the same origin plus `/support-api/callback` as the OAuth callback.
 Use a separate stable preview hostname and preview bindings for testing. Keep production
@@ -221,17 +221,98 @@ Give the worker a unique name and the same database and bucket as its correspond
 Keep public routes and preview URLs disabled. Deploy with `SUPPORT_RETENTION_APPLY` set to
 `"false"` to inspect aggregate counts without deleting anything. After verifying both target
 resources and the retention policy, set it to `"true"` only where approved. The scheduled handler
-runs at 03:17 UTC daily, purges expired sessions and stale write counters, detaches files after
-90 days closed, and removes cases after 12 calendar months closed or explicit approval. Reopening
-resets the clock for retained content. The job bounds work per run, retries failed R2 deletions
-by opaque key and cascades deletion to case audit and purchase rows. Check queue length and
-schedule more frequent runs if a backlog develops. After a restore, reconcile deleted data
-and outstanding file removals before exposing the restored database.
+runs daily at 03:17 UTC and purges expired sessions and stale write counters. For closed cases,
+it detaches files after 90 days and removes the case after 12 calendar months. Reopening resets
+the clock for retained content. Staff approval of a deletion request makes the entire case and
+its files eligible immediately, regardless of case status or age.
+
+Each run detaches up to 50 files, removes up to 50 cases with no remaining attachments and
+processes up to 50 queued R2 deletions. A backlog or a failed run can delay removal. The job
+retries failed R2 deletions by opaque key and cascades case deletion to audit and purchase rows.
+Check queue length and schedule more frequent runs if a backlog develops. After a restore,
+reconcile deleted data and outstanding file removals before exposing the restored database.
 
 The staff-only `/support-api/health` checks D1, R2 and the optional sales connection.
 Set `SUPPORT_RETENTION_START_MS` to the initial live cleanup rollout time in Unix milliseconds.
 A missing or stale success record is flagged after 36 hours. Check the scheduled Worker logs
 for aggregate results and failures. Do not log HTTP query strings, OAuth codes or request bodies.
+
+### Optional support by email
+
+The Pages API and the separate email Worker share one D1 database per environment.
+Apply migrations through `0008_support_mailbox.sql` before enabling these Pages and Worker builds. Existing web-only sites can keep email disabled.
+Use [the Worker example](wrangler.support-mail.example.jsonc) in a private deployment
+directory with the support sources and locked dependencies. Keep HTTP routes disabled. Bind private R2 as SUPPORT_FILES on the Worker when enabling the operator mailbox.
+
+| Setting | Purpose |
+| --- | --- |
+| `SUPPORT_MAIL_ENABLED` | Omit to disable. `receive-only` allows staging intake without creating any delivery jobs. `true` enables confirmations and delivery. |
+| `SUPPORT_MAIL_ADDRESS` | Exact route. Staging accepts only `support-test@nestarc.dev`. Production accepts only `support@nestarc.dev`. |
+| `SUPPORT_ORIGIN` | Set the site's stable origin explicitly on both services. |
+| `SUPPORT_MAIL_SECRET` | Independent random 32-byte secret represented by 64 lowercase hexadecimal digits. Store as an encrypted Worker secret and, for two-way mail, a Pages secret. |
+| `SUPPORT_MAIL_TEST_TO` | Required encrypted secret in two-way staging. Restricts incoming From and outgoing To to one approved mailbox. Omit in production. |
+| `SUPPORT_EMAIL` | Worker-only [send_email binding](https://developers.cloudflare.com/email-service/configuration/send-bindings/). In two-way staging set `allowed_destination_addresses` to the single approved address. For a reviewed production deployment restrict `allowed_sender_addresses` to the configured inbound addresses. |
+
+In production, set `SUPPORT_MAILBOX_ENABLED=true` on both Pages and the Worker.
+On Pages, designate a numeric `SUPPORT_MAILBOX_ADMIN_ID` who must also be in
+`SUPPORT_ADMIN_IDS`. Route the six addresses support, contact, sales, billing,
+privacy and security at nestarc.dev to the same Worker. Remove forwarding and
+leave catch-all disabled. The operator can review pending support submissions
+until confirmation or expiry. Eligible support messages use the case flow below.
+Other mail, including attachments and automated notices, goes to a private inbox.
+The original is encrypted under a separate R2 prefix (`mailbox/`). Metadata
+and replies are encrypted in D1. Only the designated operator can access this
+inbox or authorize a reply to the authenticated sender. Treat downloaded mail
+as untrusted. There is no automatic purge for operational correspondence.
+For an approved manual removal, delete the specific R2 object for the message
+ID and remove its D1 mailbox row, which also removes the reply history.
+
+Keep private addresses, credentials and deployment configuration out of Git.
+Use independent secrets per environment. Changing the mail secret invalidates
+confirmation links, reply routing and contact decryption. Plan re-encryption
+or re-verification before rotation. Do not add email sending to Pages.
+
+1. Deploy the Worker with the matching database and a minute schedule. Keep
+   public HTTP routes, preview URLs and request logging off. Deploy Pages with
+   matching secrets. Verify the signed-out session shows the support address
+   without returning the configured test recipient.
+2. In [Email Routing](https://developers.cloudflare.com/email-service/configuration/email-routing-addresses/)
+   point only the test address to the staging Worker. Keep other routes intact.
+   Staging allows five total sending attempts, including retries. Neither deployments
+   nor deleting a case reset this counter.
+3. Send plain text without attachments, at most 256 KiB on the wire. The first
+   [Cloudflare authentication result](https://developers.cloudflare.com/email-service/api/route-emails/email-handler/#authentication-results)
+   must indicate a DMARC pass. Confirm a new inquiry with the explicit button
+   within 24 hours. To link it to a customer account, sign in first, reopen the
+   email link and select the option before confirming. Staff can find confirmed
+   inquiries in the Email queue. Website customers may request email delivery
+   using a ten-minute verification code with at most five attempts per code.
+4. Review the text before emailing a reply. Only the new reply text is sent.
+   An inquiry without a linked GitHub account requires an email reply and
+   cannot receive files. After an opt-out, staff can close the inquiry but
+   cannot reply. Linked cases still support files and website-only replies.
+   For sensitive matters, use the secure website. Ask email-only customers to
+   open an authenticated case before exchanging restricted information. Keep
+   the subject when replying. A matching sender and opaque case tag are required.
+   Replying with only `STOP` removes the contact and cancels pending deliveries.
+   Approving case deletion also removes the contact.
+5. For an unlinked email case the confirmation and replies use the same
+   `[N-…]` reference. Customers enter this reference and the sender address
+   on the support page to request a 15-minute single-use link. A separate
+   confirmation POST submits or cancels the request. Only staff can approve it
+   in the existing deletion queue. The same flow works on closed cases and
+   after STOP, using a case-specific keyed verifier without resubscribing.
+   Earlier confirmations may lack the reference. Use a staff reply subject in
+   that case. A contact removed before this migration cannot be reconstructed.
+6. A sent status means the [Cloudflare API](https://developers.cloudflare.com/email-service/api/send-emails/workers-api/)
+   accepted the message. Check actual delivery and bounce events in the Email
+   Service activity log. Rate limits and service setup delays have bounded retries.
+   Review unknown outcomes before resending. The scheduled handler cleans up expired
+   intake, verification codes, deduplication identifiers and rate counters.
+
+For rollback, route incoming mail to the approved fallback first. Stop the delivery
+schedule before removing the sending binding. Disable the site flag and check pending
+jobs before resuming. Production routing and additional inboxes are separate changes.
 
 ### Optional purchase verification
 

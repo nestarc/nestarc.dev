@@ -2,7 +2,7 @@ function reject(status) {
   throw new Response(null, { status });
 }
 
-async function change(env, user, id, action) {
+async function change(env, user, id, action, proof = null) {
   if (!user?.id) reject(401);
   const approve = action === "approve";
   if (approve && user.admin !== true) reject(403);
@@ -11,22 +11,45 @@ async function change(env, user, id, action) {
   const db = env.SUPPORT_DB;
   const scope = approve ? "id = ?" : "id = ? AND owner_id = ?";
   const params = approve ? [id] : [id, user.id];
-  const condition = `${scope} AND deletion_approved_at IS NULL AND deletion_requested_at IS
+  const check = proof ? ` AND channel = 'email' AND EXISTS (
+    SELECT 1 FROM support_mail_intake WHERE deletion_case_id = support_cases.id
+    AND token_hash = ? AND expires_at > ?)` : "";
+  const args = proof ? [...params, proof.digest, now] : params;
+  const condition = `${scope}${check} AND deletion_approved_at IS NULL AND deletion_requested_at IS
     ${action === "request" ? "NULL" : "NOT NULL"}`;
   const column = approve ? "deletion_approved_at" : "deletion_requested_at";
   // Both statements see the same eligibility inside the D1 transaction.
-  const [, changed] = await db.batch([
+  const writes = [
     db.prepare(`INSERT INTO support_audit_events(case_id, actor_id, action, created_at)
       SELECT id, ?, ?, ? FROM support_cases WHERE ${condition}`)
-      .bind(user.id, "deletion_" + action, now, ...params),
+      .bind(user.id, "deletion_" + action, now, ...args),
     db.prepare(`UPDATE support_cases SET ${column} = ? WHERE ${condition} RETURNING id`)
-      .bind(action === "cancel" ? null : now, ...params),
-  ]);
+      .bind(action === "cancel" ? null : now, ...args),
+  ];
+  if (proof) {
+    // Consume the emailed token in the same transaction as the audit and state change.
+    // The page can undo its request until the original expiry, without another email.
+    writes.push(db.prepare(`DELETE FROM support_mail_outbox WHERE intake_id IN (
+      SELECT id FROM support_mail_intake WHERE deletion_case_id = ? AND token_hash = ?)`)
+      .bind(id, proof.digest));
+    writes.push(proof.replacement
+      ? db.prepare(`UPDATE support_mail_intake SET token_hash = ?, payload = ''
+          WHERE deletion_case_id = ? AND token_hash = ? AND expires_at > ?`)
+        .bind(proof.replacement, id, proof.digest, now)
+      : db.prepare("DELETE FROM support_mail_intake WHERE deletion_case_id = ? AND token_hash = ?")
+        .bind(id, proof.digest));
+  }
+  const [, changed] = await db.batch(writes);
   if (!changed.results.length) {
     const visible = await db.prepare(`SELECT id FROM support_cases WHERE ${scope}`).bind(...params).first();
     reject(visible ? 409 : 404);
   }
   return Response.json({ id });
+}
+
+export function guestDeletion(env, id, action, digest, replacement) {
+  if (!["request", "cancel"].includes(action) || !digest) reject(400);
+  return change(env, { id: "mail:" + id }, id, action, { digest, replacement });
 }
 
 export const requestDeletion = (env, user, id) => change(env, user, id, "request");

@@ -1,4 +1,6 @@
 import { supportProducts } from '../data/support-products.mjs'
+import { intakeOnly, mailConfig } from './mail-common.js'
+import { mailDetail, manageMail, queueReply, replyContact } from './mail-api.js'
 import { deletion } from './retention.js'
 import { linkPurchase, readPurchase } from './purchase.js'
 
@@ -151,10 +153,16 @@ export async function cases(request, env, user, path) {
   const get = request.method === "GET";
   const post = request.method === "POST";
 
+  const email = mailConfig(env);
+  const fields = email ? columns + ", c.channel" : columns;
+  const emailQueue = "c.channel = 'email' AND c.status = 'open' AND c.deletion_approved_at IS NULL";
+  const emailCount = email && admin ? ", count(*) FILTER (WHERE " + emailQueue + ") AS email" : "";
+  const intakeCount = admin && intakeOnly(env)
+    ? ", (SELECT count(*) FROM support_mail_intake WHERE expires_at > unixepoch() * 1000) AS intake" : "";
   const counts = () => scoped(`SELECT count(*) FILTER (WHERE c.status = 'open') AS open,
     count(*) FILTER (WHERE ${admin ? awaiting : "0"}) AS awaiting,
     count(*) FILTER (WHERE ${admin ? "0" : unread}) AS unread,
-    count(*) FILTER (WHERE ${pending}) AS deletion
+    count(*) FILTER (WHERE ${pending}) AS deletion${emailCount}${intakeCount}
     FROM support_cases c WHERE 1${scope}`).first();
   if (get && path === "/counts") return Response.json(await counts());
 
@@ -163,6 +171,7 @@ export async function cases(request, env, user, path) {
     const status = statusValue(query.get("status") ?? "open");
     const filter = query.get("filter") || "all";
     const filters = admin ? { awaiting, deletion: pending } : { unread };
+    if (email && admin) filters.email = emailQueue;
     if (filter !== "all" && !Object.hasOwn(filters, filter)) reject();
     const where = filter === "all" ? "c.status = ?" : filters[filter];
     const q = (query.get("q") ?? "").trim();
@@ -170,18 +179,21 @@ export async function cases(request, env, user, path) {
     if (q.length > 120 || !/^\d+$/.test(offset) || !Number.isSafeInteger(Number(offset))) reject();
     const search = q ? ` AND (instr(lower(c.subject), lower(?)) OR instr(lower(c.author), lower(?))
       OR instr(lower(c.id), lower(?)))` : "";
-    const { results } = await db.prepare(`SELECT ${columns} FROM support_cases c
+    const { results } = await db.prepare(`SELECT ${fields} FROM support_cases c
       WHERE ${where}${scope}${search} ORDER BY c.updated_at DESC, c.id DESC LIMIT 26 OFFSET ?`)
       .bind(...(filter === "all" ? [status] : []), ...(admin ? [] : [user.id]), ...(q ? [q, q, q] : []), Number(offset)).all();
     return Response.json({ cases: results.slice(0, 25).map(row => present(row, admin)), more: results.length > 25, counts: await counts() });
   }
 
-  const match = /^\/cases(?:\/([^/]+)(?:\/(replies|status|purchase|deletion|files\/([^/]+)))?)?$/.exec(path);
+  const match = /^\/cases(?:\/([^/]+)(?:\/(replies|status|purchase|deletion|email|files\/([^/]+)))?)?$/.exec(path);
   if (!match) reject(404);
   const [, id, action, fileId] = match;
-  const ticket = () => scoped(`SELECT ${columns} FROM support_cases c WHERE c.id = ?${scope}`, id).first();
+  // Email intake may also belong to a GitHub account. Only unlinked cases require email.
+  const deliveryField = admin ? ", c.owner_id GLOB 'mail:*' AS emailOnly" : "";
+  const ticket = () => scoped(`SELECT ${fields}${deliveryField} FROM support_cases c WHERE c.id = ?${scope}`, id).first();
 
   if (post && action === "deletion") return deletion(await actionBody(request), env, user, id);
+  if (post && action === "email") return manageMail(request, env, user, id);
   if (post && action === "purchase") return linkPurchase(request, env, user, id);
 
   if (get && fileId) {
@@ -212,7 +224,10 @@ export async function cases(request, env, user, path) {
       ({ ...message, attachment: name && !record.deletionApprovedAt ? { name, size } : null }));
     const purchase = record.product === "outbox-console" && !record.deletionApprovedAt
       ? await readPurchase(env, user, id) : null;
-    return Response.json({ ticket: present(record, admin), messages, purchase });
+    const mail = email && !record.deletionApprovedAt ? await mailDetail(env, id) : undefined;
+    const { emailOnly, ...details } = record;
+    if (emailOnly) details.emailOnly = true;
+    return Response.json({ ticket: present(details, admin), messages, purchase, mail });
   }
 
   if (post && action === "status") {
@@ -229,8 +244,8 @@ export async function cases(request, env, user, path) {
   }
 
   if (!post || (id && action !== "replies")) reject(405);
+  const record = id ? await ticket() : null;
   if (id) {
-    const record = await ticket();
     if (!record) reject(404);
     if (record.status !== "open" || record.deletionApprovedAt) reject(409);
   }
@@ -252,18 +267,26 @@ export async function cases(request, env, user, path) {
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`)
       .bind(caseId, user.id, user.name, subject, product, category, now, now, role);
   }
+  const sendEmail = form.has("sendEmail");
+  if (sendEmail && (!admin || !email || form.getAll("sendEmail").length !== 1 || form.get("sendEmail") !== "yes")) reject();
+  if (record?.emailOnly && (!sendEmail || form.has("file"))) reject();
+  const contact = sendEmail ? await replyContact(env, email, caseId) : null;
   const file = await attachment(form);
-  // Recheck status and ownership in the write itself. The case may close during upload.
+  // STOP or an address change during upload must not leave a reply without its delivery job.
+  const recipient = contact ? ` AND EXISTS (SELECT 1 FROM support_mail_contacts a
+    WHERE a.case_id = c.id AND a.id = ? AND a.verified_at IS NOT NULL)` : "";
   const insert = scoped(`INSERT INTO support_messages
     (id, case_id, author, role, body, created_at, file_name, file_size)
-    SELECT ?, c.id, ?, ?, ?, ?, ?, ? FROM support_cases c WHERE c.id = ? AND c.status = 'open' AND c.deletion_approved_at IS NULL${scope}
-    RETURNING id`, messageId, user.name, role, body, now, file?.name ?? null, file?.size ?? null, caseId);
+    SELECT ?, c.id, ?, ?, ?, ?, ?, ? FROM support_cases c WHERE c.id = ? AND c.status = 'open' AND c.deletion_approved_at IS NULL${recipient}${scope}
+    RETURNING id`, messageId, user.name, role, body, now, file?.name ?? null, file?.size ?? null, caseId,
+    ...(contact ? [contact] : []));
   const key = fileKey(caseId, messageId);
   if (file) await bucket.put(key, file.bytes);
   try {
     const statements = create ? [create, insert] : [insert];
     if (admin) statements.push(audit(db, user, caseId, "reply",
       "EXISTS (SELECT 1 FROM support_messages WHERE id = ? AND case_id = ?)", messageId, caseId));
+    if (sendEmail) statements.push(queueReply(db, caseId, messageId, now));
     const results = await db.batch(statements);
     if (!results[create ? 1 : 0].results.length) reject(409);
   } catch (error) {
