@@ -6,6 +6,13 @@ const organizationId = `${siteOrigin}/#organization`
 const defaultShareImage = `${siteOrigin}/og-default.png`
 const organizationLogo = `${siteOrigin}/organization-logo.svg`
 
+export const consolePolicies = [
+  { path: '/products/outbox-console/legal/v1/terms/', en: 'License terms', ko: '라이선스 약관' },
+  { path: '/products/outbox-console/legal/v1/refund/', en: 'Refund policy', ko: '환불 정책' },
+  { path: '/products/outbox-console/legal/v1/privacy/', en: 'Privacy policy', ko: '개인정보 처리방침' },
+]
+export const consolePolicyRoutes = consolePolicies.flatMap(({ path }) => [path, '/ko' + path])
+
 const collectionPageTypes = new Map([
   ['api/index.md', 'CollectionPage'],
   ['blog/index.md', 'Blog'],
@@ -247,16 +254,18 @@ export function structuredDataForPage(pageData) {
     }
   }
 
-  if (['support/index.md', 'ko/support/index.md', 'support/privacy.md', 'ko/support/privacy.md'].includes(relativePath)) {
+  const localPath = relativePath.replace(/^ko\//, '')
+  if (['support/index.md', 'support/privacy.md', 'pricing/index.md'].includes(localPath)
+    || consolePolicyRoutes.includes(canonicalPath)) {
     return {
       ...common,
-      '@type': relativePath.endsWith('privacy.md') ? 'WebPage' : 'ContactPage',
+      '@type': localPath === 'support/index.md' ? 'ContactPage' : 'WebPage',
       publisher: organization(),
       inLanguage: relativePath.startsWith('ko/') ? 'ko' : 'en',
     }
   }
 
-  if (['faq.md', 'pricing/index.md', 'ko/pricing/index.md'].includes(relativePath)) {
+  if (relativePath === 'faq.md') {
     return {
       ...common,
       '@type': 'WebPage',

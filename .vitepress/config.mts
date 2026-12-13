@@ -1,5 +1,5 @@
 import { defineConfig } from 'vitepress'
-import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import path from 'node:path'
 import { configureApiMarkdown } from './api-page.mjs'
 import { contentDependencyDates, prepareContentHistory } from './content-history.mjs'
@@ -9,6 +9,8 @@ import {
   toolCatalog,
 } from '../data/package-catalog.mjs'
 import {
+  consolePolicies,
+  consolePolicyRoutes,
   editorialLastUpdatedForPage,
   headForPage,
   metadataForPage,
@@ -54,6 +56,13 @@ function blogEditorialLastmods() {
   }
 
   return lastmods
+}
+
+const policyPages = consolePolicyRoutes.filter(route =>
+  statSync(path.resolve(route.slice(1), 'index.md'), { throwIfNoEntry: false })?.isFile())
+if (policyPages.length !== consolePolicyRoutes.length) {
+  const missing = consolePolicyRoutes.filter(route => !policyPages.includes(route))
+  throw new Error('Incomplete Outbox Console policies. Missing: ' + missing.join(', '))
 }
 
 const editorialLastmod = blogEditorialLastmods()
@@ -104,6 +113,9 @@ function productLinks(locale: 'en' | 'ko') {
     { text: ko ? '설치 안내' : 'Installation', link: base + '/products/outbox-console/docs/' },
     { text: ko ? '가격 및 라이선스' : 'Pricing and licensing', link: base + '/pricing/' },
     { text: ko ? '고객 지원' : 'Support', link: base + '/support/' },
+    ...(policyPages.length ? consolePolicies.map(policy => ({
+      text: policy[locale], link: base + policy.path,
+    })) : []),
   ]
 }
 
@@ -512,8 +524,9 @@ export default defineConfig({
         ['/ko/products/outbox-console/', '2026-12-12'],
         ['/products/outbox-console/docs/', '2026-12-12'],
         ['/ko/products/outbox-console/docs/', '2026-12-12'],
-        ['/pricing/', '2026-12-12'],
-        ['/ko/pricing/', '2026-12-12'],
+        ['/pricing/', '2026-12-13'],
+        ['/ko/pricing/', '2026-12-13'],
+        ...policyPages.map(route => [route, '2026-12-13'] as const),
         ['/support/', '2026-12-12'],
         ['/ko/support/', '2026-12-12'],
         ['/support/privacy', '2026-12-12'],
@@ -587,6 +600,11 @@ export default defineConfig({
 
   transformPageData(pageData) {
     const metadata = metadataForPage(pageData)
+    if (consolePolicyRoutes.includes(metadata.canonicalPath) && pageData.frontmatter.policyReview === true
+      && process.env.NESTARC_POLICY_PREVIEW !== '1') {
+      throw new Error('Unpublished Outbox Console policy: ' + pageData.relativePath +
+        '. Only an isolated preview may set NESTARC_POLICY_PREVIEW=1.')
+    }
     const editorialLastUpdated = editorialLastUpdatedForPage(pageData)
     const lastUpdated = editorialLastUpdated ?? withContentDependencies(metadata.canonicalPath, pageData.lastUpdated)
     const resolvedPageData = {

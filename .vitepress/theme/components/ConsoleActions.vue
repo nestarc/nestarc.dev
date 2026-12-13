@@ -52,13 +52,18 @@ onBeforeUnmount(() => request.abort())
             <a :href="offer.privacy" rel="noreferrer">{{ ko ? '개인정보 처리방침' : 'Privacy policy' }}</a>
           </p>
         </template>
-        <p v-else-if="loading">{{ ko ? '판매 가격 확인 중…' : 'Checking the current price…' }}</p>
-        <p v-else>{{ ko ? '현재 온라인 결제를 이용할 수 없습니다. 가격과 구매 절차는 고객 지원에 문의하세요.' : 'Online checkout is currently unavailable. Contact support for pricing and purchase options.' }}</p>
+        <p v-else-if="loading">{{ ko ? '결제 가능 여부 확인 중…' : 'Checking checkout availability…' }}</p>
+        <p v-else>
+          {{ page === 'pricing'
+            ? (ko ? '위 금액은 예고 가격입니다.' : 'The amount above is the announced price.')
+            : (ko ? '예고 가격은 제품 1개당 US$99 일회성 결제입니다.' : 'The announced price is US$99 once per product.') }}
+          {{ ko ? '현재 온라인 결제를 이용할 수 없습니다.' : 'Online checkout is currently unavailable.' }}
+        </p>
       </div>
     </template>
     <p>
       <a :href="base + '/support/?product=outbox-console'">{{ ko ? '구매 문의 및 고객 지원' : 'Sales and support' }}</a> ·
-      <a :href="link('/portal')" rel="noreferrer">{{ ko ? '고객 포털에서 다운로드' : 'Download from the customer portal' }}</a>
+      <a :href="link('/portal')" rel="noreferrer">{{ ko ? '고객 포털' : 'Customer portal' }}</a>
     </p>
   </template>
 </template>

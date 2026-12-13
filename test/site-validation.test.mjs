@@ -267,6 +267,76 @@ const offer = {
   terms: 'https://example.org/terms', refund: 'https://example.org/refund', privacy: 'https://example.org/privacy',
 }
 
+test('both pricing pages disclose the license, support period and buyer contacts without a live offer', async () => {
+  for (const prefix of ['', 'ko/']) {
+    const markdown = await readFile(path.join(rootDir, prefix, 'pricing/index.md'), 'utf8')
+    const body = markdown.split('</script>').at(-1)
+    for (const phrase of ['US$99', 'GitHub', 'https://paddle.net/', '/' + prefix + 'support/?product=outbox-console',
+      ...(prefix ? ['팀 인원 무제한', '자동 갱신은 없습니다', '같은 주 버전', '12개월', '마이크로서비스']
+        : ['Unlimited team members', 'no automatic renewal', 'same major version', '12 months', 'microservices']),
+    ]) assert.ok(body.includes(phrase), 'Missing public pricing detail: ' + phrase)
+  }
+})
+
+test('the six published Console policies are reachable from pricing before checkout opens', async () => {
+  for (const prefix of ['', 'ko/']) {
+    const pricing = await readFile(path.join(rootDir, prefix, 'pricing/index.md'), 'utf8')
+    for (const kind of ['terms', 'refund', 'privacy']) {
+      const route = '/' + prefix + 'products/outbox-console/legal/v1/' + kind + '/'
+      assert.ok(pricing.includes('](' + route + ')'))
+      const policy = await readFile(path.join(rootDir, route, 'index.md'), 'utf8')
+      assert.match(policy, prefix ? /v1 · 2026년 12월 13일 게시/ : /v1 · Published December 13, 2026/)
+      assert.doesNotMatch(policy, /policyReview|미시행|검토본|Not in effect|localhost|staging-console/i)
+      assert.ok(policy.includes('](/' + prefix + 'support/?product=outbox-console)'))
+      const addresses = policy.match(/[\w.+-]+@[\w.-]+\.[a-z]+/gi) ?? []
+      assert.ok(addresses.every(address => ['support@nestarc.dev', 'privacy@nestarc.dev'].includes(address)))
+    }
+  }
+})
+
+test('live checkout requires US$99 and one exact, versioned set of production policies', async t => {
+  const origin = 'https://console.nestarc.dev'
+  const live = version => {
+    const base = 'https://nestarc.dev/products/outbox-console/legal/' + version + '/'
+    return {
+      available: true, amount: 9900, currency: 'usd', sandbox: false,
+      terms: base + 'terms/', refund: base + 'refund/', privacy: base + 'privacy/',
+    }
+  }
+  const current = live('v1')
+  for (const version of ['v1', 'v12']) {
+    const shown = displayOffer(live(version), 'en-US', origin)
+    assert.equal(shown.price.replace(/\s/g, ''), 'USD99.00')
+    assert.equal(shown.sandbox, false)
+    const input = Object.freeze(live(version))
+    const korean = displayOffer(input, 'ko-KR', origin)
+    const sandbox = displayOffer({ ...input, sandbox: true }, 'ko-KR', 'https://staging-console.nestarc.dev')
+    for (const key of ['terms', 'refund', 'privacy']) {
+      assert.equal(shown[key], input[key])
+      assert.equal(korean[key], 'https://nestarc.dev/ko/products/outbox-console/legal/' + version + '/' + key + '/')
+      assert.equal(sandbox[key], input[key])
+    }
+    assert.equal(displayOffer({ ...input, ...korean }, 'ko-KR', origin), null)
+  }
+  for (const invalid of [
+    { available: false }, { amount: 9899 }, { amount: '9900' }, { currency: 'USD' }, { currency: 'eur' },
+    { sandbox: true }, { sandbox: 'false' }, { sandbox: undefined },
+    live('v0'), live('v01'), live('v-1'), live('v1.2'), live('v1/../v2'),
+    { refund: live('v2').refund }, { privacy: live('v2').privacy }, { terms: current.refund },
+    { terms: current.terms.replace('nestarc.dev', 'other.example') },
+    { refund: current.refund.slice(0, -1) }, { privacy: current.privacy + '?source=checkout' },
+    { terms: current.terms + '#terms' }, { refund: current.refund.replace('https:', 'http:') },
+  ]) assert.equal(displayOffer({ ...current, ...invalid }, 'ko-KR', origin), null, JSON.stringify(invalid))
+
+  const sandbox = { ...offer, sandbox: true }
+  t.mock.method(globalThis, 'fetch', async url => url.endsWith('/offer')
+    ? Response.json(sandbox) : new Response(null, { status: 204 }))
+  assert.equal(await visitOffer(origin, 'pricing', 'direct', 'en-US'), null)
+  const staging = await visitOffer('https://staging-console.nestarc.dev', 'product', 'direct', 'ko-KR')
+  assert.equal(staging.sandbox, true)
+  assert.equal(staging.terms, sandbox.terms)
+})
+
 test('only complete offers display a price, using the currency minor unit', () => {
   for (const [currency, price] of [['usd', '123.45'], ['krw', '12,345'], ['kwd', '12.345']]) {
     const formatted = displayOffer({ ...offer, currency }, 'en-US')

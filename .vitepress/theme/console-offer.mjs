@@ -13,21 +13,33 @@ export function visitSource(search, fallback = 'direct', referrer = '') {
   return values.length === 1 && sources.has(values[0]) ? values[0] : 'direct'
 }
 
+function validLiveOffer({ amount, currency, sandbox, terms, refund, privacy }) {
+  if (amount !== 9900 || currency !== 'usd' || sandbox !== false || typeof terms !== 'string') return false
+  const version = /\/(v[1-9]\d*)\/terms\/$/.exec(terms)?.[1]
+  if (!version) return false
+  const root = 'https://nestarc.dev/products/outbox-console/legal/' + version + '/'
+  return terms === root + 'terms/' && refund === root + 'refund/' && privacy === root + 'privacy/'
+}
+
 export function displayOffer(offer, locale, origin) {
   if (offer?.available !== true || !Number.isSafeInteger(offer.amount) || offer.amount <= 0 ||
       typeof offer.currency !== 'string' || !/^[a-z]{3}$/i.test(offer.currency)) return null
   const { amount, currency, terms, refund, privacy } = offer
   try {
-    const server = offer.sandbox === true && origin && new URL(origin)
-    const localSandbox = server && server.origin === origin && server.protocol === 'http:' &&
+    const server = origin && new URL(origin)
+    const live = server?.origin === 'https://console.nestarc.dev'
+    if (live && !validLiveOffer(offer)) return null
+    const localSandbox = offer.sandbox === true && server && server.origin === origin && server.protocol === 'http:' &&
       ['127.0.0.1', 'localhost', '[::1]'].includes(server.hostname)
-    for (const [policy, link] of Object.entries({ terms, refund, privacy })) {
+    const policies = { terms, refund, privacy }
+    for (const [policy, link] of Object.entries(policies)) {
       if (localSandbox && link === origin + '/sandbox/' + policy) continue
       if (typeof link !== 'string' || new URL(link).protocol !== 'https:') return null
+      if (live && locale === 'ko-KR') policies[policy] = link.replace('/products/', '/ko/products/')
     }
     const format = new Intl.NumberFormat(locale, { style: 'currency', currency, currencyDisplay: 'code' })
     const scale = 10 ** format.resolvedOptions().maximumFractionDigits
-    return { price: format.format(amount / scale), terms, refund, privacy, sandbox: offer.sandbox === true }
+    return { price: format.format(amount / scale), ...policies, sandbox: offer.sandbox === true }
   } catch {
     return null
   }

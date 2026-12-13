@@ -3,6 +3,7 @@ import path from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 import { packageCatalog, toolCatalog } from '../data/package-catalog.mjs'
+import { consolePolicies, consolePolicyRoutes } from '../.vitepress/seo-metadata.mjs'
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const distDir = path.join(rootDir, '.vitepress', 'dist')
@@ -429,6 +430,30 @@ async function fileExists(absolutePath) {
   }
 }
 
+async function validateConsolePolicies(routeToPage) {
+  const sources = await Promise.all(consolePolicyRoutes.map(route =>
+    fileExists(path.join(rootDir, route, 'index.md'))))
+  const enabled = sources.every(Boolean)
+  if (!enabled && sources.some(Boolean)) fail('Outbox Console requires all six policy source pages or none')
+
+  for (const prefix of ['', '/ko']) {
+    const pricing = prefix + '/pricing/'
+    const menu = extractElementByClass(routeToPage.get(pricing)?.html ?? '', 'nav', 'VPNavBarMenu')
+    if (!menu) fail(pricing + ': missing main navigation')
+    const menuLinks = extractAttributes(menu ?? '', 'href')
+    for (const policy of consolePolicies) {
+      const route = prefix + policy.path
+      if (routeToPage.has(route) !== enabled) fail(route + ': published policy does not match source availability')
+      if (menuLinks.includes(route) !== enabled) fail(pricing + ': unexpected policy menu state for ' + route)
+      if (!enabled) continue
+      const languageMenu = extractElementByClass(routeToPage.get(route)?.html ?? '', 'div', 'VPNavBarTranslations')
+      const alternate = prefix ? policy.path : '/ko' + policy.path
+      if (!extractAttributes(languageMenu ?? '', 'href').includes(alternate))
+        fail(route + ': language switch must link to ' + alternate)
+    }
+  }
+}
+
 async function main() {
   if (!await fileExists(path.join(distDir, 'index.html'))) {
     throw new Error('VitePress output is missing. Run `npm run docs:build` first.')
@@ -516,6 +541,7 @@ async function main() {
             ['/ko/products/outbox-console/', 'SoftwareApplication'],
             ['/pricing/', 'WebPage'],
             ['/ko/pricing/', 'WebPage'],
+            ...consolePolicyRoutes.map(route => [route, 'WebPage']),
             ['/support/', 'ContactPage'],
             ['/ko/support/', 'ContactPage'],
             ['/support/privacy', 'WebPage'],
@@ -550,6 +576,10 @@ async function main() {
           }
           if (structuredData.url !== expectedCanonical) {
             fail(`${route}: JSON-LD URL must equal the absolute canonical URL`)
+          }
+          if (consolePolicyRoutes.includes(route) || route === '/pricing/' || route === '/ko/pricing/') {
+            const language = route.startsWith('/ko/') ? 'ko' : 'en'
+            if (structuredData.inLanguage !== language) fail(route + ': JSON-LD inLanguage must be ' + language)
           }
           const breadcrumbItems = structuredData.breadcrumb?.itemListElement
           if (route !== '/' && !breadcrumbItems?.length) {
@@ -856,6 +886,8 @@ async function main() {
       expectedVisibleText: (item) => item.version,
     })
   }
+
+  await validateConsolePolicies(routeToPage)
 
   for (const contract of catalogSurfaces) {
     validateCatalogSurface({ routeToPage, ...contract })

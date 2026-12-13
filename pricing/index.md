@@ -1,6 +1,6 @@
 ---
 title: Nestarc Outbox Console pricing and licensing
-description: Compare the open-source Outbox library with the commercial console, check the current one-time price and find purchasing and customer support options.
+description: Outbox Console costs US$99 once per product for unlimited team members, with 12 months of updates within the same major version and technical support.
 ---
 
 <script setup>
@@ -11,9 +11,19 @@ import ConsoleActions from '../.vitepress/theme/components/ConsoleActions.vue'
 
 ## Outbox Console
 
-A one-time commercial license gives your team access to the private, self-hosted NestJS console package. Check the license terms for deployment rights and review the final amount in Paddle before paying.
+**US$99 once per product · Unlimited team members**
+
+There is no automatic renewal. Check the currency, taxes and final total at Paddle checkout.
+
+[Commercial license terms](/products/outbox-console/legal/v1/terms/) · [Refund policy](/products/outbox-console/legal/v1/refund/) · [Privacy notice](/products/outbox-console/legal/v1/privacy/)
 
 <ConsoleActions page="pricing" />
+
+## What the license covers
+
+- Use Outbox Console in one product you run yourself. Adding servers, environments or microservices for that product costs nothing extra.
+- After support ends, you can keep using the version you bought and any updates you received during the support period.
+- For **12 months from payment**, get updates within the same major version and technical support from Nestarc. Sign in with GitHub to [open a private support case](/support/?product=outbox-console) on this site. You can also email [support@nestarc.dev](mailto:support@nestarc.dev) without a GitHub account.
 
 ## Which option fits your team?
 
@@ -28,4 +38,6 @@ You can use [@nestarc/outbox](/packages/outbox/) on its own. The console require
 
 ## Purchasing and existing orders
 
-For a quote or help with an existing order, [contact Nestarc support](/support/?product=outbox-console). For company purchases, include your deployment needs and any required paperwork. Use the customer portal to download the private archive and its checksum. Keep both files together.
+When sales open, Paddle will act as the authorized reseller for orders placed through Paddle. For payment questions, receipts or refunds, contact [Paddle buyer support](https://paddle.net/).
+
+Nestarc provides the software license and technical support. For company purchases, licensing, installation or download help, [contact Nestarc support](/support/?product=outbox-console). Download the private package and its checksum from the customer portal and keep both files together.

@@ -70,6 +70,7 @@ for (const route of [
   '/products/',
   '/products/outbox-console/',
   '/products/outbox-console/docs/',
+  ...['terms', 'refund', 'privacy'].map(policy => '/products/outbox-console/legal/v1/' + policy + '/'),
   '/pricing/',
   '/support/',
   '/support/privacy',
