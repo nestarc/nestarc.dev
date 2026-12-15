@@ -294,7 +294,7 @@ import PackageCards from './.vitepress/theme/components/PackageCards.vue'
   <div class="pain-card">
     <div class="label">Transactional Outbox</div>
     <div class="problem">DB writes and event emission can get out of sync, causing lost or duplicate events.</div>
-    <div class="solution">Use the <a href="/packages/outbox/">transactional outbox</a> for delivery and <a href="/products/outbox-console/?src=home">Outbox Console</a> to investigate failed events by tenant.</div>
+    <div class="solution">Use the <a href="/packages/outbox/">transactional outbox</a> for delivery and <a href="/products/outbox-console/">Outbox Console</a> to investigate failed events by tenant.</div>
   </div>
   <div class="pain-card">
     <div class="label">Transactional Inbox</div>

@@ -1,10 +1,11 @@
 ---
+title: "Configure Outbox Retries and Backoff in NestJS"
 description: "Retry strategies and backoff configuration for @nestarc/outbox — fixed vs exponential, max retries, stuck event recovery, and manual reprocessing."
 ---
 
 # Retry & Backoff
 
-When a handler throws, the event is retried with a configurable backoff strategy.
+When a handler throws, the worker schedules another attempt until the event reaches its retry limit. If the event is already `FAILED`, [check the receiver before requesting a manual retry](/guide/retry-failed-outbox-events).
 
 ## Retry Flow
 
@@ -124,7 +125,7 @@ switch (result.outcome) {
 
 Only `FAILED` rows move to `PENDING`. Retry preserves the lifetime counter, clears error/completion fields, and makes the row due now. `markFailed()` accepts only `PENDING`; admin operations never cancel an active `PROCESSING` callback. See [Admin setup](./installation#_6-operate-failed-events-with-the-admin-api).
 
-When a receiver times out, [check whether it already processed the event](/guide/retry-failed-outbox-events) before retrying. For a tenant-scoped UI with a history of retry requests, see [Outbox Console](/products/outbox-console/?src=docs).
+For a tenant-scoped UI with a history of retry requests, see [Outbox Console](/products/outbox-console/).
 
 ## Monitoring
 

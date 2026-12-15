@@ -1,8 +1,11 @@
 ---
-description: "Install @nestarc/outbox, apply the new or upgrade SQL migration, configure local or publisher delivery, and enable admin or LISTEN/NOTIFY operations."
+title: "Set Up a NestJS Outbox on PostgreSQL"
+description: "Match @nestjs/schedule to your NestJS version, apply the PostgreSQL outbox migration, and deliver Prisma events to local handlers or a broker."
 ---
 
 # Installation
+
+This guide sets up a transactional outbox with NestJS, Prisma and PostgreSQL. If you already have an `outbox_events` table, [check the upgrade path for your schema](#_2-apply-the-database-migration) before running any SQL.
 
 ## 1. Install the package and peers
 
@@ -425,6 +428,8 @@ The outbox can publish a duplicate if the process stops after a broker acknowled
 
 ## 6. Operate failed events with the admin API
 
+Before retrying a `FAILED` event, [check whether the receiver committed the change](/guide/retry-failed-outbox-events). The example assumes the operator has approved a retry for one specific `approvedEventId` after that check.
+
 `OutboxOperatorService` is a privileged global provider; `OutboxAdminService` remains a deprecated alias. Tenant-facing code must authorize the caller and bind trusted tenant context with `OutboxTenantAdminService.forTenant()`:
 
 ```typescript
@@ -433,8 +438,9 @@ import { OutboxTenantAdminService } from '@nestarc/outbox';
 // callerTenantId has already been authorized by the application's guard/policy.
 const admin = app.get(OutboxTenantAdminService).forTenant(callerTenantId);
 const page = await admin.listPage({ status: 'FAILED', limit: 100 });
-if (page.records.length > 0) {
-  const result = await admin.retry(page.records[0].id);
+const selected = page.records.find(record => record.id === approvedEventId);
+if (selected) {
+  const result = await admin.retry(selected.id);
   if (result.outcome !== 'applied') {
     // Handle not_found, conflict, or lost_claim in the operator UI.
   }

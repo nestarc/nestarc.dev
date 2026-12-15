@@ -1,4 +1,5 @@
 ---
+title: "Set Up NestJS Jobs and BullMQ Workers"
 description: "Install @nestarc/jobs 0.4.2, select the in-memory or BullMQ backend, register a NestJS handler, and verify that your worker completes its first job."
 ---
 

@@ -1,4 +1,5 @@
 ---
+title: "Audit Role Changes in NestJS with Prisma"
 description: "Add audit logging to one NestJS + Prisma workflow, then verify the actor, role change, masking, and rollback with audit-log 0.9.0."
 reviewed: 2026-11-15
 versionScope: "@nestarc/audit-log 0.9.0, Node.js ^22.23.4 || ^24.22.1, NestJS 10/11/12.0.1+, PostgreSQL, and Prisma 5/6/7"
@@ -73,7 +74,7 @@ export const auditConfig = defineAuditConfig({
 });
 ```
 
-These are deliberate choices: `actorRequired` defaults to `false`, extraction defaults to `middleware`, and an omitted `trackedModels` tracks all models. For manual-only adoption, omit `extension` and register only the module.
+By default, `actorRequired` is `false`, extraction runs in `middleware`, and an omitted `trackedModels` tracks all models. If a guard sets `req.user`, [extract the actor after authentication](/packages/audit-log/installation#actor-extraction-and-authentication-order) using the interceptor shown above. For manual-only adoption, omit `extension` and register only the module.
 
 The package ships a utility that creates the `audit_logs` table, fail-loud append-only triggers, and indexes for you.
 

@@ -2,6 +2,8 @@ import { defineConfig } from 'vitepress'
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import path from 'node:path'
 import { configureApiMarkdown } from './api-page.mjs'
+import { packageLink } from './package-locales.mjs'
+import { protectPackageVersions } from './package-version-html.mjs'
 import { contentDependencyDates, prepareContentHistory } from './content-history.mjs'
 import {
   packageCatalog,
@@ -73,15 +75,12 @@ const withContentDependencies = contentDependencyDates(process.cwd())
 
 function buildPackagesNav(locale: 'en' | 'ko') {
   return [
-    { text: locale === 'ko' ? '개요' : 'Overview', link: '/packages/' },
+    { text: locale === 'ko' ? '전체 패키지 비교 (영문)' : 'Overview', link: '/packages/' },
     ...packageNavGroups.map((group) => ({
       text: locale === 'ko' ? group.labelKo : group.label,
       items: packageCatalog
         .filter((item) => group.categories.includes(item.category))
-        .map((item) => ({
-          text: item.slug,
-          link: `/packages/${item.slug}/`,
-        })),
+        .map((item) => packageLink(item.slug, locale)),
     })),
   ]
 }
@@ -474,6 +473,7 @@ for (const item of toolCatalog) {
 
 export default defineConfig({
   markdown: { config: configureApiMarkdown },
+  transformHtml: protectPackageVersions,
   vite: {
     resolve: {
       alias: [
@@ -649,7 +649,7 @@ export default defineConfig({
         nav: [
           { text: '시작하기', link: '/ko/getting-started' },
           { text: '한국어 핵심 가이드', link: '/ko/packages/' },
-          { text: '패키지', items: packagesNavKo, activeMatch: '^/packages/' },
+          { text: '패키지', items: packagesNavKo, activeMatch: '^/(?:ko/)?packages/' },
           { text: '제품', items: productLinks('ko'), activeMatch: '^/ko/(products|pricing|support)/' },
           { text: '도구', items: toolingNavKo, activeMatch: '^/tools/' },
           { text: '가이드', link: '/guide/' },

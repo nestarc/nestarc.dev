@@ -124,4 +124,4 @@ app.setGlobalPrefix('api', { exclude: [OUTBOX_CONSOLE_API_PREFIX_EXCLUSION] })
 
 [Nestarc 고객 지원](/ko/support/?product=outbox-console)에 문의할 때는 콘솔과 호스트 버전, 실패한 단계, HTTP 상태와 진단 코드만 정리해 주세요. 인증 정보, 개인정보, 이벤트 원문과 원본 로그는 제외하세요.
 
-[Outbox Console 소개](/ko/products/outbox-console/?src=docs) · [English installation guide](/products/outbox-console/docs/)
+[Outbox Console 소개](/ko/products/outbox-console/) · [English installation guide](/products/outbox-console/docs/)

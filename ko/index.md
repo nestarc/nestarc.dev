@@ -11,7 +11,7 @@ hero:
       text: 오픈소스로 시작하기
       link: /ko/getting-started
     - theme: alt
-      text: 패키지 비교
+      text: 패키지 비교 (영문)
       link: /packages/
 
 features:
@@ -244,7 +244,7 @@ import PackageCards from '../.vitepress/theme/components/PackageCards.vue'
 새 패키지 **@nestarc/rag 0.1.0**을 Preview로 추가했습니다. [한국어 가이드](/ko/packages/rag/)에서 같은 환불 질문에 대해 고객별 정책을 검색하고 답변에 원문을 인용하는 예제를 확인하세요.
 
 <div class="package-actions">
-  <a class="primary" href="/packages/">모든 패키지 비교</a>
+  <a class="primary" href="/packages/">모든 패키지 비교 (영문)</a>
   <a href="/guide/adoption-roadmap">도입 로드맵 보기</a>
 </div>
 
@@ -295,7 +295,7 @@ import PackageCards from '../.vitepress/theme/components/PackageCards.vue'
   <div class="pain-card">
     <div class="label">트랜잭션 outbox</div>
     <div class="problem">DB 쓰기와 이벤트 발행이 어긋나면 이벤트가 유실되거나 중복될 수 있습니다.</div>
-    <div class="solution"><a href="/ko/packages/outbox/">트랜잭션 아웃박스</a>로 이벤트를 전달하고 <a href="/ko/products/outbox-console/?src=home">Outbox Console</a>에서 테넌트별 실패 원인을 확인하세요.</div>
+    <div class="solution"><a href="/ko/packages/outbox/">트랜잭션 아웃박스</a>로 이벤트를 전달하고 <a href="/ko/products/outbox-console/">Outbox Console</a>에서 테넌트별 실패 원인을 확인하세요.</div>
   </div>
   <div class="pain-card">
     <div class="label">Webhook 전달</div>

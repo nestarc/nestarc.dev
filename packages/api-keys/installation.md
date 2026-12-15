@@ -1,4 +1,5 @@
 ---
+title: "Set Up API Keys in NestJS with Prisma"
 description: "Install @nestarc/api-keys, add its Prisma fields, register ApiKeysModule, and configure lifecycle, IP, and observability options."
 ---
 

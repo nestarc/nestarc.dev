@@ -1,7 +1,7 @@
 <script setup>
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { inject, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useData } from 'vitepress'
-import { visitOffer, visitSource } from '../console-offer.mjs'
+import { visitOffer } from '../console-offer.mjs'
 
 const { page } = defineProps({ page: { type: String, required: true } })
 const { lang } = useData()
@@ -9,14 +9,15 @@ const ko = lang.value === 'ko'
 const base = ko ? '/ko' : ''
 const origin = new URL(import.meta.env.VITE_CONSOLE_ORIGIN || 'https://console.nestarc.dev').origin
 const source = ref(page === 'docs' || page === 'products' ? page : 'direct')
+const getSource = inject('consoleVisitSource', () => source.value)
 const offer = ref(null)
 const loading = ref(false)
 const request = new AbortController()
 const link = path => origin + path + '?src=' + source.value
-const local = path => base + path + '?src=' + source.value
+const local = path => base + path
 
 onMounted(async () => {
-  source.value = visitSource(location.search, source.value, document.referrer)
+  source.value = getSource()
   if (page !== 'product' && page !== 'pricing') return
   loading.value = true
   const timer = setTimeout(() => request.abort(), 8000)
@@ -40,7 +41,7 @@ onBeforeUnmount(() => request.abort())
       <template v-if="page !== 'pricing'"> · <a :href="local('/pricing/')">{{ ko ? '가격 및 라이선스' : 'Pricing and licensing' }}</a></template>
     </p>
     <template v-if="page !== 'products'">
-      <div aria-live="polite">
+      <div class="console-offer" aria-live="polite">
         <template v-if="offer">
           <p>
             <strong v-if="offer.sandbox">Paddle Sandbox · </strong><strong>{{ offer.price }}</strong> · {{ ko ? '일회성 결제' : 'One-time payment' }} ·
@@ -69,6 +70,11 @@ onBeforeUnmount(() => request.abort())
 </template>
 
 <style scoped>
+/* Keep support links below the price and policy rows while the offer loads. */
+.console-offer { min-height: 72px; }
+@media (max-width: 540px) {
+  .console-offer { min-height: 100px; }
+}
 .vp-doc a.console-demo {
   display: inline-block;
   color: var(--vp-button-brand-text);

@@ -1,10 +1,11 @@
 ---
-description: "Add cursor and offset pagination to NestJS API endpoints in 10 minutes with @nestarc/pagination — filters, sorting, and Swagger docs included."
+title: "Add Cursor and Offset Pagination to a NestJS Prisma API"
+description: "Paginate a NestJS users endpoint with Prisma, allow selected filters and sort fields, and follow cursor links to load the next page of a feed."
 ---
 
 # Quick Start: pagination
 
-Add production-ready pagination to your NestJS + Prisma API endpoints with filtering, sorting, and Swagger documentation.
+Use offset pagination for a sortable `GET /users` list and cursor pagination for a `GET /users/feed` endpoint. Both routes use the same Prisma model.
 
 If you have not chosen a pagination strategy yet, compare the trade-offs in [Cursor vs Offset Pagination in Prisma](/blog/cursor-vs-offset-pagination-prisma).
 
@@ -48,6 +49,8 @@ npm install @nestarc/pagination
 ```
 
 ## Step 2: Register the Module
+
+Set the default and maximum page sizes for both routes. See [pagination module options](/packages/pagination/installation#module-options) to configure these limits asynchronously.
 
 ```typescript
 // app.module.ts
@@ -132,19 +135,21 @@ curl "http://localhost:3000/users/feed?limit=20"
 
 ## Available Filter Operators
 
+The example above allows `$eq` and `$in` on `role`, plus `$gte` and `$lte` on `createdAt`. To use other filters from this table, add the corresponding fields and operators to `filterableColumns`.
+
 | Operator | Prisma Equivalent | Example |
 |----------|-------------------|---------|
 | `$eq` | `equals` | `filter.role=$eq:admin` |
-| `$not` | `not` | `filter.role=$not:admin` |
+| `$ne` | `not` | `filter.role=$ne:admin` |
 | `$gt` | `gt` | `filter.age=$gt:18` |
 | `$gte` | `gte` | `filter.age=$gte:18` |
 | `$lt` | `lt` | `filter.age=$lt:65` |
 | `$lte` | `lte` | `filter.age=$lte:65` |
 | `$in` | `in` | `filter.role=$in:admin,editor` |
 | `$nin` | `notIn` | `filter.role=$nin:guest` |
-| `$contains` | `contains` | `filter.name=$contains:ali` |
-| `$startsWith` | `startsWith` | `filter.name=$startsWith:a` |
-| `$endsWith` | `endsWith` | `filter.email=$endsWith:.com` |
+| `$ilike` | `contains` with `mode: 'insensitive'` | `filter.name=$ilike:ali` |
+| `$null` | `null` | `filter.deletedAt=$null` |
+| `$not:null` | `{ not: null }` | `filter.verifiedAt=$not:null` |
 | `$btw` | `gte` + `lte` | `filter.age=$btw:18,65` |
 
 ::: warning Security

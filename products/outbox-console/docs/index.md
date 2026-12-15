@@ -124,4 +124,4 @@ The installed package includes upgrade and rollback instructions in `README.md` 
 
 When you [contact Nestarc support](/support/?product=outbox-console), include the console and host versions, the step that failed, HTTP status and diagnostic code. Omit credentials, personal information, event payloads and raw logs.
 
-[Outbox Console overview](/products/outbox-console/?src=docs) · [한국어 설치 안내](/ko/products/outbox-console/docs/)
+[Outbox Console overview](/products/outbox-console/) · [한국어 설치 안내](/ko/products/outbox-console/docs/)

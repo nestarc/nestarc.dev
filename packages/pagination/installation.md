@@ -1,5 +1,6 @@
 ---
-description: "Install @nestarc/pagination and register PaginationModule in your NestJS application."
+title: "Configure NestJS Pagination with Prisma"
+description: "Install @nestarc/pagination, register PaginationModule, and set limits and sorting for Prisma queries. Check the 0.3.2 upgrade notes for count-free pagination."
 ---
 
 # Installation

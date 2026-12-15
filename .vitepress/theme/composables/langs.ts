@@ -1,72 +1,14 @@
 import { computed } from 'vue'
 import { useData } from 'vitepress'
+import { koreanPackageSlugs } from '../../package-locales.mjs'
 
-const translatedRoutes: Record<string, Record<string, string>> = {
-  'index.md': { root: '/', ko: '/ko/' },
-  'ko/index.md': { root: '/', ko: '/ko/' },
-  'getting-started.md': {
-    root: '/getting-started',
-    ko: '/ko/getting-started',
-  },
-  'ko/getting-started.md': {
-    root: '/getting-started',
-    ko: '/ko/getting-started',
-  },
-  'packages/index.md': { root: '/packages/', ko: '/ko/packages/' },
-  'ko/packages/index.md': { root: '/packages/', ko: '/ko/packages/' },
-  'packages/feature-flag/index.md': {
-    root: '/packages/feature-flag/',
-    ko: '/ko/packages/feature-flag/',
-  },
-  'ko/packages/feature-flag/index.md': {
-    root: '/packages/feature-flag/',
-    ko: '/ko/packages/feature-flag/',
-  },
-  'packages/idempotency/index.md': {
-    root: '/packages/idempotency/',
-    ko: '/ko/packages/idempotency/',
-  },
-  'ko/packages/idempotency/index.md': {
-    root: '/packages/idempotency/',
-    ko: '/ko/packages/idempotency/',
-  },
-  'packages/outbox/index.md': {
-    root: '/packages/outbox/',
-    ko: '/ko/packages/outbox/',
-  },
-  'packages/inbox/index.md': {
-    root: '/packages/inbox/',
-    ko: '/ko/packages/inbox/',
-  },
-  'ko/packages/inbox/index.md': {
-    root: '/packages/inbox/',
-    ko: '/ko/packages/inbox/',
-  },
-  'ko/packages/outbox/index.md': {
-    root: '/packages/outbox/',
-    ko: '/ko/packages/outbox/',
-  },
-  'packages/webhook/index.md': {
-    root: '/packages/webhook/',
-    ko: '/ko/packages/webhook/',
-  },
-  'ko/packages/webhook/index.md': {
-    root: '/packages/webhook/',
-    ko: '/ko/packages/webhook/',
-  },
-  'packages/tenancy/index.md': {
-    root: '/packages/tenancy/',
-    ko: '/ko/packages/tenancy/',
-  },
-  'ko/packages/tenancy/index.md': {
-    root: '/packages/tenancy/',
-    ko: '/ko/packages/tenancy/',
-  },
-  'packages/rag/index.md': { root: '/packages/rag/', ko: '/ko/packages/rag/' },
-  'ko/packages/rag/index.md': { root: '/packages/rag/', ko: '/ko/packages/rag/' },
-}
+const translatedRoutes: Record<string, Record<string, string>> = {}
 
 for (const route of [
+  '/',
+  '/getting-started',
+  '/packages/',
+  ...koreanPackageSlugs.map(slug => `/packages/${slug}/`),
   '/products/',
   '/products/outbox-console/',
   '/products/outbox-console/docs/',

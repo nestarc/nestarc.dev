@@ -8,9 +8,57 @@ export function visitSource(search, fallback = 'direct', referrer = '') {
     ['npmjs.com', 'www.npmjs.com'].includes(host)) return 'npm'
   if (!values.length) {
     if (['www.google.com', 'www.google.co.kr', 'www.bing.com', 'search.naver.com', 'duckduckgo.com'].includes(host)) return 'search'
-    return fallback
+    return sources.has(fallback) ? fallback : 'direct'
   }
   return values.length === 1 && sources.has(values[0]) ? values[0] : 'direct'
+}
+
+// Only carry a category between Console pages. Never persist a URL or a visitor ID.
+export function consoleVisitSource(target, referrer, previous = 'direct') {
+  const local = path => path.replace(/^\/ko\//, '/')
+  const page = local(target.pathname)
+  if (page === '/products/') return visitSource(target.search, 'products', referrer)
+  if (page === '/products/outbox-console/docs/') return visitSource(target.search, 'docs', referrer)
+  if (page !== '/products/outbox-console/' && page !== '/pricing/') return 'direct'
+
+  let source = 'direct'
+  if (URL.canParse(referrer)) {
+    const from = new URL(referrer)
+    if (from.origin === target.origin) {
+      const path = local(from.pathname)
+      if (path === '/') source = 'home'
+      else if (path === '/products/') source = previous === 'direct' ? 'products' : previous
+      else if (path.startsWith('/guide/')) source = 'guide'
+      else if (path.startsWith('/packages/') || path === '/products/outbox-console/docs/') source = 'docs'
+      else if (path === '/products/outbox-console/' || path === '/pricing/') source = previous
+    }
+  }
+  return visitSource(target.search, source, referrer)
+}
+
+export function trackConsoleSource(router, browser) {
+  const { history, location, navigation } = browser
+  const categories = new Map()
+  let source = 'direct'
+  // The loaded page hasn't replaced router.route yet, so it still identifies the referrer.
+  router.onAfterPageLoad = to => {
+    const from = router.route.component
+      ? new URL(router.route.path, location.origin).href
+      : browser.document.referrer
+    // VitePress replaces history.state with the scroll position when leaving.
+    // Keep the category in memory for back/forward and on the entry for reload.
+    const key = navigation?.currentEntry?.key
+    const restored = categories.get(key) ?? history.state?.consoleSource
+    source = restored
+      ? visitSource('', restored)
+      : consoleVisitSource(new URL(to, location.origin), from, source)
+    if (source === 'direct') return
+    if (key) categories.set(key, source)
+    if (history.state?.consoleSource !== source) {
+      history.replaceState({ ...history.state, consoleSource: source }, '')
+    }
+  }
+  return () => source
 }
 
 function validLiveOffer({ amount, currency, sandbox, terms, refund, privacy }) {

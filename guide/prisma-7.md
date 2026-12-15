@@ -8,7 +8,7 @@ import PrismaCompatibilityTable from '../.vitepress/theme/components/PrismaCompa
 
 # Prisma 7 Setup
 
-Eleven nestarc packages now document Prisma 7 support: tenancy, soft-delete, audit-log, feature-flag, pagination, api-keys, RBAC, outbox, inbox, webhook, and data-subject.
+Check your package and Prisma versions in the [compatibility matrix](#compatibility-matrix). For a NestJS app that connects directly to PostgreSQL, [install the driver adapter](#install-the-postgresql-adapter) and [generate the Prisma client](#generate-the-client) before registering it with NestJS.
 
 ## Compatibility Matrix
 

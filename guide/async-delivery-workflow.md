@@ -1,5 +1,6 @@
 ---
-description: "Build an end-to-end NestJS async delivery path from an idempotent order command through a transactional outbox, BullMQ job, and signed tenant webhook, with correlated package lifecycle events."
+title: "NestJS Transactional Outbox with BullMQ and Webhooks"
+description: "Trace a NestJS order from a Prisma transaction through BullMQ to a signed webhook. Use the event ID to investigate duplicates and recover failed deliveries."
 ---
 
 # Async Delivery Reference Workflow
@@ -18,7 +19,7 @@ POST /orders
 
 The important outcome is not "exactly once." Each boundary has a smaller, testable guarantee and a deterministic identity for recovering from duplicates. The complete workflow is **at least once**, and the receiver must deduplicate signed `webhook-id` values.
 
-For a shorter explanation of what HTTP `202`, outbox `SENT`, job success, and webhook `SENT` each prove, read [HTTP 202 Is Not Delivery](/blog/http-202-is-not-delivery-nestjs).
+For a shorter explanation of what HTTP `202`, outbox `SENT`, job success, and webhook `SENT` each prove, read [HTTP 202 Is Not Delivery](/blog/http-202-is-not-delivery-nestjs). If a delivery is missing, [identify which stage failed](#_8-failure-and-recovery-matrix) before retrying.
 
 The final outbound boundary uses [NestJS Outbound Webhooks with `@nestarc/webhook`](/packages/webhook/) for signed delivery, bounded retries, delivery history, and endpoint isolation.
 
@@ -1083,7 +1084,7 @@ Missing monitoring records do not prove execution failed. Check the package's pe
 | Request repeated while first is active | HTTP `409` | Tenant-scoped idempotency lease | Inspect request outcome; do not resubmit with a new key |
 | Response lost after DB commit | Redis replay, or DB unique fallback after lease loss | `(tenantId, commandKeyHash)` + request fingerprint | Return existing order; mismatch is `422` |
 | Order transaction rolls back | No order and no outbox row | Single Prisma transaction | Fix the business error and retry the same command |
-| BullMQ enqueue fails | Outbox retries, then `FAILED` when its configured budget is exhausted | Outbox event UUID | Tenant-scoped RBAC operator may request a bounded retry with a reason |
+| BullMQ enqueue fails | Outbox retries, then `FAILED` when its configured budget is exhausted | Outbox event UUID | Confirm BullMQ never accepted the job. An authorized operator can then record the reason and [retry that tenant’s failed event with Outbox 0.4.1](/guide/retry-failed-outbox-events) |
 | Redis accepted job, outbox ack was lost | Outbox publisher runs again | BullMQ job ID = outbox event UUID | No manual action if the job exists |
 | Webhook publish fails | BullMQ retries with the configured bounded backoff | Same job ID, payload, and context | BullMQ path has no Jobs service-level DLQ helpers; use protected queue operations/runbooks |
 | Webhook DB commit succeeded, job ack was lost | Job handler runs again | Webhook publish key = outbox event UUID | Existing event ID is returned; no second fan-out |

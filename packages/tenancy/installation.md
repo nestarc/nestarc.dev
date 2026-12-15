@@ -1,8 +1,11 @@
 ---
-description: "Install and configure @nestarc/tenancy — enable PostgreSQL RLS, register TenancyModule, and set up the Prisma extension."
+title: "Enable PostgreSQL RLS in NestJS with Prisma"
+description: "Install @nestarc/tenancy, generate PostgreSQL row security policies from a Prisma schema, and verify tenant isolation in an existing NestJS app."
 ---
 
 # Installation
+
+Use this guide to add PostgreSQL row-level security (RLS) to an existing NestJS app. To try it first, [run the two-tenant example](#run-the-tagged-example) and verify that a cross-tenant request returns `403`.
 
 Select Node.js `^22.23.4 || ^24.22.1` before installing tenancy **0.16.6**.
 

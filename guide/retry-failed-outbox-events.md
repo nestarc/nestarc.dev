@@ -59,4 +59,4 @@ The retry preserves `retryCount` and clears `lastError`. If the request times ou
 
 `SENT` means the configured publisher or local handlers completed. For a broker, follow the event ID through the consumer and verify the expected report revision. If the row returns to `FAILED`, investigate the latest error before attempting another retry.
 
-Teams using a self-hosted UI can [review the Outbox Console workflow](/products/outbox-console/?src=guide) for tenant selection, retry reasons and request history. If the console leaves a request unresolved, look up its original request ID under **확인 필요** using the same account and tenant.
+Teams using a self-hosted UI can [review the Outbox Console workflow](/products/outbox-console/) for tenant selection, retry reasons and request history. If the console leaves a request unresolved, look up its original request ID under **확인 필요** using the same account and tenant.

@@ -1,4 +1,5 @@
 ---
+title: "Configure NestJS Response Envelopes"
 description: "Match NestJS 10 or 11 to its Swagger peer, register SafeResponseModule on Express or Fastify, and verify your first response envelope with @nestarc/safe-response 0.16.0."
 ---
 

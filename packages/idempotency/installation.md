@@ -1,4 +1,5 @@
 ---
+title: "Handle Idempotency Keys in NestJS"
 description: "Install @nestarc/idempotency 1.0 on Node 22/24 and NestJS 10/11 with public adapter imports, authenticated scoping, and correct response serializer ordering."
 ---
 
@@ -90,6 +91,8 @@ curl -i http://localhost:3000/payments \
 Only decorated handlers are processed. `IdempotencyModule` does **not** register the interceptor automatically. `@UseInterceptors(IdempotencyInterceptor)` can also be placed on a method. For application-wide registration, remove the controller decorator and add `{ provide: APP_INTERCEPTOR, useClass: IdempotencyInterceptor }` to module providers, importing `APP_INTERCEPTOR` from `@nestjs/core`.
 
 ## 3. Use shared storage
+
+When several NestJS instances handle retries, they need a shared store. [Compare Redis and PostgreSQL storage](./storage#adapter-comparison) before choosing an adapter.
 
 ### RedisStorage
 

@@ -1,12 +1,29 @@
 ---
-description: "NestJS HTTP idempotency 1.0: authenticated request scoping, strict key validation, JSON response replay, Redis/Postgres storage, and migration from 0.4."
+description: "Handle NestJS POST retries with Idempotency-Key, replay a stored JSON response, and distinguish HTTP 409 from 422. Compare Redis and PostgreSQL storage."
 ---
 
 # @nestarc/idempotency
 
-`@nestarc/idempotency` **1.0.0** protects NestJS HTTP write endpoints against duplicate handling when clients retry. It supports Express and Fastify: a matching completed request replays its response, an in-flight duplicate receives `409`, and reuse with a different fingerprint receives `422`.
+`@nestarc/idempotency` **1.0.0** handles retries when a client loses the response to a NestJS write request. On Express or Fastify, the interceptor can replay a stored JSON response for the same `Idempotency-Key` without running the handler again.
 
-The package coordinates the HTTP boundary. It does not make a database transaction or external payment exactly-once, and it does not intercept message-broker consumers or background jobs. Pair it with durable business command IDs and authorization on every request, including replay.
+In the [local NestJS example](./installation#_2-run-a-local-example), send this request twice. The demo echoes the payment details without moving money.
+
+```bash
+curl -i http://localhost:3000/payments \
+  -H 'Content-Type: application/json' \
+  -H 'Idempotency-Key: demo-command-1' \
+  -d '{"commandId":"demo-command-1","amount":100}'
+```
+
+| Retry with the same key and scope | Response with the default fingerprint |
+| --- | --- |
+| Same body after successful capture, before expiry | Original `201` and JSON body with `Idempotency-Status: replayed` |
+| Same body while the first request is processing under a live lease | `409 Conflict` |
+| Change `amount` to `101` while the record exists | `422` for a fingerprint mismatch |
+
+[Register the interceptor](./installation) on your HTTP routes. For multiple replicas, [compare Redis and PostgreSQL storage](./storage#adapter-comparison). Authorize every request, including replay.
+
+HTTP replay does not guarantee exactly-once execution. A lease can expire while the first handler is still running. Enforce a durable business command ID to prevent duplicate writes and [reconcile uncertain outcomes](./how-it-works#failure-and-recovery). Background jobs and message consumers need their own deduplication.
 
 ::: warning Upgrading from 0.4
 1.0 changes adapter imports, runtime support, storage addresses, response encoding, and observability. Deployment requires a **separate empty storage namespace**, durable deduplication covering previous commands, and a coordinated replacement of all writers. Follow [Migration to 1.0](/packages/idempotency/migration); changing only the dependency version can execute an old command again.

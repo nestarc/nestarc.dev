@@ -1,16 +1,23 @@
 ---
-description: "Prisma cursor and offset pagination for NestJS with 12 filter operators, sorting, search, and Swagger docs."
+description: "Add cursor, keyset, or offset pagination to a NestJS API with Prisma. Follow response links, filter and sort results, and document the endpoint in Swagger."
 ---
 
 # @nestarc/pagination
 
-Prisma cursor & offset pagination for NestJS with filtering, sorting, search, and Swagger auto-documentation.
+`@nestarc/pagination` turns NestJS query parameters into Prisma queries and returns the data, metadata, and links for each page. Use [offset pagination](./offset-vs-cursor#offset) for numbered pages or a cursor for a feed.
 
-This guide targets **0.3.2**. Existing users should read the [upgrade notes](./installation#upgrading-to-0-3-2), including nullable `links.last` when counts are omitted.
+The [example feed endpoint](/guide/pagination-quick-start#step-3-add-to-a-controller) sets `paginationType: 'cursor'` from the first request. With numeric IDs 1, 2, and 3 in ascending order, the response to `GET /users/feed?limit=2` includes these fields.
 
-Choosing between the two modes? Read the measured [cursor vs offset pagination comparison for Prisma](/blog/cursor-vs-offset-pagination-prisma) before setting a default for your endpoints.
+```json
+{
+  "data": [{ "id": 1 }, { "id": 2 }],
+  "links": { "next": "/users/feed?limit=2&after=eyJpZCI6Mn0" }
+}
+```
 
-For feeds ordered by `createdAt`, start with the [keyset cursor example](./offset-vs-cursor#keyset-cursors-for-non-unique-ordering). Use [offset pagination](./offset-vs-cursor#offset) when users need numbered pages, and [install the module](./installation) before adding either endpoint.
+Request the URL in `links.next` to get user 3. The final page has `links.next: null`. For timestamps that can tie, [use a keyset cursor with `createdAt` and `id`](./offset-vs-cursor#keyset-cursors-for-non-unique-ordering). See the [Prisma pagination comparison](/blog/cursor-vs-offset-pagination-prisma) for the queries and index choices.
+
+[Install the module](./installation) or read the [0.3.2 upgrade notes](./installation#upgrading-to-0-3-2), including nullable `links.last` when counts are omitted.
 
 ## Features
 

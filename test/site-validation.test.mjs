@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import test from 'node:test'
-import { displayOffer, visitOffer, visitSource } from '../.vitepress/theme/console-offer.mjs'
+import { consoleVisitSource, displayOffer, trackConsoleSource, visitOffer, visitSource } from '../.vitepress/theme/console-offer.mjs'
 import {
   extractAttributes,
   extractSrcsetUrls,
@@ -375,6 +375,62 @@ test('HTTP policies require the exact loopback sandbox origin and matching polic
   const shown = await visitOffer(origin, 'pricing', 'direct', 'en-US')
   assert.equal(shown.terms, sandboxOffer(origin).terms)
   assert.equal(shown.price, displayOffer(offer, 'en-US').price)
+})
+
+test('clean Console URLs classify same-origin entry pages and retain attribution through pricing', () => {
+  const origin = 'https://nestarc.dev'
+  for (const prefix of ['', '/ko']) {
+    const product = new URL(prefix + '/products/outbox-console/', origin)
+    const pricing = new URL(prefix + '/pricing/', origin)
+    for (const [path, expected] of [
+      ['/', 'home'], ['/guide/retry-failed-outbox-events', 'guide'], ['/packages/outbox/', 'docs'],
+      ['/products/', 'products'], ['/products/outbox-console/docs/', 'docs'], ['/support/', 'direct'],
+    ]) {
+      const source = consoleVisitSource(product, origin + prefix + path + '?q=private#example')
+      assert.equal(source, expected)
+      assert.equal(consoleVisitSource(pricing, product.href, source), expected)
+      assert.equal(consoleVisitSource(product, pricing.href, source), expected)
+    }
+    assert.equal(consoleVisitSource(product, 'https://example.org/guide/'), 'direct')
+    assert.equal(consoleVisitSource(product, 'https://www.google.com/search?q=private'), 'search')
+    const products = new URL(prefix + '/products/', origin)
+    const listingSource = consoleVisitSource(products, 'https://www.npmjs.com/')
+    assert.equal(consoleVisitSource(product, products.href, listingSource), 'npm')
+    assert.equal(consoleVisitSource(pricing, products.href, listingSource), 'npm')
+    assert.equal(consoleVisitSource(product, pricing.href, 'private'), 'direct')
+    assert.equal(consoleVisitSource(new URL('?src=github', product), 'https://www.npmjs.com/'), 'npm')
+    assert.equal(consoleVisitSource(new URL('?src=home', product), ''), 'home')
+    assert.equal(consoleVisitSource(new URL('?src=home&src=docs', product), origin + '/'), 'direct')
+  }
+})
+
+test('Console sources survive reload and back without carrying over to a new visit', () => {
+  const browser = {
+    document: { referrer: '' },
+    location: { origin: 'https://nestarc.dev' },
+    history: { state: {}, replaceState(value) { this.state = value } },
+    navigation: { currentEntry: null },
+  }
+  const router = { route: {} }
+  const readSource = trackConsoleSource(router, browser)
+  function open(key, path, state = {}) {
+    browser.navigation.currentEntry = { key }
+    browser.history.state = state
+    router.onAfterPageLoad(path)
+    router.route = { component: {}, path }
+    return readSource()
+  }
+  assert.equal(open('a', '/products/outbox-console/?src=github'), 'github')
+  assert.equal(open('b', '/pricing/'), 'github')
+  assert.equal(open('c', '/support/?product=outbox-console'), 'direct')
+  assert.equal(open('b', '/pricing/', { scrollPosition: 70 }), 'github')
+  assert.deepEqual(browser.history.state, { scrollPosition: 70, consoleSource: 'github' })
+  const reloaded = { route: {} }
+  const afterReload = trackConsoleSource(reloaded, { ...browser, navigation: undefined })
+  reloaded.onAfterPageLoad('/pricing/')
+  assert.equal(afterReload(), 'github')
+  assert.equal(open('d', '/guide/retry-failed-outbox-events'), 'direct')
+  assert.equal(open('e', '/pricing/'), 'guide')
 })
 
 test('each console visit sends only an allowed source and event, independently of checkout availability', async t => {

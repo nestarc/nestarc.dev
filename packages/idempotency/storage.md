@@ -1,5 +1,6 @@
 ---
-description: "Idempotency 1.0 storage contracts: Redis/Postgres subpath imports, logical expiry, complete-once token ownership, opaque response payloads, and connection lifecycle."
+title: "Redis vs PostgreSQL for Idempotency Keys"
+description: "Compare Redis and PostgreSQL for NestJS idempotency keys. Configure @nestarc/idempotency 1.0 adapters, lease expiry, response storage, and connection cleanup."
 ---
 
 # Storage Adapters

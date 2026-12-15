@@ -406,6 +406,9 @@ function validateCatalogSurface({
     }
 
     if (summaryLocale) {
+      if (summaryLocale === 'ko' && entry.visibleText.includes('(영문)') !== entry.hrefs.includes(`/packages/${item.slug}/`)) {
+        fail(`${pathname}: ${surface} ${item.slug} must mark English-only links with (영문)`)
+      }
       const expectedSummary = normalizeVisibleText(item.homeSummary[summaryLocale])
       const rendersSummary = entry.paragraphTexts.some((paragraph) =>
         paragraph === expectedSummary || paragraph.startsWith(`${expectedSummary} `))
@@ -748,7 +751,10 @@ async function main() {
       kind: 'package',
       items: packageCatalog,
       statusField: 'supportStatus',
-      expectedHrefs: packageGuideHref,
+      expectedHrefs: ({ slug }) => {
+        const translated = `/ko/packages/${slug}/`
+        return routeToPage.has(translated) ? [translated] : packageGuideHref({ slug })
+      },
       summaryLocale: 'ko',
     },
     {
@@ -889,6 +895,10 @@ async function main() {
 
   await validateConsolePolicies(routeToPage)
 
+  if (!routeToPage.get('/getting-started')?.html.includes('<!--email_off-->@nestarc/tenancy@')) {
+    fail('/getting-started: the versioned tenancy install command needs a Cloudflare email protection exception')
+  }
+
   for (const contract of catalogSurfaces) {
     validateCatalogSurface({ routeToPage, ...contract })
   }
@@ -902,6 +912,8 @@ async function main() {
           scope: 'Outbox Console support',
         }))),
     { pathname: '/guide/', target: '/guide/async-delivery-workflow', scope: 'landing' },
+    ...['/guide/async-delivery-workflow', '/packages/outbox/installation', '/packages/outbox/retry-backoff', '/blog/http-202-is-not-delivery-nestjs']
+      .map(pathname => ({ pathname, target: '/guide/retry-failed-outbox-events', scope: 'Outbox recovery' })),
     { pathname: '/guide/adoption-roadmap', target: '/guide/async-delivery-workflow', scope: 'adoption' },
     { pathname: '/community/', target: '/guide/async-delivery-workflow', scope: 'roadmap' },
     { pathname: '/guide/async-delivery-workflow', target: '/guide/async-delivery-workflow', scope: 'sidebar' },
@@ -975,6 +987,9 @@ async function main() {
       if (target.origin !== siteOrigin) continue
 
       const targetPath = safeDecode(target.pathname)
+      if (target.searchParams.has('src') && /^\/(?:ko\/)?(?:products|pricing)\//.test(targetPath)) {
+        fail(`${sourceRoute}: ${rawHref} uses a tracking parameter on an internal product link`)
+      }
       if (targetPath.endsWith('.html')) {
         fail(`${sourceRoute}: ${rawHref} uses a noncanonical .html internal URL`)
       }

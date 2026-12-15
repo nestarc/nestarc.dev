@@ -5,7 +5,10 @@ description: "Know who changed what in your NestJS app. Start with one business 
 
 # Know who changed what in your NestJS app.
 
-`@nestarc/audit-log` records business events in PostgreSQL or SQL Server, with automatic Prisma field changes on PostgreSQL. Start with one workflow, verify the actor and before/after values, then expand coverage.
+Configure `@nestarc/audit-log` with your NestJS app's actor and tenant context to trace changes back to the person or service responsible. For a role change, choose the record your team needs.
+
+- [Log a business event](./manual-logging) such as `user.role.changed` on PostgreSQL or SQL Server. Your application supplies the action and metadata.
+- [Track Prisma writes automatically](./auto-tracking) on PostgreSQL to capture `User.updated` with the previous and new role in `changes.role`.
 
 <div class="audit-start-actions">
   <a class="audit-start-primary" href="./quickstart">Run the example →</a>

@@ -1,10 +1,11 @@
 ---
-description: "Set up a multi-tenant NestJS API in 5 minutes with @nestarc/tenancy, Prisma, and PostgreSQL RLS."
+title: "Build a Multi-Tenant NestJS API with Prisma and PostgreSQL RLS"
+description: "Set up @nestarc/tenancy in NestJS, apply PostgreSQL row-level security policies, and verify that each tenant can read only its own users through Prisma."
 ---
 
 # Getting Started
 
-Build a working multi-tenant API endpoint in 5 minutes.
+Build a NestJS `/users` endpoint with Prisma and PostgreSQL row-level security (RLS). Create a user for each of two tenants, then verify that each tenant sees only its own user.
 
 Not sure which module to adopt first? Start with the [package comparison](/packages/) or the [Adoption Roadmap](/guide/adoption-roadmap).
 
@@ -40,7 +41,7 @@ The following steps use the Prisma 7 generated client and `prisma.config.ts`. To
 
 ## Step 2: Enable RLS
 
-If you manage policies with the tenancy CLI, follow the [installation guide](/packages/tenancy/installation) for this step. Generate the files with `npx @nestarc/tenancy init` in an interactive terminal. In CI, run `npx @nestarc/tenancy check` from the project directory containing the reviewed `tenancy-setup.sql` and Prisma schema.
+The example below uses handwritten SQL. To [generate RLS policies from your Prisma schema](/packages/tenancy/installation#_1-enable-rls-on-your-postgresql-tables), run `npx @nestarc/tenancy init` in an interactive terminal. In CI, run `npx @nestarc/tenancy check` from the project directory containing the reviewed `tenancy-setup.sql` and Prisma schema.
 
 This example assumes an existing, empty `users` table that matches the model below except for `tenant_id`. Add the tenant column, index, and Row Level Security as the schema owner:
 

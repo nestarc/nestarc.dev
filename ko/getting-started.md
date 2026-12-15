@@ -1,10 +1,11 @@
 ---
-description: "@nestarc/tenancy, Prisma, PostgreSQL RLS를 사용해 5분 만에 멀티테넌트 NestJS API를 구축합니다."
+title: "Prisma와 PostgreSQL RLS로 NestJS 멀티테넌트 API 만들기"
+description: "NestJS에 @nestarc/tenancy를 설치하고 PostgreSQL 행 수준 보안 정책을 적용한 뒤, Prisma로 조회할 때 각 테넌트의 사용자만 보이는지 확인합니다."
 ---
 
 # 시작하기
 
-5분 만에 첫 번째 멀티테넌트 API를 실행해 보세요.
+Prisma와 PostgreSQL 행 수준 보안(RLS)을 적용한 NestJS `/users` API를 만듭니다. 두 테넌트에 사용자를 한 명씩 등록한 뒤 각 테넌트에서 자신의 사용자만 조회되는지 확인합니다.
 
 어떤 모듈부터 도입할지 고민된다면 [패키지 비교](/packages/) 또는 [도입 로드맵](/guide/adoption-roadmap)을 먼저 확인하세요.
 
@@ -40,7 +41,7 @@ npm install pg dotenv
 
 ## 2단계: 테이블에 RLS 활성화 {#enable-rls}
 
-아래 예제는 RLS 정책을 직접 작성합니다. CLI로 정책을 관리한다면 이 단계를 설치 가이드의 절차로 대체하세요. 터미널에서 `npx @nestarc/tenancy init`으로 SQL을 생성하고 검토한 뒤, CI에서는 `tenancy-setup.sql`과 Prisma 스키마가 있는 프로젝트 디렉터리에서 `npx @nestarc/tenancy check`를 실행합니다. [CLI로 RLS 설정하기](/packages/tenancy/installation)
+아래 예제는 RLS 정책을 직접 작성합니다. CLI를 쓴다면 [Prisma 스키마로 RLS 정책 생성하기(영문)](/packages/tenancy/installation#_1-enable-rls-on-your-postgresql-tables)를 참고해 대화형 터미널에서 `npx @nestarc/tenancy init`을 실행하고 생성된 SQL을 검토하세요. CI에서는 `tenancy-setup.sql`과 Prisma 스키마가 있는 프로젝트 디렉터리에서 `npx @nestarc/tenancy check`를 실행합니다.
 
 이 예제는 아래 모델과 동일하지만 `tenant_id`만 없고 아직 데이터가 없는 `users` 테이블을 가정합니다. 스키마 소유자 권한으로 tenant 열, 인덱스, RLS를 추가합니다.
 

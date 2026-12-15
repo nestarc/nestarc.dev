@@ -1,4 +1,5 @@
 ---
+title: "Create a NestJS Feature Flag with Prisma 7"
 description: "Install @nestarc/feature-flag 0.6.0 in an existing NestJS app, migrate PostgreSQL with Prisma 7, register the module, create a flag, and verify an HTTP request."
 ---
 

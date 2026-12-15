@@ -76,9 +76,9 @@ export function metadataForPage(pageData) {
   let description = pageData.description
 
   if (relativePath === 'index.md') {
-    title = 'nestarc - Open-Source NestJS SaaS Building Blocks'
+    title = 'Open-Source NestJS SaaS Building Blocks'
   } else if (relativePath === 'ko/index.md') {
-    title = 'nestarc - 오픈소스 NestJS SaaS 빌딩 블록'
+    title = '오픈소스 NestJS SaaS 빌딩 블록'
   } else if (relativePath === 'api/index.md') {
     title = 'NestJS Package API Reference'
     description = 'Browse package-specific TypeScript API references for the current @nestarc NestJS releases.'

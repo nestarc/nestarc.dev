@@ -174,6 +174,9 @@ function pageSeoFailures(url, response, body) {
     }
     if (tag === 'title' && insideHead) titles.push(visibleText(node))
     if (tag === 'h1' && !insideHead) headings.push(visibleText(node))
+    if (tag === 'code' && /@[\w.-]+\/<a\b[^>]*\bdata-cfemail=/i.test(node.loc.source)) {
+      failures.push(`${url} has an email-obfuscated npm package in a code example`)
+    }
     if (props.class?.split(/\s+/).includes('VPNotFound')) notFoundTemplate = true
     for (const child of node.children) visit(child, insideHead)
   }

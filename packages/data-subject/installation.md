@@ -1,4 +1,5 @@
 ---
+title: "Set Up Data Export and Erasure in NestJS"
 description: "Install data-subject 0.3.0 with supported NestJS/Prisma versions, shared policies, tenant-scoped storage, and verified erasure."
 ---
 

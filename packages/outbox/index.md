@@ -1,5 +1,5 @@
 ---
-description: "Prisma-native transactional outbox for NestJS with atomic event emission, broker publishing, stable metadata, admin/DLQ operations, and PostgreSQL wakeups."
+description: "Save a NestJS order and its outbox event in one Prisma transaction on PostgreSQL. Deliver events to local handlers or a broker and recover failed deliveries."
 ---
 
 <script setup>
@@ -8,7 +8,19 @@ import PackageVersion from '../../.vitepress/theme/components/PackageVersion.vue
 
 # @nestarc/outbox
 
-Transactional outbox for NestJS, Prisma, and PostgreSQL. Store domain events in the same database transaction as business data, then deliver them through local handlers or a broker publisher with polling, retry, and recovery.
+`@nestarc/outbox` implements the transactional outbox pattern for NestJS, Prisma, and PostgreSQL. An order and its event commit together, so a crash after commit leaves the event available for delivery.
+
+After [installing the module and applying the SQL migration](./installation), inject `OutboxEmitter` as `this.outbox`. In the [orders service example](./emitting-events#emit-inside-a-transaction), pass the same Prisma transaction client to both writes.
+
+```typescript
+return this.prisma.$transaction(async (tx) => {
+  const order = await tx.order.create({ data: dto });
+  await this.outbox.emit(tx, new OrderCreatedEvent(order.id, dto.total));
+  return order;
+});
+```
+
+If the transaction rolls back, neither row persists. After commit, a worker polls for events and delivers them to [local handlers](./handling-events) or [a broker](./transports). Delivery is at least once. Deduplicate by event ID and [check the receiver before retrying a failed event](/guide/retry-failed-outbox-events).
 
 ::: tip Documented release
 Documented package version: <PackageVersion slug="outbox" />
@@ -18,7 +30,7 @@ These guides cover published **0.4.1**. Confirm your installed version with `npm
 Version 0.4 requires periodic polling, fixes admin pagination with microsecond-precise v2 cursors, and validates tenant-provider, hook, and notification settings during module setup. An existing current 0.3.0 schema needs no additional SQL migration, but saved v1 cursors must be discarded. Read [Installation and migration](./installation) before deploying.
 :::
 
-To adopt the pattern, start with [installation and migration](./installation), then [emit events in the business transaction](./emitting-events). Choose [local handlers](./handling-events) for in-process delivery, [broker publishers](./transports) for external transport, or the [jobs bridge](/packages/jobs/outbox-bridge) for durable background execution. The [async delivery walkthrough](/guide/async-delivery-workflow) connects these steps end to end.
+For durable background execution, use the [jobs bridge](/packages/jobs/outbox-bridge). The [async delivery walkthrough](/guide/async-delivery-workflow) follows an order through Outbox, BullMQ, and a signed webhook.
 
 Jobs 0.4.2 supports Outbox `^0.2.1 || ^0.3.0 || ^0.4.0`. Pair it with Outbox 0.4.1 for the public `OutboxPoller.stop()` API and follow the [stop-before-close sequence](/packages/jobs/outbox-bridge#coordinated-shutdown). The shared Jobs combination supports NestJS 10/11; Outbox alone also supports NestJS 12.
 
@@ -42,7 +54,7 @@ rows. External delivery remains at least once; receivers deduplicate by tenant a
 
 ## Investigate a failed event
 
-Use the built-in admin API to [check a timed-out delivery and retry one event](/guide/retry-failed-outbox-events). If your support team needs a self-hosted UI, [Outbox Console](/products/outbox-console/?src=docs) lets authorized operators inspect failures by tenant and review who requested a retry and why.
+Use the built-in admin API to [check a timed-out delivery and retry one event](/guide/retry-failed-outbox-events). If your support team needs a self-hosted UI, [Outbox Console](/products/outbox-console/) lets authorized operators inspect failures by tenant and review who requested a retry and why.
 
 ## Delivery modes
 

@@ -1,4 +1,5 @@
 ---
+title: "Set Up Prisma Soft Delete in NestJS"
 description: "Install @nestarc/soft-delete and configure the Prisma extension with deletedAt column support."
 ---
 

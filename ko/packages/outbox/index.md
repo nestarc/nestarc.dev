@@ -20,7 +20,7 @@ description: "@nestarc/outbox 0.4.1의 필수 polling, 정밀한 관리 cursor, 
 
 ## 실패한 이벤트 조사하기
 
-패키지에 포함된 관리 API로 [응답 시간이 초과된 이벤트를 확인하고 한 건만 재시도하는 방법](/ko/guide/retry-failed-outbox-events)을 살펴보세요. 자체 서버에 운영 화면을 설치하려면 [Outbox Console](/ko/products/outbox-console/?src=docs)을 확인하세요. 권한이 있는 테넌트의 실패 원인과 재시도 요청자, 사유를 확인할 수 있습니다.
+패키지에 포함된 관리 API로 [응답 시간이 초과된 이벤트를 확인하고 한 건만 재시도하는 방법](/ko/guide/retry-failed-outbox-events)을 살펴보세요. 자체 서버에 운영 화면을 설치하려면 [Outbox Console](/ko/products/outbox-console/)을 확인하세요. 권한이 있는 테넌트의 실패 원인과 재시도 요청자, 사유를 확인할 수 있습니다.
 
 ## 0.4 업그레이드
 

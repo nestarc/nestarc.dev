@@ -164,7 +164,7 @@ npx prisma generate
 
 ## Step 3 -- RLS Setup
 
-After the migration creates the tables, apply RLS policies. This is the critical security layer -- PostgreSQL itself enforces tenant isolation, not your application code.
+After the migration creates the tables, apply RLS policies so PostgreSQL enforces tenant isolation. If you already have tenant-scoped tables, follow the [RLS setup and verification steps for an existing NestJS app](/packages/tenancy/installation#_1-enable-rls-on-your-postgresql-tables).
 
 Create a new migration rather than editing the already-applied `init` migration:
 

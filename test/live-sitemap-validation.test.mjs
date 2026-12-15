@@ -121,6 +121,9 @@ for (const { name, options, message } of [
   { name: 'JSON success response', options: { headers: { 'content-type': 'application/json' } }, message: /non-HTML content type: application\/json/ },
   { name: 'empty title', options: { title: '&nbsp; &#x200b;' }, message: /nonempty <title>/ },
   { name: 'empty H1', options: { body: '<h1>&nbsp;<a aria-hidden="true">#</a></h1>' }, message: /nonempty <h1>/ },
+  { name: 'email-obfuscated npm version', options: {
+    body: '<h1>Install</h1><pre><code><span>npm install @nestarc/<a data-cfemail="abc">[email&#160;protected]</a></span></code></pre>',
+  }, message: /email-obfuscated npm package/ },
   { name: 'inert H1', options: { body: '<template><h1>Hidden title</h1></template>' }, message: /nonempty <h1>/ },
   { name: 'VitePress error template', options: { title: '404 | NestArc', body: '<div class="VPNotFound"><h1>404</h1><p>PAGE NOT FOUND</p></div>' }, message: /404 template with a success status/ },
 ]) {

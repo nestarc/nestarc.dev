@@ -1,4 +1,5 @@
 ---
+title: "Set Up NestJS RBAC with Prisma"
 description: "Install @nestarc/rbac and register RbacModule with in-memory or Prisma-backed storage."
 ---
 

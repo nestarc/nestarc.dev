@@ -1,5 +1,5 @@
 ---
-title: "Prisma Pagination: Offset vs Cursor vs Keyset"
+title: "Prisma Cursor vs Offset Pagination with a createdAt Tie-Breaker"
 date: 2026-04-09
 description: "Compare Prisma 7 offset, cursor, and keyset pagination with working queries, createdAt tie-breakers, deleted cursor rows, and benchmark limits."
 author: nestarc

@@ -13,7 +13,7 @@ import ConsoleActions from '../../../.vitepress/theme/components/ConsoleActions.
 
 <ConsoleActions page="product" />
 
-![고객사별 실패 이벤트 목록 옆에 선택한 이벤트의 상세 정보와 재처리 이력을 표시한 Outbox Console](/outbox-console-preview.png)
+<img src="/outbox-console-preview.png" width="1440" height="920" alt="고객사별 실패 이벤트 목록 옆에 선택한 이벤트의 상세 정보와 재처리 이력을 표시한 Outbox Console">
 
 ## 실패 이벤트 한 건 복구해 보기
 

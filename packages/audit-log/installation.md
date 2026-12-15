@@ -1,4 +1,5 @@
 ---
+title: "Configure Prisma Audit Logs in NestJS"
 description: "Install @nestarc/audit-log 0.9.0, share actor and masking policy with defineAuditConfig(), and add atomic Prisma tracking or optional Outbox delivery to NestJS."
 ---
 

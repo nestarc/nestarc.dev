@@ -13,7 +13,7 @@ Find a failed event and request a retry without giving operators database access
 
 <ConsoleActions page="product" />
 
-![Outbox Console showing a tenant’s failed events alongside the selected event and its retry history](/outbox-console-preview.png)
+<img src="/outbox-console-preview.png" width="1440" height="920" alt="Outbox Console showing a tenant’s failed events alongside the selected event and its retry history">
 
 ## Try one recovery
 

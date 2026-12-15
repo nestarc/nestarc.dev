@@ -6,6 +6,7 @@ import './style.css'
 import BlogPosts from './components/BlogPosts.vue'
 import ArticleTrust from './components/ArticleTrust.vue'
 import SiteFooter from './components/SiteFooter.vue'
+import { trackConsoleSource } from './console-offer.mjs'
 
 export default {
   extends: DefaultTheme,
@@ -15,7 +16,10 @@ export default {
       'layout-bottom': () => h(SiteFooter),
     })
   },
-  enhanceApp({ app }) {
+  enhanceApp({ app, router }) {
     app.component('BlogPosts', BlogPosts)
+    if (!import.meta.env.SSR) {
+      app.provide('consoleVisitSource', trackConsoleSource(router, window))
+    }
   }
 } satisfies Theme

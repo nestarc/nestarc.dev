@@ -1,5 +1,5 @@
 ---
-title: "Install with NestJS and Prisma 7"
+title: "Set Up a NestJS Inbox with Prisma 7"
 description: "Install Inbox 0.2.0, apply PostgreSQL schema v2, register a typed Prisma handler, and acknowledge incoming messages after durable acceptance."
 ---
 

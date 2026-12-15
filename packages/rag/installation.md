@@ -1,5 +1,5 @@
 ---
-title: "Install RAG and search a knowledge base"
+title: "Set Up NestJS RAG with pgvector"
 description: "Configure PostgreSQL, embeddings, and a BullMQ indexing worker for @nestarc/rag. Submit a document and retrieve citations with an authorized reader scope."
 ---
 

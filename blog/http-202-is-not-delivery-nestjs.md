@@ -208,6 +208,8 @@ A status view should distinguish:
 
 Show the last successful evidence sync beside event time, then check the queue or delivery log as the system of record. Monitoring must stay off the customer-work critical path; a broken status connection must not delay or fail an order.
 
+This article uses Outbox 0.2.x and Jobs 0.3.x. For Outbox 0.4.1 and Jobs 0.4.2, [locate the failure in the delivery workflow](/guide/async-delivery-workflow#_8-failure-and-recovery-matrix). If the outbox row is `FAILED`, [check the receiver before retrying the event](/guide/retry-failed-outbox-events).
+
 ## Test the Crash Windows
 
 A happy-path test is not enough. At the database boundary, force the order transaction to roll back and assert that neither the order nor outbox row exists. At the external boundary, let a receiver commit, drop its first `2xx`, and assert that the repeated `webhook-id` does not repeat the side effect.
