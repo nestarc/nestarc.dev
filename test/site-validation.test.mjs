@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import test from 'node:test'
+import { checkConsolePolicyPage, checkConsolePolicySources } from '../.vitepress/console-policy-guard.mjs'
 import { consoleVisitSource, displayOffer, trackConsoleSource, visitOffer, visitSource } from '../.vitepress/theme/console-offer.mjs'
 import {
   extractAttributes,
@@ -275,6 +276,44 @@ test('both pricing pages disclose the license, support period and buyer contacts
       ...(prefix ? ['팀 인원 무제한', '자동 갱신은 없습니다', '같은 주 버전', '12개월', '마이크로서비스']
         : ['Unlimited team members', 'no automatic renewal', 'same major version', '12 months', 'microservices']),
     ]) assert.ok(body.includes(phrase), 'Missing public pricing detail: ' + phrase)
+  }
+})
+
+test('Console v1 stays mandatory and v2 review requires all six pages in isolation', () => {
+  const routes = version => ['', '/ko'].flatMap(prefix => ['terms', 'refund', 'privacy'].map(kind =>
+    prefix + '/products/outbox-console/legal/' + version + '/' + kind + '/'))
+  const published = routes('v1')
+  const drafts = routes('v2')
+  const pages = new Set(published)
+  const check = preview => checkConsolePolicySources(route => pages.has(route), preview)
+  check(false)
+  check(true)
+  for (const route of published) {
+    pages.delete(route)
+    assert.throws(() => check(false), /Incomplete Outbox Console policies/)
+    assert.throws(() => check(true), /Incomplete Outbox Console policies/)
+    pages.add(route)
+    checkConsolePolicyPage(route, undefined)
+    checkConsolePolicyPage(route, true, true)
+    assert.throws(() => checkConsolePolicyPage(route, true), /Unpublished/)
+  }
+  for (const route of drafts) pages.add(route)
+  assert.throws(() => check(false), /Unpublished/)
+  check(true)
+  for (const route of drafts) {
+    pages.delete(route)
+    for (const preview of [true, false]) assert.throws(() => check(preview), /Incomplete Outbox Console v2/)
+    pages.add(route)
+    assert.throws(() => checkConsolePolicyPage(route, true), /Unpublished/)
+    assert.throws(() => checkConsolePolicyPage(route, undefined), /Unpublished/)
+    for (const flag of [undefined, false, 'true']) {
+      assert.throws(() => checkConsolePolicyPage(route, flag, true), /policyReview/)
+    }
+    checkConsolePolicyPage(route, true, true)
+  }
+  for (const suffix of ['terms', 'README', 'privacy/index.html', 'refund.md']) {
+    const route = '/ko/products/outbox-console/legal/v2/' + suffix
+    assert.throws(() => checkConsolePolicyPage(route, true, true), /Unpublished/)
   }
 })
 

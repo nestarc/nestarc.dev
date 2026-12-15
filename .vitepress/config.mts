@@ -1,6 +1,7 @@
 import { defineConfig } from 'vitepress'
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import path from 'node:path'
+import { checkConsolePolicyPage, checkConsolePolicySources } from './console-policy-guard.mjs'
 import { configureApiMarkdown } from './api-page.mjs'
 import { packageLink } from './package-locales.mjs'
 import { protectPackageVersions } from './package-version-html.mjs'
@@ -60,11 +61,14 @@ function blogEditorialLastmods() {
   return lastmods
 }
 
-const policyPages = consolePolicyRoutes.filter(route =>
-  statSync(path.resolve(route.slice(1), 'index.md'), { throwIfNoEntry: false })?.isFile())
-if (policyPages.length !== consolePolicyRoutes.length) {
-  const missing = consolePolicyRoutes.filter(route => !policyPages.includes(route))
-  throw new Error('Incomplete Outbox Console policies. Missing: ' + missing.join(', '))
+const policyPreview = process.env.NESTARC_POLICY_PREVIEW === '1'
+checkConsolePolicySources((route: string) =>
+  statSync(path.resolve(route.slice(1), 'index.md'), { throwIfNoEntry: false })?.isFile(), policyPreview)
+// Static files bypass transformPageData, including in a preview.
+for (const prefix of ['', 'ko/']) {
+  if (existsSync(path.resolve('public', prefix + 'products/outbox-console/legal/v2'))) {
+    throw new Error('Unpublished Outbox Console policies cannot be served from public/.')
+  }
 }
 
 const editorialLastmod = blogEditorialLastmods()
@@ -112,9 +116,9 @@ function productLinks(locale: 'en' | 'ko') {
     { text: ko ? '설치 안내' : 'Installation', link: base + '/products/outbox-console/docs/' },
     { text: ko ? '가격 및 라이선스' : 'Pricing and licensing', link: base + '/pricing/' },
     { text: ko ? '고객 지원' : 'Support', link: base + '/support/' },
-    ...(policyPages.length ? consolePolicies.map(policy => ({
+    ...consolePolicies.map(policy => ({
       text: policy[locale], link: base + policy.path,
-    })) : []),
+    })),
   ]
 }
 
@@ -526,7 +530,7 @@ export default defineConfig({
         ['/ko/products/outbox-console/docs/', '2026-12-12'],
         ['/pricing/', '2026-12-13'],
         ['/ko/pricing/', '2026-12-13'],
-        ...policyPages.map(route => [route, '2026-12-13'] as const),
+        ...consolePolicyRoutes.map(route => [route, '2026-12-13'] as const),
         ['/support/', '2026-12-12'],
         ['/ko/support/', '2026-12-12'],
         ['/support/privacy', '2026-12-12'],
@@ -600,11 +604,7 @@ export default defineConfig({
 
   transformPageData(pageData) {
     const metadata = metadataForPage(pageData)
-    if (consolePolicyRoutes.includes(metadata.canonicalPath) && pageData.frontmatter.policyReview === true
-      && process.env.NESTARC_POLICY_PREVIEW !== '1') {
-      throw new Error('Unpublished Outbox Console policy: ' + pageData.relativePath +
-        '. Only an isolated preview may set NESTARC_POLICY_PREVIEW=1.')
-    }
+    checkConsolePolicyPage(metadata.canonicalPath, pageData.frontmatter.policyReview, policyPreview)
     const editorialLastUpdated = editorialLastUpdatedForPage(pageData)
     const lastUpdated = editorialLastUpdated ?? withContentDependencies(metadata.canonicalPath, pageData.lastUpdated)
     const resolvedPageData = {

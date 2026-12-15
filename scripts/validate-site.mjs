@@ -3,6 +3,7 @@ import path from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 import { packageCatalog, toolCatalog } from '../data/package-catalog.mjs'
+import { reviewPolicyPath } from '../.vitepress/console-policy-guard.mjs'
 import { consolePolicies, consolePolicyRoutes } from '../.vitepress/seo-metadata.mjs'
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -10,6 +11,10 @@ const distDir = path.join(rootDir, '.vitepress', 'dist')
 const siteOrigin = 'https://nestarc.dev'
 
 const forbiddenPublicRoutes = [
+  {
+    pattern: reviewPolicyPath,
+    reason: 'unpublished Outbox Console policy previews must not appear in the public build',
+  },
   {
     pattern: /^\/docs\/superpowers(?:\/|$)/,
     reason: 'internal implementation plans must not be published',
