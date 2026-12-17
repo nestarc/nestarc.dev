@@ -1,0 +1,8 @@
+{
+  "package": "@nestarc/rag",
+  "slug": "rag",
+  "repository": "nestjs-rag",
+  "version": "0.1.1",
+  "tag": "v0.1.1",
+  "commit": "95b83393ba326417ee71af7bfea4d79e1a34b3b9"
+}

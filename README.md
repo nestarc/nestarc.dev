@@ -44,11 +44,13 @@ links to the maintained usage and testing guides without copying upstream docs a
 benchmark reports into the API tree. The initial 0.1.0 reference was curated because that
 publication had neither `gitHead` nor SLSA provenance.
 
-RAG 0.1.0 also uses a curated API reference because its npm release metadata lacks
-both a `gitHead` and a SLSA attestation. Check the exported declarations in the
-published tarball when updating the [RAG reference](./api/rag/index.md).
+Starting with 0.1.1, the [RAG reference](./api/rag/index.md) is generated from
+the release tag after verifying npm's SLSA provenance. Run `npm run api:generate -- rag`
+to refresh the signatures and source links for the single public entry point.
+The [installation guide](./packages/rag/installation.md) covers PostgreSQL upgrades
+and indexing retries.
 
-Generated module navigation and the RBAC API-key integration introduction are maintained in
+Generated module navigation, the RAG overview, and the RBAC API-key integration introduction are maintained in
 [`data/api-navigation.mjs`](./data/api-navigation.mjs). The generation pipeline applies this
 context with `scripts/enrich-api-navigation.mjs`, preserving release-generated signatures and
 source links. Update the navigation map when a release adds or removes an entry point; an

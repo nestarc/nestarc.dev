@@ -11,7 +11,7 @@ Version history for all nestarc packages. Each package follows [Semantic Version
 
 These are releases of **nestarc's NestJS libraries**. For the NestJS framework itself, use the [NestJS release history](https://github.com/nestjs/nest/releases).
 
-The catalog versions of all **16 published packages** (15 SaaS libraries and one Labs tool) matched npm's `latest` tags on **2026-12-10**. Publication dates below use UTC. **Documented version** identifies this site's API scope. Review each package's migration guidance before upgrading, especially idempotency 1.0's coordinated storage cutover.
+The catalog versions of all **16 published packages** (15 SaaS libraries and one Labs tool) matched npm's `latest` tags on **2026-12-17**. Publication dates below use UTC. **Documented version** identifies this site's API scope. Review each package's migration guidance before upgrading, especially idempotency 1.0's coordinated storage cutover.
 
 | Package and history | npm latest · published | Documented version | Covered changes and next step |
 |---|---|---|---|
@@ -29,13 +29,22 @@ The catalog versions of all **16 published packages** (15 SaaS libraries and one
 | [jobs](#nestarc-jobs) | [0.4.2](https://www.npmjs.com/package/@nestarc/jobs/v/0.4.2) · 2026-10-31 | 0.4.2 | Outbox 0.4 support and verified stop-before-close composition; [setup](./packages/jobs/installation) |
 | [webhook](#nestarc-webhook) | [0.13.3](https://www.npmjs.com/package/@nestarc/webhook/v/0.13.3) · 2026-10-29 | 0.13.3 | Correct signing-key provisioning with encrypting vaults; [endpoint setup](./packages/webhook/endpoint-management) |
 | [data-subject](#nestarc-data-subject) | [0.3.0](https://www.npmjs.com/package/@nestarc/data-subject/v/0.3.0) · 2026-10-11 | 0.3.0 | Allowlisted export, verified erasure, signed previews, and durable recovery; [upgrade](./packages/data-subject/migration), [execution paths](./packages/data-subject/execution) |
-| [rag](#nestarc-rag) | [0.1.0](https://www.npmjs.com/package/@nestarc/rag/v/0.1.0) · 2026-12-01 | 0.1.0 | Tenant-scoped passage retrieval with citations from versioned documents. [Package guide](/packages/rag/) |
+| [rag](#nestarc-rag) | [0.1.1](https://www.npmjs.com/package/@nestarc/rag/v/0.1.1) · 2026-12-17 | 0.1.1 | Stricter embedding checks, BullMQ retry status and logs, and PostgreSQL retrieval statistics. [Upgrade from 0.1.0](/packages/rag/installation#upgrade-from-0-1-0) |
 
 The Labs tool [@nestarc/mcp-guard 0.2.0](https://www.npmjs.com/package/@nestarc/mcp-guard/v/0.2.0), published 2026-05-10 UTC, also matches npm latest. Its [tool guide](/tools/mcp-guard/) covers configuration scanning and discovery; it uses Apache-2.0 rather than the SaaS packages' MIT license.
 
 The entries below preserve selected release history. The [package catalog](/packages/) describes adoption order and support scope; [mcp-guard history](#nestarc-mcp-guard) is listed separately as tooling.
 
 ## @nestarc/rag
+
+### 0.1.1 — 2026-12-17
+
+- Indexing checks every chunk against the stored vector dimensions, even if the embedder changes its options or skips an array entry. A rejected batch leaves the previous revision searchable.
+- BullMQ reports `pending` between automatic attempts and `failed` when retries stop. Resubmitting the same failed revision keeps its `jobId`. Once the queue accepts the retry, the service clears the old failure without overwriting a newer attempt's result.
+- The BullMQ worker logs `rag.indexing.failed` for each failed attempt with the job ID, attempt counts, and error code. It excludes document text and application exception messages. Custom queues can now tell [`RagWorker.process`](/api/rag/#api-process) when they will retry.
+- On PostgreSQL 14 or later, rerun `migrateRag` as the RAG table owner to collect planner statistics on the embedding model, configured dimensions, and stored vector dimensions.
+
+[Upgrade guide](/packages/rag/installation#upgrade-from-0-1-0) · [Indexing failures and retries](/packages/rag/installation#indexing-failures-and-retries) · [Release notes](https://github.com/nestarc/nestjs-rag/blob/v0.1.1/CHANGELOG.md)
 
 ### 0.1.0 — 2026-12-01
 

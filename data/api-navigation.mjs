@@ -73,6 +73,24 @@ export const apiNavigation = {
   },
 }
 
+export function ragApiContext(version) {
+  return `Import the APIs below from [\`@nestarc/rag\` ${version}](https://www.npmjs.com/package/@nestarc/rag/v/${version}). See the [two-tenant example](/packages/rag/#try-a-two-tenant-search) or [install and upgrade](/packages/rag/installation).
+
+## Module and migration
+
+Run [\`migrateRag\`](#api-migraterag) during deployment. On PostgreSQL 14 and later, rerun it as the table owner to collect retrieval statistics. Pass the runtime pool, embedder, indexing settings, and queue to [\`RagModule.register\`](#api-register).
+
+Inject [\`RagService\`](#api-ragservice) and build [\`RagScope\`](#api-ragscope) from the caller's verified grants. When polling [\`getDocumentStatus\`](#api-getdocumentstatus), compare the returned job ID with the one from [\`upsertDocument\`](#api-upsertdocument). [Retrieval](#api-retrieve) returns passages from active revisions, with offsets into the original text.
+
+## Embedder and queue adapters
+
+[\`RagEmbedder\`](#api-ragembedder) must return one vector per chunk in input order. Use [BullMQ](#api-bullqueueoptions) or implement [\`RagQueue\`](#api-ragqueue). A custom queue can pass a synchronous \`willRetry\` callback to [\`RagWorker.process\`](#api-process) to keep a job pending between attempts. [Retry and logging guide](/packages/rag/installation#indexing-failures-and-retries)
+
+## Error codes
+
+Use [\`RagError.code\`](#api-code) to distinguish missing or malformed scope (\`SCOPE_REQUIRED\`), insufficient grants (\`FORBIDDEN\`), revision conflicts (\`REVISION_CONFLICT\`), invalid input (\`INVALID_INPUT\`), and invalid vectors (\`INVALID_EMBEDDING\`).`
+}
+
 // Based on api/rbac/README.md's API Key Recipe for the pinned release.
 export const apiKeyIntegrationContext = `Use \`createApiKeySubjectResolver()\` when machine clients authenticate with \`@nestarc/api-keys\` and also need RBAC roles or resource permissions. Import it from \`@nestarc/rbac/integrations/api-keys\` and pass the returned resolver to \`RbacModule.forRoot()\`.
 

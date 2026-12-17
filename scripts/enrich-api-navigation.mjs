@@ -1,7 +1,7 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { apiKeyIntegrationContext, apiNavigation } from '../data/api-navigation.mjs'
+import { apiKeyIntegrationContext, apiNavigation, ragApiContext } from '../data/api-navigation.mjs'
 import { getPackage } from '../data/package-catalog.mjs'
 
 export const contextStart = '<!-- api-context:start -->'
@@ -139,7 +139,8 @@ The API signatures and source links are generated from the immutable published r
 }
 
 export async function enrichApiNavigation(outputDir, slug) {
-  if (!getPackage(slug)) throw new Error(`Unknown API package: ${slug}`)
+  const pkg = getPackage(slug)
+  if (!pkg) throw new Error(`Unknown API package: ${slug}`)
   const updates = []
   if (slug === 'data-subject') {
     // This reference publishes signatures and maintained navigation only. Fail
@@ -156,6 +157,10 @@ export async function enrichApiNavigation(outputDir, slug) {
   if (apiNavigation[slug]) {
     const filePath = path.join(outputDir, 'modules.md')
     updates.push([filePath, enrichApiModules(await readFile(filePath, 'utf8'), slug)])
+  }
+  if (slug === 'rag') {
+    const filePath = path.join(outputDir, 'index.md')
+    updates.push([filePath, insertContext(await readFile(filePath, 'utf8'), ragApiContext(pkg.version), '## Classes\n')])
   }
   if (slug === 'rbac') {
     const filePath = path.join(outputDir, 'integrations', 'api-keys.md')

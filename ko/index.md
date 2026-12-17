@@ -241,7 +241,7 @@ import PackageCards from '../.vitepress/theme/components/PackageCards.vue'
 
 <PackageCards locale="ko" />
 
-새 패키지 **@nestarc/rag 0.1.0**을 Preview로 추가했습니다. [한국어 가이드](/ko/packages/rag/)에서 같은 환불 질문에 대해 고객별 정책을 검색하고 답변에 원문을 인용하는 예제를 확인하세요.
+**@nestarc/rag 0.1.1**에서는 BullMQ가 자동 재시도를 기다리는 동안 색인 상태를 `pending`으로 표시합니다. [한국어 가이드](/ko/packages/rag/)에서 실패 로그 확인 방법과 PostgreSQL 14 이상에서의 업그레이드 절차를 확인하세요.
 
 <div class="package-actions">
   <a class="primary" href="/packages/">모든 패키지 비교 (영문)</a>

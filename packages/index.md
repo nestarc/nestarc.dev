@@ -86,7 +86,7 @@ See the [Adoption Roadmap](/guide/adoption-roadmap) for the detailed sequence.
 
 | Package | Status | Version | Solves | Start here |
 | --- | --- | --- | --- | --- |
-| <span data-catalog-surface="package-matrix" data-catalog-package="rag" data-version="0.1.0" data-status="Preview"><a href="/packages/rag/"><code>@nestarc/rag</code></a></span> | Preview | `0.1.0` | Versioned document indexing and tenant-scoped retrieval with citations to the original passages. | Your search or RAG application needs to cite documents the current user can read. |
+| <span data-catalog-surface="package-matrix" data-catalog-package="rag" data-version="0.1.1" data-status="Preview"><a href="/packages/rag/"><code>@nestarc/rag</code></a></span> | Preview | `0.1.1` | Versioned document indexing and tenant-scoped retrieval with citations to the original passages. | Your search or RAG application needs to cite documents the current user can read. |
 <!-- package-matrix:end -->
 
 ## Tooling

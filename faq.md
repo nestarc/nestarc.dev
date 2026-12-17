@@ -18,7 +18,7 @@ NestJS 12.0.0 is excluded because its published framework peer metadata was corr
 Inbox 0.2.0 requires NestJS `^11.2.8`; it does not declare NestJS 10 or 12 support.
 See the tested combinations for packages that use Prisma. [Compatibility matrix](/guide/prisma-7#compatibility-matrix)
 
-RAG 0.1.0 requires NestJS 11 and Node.js `^24.22.3 || >=26.13.1`. It uses the `pg` driver and PostgreSQL with pgvector. [RAG installation](/packages/rag/installation)
+RAG 0.1.1 requires NestJS 11 and Node.js `^24.22.3 || >=26.13.1`. It uses the `pg` driver and PostgreSQL with pgvector. [RAG installation](/packages/rag/installation)
 
 ### Which Prisma versions are supported?
 

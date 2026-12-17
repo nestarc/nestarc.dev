@@ -307,10 +307,14 @@ for entry in "${PACKAGES[@]}"; do
   if [ "$PKG" = "tenancy" ] || [ "$PKG" = "feature-flag" ] || [ "$PKG" = "inbox" ] || [ "$PKG" = "data-subject" ]; then
     TYPEDOC_OPTIONS+=(--readme none --entryFileName modules)
   fi
-  if [ "$PKG" = "audit-log" ]; then
+  if [ "$PKG" = "audit-log" ] || [ "$PKG" = "rag" ]; then
     # Keep release signatures intact and use maintained site usage guides
     # instead of copying the README and its linked examples into the API tree.
     TYPEDOC_OPTIONS+=(--readme none --entryFileName index)
+  fi
+  if [ "$PKG" = "rag" ]; then
+    # Keep RagError focused on the package's own members, without Node's stack trace APIs.
+    TYPEDOC_OPTIONS+=(--excludeExternals)
   fi
 
   # Run TypeDoc (skipErrorChecking to handle missing dev types)

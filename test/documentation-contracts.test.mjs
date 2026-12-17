@@ -18,6 +18,38 @@ import {
 const rootDir = path.resolve(import.meta.dirname, '..')
 const read = (relativePath) => readFile(path.join(rootDir, relativePath), 'utf8')
 
+test('RAG guides and generated API follow the same published release', async () => {
+  const rag = packageCatalog.find(pkg => pkg.slug === 'rag')
+  const [guide, installation, korean, roadmap, agents, changelog, api, metadata] = await Promise.all([
+    read('packages/rag/index.md'),
+    read('packages/rag/installation.md'),
+    read('ko/packages/rag/index.md'),
+    read('guide/adoption-roadmap.md'),
+    read('public/llms.txt'),
+    read('changelog.md'),
+    read('api/rag/index.md'),
+    read('api/rag/.generated.json'),
+  ])
+  const { version, tag, commit } = JSON.parse(metadata)
+  assert.equal(rag.apiStatus, 'Generated')
+  assert.equal(version, rag.version)
+  assert.equal(tag, `v${version}`)
+  assert.ok(guide.includes(`git clone --branch ${tag} `))
+  assert.ok(agents.includes(`## @nestarc/rag ${version}\n`))
+  assert.ok(changelog.includes(`| [rag](#nestarc-rag) | [${version}](https://www.npmjs.com/package/@nestarc/rag/v/${version})`))
+  for (const page of [guide, korean, roadmap, agents]) {
+    assert.ok(page.includes(`nestjs-rag/blob/${tag}/examples/quickstart.mjs`))
+  }
+  for (const page of [installation, korean]) {
+    assert.ok(page.includes(`npm install @nestarc/rag@${version} `))
+    assert.match(page, /PostgreSQL 14.*migrateRag/)
+    assert.match(page, /rag\.indexing\.failed/)
+  }
+  assert.ok(api.includes(`/blob/${commit}/src/worker.ts#`))
+  assert.match(api, /process\(job, willRetry\): Promise<void>/)
+  assert.match(api, /process\(job\): Promise<void>/)
+})
+
 test('outbox examples preserve authoritative tenant and broker identities', async () => {
   const installation = await read('packages/outbox/installation.md')
 

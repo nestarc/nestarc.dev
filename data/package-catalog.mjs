@@ -329,12 +329,10 @@ export const packageCatalog = [
   {
     slug: 'rag',
     repository: 'nestjs-rag',
-    version: '0.1.0',
-    // Require SLSA before enabling generation. The initial staged npm release
-    // has neither a gitHead nor an attestation.
+    version: '0.1.1',
     releaseProvenance: 'slsa',
     supportStatus: 'Preview',
-    apiStatus: 'Curated',
+    apiStatus: 'Generated',
     category: 'knowledge-retrieval',
     adoptionStage: 7,
     homeSummary: {

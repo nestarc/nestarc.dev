@@ -34,15 +34,20 @@ npm: https://www.npmjs.com/org/nestarc
 - https://nestarc.dev/blog/
 - https://nestarc.dev/faq
 
-## @nestarc/rag 0.1.0
+## @nestarc/rag 0.1.1
 
 Index text and Markdown in PostgreSQL with pgvector. Build RagScope on the server from the authenticated tenant and its granted knowledge bases. Use writable scope for document changes. RagService.retrieve returns passages with a source ID, revision and offsets. The application supplies embeddings and uses those passages when generating an answer.
 
+When upgrading from 0.1.0 on PostgreSQL 14 or later, rerun migrateRag as the RAG table owner to collect retrieval statistics. Return one vector per chunk with the stored dimensions. Invalid batches leave the previous revision searchable.
+
+Poll getDocumentStatus for the document and compare the returned jobId with the submitted jobId. BullMQ reports pending between automatic attempts and failed when retries stop. Check rag.indexing.failed logs by jobId. After fixing the cause, resubmit the same revision, content and settings to retry with the same jobId. Custom queues can use RagWorker.process(job, willRetry) to signal automatic redelivery.
+
 - Package guide: https://nestarc.dev/packages/rag/
 - Installation and first search: https://nestarc.dev/packages/rag/installation
+- Indexing failures and retries: https://nestarc.dev/packages/rag/installation#indexing-failures-and-retries
 - Korean overview: https://nestarc.dev/ko/packages/rag/
 - Public API: https://nestarc.dev/api/rag/
-- Runnable two-tenant example: https://github.com/nestarc/nestjs-rag/blob/v0.1.0/examples/quickstart.mjs
+- Runnable two-tenant example: https://github.com/nestarc/nestjs-rag/blob/v0.1.1/examples/quickstart.mjs
 
 ## @nestarc/tenancy 0.16.6
 
