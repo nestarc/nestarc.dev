@@ -1,13 +1,13 @@
 ---
-description: "Schedule audit-log 0.9.0 batch delivery with PostgreSQL checkpoints, retries, DLQ handling, and unchanged late-commit limits; compare atomic Outbox delivery for new writes."
-lastUpdated: 2026-10-26
+description: "Schedule audit-log 0.9.1 batch delivery with PostgreSQL checkpoints, retries, DLQ handling, and unchanged late-commit limits; compare atomic Outbox delivery for new writes."
+lastUpdated: 2026-12-18
 ---
 
 # Durable Streams
 
 `AuditStreamRunner` provides at-least-once semantics for retrying observed batches, with persistent
 ACK checkpoints. Its timestamp polling can miss late commits; it does not guarantee capture of every
-committed audit row. These instructions target PostgreSQL on 0.9.0. SQL Server does not support
+committed audit row. These instructions target PostgreSQL on 0.9.1. SQL Server does not support
 the scan source, PostgreSQL stream store, or retention APIs used here. The package does not launch a
 background scheduler or elect a worker, and it does not prevent overlapping `runOnce()` calls;
 invoke it from cron, BullMQ, or another scheduler that enforces one active run per stream. Retry

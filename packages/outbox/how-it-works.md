@@ -14,7 +14,7 @@ The outbox pattern stores domain events in the same database transaction as the 
 4. A successful dispatch becomes `SENT` only if the original token still owns an unexpired lease. Failure increments retry count and either stores a database-clock `next_attempt_at` with `PENDING`, or becomes terminal `FAILED`.
 5. Every tenth poll cycle recovers expired leases without consuming retry budget. A stale completion changes no row and emits no success/failure/retry/dead-letter hook.
 
-Periodic polling is required in 0.4.0: `polling.enabled: false` fails module initialization with `OUTBOX_INVALID_CONFIGURATION`, even with working notifications. Notifications reduce latency but do not schedule future retries or continue through an arbitrary backlog; missed notifications and startup backlog need later poll cycles. See [wakeup configuration](./installation#_7-enable-postgresql-listen-notify-wakeups).
+Periodic polling has been required since 0.4.0. `polling.enabled: false` fails module initialization with `OUTBOX_INVALID_CONFIGURATION`, even with working notifications. Notifications reduce latency but do not schedule future retries or continue through an arbitrary backlog; missed notifications and startup backlog need later poll cycles. See [wakeup configuration](./installation#_7-enable-postgresql-listen-notify-wakeups).
 
 The historical [poll-to-dispatch benchmark](./benchmark) starts a poll manually. When sizing the polling interval, also measure the time a committed event waits for a worker to pick it up.
 
@@ -25,7 +25,9 @@ The historical [poll-to-dispatch benchmark](./benchmark) starts a poll manually.
 | `PENDING` | Waiting for initial dispatch or persisted retry due time |
 | `PROCESSING` | Claimed with a token and renewable lease |
 | `SENT` | Local callbacks or the publisher acknowledged; downstream work may still fail |
-| `FAILED` | Retry budget exhausted or no local handler exists |
+| `FAILED` | Automatic attempts stopped, a handler was missing, or an operator marked a pending event as failed |
+
+With [optional failure tracking](./installation#failure-tracking), each entry into `FAILED` gets a fresh token. A worker uses a claim token while it owns a `PROCESSING` row. An authorized reviewer uses the failure token to bind a [conditional retry](./retry-backoff#conditional-tenant-retry) to one failed attempt. Requeueing clears the failure token and keeps the event ID for receiver deduplication.
 
 ## Leases and multi-instance delivery
 

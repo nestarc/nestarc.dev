@@ -1,13 +1,52 @@
 ---
 title: NestJS 멀티테넌시와 PostgreSQL RLS
-description: "NestJS에서 @nestarc/tenancy 0.16.6으로 PostgreSQL RLS를 적용하는 방법과 CLI의 CI 설정, 테넌트 접근 권한 검사, Prisma 트랜잭션 연동 변경사항을 설명합니다."
+description: "@nestarc/tenancy 0.16.7의 NestJS 12 지원 범위와 위임 작업의 테넌트 권한 확인, Prisma 트랜잭션과 PostgreSQL RLS 격리 검증을 설명합니다."
 ---
 
 # NestJS 멀티테넌시와 PostgreSQL RLS
 
-`@nestarc/tenancy` **0.16.6**은 권한을 확인한 테넌트의 ID를 Prisma 트랜잭션에 전달합니다. PostgreSQL은 해당 ID와 RLS 정책에 따라 애플리케이션 역할이 읽거나 변경할 수 있는 행을 결정합니다.
+`@nestarc/tenancy` **0.16.7**은 권한을 확인한 테넌트의 ID를 Prisma 트랜잭션에 전달합니다. PostgreSQL은 해당 ID와 RLS 정책에 따라 애플리케이션 역할이 읽거나 변경할 수 있는 행을 결정합니다.
 
 코딩 에이전트로 기존 NestJS 앱에 적용할 때는 설치 버전 확인부터 두 테넌트의 격리 검증까지 순서대로 따라갈 수 있습니다. [AI 에이전트 사용 가이드(영문)](/packages/tenancy/agent-guide)
+
+## 0.16.7과 NestJS 12
+
+0.16.6이 지원하던 NestJS 10·11에 **NestJS `^12.0.1`**을 추가했습니다. Node.js `^22.23.4 || ^24.22.1`과 Prisma 6·7 요구사항은 그대로입니다. 0.16.6에서 올릴 때 데이터베이스 스키마와 RLS 정책을 바꿀 필요가 없습니다.
+
+```bash
+npm install --save-exact @nestarc/tenancy@0.16.7
+npm ls @nestarc/tenancy @nestjs/common @nestjs/core @prisma/client
+```
+
+NestJS 12에서는 `@nestjs/common`과 `@nestjs/core` 버전을 맞추고 TypeScript의 `module`과 `moduleResolution`을 모두 `NodeNext`로 설정하세요. 캐시와 이벤트를 사용한다면 `@nestjs/cache-manager`는 `^12.0.5`, `@nestjs/event-emitter`는 `^12.0.3`을 지원합니다. [여섯 가지 검증 조합](/packages/tenancy/migration#upgrade-to-0-16-7)
+
+## 에이전트가 위임받은 작업을 실행할 때
+
+예를 들어 [Actions](/ko/packages/actions/)로 승인한 역할 변경을 워커가 실행한다면, 시도할 때마다 서버가 사용자의 소속과 에이전트의 위임 권한을 다시 확인합니다. 검증한 테넌트로 `context.run()`을 호출한 뒤 저장된 작업의 테넌트와 대조하세요. 도구 입력이나 큐 메시지의 테넌트 값만으로 실행 권한을 부여하면 안 됩니다.
+
+아래 코드는 트랜잭션 소유자가 전달한 Prisma 클라이언트 `tx`를 사용합니다. 업무 쿼리는 모두 `work`에 전달되는 클라이언트로 실행합니다.
+
+```ts
+import { TenancyService, tenancyTransactionCallback } from '@nestarc/tenancy';
+import type { Prisma } from './generated/prisma/client';
+
+export async function runTask<T>(
+  service: TenancyService,
+  taskTenant: string,
+  tx: Prisma.TransactionClient,
+  work: (bound: Prisma.TransactionClient) => Promise<T>,
+) {
+  const tenant = service.getCurrentTenant();
+  if (!tenant || service.isTenantBypassed() || tenant !== taskTenant) {
+    throw new Error('테넌트 실행 권한을 확인할 수 없습니다.');
+  }
+  return tenancyTransactionCallback(service, work)(tx);
+}
+```
+
+[Actions의 Prisma 예제](https://github.com/nestarc/actions/blob/v0.1.0-alpha.0/examples/prisma/src/store.ts)는 감사 로그와 업무 변경, 액션 상태, 발송할 이벤트를 한 트랜잭션에 기록합니다. 이 예제는 `nestarc.tenant_id`를 사용하므로 tenancy의 기본값 `app.current_tenant`와 구분해 모듈과 RLS 정책의 키를 맞추세요.
+
+[0.16.7의 PostgreSQL 검증 코드](https://github.com/nestarc/nestjs-tenancy/blob/v0.16.7/test/compat/fixture/templates/background.ts)는 NestJS 12.7.2와 Prisma 7.10.1에서 RLS를 강제하고 제한된 DB 역할로 두 테넌트의 작업을 동시에 실행합니다. 문맥이 없거나 일치하지 않거나 우회가 활성화되면 업무 쓰기가 시작되지 않습니다. 롤백과 연결 풀 재사용 후에도 다른 테넌트의 행이 보이지 않는지 검사합니다. [실행 방법](/packages/tenancy/installation#delegated-worker-transactions)
 
 ## 0.16.6 업그레이드
 
@@ -35,7 +74,7 @@ audit-log 0.8.0을 추가하기 전에 soft-delete를 0.7.6으로 올리세요. 
 
 ## 0.16.2 보안 업데이트
 
-Node.js `^22.23.4 || ^24.22.1`이 필요하며 NestJS 10/11과 Prisma 6/7 지원 범위는 유지됩니다. Node 26 지원은 선언되어 있지 않습니다. 애플리케이션, 컨테이너, 워커가 실제로 실행하는 Node 바이너리를 업데이트하고 프로세스를 재시작해야 합니다. tenancy 패키지 설치만으로 Node에 내장된 Brotli 디코더가 패치되지는 않습니다.
+0.16.2에서 Node.js 요구사항을 `^22.23.4 || ^24.22.1`로 올렸습니다. 당시 NestJS 10/11과 Prisma 6/7 지원 범위는 유지했습니다. Node 26 지원은 선언되어 있지 않습니다. 애플리케이션, 컨테이너, 워커가 실제로 실행하는 Node 바이너리를 업데이트하고 프로세스를 재시작해야 합니다. tenancy 패키지 설치만으로 Node에 내장된 Brotli 디코더가 패치되지는 않습니다.
 
 애플리케이션의 `body-parser` 의존성도 1.x는 **1.20.9 이상**, 2.x는 **2.4.0 이상**으로 업데이트하고 `npm ls body-parser --all`로 확인하세요. 각 호출자와 호환되는 major 버전을 유지해야 하며, 소스 저장소의 overrides는 소비자 애플리케이션에 전파되지 않습니다.
 

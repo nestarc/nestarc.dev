@@ -1,22 +1,22 @@
 ---
 title: "Configure Prisma Audit Logs in NestJS"
-description: "Install @nestarc/audit-log 0.9.0, share actor and masking policy with defineAuditConfig(), and add atomic Prisma tracking or optional Outbox delivery to NestJS."
+description: "Install @nestarc/audit-log 0.9.1, share actor and masking policy with defineAuditConfig(), and add atomic Prisma tracking or optional Outbox delivery to NestJS."
 ---
 
 # Installation
 
-Add audit logging to an existing NestJS application using the published **0.9.0** package.
+Add audit logging to an existing NestJS application using the published **0.9.1** package.
 For a runnable project, start with the [Quick Start](./quickstart). To introduce one business event
 or one tracked model first, use [Incremental Adoption](./adoption).
 
 ## 1. Install
 
 ```bash
-npm install @nestarc/audit-log@0.9.0 @prisma/client@7 @prisma/adapter-pg@7 pg dotenv
+npm install @nestarc/audit-log@0.9.1 @prisma/client@7 @prisma/adapter-pg@7 pg dotenv
 npm install --save-dev prisma@7
 ```
 
-These examples target published `@nestarc/audit-log@0.9.0` with PostgreSQL, the default provider.
+These examples target published `@nestarc/audit-log@0.9.1` with PostgreSQL, the default provider.
 For SQL Server manual logging, managed transactions, and history queries, use the [SQL Server setup](./sql-server).
 
 audit-log 0.9 uses Prisma 7 as its primary target while retaining Prisma 5/6 peer compatibility. It
@@ -26,10 +26,12 @@ excluded because its published framework peer metadata was corrected in 12.0.1.
 <span id="upgrading-to-0-7-0"></span>
 <span id="upgrading-to-0-8-0"></span>
 
-::: info Upgrading to 0.9.0
-0.9.0 adds optional PostgreSQL [Atomic Outbox Delivery](./atomic-outbox). Existing behavior stays
-unchanged when `delivery` is omitted. Read [Migrating to 0.9.0](./migration) for its managed
-transaction requirements. Soft-delete 0.7.6 excludes 0.9.0; keep the audit-log 0.8.0 lifecycle
+::: info Upgrading to 0.9.1
+For NestJS 12 and strict NodeNext, 0.9.1 fixes the `excludeRoutes` declaration. It also keeps
+PostgreSQL query and scan ranges in UTC across session time zones. Version 0.9.0 introduced
+optional PostgreSQL [Atomic Outbox Delivery](./atomic-outbox). Omit `delivery` to keep the
+standalone write path. Read [Migrating to 0.9.1](./migration) for its managed
+transaction requirements. Soft-delete 0.7.6 excludes 0.9.x; keep the audit-log 0.8.0 lifecycle
 recipe below on its tested versions.
 :::
 
@@ -286,8 +288,8 @@ When neither `trackedModels` nor `ignoredModels` is configured, `createAuditExte
 
 ## Optional Atomic Soft-Delete Lifecycle
 
-This is a **separately pinned audit-log 0.8.0 recipe**, not the standalone 0.9.0 installation above.
-Soft-delete 0.7.6 accepts audit-log through `^0.8.0` and excludes 0.9.0. For tenant-scoped
+This is a **separately pinned audit-log 0.8.0 recipe**, not the standalone 0.9.1 installation above.
+Soft-delete 0.7.6 accepts audit-log through `^0.8.0` and excludes 0.9.x. For tenant-scoped
 PostgreSQL deletes and restores, retain the composition verified by soft-delete 0.7.6.
 Upgrade soft-delete from 0.7.5 or earlier before adding audit-log 0.8.0.
 This composition requires Node.js `^22.23.4 || ^24.22.1` and supports NestJS 10/11 and Prisma 6/7.

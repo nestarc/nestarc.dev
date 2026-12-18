@@ -2,7 +2,7 @@
   "package": "@nestarc/audit-log",
   "slug": "audit-log",
   "repository": "nestjs-audit-log",
-  "version": "0.9.0",
-  "tag": "v0.9.0",
-  "commit": "46f60bf3f2a75dbe1f33f06e5341f57518bacfa4"
+  "version": "0.9.1",
+  "tag": "v0.9.1",
+  "commit": "4574df9e675f01b1ced93d372f7e485c8cdbd80f"
 }

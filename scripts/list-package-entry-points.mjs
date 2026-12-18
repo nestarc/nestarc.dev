@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import path from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
@@ -61,6 +61,9 @@ export function listPackageEntryPoints(packageDir) {
 
   for (const subpath of subpaths) {
     if (subpath === './package.json') continue
+    if (subpath === './sql/*.sql' && packageJson.exports[subpath] === subpath &&
+        readdirSync(path.join(packageDir, 'sql'), { withFileTypes: true })
+          .some(file => file.isFile() && file.name.endsWith('.sql'))) continue
     if (subpath.includes('*')) {
       throw new Error(`Wildcard package export is not supported: ${subpath}`)
     }

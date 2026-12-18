@@ -1,10 +1,10 @@
 ---
-description: "Idempotency 1.0 request/replay state machine, raw key validation, authenticated scopes, response serialization, processing leases, and failure recovery."
+description: "Idempotency 1.1.0 request/replay state machine, raw key validation, authenticated scopes, response serialization, processing leases, and failure recovery."
 ---
 
 # How It Works
 
-`@nestarc/idempotency` **1.0.0** coordinates selected NestJS HTTP handlers through shared records. It prevents an expired writer from replacing a new owner's record, but cache ownership is separate from whether a business action committed.
+`@nestarc/idempotency` **1.1.0** coordinates selected NestJS HTTP handlers through shared records. It prevents an expired writer from replacing a new owner's record, but cache ownership is separate from whether a business action committed.
 
 ## Request lifecycle
 
@@ -90,7 +90,7 @@ Put idempotency before all response serializers, for example `@UseInterceptors(I
 
 Supported payloads are recursively plain or null-prototype objects, normal arrays, strings, booleans, finite numbers, and `null`. Root `undefined` represents an empty body. The payload is stored as an opaque versioned string.
 
-| Response shape or mode | 1.0 behavior |
+| Response shape or mode | 1.1.0 behavior |
 | --- | --- |
 | Supported plain JSON or Promise | Capture original status/body and allowed headers. |
 | Ordinary HTTP Observable | Capture its last value only after successful completion. |
@@ -139,6 +139,27 @@ Events additionally include `storage_error`, which assigns no new HTTP status/he
 
 The hook is unawaited and best effort. Throws/rejections do not change the request result. Events can be absent after cancellation/crash, so use a durable business ledger for authoritative results rather than event counts.
 
+## Delegated seat reservation
+
+The [1.1.0 executable example](https://github.com/nestarc/idempotency/blob/v1.1.0/test/consumers/postgres/delegated-action.ts) sends `POST /seats/:command` with `{"seats":1}`. A guard verifies the current user and agent. The [custom scope](./installation#scope-a-delegated-request) adds tenant, principal and agent to the HTTP method and path. The response contains only a receipt.
+
+Two requests with **different HTTP keys** can both reach the handler. The handler uses a PostgreSQL primary key on `(tenant, command)`. Only the insert that wins the conflict check increments the seat count, in the same SQL statement. The handler then retrieves the receipt for the verified tenant, principal and agent.
+
+| Request in the example | Result |
+| --- | --- |
+| Two simultaneous keys for the same command | Both return `202` with the same receipt. One seat is reserved. |
+| Same HTTP key after capture | `Idempotency-Status: replayed` and the same receipt. |
+| New HTTP key or restart with an empty memory cache | The handler runs, reads the committed receipt and leaves the seat count unchanged. |
+| Different principal or agent in the same tenant | The command conflicts with `409`. Reading the original receipt returns `404`. |
+| Same command in another authorized tenant | That tenant receives its own reservation and receipt. |
+| Submit permission revoked | The guard returns `403` before replay. Revoking read access also blocks receipt lookup. |
+
+These are application rules in the example. It only accepts one seat. For variable inputs, store and compare a digest of the approved parameters with the durable command. A new HTTP key would otherwise bypass the first key's fingerprint check.
+
+When [Actions](/packages/actions/) owns the workflow, reuse the business key across proposals for the same operation. Retain the returned `actionId` for approval, execution and authorized lookup. A tool call ID may change on each attempt. Keep mutable status and sensitive results behind a fresh authorization check.
+
 ## Source verification
+
+Version 1.1.0 checks Express and Fastify with Memory, Redis and PostgreSQL. The [HTTP contract tests](https://github.com/nestarc/idempotency/blob/v1.1.0/test/consumers/common/http-contract.ts) hold a handler open to test concurrent `409`, a changed payload with `422` and replay after completion. From the tagged repository, set `TEST_REDIS_URL` and `TEST_DATABASE_URL` for isolated test services and run `npm run test:consumers -- --nest 12` after `npm ci`.
 
 The [1.0.0 release validation documentation](https://github.com/nestarc/idempotency/blob/v1.0.0/docs/1.0.0/work-items/S8-release-validation.md) describes testing the same tarball across Node 22/24, Nest 10/11, and minimum/representative optional peers, with real PostgreSQL 16 and Redis 7 plus Express/Fastify installed consumers. These checks support the package contract; validate authorization, serializer order, provider recovery, and storage topology in your own application.

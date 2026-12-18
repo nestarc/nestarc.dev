@@ -16,7 +16,7 @@ Review both generated files before integrating them.
 - `tenancy-setup.sql` — PostgreSQL RLS policies, tenant indexes, roles, and grants
 - `tenancy.module-setup.ts` — NestJS module registration code
 
-In 0.16.6, both `init` and `init --dry-run` exit with code 1 if standard input is not attached to a terminal (TTY). In CI, run `npx @nestarc/tenancy check` from the project directory with the reviewed SQL and the matching Prisma schema.
+Since 0.16.6, both `init` and `init --dry-run` exit with code 1 if standard input is not attached to a terminal (TTY). In CI, run `npx @nestarc/tenancy check` from the project directory with the reviewed SQL and the matching Prisma schema.
 
 Every generated HTTP extractor configuration includes an `onTenantResolved` hook. It throws `ForbiddenException` unless `request.user.allowedTenantIds` is an array containing the selected tenant. Register your authentication middleware with `app.use(authenticate)` before `app.init()` or `app.listen()` and populate that array from the verified user's memberships. For **JWT Claim**, verify the signature, issuer, audience, and lifetime of the same token the extractor reads. [Authentication and authorization example](./extractors#authentication-before-tenant-extraction)
 

@@ -1,5 +1,5 @@
 ---
-description: "Step-by-step troubleshooting for common nestarc issues — RLS not filtering, empty query results, audit logs missing, and Prisma extension conflicts."
+description: "Diagnose tenant isolation, audit history, duplicate requests, conditional Outbox retries and lost Actions responses in NestJS and PostgreSQL."
 ---
 
 # Troubleshooting
@@ -218,10 +218,29 @@ await auditedClient.withAuditTransaction(tenancyTransactionCallback(
 ));
 ```
 
-If the transaction owner wraps `tx`, return the numeric result of Prisma’s `$executeRaw`. In tenancy 0.16.6, `1` runs the business callback and `0` signals that a different tenant is already bound. Any other result, including `undefined` or the string `"1"`, raises `Invalid tenant binding row count`. Database errors propagate to the transaction owner.
+If the transaction owner wraps `tx`, return the numeric result of Prisma’s `$executeRaw`. In Tenancy 0.16.7, `1` runs the business callback and `0` signals that a different tenant is already bound. Any other result, including `undefined` or the string `"1"`, raises `Invalid tenant binding row count`. Database errors propagate to the transaction owner.
 
 Inside the callback, use `tx` for every model operation. The `queryClient` is for work outside the audit transaction. Verify that the RLS setting configured for tenancy matches the PostgreSQL policies and that the runtime role is subject to those policies.
 
+For an [Actions worker](/packages/tenancy/installation#delegated-worker-transactions), verify the current grant, establish the authorized tenant and compare it with the stored task. Reject missing, bypassed or mismatched context. The Actions example uses `nestarc.tenant_id`. Tenancy defaults to `app.current_tenant`. Check the setting on the same connection as the failing query.
+
+### Audit history or Outbox retention is off by several hours
+
+Compare `SHOW TIME ZONE` on the application connection with the UTC instant you passed. Audit Log 0.9.1 preserves PostgreSQL query and scan ranges and returned timestamps across session time zones. Outbox 0.5.0 fixes admin reads, list filters and `purgeSent()` cutoffs. Check for application-side offset adjustments before scheduling a purge. Inspect the [retention boundary](/packages/outbox/installation#_6-operate-failed-events-with-the-admin-api) against known rows first.
+
+## Delegated requests and delivery
+
+### A client times out after requesting a change
+
+For [Idempotency 1.1.0](/packages/idempotency/), a matching request can replay a retained completed response. An in-flight duplicate returns `409`. Reusing its key with a different fingerprint returns `422`. Verify the authenticated scope before allowing replay. If the caller has a different HTTP key or the cache has expired, use the [durable business key](/packages/idempotency/how-it-works#delegated-seat-reservation) to reconcile the operation.
+
+With [Actions](/packages/actions/approval#recover-a-lost-response), look up the original `actionId` under the verified delegation. An executed receipt confirms the local transaction. A retry result of `queued` still needs a separate delivery check.
+
+### A conditional retry returns null or conflict
+
+Check `npm ls @nestarc/outbox` and the [optional migration](/packages/outbox/installation#failure-tracking). Outbox 0.4.1 and 0.4.2 lack the conditional API. In 0.5.0, `getFailure()` returns `null` for an ineligible event, including a failure predating the migration. Verify the authorized tenant, current state and trigger. If `retryIfUnchanged()` returns `conflict`, roll back and inspect the current attempt. Avoid substituting `retry()` for an approved retry.
+
+When a broker or receiver times out, [check the original event ID and report revision](/guide/retry-failed-outbox-events). A receiver can commit before the acknowledgement is lost. Pause when its records are inconclusive.
 
 ---
 

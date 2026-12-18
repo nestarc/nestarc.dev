@@ -63,6 +63,11 @@ export const adoptionStages = [
     label: 'Knowledge retrieval',
     useWhen: 'Users need to search documents they can read and cite the passages in an answer.',
   },
+  {
+    step: 8,
+    label: 'Delegated actions',
+    useWhen: 'An agent needs to act on a user’s behalf with scoped grants, human approval and a durable receipt.',
+  },
 ]
 
 export const packageNavGroups = [
@@ -77,7 +82,7 @@ export const packageCatalog = [
   {
     slug: 'tenancy',
     repository: 'nestjs-tenancy',
-    version: '0.16.6',
+    version: '0.16.7',
     releaseProvenance: 'gitHead',
     supportStatus: 'Supported',
     apiStatus: 'Generated',
@@ -149,7 +154,7 @@ export const packageCatalog = [
   {
     slug: 'idempotency',
     repository: 'idempotency',
-    version: '1.0.0',
+    version: '1.1.0',
     releaseProvenance: 'slsa',
     supportStatus: 'Preview',
     apiStatus: 'Generated',
@@ -167,7 +172,7 @@ export const packageCatalog = [
   {
     slug: 'audit-log',
     repository: 'nestjs-audit-log',
-    version: '0.9.0',
+    version: '0.9.1',
     releaseProvenance: 'slsa',
     supportStatus: 'Supported',
     apiStatus: 'Generated',
@@ -237,19 +242,37 @@ export const packageCatalog = [
     dependsOn: 'Optional: Prisma, tenancy, api-keys',
   },
   {
+    slug: 'actions',
+    repository: 'actions',
+    version: '0.1.0-alpha.0',
+    releaseProvenance: 'rebuild',
+    supportStatus: 'Preview',
+    apiStatus: 'Generated',
+    category: 'operations-auth',
+    adoptionStage: 8,
+    homeSummary: {
+      en: 'Let agents propose changes, check the current grant at execution and return a durable receipt for each approved write.',
+      ko: '에이전트가 변경을 제안하면 사람이 검토하고, 실행 시 위임 권한을 다시 확인해 결과를 기록합니다.',
+    },
+    solves: 'Scoped reads, human approval of delegated writes and PostgreSQL receipts for retrying after a lost response.',
+    startHere: 'An agent needs to change a role or retry a failed delivery on behalf of a user.',
+    requiresCodeChanges: 'Yes (handlers, policy and a ledger for writes)',
+    dependsOn: 'NestJS 11 or 12, PostgreSQL and a host-supplied pool for durable writes',
+  },
+  {
     slug: 'outbox',
     repository: 'outbox',
-    version: '0.4.1',
+    version: '0.5.0',
     releaseProvenance: 'slsa',
     supportStatus: 'Preview',
     apiStatus: 'Generated',
     category: 'async-integration',
     adoptionStage: 4,
     homeSummary: {
-      en: 'Prisma transactional outbox with renewable leases, persisted retries, tenant admin scopes, and broker publishing.',
-      ko: 'renewable lease, 저장된 retry 일정, 테넌트 관리 범위와 broker 발행을 지원하는 Prisma outbox입니다.',
+      en: 'Commit Prisma events with business writes, publish to brokers and retry a specific failure within a tenant transaction.',
+      ko: 'Prisma에서 업무 변경과 이벤트를 함께 커밋하고, 테넌트별로 확인한 실패 건만 다시 큐에 넣습니다.',
     },
-    solves: 'Transactional outbox, renewable fenced claims, persisted retries, tenant-scoped admin, cursor pages, and publisher delivery.',
+    solves: 'Transactional outbox, renewable fenced claims, persisted retries, conditional tenant retries, cursor pages and publisher delivery.',
     startHere: 'Database writes and event emission must succeed or recover together.',
     requiresCodeChanges: 'Yes (module + event handlers)',
     dependsOn: 'Optional: tenancy',

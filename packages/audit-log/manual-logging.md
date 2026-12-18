@@ -1,12 +1,12 @@
 ---
-description: "Record manual events with audit-log 0.9.0 managed transactions, optional PostgreSQL Outbox delivery, validation, metadata budgets, and operation diagnostics."
+description: "Record manual events with audit-log 0.9.1 managed transactions, optional PostgreSQL Outbox delivery, validation, metadata budgets, and operation diagnostics."
 ---
 
 # Manual Logging
 
 Use `AuditService.log()` for business events such as an invoice approval, role change, or export.
 You can start with one event in an existing transaction without installing the Prisma extension.
-Published 0.9.0 supports this path on PostgreSQL and SQL Server when `delivery` is omitted.
+Published 0.9.1 supports this path on PostgreSQL and SQL Server when `delivery` is omitted.
 Optional [Outbox delivery](./atomic-outbox) is PostgreSQL-only and requires the managed helper's
 bound writer; standalone and caller-owned `log()` calls reject with delivery configured.
 See [Incremental Adoption](./adoption)
@@ -127,7 +127,7 @@ fall back to another level.
 
 ## Caller-owned transactions
 
-This path requires `delivery` to be omitted. With 0.9.0 delivery configured, use the bound writer
+This path requires `delivery` to be omitted. With delivery configured, use the bound writer
 from `withManualTransaction()`; even `log(input, managedTx)` rejects before the audit INSERT.
 
 ```typescript

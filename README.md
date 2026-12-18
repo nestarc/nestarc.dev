@@ -37,6 +37,13 @@ npm run docs:check
 
 `catalog:releases` compares the pinned catalog versions with npm's `latest` dist-tags without changing generation inputs. `docs:check` validates the catalog schema and repository routes, verifies generated API provenance and local links, builds the site, and checks the rendered output.
 
+[Actions 0.1.0-alpha.0](./packages/actions/index.md) has no npm `gitHead` or SLSA attestation.
+For this release only, the generator checks the registry signature and pinned SHA-512,
+compiles the exact tagged commit with its locked dependencies and compares the rebuilt
+tarball with the signed artifact before generating the [core and PostgreSQL API](./api/actions/modules.md).
+Use `npm run api:generate -- actions` to reproduce the check. Review provenance again
+before updating the alpha version.
+
 Inbox 0.2.0 uses a **Generated** API reference after verification of its npm SLSA provenance
 against the immutable release source. It includes the root runtime API and the new
 `@nestarc/inbox/testing` entry point. SQL schema v2 is unchanged from 0.1.0. Generation
@@ -58,7 +65,7 @@ unmapped module fails generation instead of silently losing its usage guidance.
 
 ## Audit-log 0.9 adoption examples
 
-The audit-log API is generated from the published 0.9.0 tag. Generation keeps the release
+The audit-log API is generated from the published 0.9.1 tag. Generation keeps the release
 signatures and links to the maintained site guides instead of copying the package README and
 its linked examples into the API tree. The guides cover managed manual transactions, event
 validation, diagnostics, and SQL Server history queries alongside PostgreSQL automatic tracking.
@@ -66,11 +73,11 @@ Version 0.9.0 adds optional [atomic Outbox delivery](./packages/audit-log/atomic
 for PostgreSQL, using the same managed transaction for business, audit, and delivery rows.
 
 The downloadable example is maintained in `examples/audit-log-quick-start/` and pins the npm
-0.9.0 package. Keep its archive and lockfile synchronized when updating the quickstart.
-Audit-log 0.9.0 requires Node.js `^22.23.4 || ^24.22.1`. The combined lifecycle recipe uses
+0.9.1 package. Keep its archive and lockfile synchronized when updating the quickstart.
+Audit-log 0.9.1 requires Node.js `^22.23.4 || ^24.22.1`. The combined lifecycle recipe uses
 tenancy 0.16.4, audit-log 0.8.0, and soft-delete 0.7.6. Upgrade soft-delete to 0.7.6 before
 adding audit-log 0.8.0; earlier soft-delete releases exclude it from their peer range.
-Soft-delete 0.7.6 does not declare audit-log 0.9.0 support; keep that lifecycle tuple pinned
+Soft-delete 0.7.6 does not declare audit-log 0.9.x support; keep that lifecycle tuple pinned
 to 0.8.0 instead of bypassing peer validation.
 
 The soft-delete 0.7.6 API is generated from its immutable published tag. Its candidate
@@ -111,7 +118,7 @@ only for that crawler.
 
 Keep `packages/tenancy/`, its agent guide, `public/llms.txt`, and the package repository's README/JSDoc aligned. Source examples linked from `main` can be newer than the published release; publish their source before deploying links to new paths, and state the applicable package version.
 
-Generate the tenancy 0.16.6 API from the catalog's immutable published tag to include the transaction helper's binding results. Run generation on Node.js `^22.23.4 || ^24.22.1` to satisfy the release's engine requirement. The `.generated.json` file records the exact package version, tag, and commit used by TypeDoc.
+Generate the tenancy 0.16.7 API from the catalog's immutable published tag to include the transaction helper's binding results. Run generation on Node.js `^22.23.4 || ^24.22.1` to satisfy the release's engine requirement. The `.generated.json` file records the exact package version, tag, and commit used by TypeDoc.
 
 ```bash
 # Regenerate tenancy only after its npm version and immutable tag are public:

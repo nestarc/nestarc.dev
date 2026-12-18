@@ -1,15 +1,15 @@
 ---
 title: "Audit Role Changes in NestJS with Prisma"
-description: "Add audit logging to one NestJS + Prisma workflow, then verify the actor, role change, masking, and rollback with audit-log 0.9.0."
-reviewed: 2026-11-15
-versionScope: "@nestarc/audit-log 0.9.0, Node.js ^22.23.4 || ^24.22.1, NestJS 10/11/12.0.1+, PostgreSQL, and Prisma 5/6/7"
+description: "Add audit logging to one NestJS + Prisma workflow, then verify the actor, role change, masking, and rollback with audit-log 0.9.1."
+reviewed: 2026-12-18
+versionScope: "@nestarc/audit-log 0.9.1, Node.js ^22.23.4 || ^24.22.1, NestJS 10/11/12.0.1+, PostgreSQL, and Prisma 5/6/7"
 ---
 
 # Adding Audit Trail to an Existing App
 
 Start with one role change: an authorized operator changes a user from `member` to `admin`, and the audit trail records who did it and the previous value. Expand coverage after you have verified that first record and a rollback.
 
-**[Run the 0.9.0 example](/packages/audit-log/quickstart)** for an executable end-to-end check, or **[choose an adoption path](/packages/audit-log/adoption)** for your existing app:
+**[Run the 0.9.1 example](/packages/audit-log/quickstart)** for an end-to-end check, or **[choose an adoption path](/packages/audit-log/adoption)** for your existing app.
 
 - **One business event:** use `withManualTransaction()` with its bound writer, or add `await audit.log(input, tx)` to a caller-owned transaction. No automatic extension is needed.
 - **One tracked model:** use `trackedModels: ['User']` and move its selected write path to `withAuditTransaction()`. The package captures field diffs automatically.
@@ -20,7 +20,7 @@ This guide explains the PostgreSQL automatic path and its manual alternative. Fo
 With `consistency: 'atomic-required'`, supported tracked writes through `withAuditTransaction()` commit or roll back with their automatic audit rows. Explicit `best-effort` is non-atomic and can leave orphan success rows or stale transaction-local diffs. Base-client writes, raw SQL, and database cascades are not automatically covered.
 :::
 
-For durable delivery of new audit events after commit, 0.9.0 adds
+For durable delivery of new audit events after commit, version 0.9.0 introduced
 [Atomic Outbox Delivery](/packages/audit-log/atomic-outbox). Configure it only with the
 managed manual writer or `atomic-required` automatic tracking. Existing calls keep their
 behavior when `delivery` is omitted.
@@ -38,7 +38,7 @@ The examples below use the Prisma 7 generated client and PostgreSQL driver adapt
 ## Step 1: Install
 
 ```bash
-npm install @nestarc/audit-log@0.9.0
+npm install @nestarc/audit-log@0.9.1
 # For the Prisma 7 example below:
 npm install @prisma/client@7 @prisma/adapter-pg@7 pg dotenv
 npm install --save-dev prisma@7 tsx
@@ -199,6 +199,8 @@ After this change, use `this.prisma.client` for application queries and wrap eve
 | `prismaModule` | generated Prisma namespace | legacy fallback | Required with the Prisma 7 `prisma-client` generator |
 
 ### Upgrading an existing audit-log installation
+
+Version 0.9.1 fixes the `excludeRoutes` declaration for NestJS 12 with strict TypeScript `NodeNext`. PostgreSQL query and scan filters and returned timestamps also preserve UTC instants across session time zones. Recheck date boundaries if your application applied its own offset.
 
 Review the [upgrade guidance](/packages/audit-log/migration). Version 0.8.0 adds managed manual transactions, opt-in `strictManualValidation` and `maxMetadataBytes`, operation diagnostics, and SQL Server history reads. It requires Node.js `^22.23.4 || ^24.22.1`; update the deployed runtime as well as the dependency. Since 0.7.0, tracked `createManyAndReturn` and `updateManyAndReturn` fail before mutation in atomic mode; catching the policy error inside the helper still rolls back the whole transaction. `actorRequired` is opt-in. Older `experimentalTxAudit` configuration was removed in 0.5 and must be replaced with an explicit consistency mode and supported write boundaries.
 
@@ -588,12 +590,18 @@ const page = await audit.query({
 });
 ```
 
+### Delegated role changes
+
+When a person approves an agent's proposal, retain the principal, agent, grant and reviewer identities on the server. The [Actions Prisma example](https://github.com/nestarc/actions/blob/v0.1.0-alpha.0/examples/prisma/src/smoke.ts) records the agent as actor, includes the principal, grant and approver in audit metadata and correlates the change by action ID. The [PostgreSQL recovery test](https://github.com/nestarc/actions/blob/v0.1.0-alpha.0/test/consumers/README.md#run-the-recovery-workflow) runs it with Tenancy 0.16.7, Audit Log 0.9.1 and Outbox 0.5.0 on NestJS 11.
+
+The member update, audit row, queued audit and domain events, and execution receipt share one transaction. If the response is lost, [retrieve the original receipt](/packages/actions/approval#recover-a-lost-response). Verify external delivery separately using the [receiver's processing record](/guide/retry-failed-outbox-events).
+
 ### Tenant-scoped deletes and restores
 
 The PostgreSQL lifecycle integration uses **tenancy 0.16.4, audit-log 0.8.0, and soft-delete 0.7.6**.
 Upgrade soft-delete 0.7.5 or earlier to 0.7.6 to use audit-log 0.8.0 in this composition.
-Soft-delete 0.7.6 does not declare audit-log 0.9.0 compatibility; keep this separate lifecycle
-recipe on 0.8.0 and do not bypass peer validation.
+Soft-delete 0.7.6 excludes Audit Log 0.9.x from its peer range. Keep this lifecycle
+recipe on 0.8.0 with peer validation enabled.
 Build a dedicated Prisma client with audit-log first and soft-delete second. Keep the per-query
 tenancy extension on the ordinary client. Inside an authorized request, pass
 `tenancyTransactionCallback(tenancy, work)` to the lifecycle client's `withAuditTransaction()`.

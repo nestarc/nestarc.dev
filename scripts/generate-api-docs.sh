@@ -163,11 +163,9 @@ for entry in "${PACKAGES[@]}"; do
   case "$RELEASE_PROVENANCE" in
     gitHead)
       ;;
-    slsa)
-      # The repository-owned catalog, not mutable registry metadata, selects
-      # the stronger trusted-publisher policy. npm verifies the registry
-      # signature as defense in depth; the verifier independently validates the
-      # exact fetched SLSA bundle and binds it to this installed lock entry.
+    slsa|rebuild)
+      # Bind the npm signature check to the installed version and digest.
+      # The catalog requires either signed provenance or an exact rebuild.
       PROVENANCE_AUDIT_DIR="$WORK_DIR/.provenance-audit/$PKG"
       mkdir -p "$PROVENANCE_AUDIT_DIR"
       node -e '
@@ -279,6 +277,23 @@ for entry in "${PACKAGES[@]}"; do
     npm install --ignore-scripts --no-audit --no-fund
   fi
 
+  # Compare the first Actions release byte for byte with the signed npm
+  # artifact before TypeDoc reads its source.
+  if [ "$RELEASE_PROVENANCE" = "rebuild" ]; then
+    node "$PKG_DIR/node_modules/typescript/bin/tsc" -p tsconfig.json
+    npm pack --ignore-scripts --json --pack-destination "$WORK_DIR" > "$WORK_DIR/pack.json"
+    node -e '
+      const { createHash } = require("node:crypto");
+      const { readFileSync } = require("node:fs");
+      const [dir, expected] = process.argv.slice(1);
+      const [pack] = require(dir + "/pack.json");
+      const bytes = readFileSync(dir + "/" + pack.filename);
+      if ("sha512-" + createHash("sha512").update(bytes).digest("base64") !== expected) {
+        throw new Error("Rebuilt package differs from the signed npm release");
+      }
+    ' "$WORK_DIR" "$AUDITED_INTEGRITY"
+  fi
+
   # Follow the package's public exports so every supported subpath receives
   # API coverage. The lister fails closed when an export cannot be mapped to
   # a source entry point instead of silently omitting it.
@@ -304,7 +319,7 @@ for entry in "${PACKAGES[@]}"; do
   # These packages have maintained usage guides outside the API tree. Avoid copying
   # the release README and every linked guide/example into duplicate media.
   TYPEDOC_OPTIONS=(--options "$BASE_CONFIG" --tsconfig "$TSCONFIG" --skipErrorChecking)
-  if [ "$PKG" = "tenancy" ] || [ "$PKG" = "feature-flag" ] || [ "$PKG" = "inbox" ] || [ "$PKG" = "data-subject" ]; then
+  if [ "$PKG" = "tenancy" ] || [ "$PKG" = "feature-flag" ] || [ "$PKG" = "inbox" ] || [ "$PKG" = "data-subject" ] || [ "$PKG" = "actions" ]; then
     TYPEDOC_OPTIONS+=(--readme none --entryFileName modules)
   fi
   if [ "$PKG" = "audit-log" ] || [ "$PKG" = "rag" ]; then
@@ -312,8 +327,8 @@ for entry in "${PACKAGES[@]}"; do
     # instead of copying the README and its linked examples into the API tree.
     TYPEDOC_OPTIONS+=(--readme none --entryFileName index)
   fi
-  if [ "$PKG" = "rag" ]; then
-    # Keep RagError focused on the package's own members, without Node's stack trace APIs.
+  if [ "$PKG" = "rag" ] || [ "$PKG" = "actions" ]; then
+    # Keep package errors focused on their own members.
     TYPEDOC_OPTIONS+=(--excludeExternals)
   fi
 

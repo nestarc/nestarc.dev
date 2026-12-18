@@ -5,7 +5,7 @@ import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
 const GIT_COMMIT = /^[0-9a-f]{40}$/
-const RELEASE_PROVENANCE_POLICIES = new Set(['gitHead', 'slsa'])
+const RELEASE_PROVENANCE_POLICIES = new Set(['gitHead', 'slsa', 'rebuild'])
 const SLSA_PROVENANCE_V1 = 'https://slsa.dev/provenance/v1'
 const GITHUB_ACTIONS_ISSUER = 'https://token.actions.githubusercontent.com'
 
@@ -296,6 +296,21 @@ export async function verifyReleaseProvenance(
       throw new Error(
         `npm gitHead ${metadata.gitHead} does not match release tag commit ${sourceCommit} for ${packageName}@${expectedVersion}`,
       )
+    }
+    return
+  }
+
+  // The first Actions tarball was published from a verified CI artifact.
+  // Scope this policy to that exact artifact and tag. The generator also
+  // rebuilds it from the checkout and compares the resulting tarball bytes.
+  if (releaseProvenance === 'rebuild') {
+    const integrity = 'sha512-ALarlP6OGbIMfyv/jjoX838RULFT3HGr9RTcH8SjtBr6TSZzyDX//Z/9LB3EfG2EBPVPJE0D3b+PJJvr2fOGxQ=='
+    if (packageName !== '@nestarc/actions' || options.repository !== 'actions' ||
+        expectedVersion !== '0.1.0-alpha.0' || options.tag !== 'v0.1.0-alpha.0' ||
+        sourceCommit !== '029de494509962da744a12fd5dfb5a6cc7811e31' ||
+        options.auditedVersion !== expectedVersion || options.auditedIntegrity !== integrity ||
+        metadata.dist?.integrity !== integrity) {
+      throw new Error('Release does not match the verified Actions alpha artifact')
     }
     return
   }

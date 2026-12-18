@@ -13,14 +13,14 @@ Choose the Schedule major for your existing NestJS application:
 
 ```bash
 # NestJS 10
-npm install @nestarc/outbox@0.4.1 @nestjs/schedule@4
+npm install @nestarc/outbox@0.5.0 @nestjs/schedule@4
 # NestJS 11
-npm install @nestarc/outbox@0.4.1 @nestjs/schedule@5
+npm install @nestarc/outbox@0.5.0 @nestjs/schedule@5
 # NestJS 12
-npm install @nestarc/outbox@0.4.1 @nestjs/schedule@12
+npm install @nestarc/outbox@0.5.0 @nestjs/schedule@12
 ```
 
-Run one command and preserve the application's existing Prisma major. NestJS common/core, Schedule, `@prisma/client`, and `reflect-metadata` are peers. Keep the Prisma CLI and client on matching versions. A [complete quick-start application](https://github.com/nestarc/outbox/tree/v0.4.1/examples/quick-start) is shipped in the package for projects that do not have this setup yet.
+Run one command and preserve the application's existing Prisma major. NestJS common/core, Schedule, `@prisma/client`, and `reflect-metadata` are peers. Keep the Prisma CLI and client on matching versions. A [complete quick-start application](https://github.com/nestarc/outbox/tree/v0.5.0/examples/quick-start) is shipped in the package for projects that do not have this setup yet.
 
 The tenant-aware emission example in step 4 uses the authenticated context from `@nestarc/tenancy`. Install and configure it first, or substitute an application-owned context service with an equivalent fail-closed `getCurrentTenantOrThrow()` contract:
 
@@ -28,7 +28,11 @@ The tenant-aware emission example in step 4 uses the authenticated context from 
 npm install @nestarc/tenancy
 ```
 
-Outbox 0.4 requires Node.js `>=22.0.0` with maintained Node 22/24 lanes. It supports NestJS 10/11/12, Schedule 4/5/12, and Prisma 5/6/7. Pair NestJS 12 with Schedule 12; Webhook currently shares the NestJS 10/11 range. Jobs 0.4.2 supports this Outbox 0.4.1 release on NestJS 10/11; follow the [Jobs bridge](/packages/jobs/outbox-bridge) for required polling and coordinated shutdown. PostgreSQL is the only supported database; PostgreSQL 16 is the automated test baseline, and an older minimum has not been verified. Prisma 7 needs a matching driver adapter and generated client; see [Prisma 7 Setup](/guide/prisma-7).
+Outbox 0.5.0 requires Node.js `>=22.0.0` with maintained Node 22/24 lanes. It supports NestJS 10/11/12, Schedule 4/5/12, and Prisma 5/6/7. Pair NestJS 12 with Schedule 12. Webhook currently shares the NestJS 10/11 range. Outbox supports PostgreSQL only. Automated tests use PostgreSQL 16. An older minimum has not been verified. Prisma 7 needs a matching driver adapter and generated client. See [Prisma 7 Setup](/guide/prisma-7).
+
+::: warning Using Jobs 0.4.2
+Use the [Jobs bridge installation](/packages/jobs/outbox-bridge) with **Outbox 0.4.1** on NestJS 10/11. Jobs 0.4.2 excludes Outbox 0.5.0 from its peer range. Keep conditional retries disabled on that combination.
+:::
 
 PostgreSQL `LISTEN/NOTIFY` wakeups use `pg` as an optional peer dependency. Install it when enabling the built-in notification client:
 
@@ -55,6 +59,37 @@ Apply the complete current schema:
 ```bash
 psql -v ON_ERROR_STOP=1 "$DATABASE_URL" -f "$(node -e "console.log(require.resolve('@nestarc/outbox/src/sql/create-outbox-table.sql'))")"
 ```
+
+### Upgrade from 0.4.x to 0.5.0
+
+The base schema and `retry()` / `retryMany()` still work without a migration. If your app predates 0.4.2, check that event handlers are singleton providers, worker dependencies are independent of request scope, and `outbox_events.id` is the sole primary key column. Register `tenantProvider` at the top level of `forRootAsync()`.
+
+Admin reads and date filters now preserve the same instant across PostgreSQL session time zones. Check any application-side offset adjustments before running scheduled `purgeSent()` jobs. The [admin API](#_6-operate-failed-events-with-the-admin-api) describes the exact boundaries.
+
+### Optional failure tracking {#failure-tracking}
+
+Enable this only for [retries approved for a specific failure](./retry-backoff#conditional-tenant-retry). The base installation and unified upgrade both leave tracking off.
+
+1. Start with the current base schema. Schedule the table lock and connect as the schema owner. Set `search_path` to the trusted schema containing `outbox_events`. The command below assumes that schema is `app`.
+2. Run the entire file once, including its transaction and PL/pgSQL function.
+
+```bash
+sql=$(node -p "require.resolve('@nestarc/outbox/src/sql/enable-failure-tokens.sql')")
+PGOPTIONS='-c search_path=app' psql -X -v ON_ERROR_STOP=1 "$DATABASE_URL" -f "$sql"
+```
+
+The migration adds a nullable `failure_token` UUID and a trigger. The trigger assigns a fresh token each time a row enters `FAILED`, including inserts, `markFailed()` and writes by older compatible pollers. Editing a tracked failure rotates its token. Leaving `FAILED` clears it.
+
+Existing `FAILED` rows keep a null token even after edits. Use the authorized manual process for those rows. A later failure after a manual retry gets its own token. Grant the runtime `SELECT` on the full outbox row and `UPDATE` on the retry fields. Keep DDL and trigger controls with the schema owner.
+
+**To roll back**, stop accepting conditional retries, drain active transactions and invalidate pending approvals. Run the [disable migration](https://github.com/nestarc/outbox/blob/v0.5.0/src/sql/disable-failure-tokens.sql) once in the same schema. This preserves events and removes the trigger, function, constraint and token column.
+
+```bash
+sql=$(node -p "require.resolve('@nestarc/outbox/src/sql/disable-failure-tokens.sql')")
+PGOPTIONS='-c search_path=app' psql -X -v ON_ERROR_STOP=1 "$DATABASE_URL" -f "$sql"
+```
+
+If a writer bypassed the trigger, invalidate outstanding approvals and reinstall tracking before accepting new reviews. The [deployment guide](https://github.com/nestarc/outbox/blob/v0.5.0/USAGE.md#conditional-tenant-retry) covers mixed worker versions.
 
 ### Upgrade from 0.4.0 to 0.4.1
 
@@ -86,7 +121,7 @@ The idempotent upgrade preserves rows and adds claim ownership, lease expiry, `n
 
 Also migrate callers:
 
-- Import runtime/types from `@nestarc/outbox` and resolve only the two SQL paths above; `dist/**` and component migration imports are blocked.
+- Import runtime values and types from `@nestarc/outbox`. The four public SQL exports cover installation, the unified upgrade and the two optional failure-tracking migrations. Internal `dist/**` and other migration paths are private.
 - In `forRootAsync()`, move `transport`, `tenantProvider`, and `isGlobal` registrations to the top level and import their dependency modules. Keep runtime `tenancy.policy` in the factory result; returning `tenancy.provider` is rejected.
 - Replace `tenantId: null` with explicit `tenantScope: 'global'`. Undefined tenant IDs fall back to the configured provider.
 - Inspect `retry()`/`markFailed()` result `.outcome` instead of testing the result as a boolean. Callback records/contexts are readonly detached snapshots.
@@ -158,7 +193,7 @@ export class AppModule {}
 
 ### Enable graceful shutdown
 
-Outbox 0.4.1 exports `OutboxPoller` from the package root and both module registration
+Since 0.4.1, Outbox exports `OutboxPoller` from the package root and both module registration
 paths. For Jobs or another transport that closes in `onModuleDestroy`, call `stop()`
 **before** `app.close()`:
 
@@ -428,7 +463,7 @@ The outbox can publish a duplicate if the process stops after a broker acknowled
 
 ## 6. Operate failed events with the admin API
 
-Before retrying a `FAILED` event, [check whether the receiver committed the change](/guide/retry-failed-outbox-events). The example assumes the operator has approved a retry for one specific `approvedEventId` after that check.
+Before retrying a `FAILED` event, [check whether the receiver committed the change](/guide/retry-failed-outbox-events). In this example, an authorized operator selects `selectedEventId` for a manual retry of its current failure. For an approval that must expire when the failure changes, use [conditional tenant retry](./retry-backoff#conditional-tenant-retry).
 
 `OutboxOperatorService` is a privileged global provider; `OutboxAdminService` remains a deprecated alias. Tenant-facing code must authorize the caller and bind trusted tenant context with `OutboxTenantAdminService.forTenant()`:
 
@@ -438,7 +473,7 @@ import { OutboxTenantAdminService } from '@nestarc/outbox';
 // callerTenantId has already been authorized by the application's guard/policy.
 const admin = app.get(OutboxTenantAdminService).forTenant(callerTenantId);
 const page = await admin.listPage({ status: 'FAILED', limit: 100 });
-const selected = page.records.find(record => record.id === approvedEventId);
+const selected = page.records.find(record => record.id === selectedEventId);
 if (selected) {
   const result = await admin.retry(selected.id);
   if (result.outcome !== 'applied') {
@@ -458,11 +493,13 @@ const nextPage = page.nextCursor
   : null;
 ```
 
-`retry()` moves only `FAILED` to `PENDING`, preserves `retry_count`, clears error/completion fields, and sets `next_attempt_at` to PostgreSQL's current time. `markFailed()` accepts only `PENDING`. No admin mutation overwrites a `PROCESSING` claim. Single-record mutations return `applied`, `not_found`, `conflict`, or `lost_claim`; cross-tenant IDs are `not_found`. `purgeSent()` only removes eligible `SENT` rows.
+`retry()` moves only `FAILED` to `PENDING`, preserves `retry_count`, clears error/completion fields, and sets `next_attempt_at` to PostgreSQL's current time. `markFailed()` accepts only `PENDING`. Neither method overwrites a `PROCESSING` claim. Both return `applied`, `not_found`, `conflict`, or `lost_claim`. Cross-tenant IDs yield `not_found` for these methods.
+
+For `list()` and `listPage()`, `after` includes the lower `created_at` boundary and `before` excludes the upper boundary. `purgeSent({ before })` deletes only `SENT` rows with `processed_at < before`. Supply JavaScript `Date` values representing the intended instants. Version 0.5.0 binds them as UTC timestamps and keeps the original PostgreSQL column for sorting.
 
 ## 7. Enable PostgreSQL LISTEN/NOTIFY wakeups
 
-Periodic polling is required in **0.4.0**. Setting `polling.enabled: false` fails module initialization with `OutboxConfigurationError` (`OUTBOX_INVALID_CONFIGURATION`), even with a working notification client. A notification triggers a bounded cycle; it does not schedule future retries, exhaust a larger backlog, or replay notifications missed while the listener was disconnected. Startup backlog and expired-lease recovery also need subsequent cycles.
+Periodic polling has been required since **0.4.0**. Setting `polling.enabled: false` fails module initialization with `OutboxConfigurationError` (`OUTBOX_INVALID_CONFIGURATION`), even with a working notification client. A notification triggers a bounded cycle. Scheduled retries, larger backlogs, missed notifications and expired leases still need later poll cycles.
 
 Wakeup mode is an optional latency optimization: `emit()` calls `pg_notify()` inside the business transaction, PostgreSQL delivers the notification after commit, and `OutboxListener` requests an early poll.
 

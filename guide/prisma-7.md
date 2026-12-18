@@ -14,7 +14,9 @@ Check your package and Prisma versions in the [compatibility matrix](#compatibil
 
 <PrismaCompatibilityTable />
 
-Prisma 7 requires Node.js `^20.19.0`, `^22.12.0`, or `>=24.0.0`. Individual package ranges are narrower: tenancy 0.16.6 and audit-log 0.9.0 require Node.js `^22.23.4 || ^24.22.1`. API Keys 0.4 declares Node.js 22.13+ within the 22.x line or Node.js 24.x. Outbox 0.4 requires Node 22+, while Jobs 0.4 and idempotency 1.0 support Node 22/24. Use the intersection for a composition.
+Prisma 7 requires Node.js `^20.19.0`, `^22.12.0`, or `>=24.0.0`. Choose a runtime supported by every package you install. Tenancy 0.16.7 and Audit Log 0.9.1 require Node.js `^22.23.4 || ^24.22.1`. API Keys 0.4 declares Node.js 22.13+ within the 22.x line or Node.js 24.x. Outbox 0.5.0 requires Node 22+, while Jobs 0.4 and Idempotency 1.1.0 support Node 22/24.
+
+For [Actions with Tenancy, Idempotency, Audit Log and Outbox](/packages/actions/#how-the-packages-fit-together), the [published-package checks](https://github.com/nestarc/actions/blob/v0.1.0-alpha.0/test/consumers/README.md#verify-published-packages) cover NestJS 11.2.8 and 12.7.2 with Prisma 7.10.1. Use TypeScript `NodeNext` on NestJS 12. Idempotency 1.1.0 sets the shared NestJS 12 minimum at 12.7.2. The PostgreSQL recovery example with Inbox runs on NestJS 11.
 
 ## Install the PostgreSQL Adapter
 
@@ -82,7 +84,7 @@ Pass this client or one of its model delegates to nestarc exactly as you did wit
 
 ### tenancy
 
-Apply `createPrismaTenancyExtension()` to the generated base client. Prisma 6 applications can keep their current client construction. tenancy 0.16 supports Prisma 6 and 7, but no longer supports Prisma 5.
+Apply `createPrismaTenancyExtension()` to the generated base client. Tenancy 0.16.7 supports Prisma 6/7 and NestJS 10, 11 and `^12.0.1`. Prisma 6 applications can keep their current client construction. In a [delegated worker transaction](/packages/tenancy/installation#delegated-worker-transactions), verify the task's tenant and bind it on the connection performing the write.
 
 ### soft-delete
 
@@ -92,10 +94,10 @@ See [soft-delete installation](/packages/soft-delete/installation#dmmf-for-casca
 
 ### audit-log
 
-For a complete 0.9.0 application using shared audit settings and Guard-time actor extraction,
+For a complete 0.9.1 application using shared audit settings and Guard-time actor extraction,
 [run the example](/packages/audit-log/quickstart) or follow [Installation](/packages/audit-log/installation).
 
-The Prisma 7 generated client exports its Prisma namespace from the generated output. Audit-log 0.9.0 requires an explicit automatic-tracking consistency mode; use `atomic-required` with `withAuditTransaction()` for authoritative records. Pass the generated namespace to both the audited client and module:
+Import the Prisma namespace from the generated client. Audit Log 0.9.1 requires an explicit consistency mode for automatic tracking. Use `atomic-required` with `withAuditTransaction()` for authoritative records. Pass the generated namespace to both the audited client and module.
 
 ```typescript
 import { Prisma, PrismaClient } from './generated/prisma/client';
@@ -116,15 +118,14 @@ await client.withAuditTransaction((tx) =>
 
 Also pass `prismaModule` to `AuditLogModule.forRoot()` or `forRootAsync()`.
 
-Audit-log 0.9.0 supports NestJS 10, 11, and 12.0.1+; 12.0.0 is excluded. A larger package composition is limited to the intersection of every package's peer ranges.
+Audit Log 0.9.1 supports NestJS 10, 11 and `^12.0.1`. It fixes `excludeRoutes` declarations for strict NodeNext consumers and preserves UTC timestamps in PostgreSQL history queries and scans across session time zones.
 
-For manual events on SQL Server, follow its separate [provider setup](/packages/audit-log/sql-server). SQL Server automatic tracking remains unsupported in 0.9.0.
+For manual events on SQL Server, follow its separate [provider setup](/packages/audit-log/sql-server). SQL Server automatic tracking remains unsupported in 0.9.1.
 
 ::: info Atomic soft-delete lifecycle tuple
 Use tenancy 0.16.4, audit-log 0.8.0, and soft-delete 0.7.6 with NestJS 10/11 and Node.js `^22.23.4 || ^24.22.1`. Upgrade soft-delete 0.7.5 or earlier to 0.7.6 before installing this combination. The release checks cover Prisma 6.19.3 and 7.10.1 consumers on Node.js 22.23.4 and 24.22.1.
 
-Soft-delete 0.7.6 excludes audit-log 0.9.0 from its optional peer range. Keep this lifecycle
-recipe on 0.8.0; the standalone 0.9.0 examples above do not widen that compatibility.
+Soft-delete 0.7.6 excludes Audit Log 0.9.x from its optional peer range. Keep this lifecycle recipe on Audit Log 0.8.0.
 
 Configure ordinary per-query tenancy on a separate client derived from the same `basePrisma`. For audited lifecycle writes, build the client below from the base, using the generated `Prisma` namespace and deployed table mappings:
 
@@ -202,11 +203,11 @@ Prisma 6 consumers of tenancy, soft-delete, audit-log, and pagination do not nee
 
 ## Additional Prisma 7 packages
 
-API Keys 0.4, RBAC 0.2.2, Outbox 0.4, and Webhook 0.13.3 retain Prisma 5/6 and add verified Prisma 7 consumers. Pass the generated adapter-backed client into their existing storage/module integrations.
+API Keys 0.4, RBAC 0.2.2, Outbox 0.5.0 and Webhook 0.13.3 support Prisma 5/6/7. Pass the generated adapter-backed client into their existing storage or module integrations.
 
 - **API Keys:** use the shipped Prisma 7 schema/config examples; review request authorization, safe list projections, and custom rotation changes in [the 0.4 checklist](/packages/api-keys/installation#upgrade-to-0-4). TypeScript 5.3+ is required.
 - **RBAC:** the role/binding schema is unchanged. Both CLI and client peers accept `>=5 <8`; Prisma 8 is unsupported. Keep authenticated identity sources consistent.
-- **Outbox:** apply the [unified schema upgrade](/packages/outbox/installation) after draining old pollers when coming from 0.1/0.2. Version 0.4 retains the 0.3 schema, requires periodic polling, and rejects old admin cursors. Switching client construction does not replace the SQL or application migration. Jobs 0.4.2 accepts Outbox `^0.2.1 || ^0.3.0 || ^0.4.0`; the [combined workflow](/guide/async-delivery-workflow#compatibility-contract) now pairs it with Outbox 0.4.1 and explicit stop-before-close ordering.
+- **Outbox 0.5.0** retains the 0.3 base schema, requires periodic polling and rejects v1 admin cursors. From 0.1/0.2, drain old pollers before the [unified schema upgrade](/packages/outbox/installation). For a [retry approved for one failure](/guide/retry-failed-outbox-events#approved-retry), install the separate [failure-tracking migration](/packages/outbox/installation#failure-tracking). The [Jobs 0.4.2 workflow](/guide/async-delivery-workflow#compatibility-contract) stays on Outbox 0.4.1 with explicit stop-before-close ordering. Its peer range excludes Outbox 0.5.0.
 - **Webhook:** use 0.13.3 for the encrypting-vault provisioning fix, retaining the Prisma 7 retention cutoff, correlation, replay-limit, and retry/purge locking fixes; an existing 0.13.0 schema needs no new patch migration.
 
-Tenancy + API Keys + RBAC + audit-log now share NestJS 10/11 and Prisma 6/7. NestJS 12 support in individual packages does not widen tenancy, jobs, or webhook's 10/11 boundary.
+The [access-control packages](/guide/rbac-access-control) share Prisma 6/7 and NestJS 10, 11 and `^12.0.1`. Adding Jobs 0.4.2 or Webhook 0.13.3 limits the application to NestJS 10/11.

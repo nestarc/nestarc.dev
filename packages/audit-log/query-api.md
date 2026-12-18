@@ -1,6 +1,6 @@
 ---
-description: "Query PostgreSQL and SQL Server audit history in audit-log 0.9.0 with tenant scope, opaque cursors, exact filters, and optional totals."
-lastUpdated: 2026-10-26
+description: "Query PostgreSQL and SQL Server audit history in audit-log 0.9.1 with tenant scope, opaque cursors, exact filters, and optional totals."
+lastUpdated: 2026-12-18
 ---
 
 # Query API
@@ -64,6 +64,14 @@ never reuse a PostgreSQL cursor on SQL Server or vice versa. Results normalize J
 These pages do not provide a stable export snapshot. SQL Server automatic tracking, `scan()`, and
 `exportCsv()` remain unsupported. See [optional read indexes and inspection](./sql-server#inspect-storage-and-add-read-indexes)
 for an explicit migration path when history queries need additional indexes.
+
+## PostgreSQL time zones {#postgresql-time-zones}
+
+Since 0.9.1, `query()` and `scan()` compare inclusive `from` and `to` boundaries as UTC instants.
+The returned `createdAt` also represents the same instant in `query()`, `scan()` and `getById()`
+regardless of the PostgreSQL session time zone. For example,
+`2026-08-21T21:00:02+09:00` and `2026-08-21T12:00:02Z` select the same lower bound.
+Pass dates with an explicit offset or `Z`. Keep cursor strings opaque to preserve precision.
 
 ## Query options
 

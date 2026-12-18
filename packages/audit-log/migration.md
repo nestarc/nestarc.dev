@@ -1,17 +1,37 @@
 ---
-description: "Upgrade @nestarc/audit-log to 0.9.0 with optional atomic Outbox delivery, managed transaction requirements, preserved defaults, and explicit soft-delete compatibility."
+description: "Upgrade @nestarc/audit-log to 0.9.1 with optional atomic Outbox delivery, managed transaction requirements, preserved defaults, and explicit soft-delete compatibility."
 ---
 
-# Migrating to 0.9.0
+# Migrating to 0.9.1
 
 Install the published package and update the lockfile:
 
 ```bash
-npm install --save-exact @nestarc/audit-log@0.9.0
+npm install --save-exact @nestarc/audit-log@0.9.1
 ```
 
 Existing PostgreSQL automatic tracking and `log(input, tx?)` remain available when `delivery` is
 omitted. PostgreSQL is still the default provider, and manual validation remains opt-in.
+
+## From 0.9.0 {#from-0-9-0}
+
+This patch requires no schema migration. Rebuild against the installed declarations. On NestJS
+12 with TypeScript `module` and `moduleResolution` set to `NodeNext`, `excludeRoutes` now resolves
+through the public middleware API. Use a route object with a path and HTTP method.
+
+```typescript
+import type { AuditLogModuleOptions } from '@nestarc/audit-log';
+import { RequestMethod } from '@nestjs/common';
+
+const excludeRoutes: NonNullable<AuditLogModuleOptions['excludeRoutes']> = [
+  { path: 'health', method: RequestMethod.GET },
+];
+```
+
+The [Quick Start](./quickstart) includes `npm run check:routes` for valid and invalid inputs.
+If your application compensated for a non-UTC PostgreSQL session by shifting dates manually,
+check those adjustments. Compare the same tenant and interval in UTC and your local session
+time zone. [Query and scan timestamps](./query-api#postgresql-time-zones) should agree.
 
 ## From 0.8.x: opt into atomic Outbox delivery
 
@@ -44,8 +64,8 @@ Use Node.js `^22.23.4 || ^24.22.1`, NestJS 10/11/12.0.1+, and compatible Prisma 
 The Node.js minimum was raised in 0.7.1. Update deployment runtimes and rebuild/restart applications;
 changing the npm package does not update a running Node process.
 
-**Do not upgrade the existing soft-delete lifecycle tuple to audit-log 0.9.0.** Soft-delete 0.7.6
-accepts audit-log through `^0.8.0` and excludes 0.9.0. Retain tenancy **0.16.4**, audit-log
+**Do not upgrade the existing soft-delete lifecycle tuple to audit-log 0.9.1.** Soft-delete 0.7.6
+accepts audit-log through `^0.8.0` and excludes 0.9.x. Retain tenancy **0.16.4**, audit-log
 **0.8.0**, and soft-delete **0.7.6** for the verified PostgreSQL composition, with NestJS 10/11
 and Prisma 6/7. If starting from soft-delete 0.7.5 or earlier, upgrade it before adding audit-log
 0.8.0. Audit-log's standalone NestJS 12 support does not widen this shared range.

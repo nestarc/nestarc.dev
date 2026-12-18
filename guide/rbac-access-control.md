@@ -24,11 +24,11 @@ The configuration snippets below isolate one concern at a time. Combine their `s
 ## 1. Resolve the current compatibility boundary
 
 ::: info Supported single-process boundary
-The current tenancy 0.16.6, api-keys 0.4, RBAC 0.2.2, and audit-log 0.8 stack shares NestJS 10/11 and Prisma 6/7. Tenancy limits the framework intersection to 10/11 even though the other three packages also accept NestJS 12. Use Node `^22.23.4 || ^24.22.1` and TypeScript 5.3+.
+The shared peer ranges for Tenancy 0.16.7, API Keys 0.4.0, RBAC 0.2.2 and Audit Log 0.9.1 cover NestJS 10, 11 and 12.0.1+ within 12.x, with Prisma 6/7. Use Node `^22.23.4 || ^24.22.1` and TypeScript 5.3+ or the higher minimum required by your Prisma version. For NestJS 12, use `NodeNext` for both TypeScript `module` and `moduleResolution`.
 :::
 
 ```bash
-npm install @nestarc/tenancy@0.16.6 @nestarc/api-keys@0.4.0 @nestarc/rbac@0.2.2 @nestarc/audit-log@0.8.0
+npm install --save-exact --strict-peer-deps @nestarc/tenancy@0.16.7 @nestarc/api-keys@0.4.0 @nestarc/rbac@0.2.2 @nestarc/audit-log@0.9.1
 ```
 
 For Prisma 6, retain the client construction used below and install matching CLI/client versions. Prisma 7 is also supported: follow [Prisma 7 Setup](/guide/prisma-7) for explicit generated output, a matching PostgreSQL adapter, and audit-log's `prismaModule` option.
@@ -134,6 +134,8 @@ listReports() {
 
 When the same application also supports user sessions, compose a custom `subjectResolver` that tries the API key resolver and then maps the authenticated user. Do not let an unvalidated request object become an RBAC subject.
 
+For [delegated actions](/packages/actions/), check both the principal's and agent's permissions against the same tenant and resource. Recheck the grant when executing an approved write. Keep review and approval behind separate authenticated endpoints.
+
 ## 6. Audit policy changes and denials
 
 Connect RBAC to the structural `AuditService.log()` API:
@@ -154,7 +156,9 @@ RbacModule.forRoot(
 
 The adapter records role, permission, and binding changes as successes and denied decisions as failures. It strips secret-shaped metadata before forwarding events. Keep raw tokens, request headers, request bodies, and identity-provider payloads out of custom audit metadata as well.
 
-This adapter uses the structural `AuditService.log()` integration; it is separate from automatic Prisma lifecycle tracking. Audit-log 0.8.0's [manual transaction helper and opt-in validation](/packages/audit-log/manual-logging) do not automatically make RBAC mutations and adapter logging one transaction. For automatic audited deletes and restores, add soft-delete 0.7.6; upgrade installations of 0.7.5 or earlier before combining them with audit-log 0.8.0. The [tenant-scoped lifecycle guide](/guide/prisma-extension-chaining) pairs tenancy 0.16.4 with audit-log 0.8.0 and soft-delete 0.7.6. On the dedicated audit/soft-delete client, pass `tenancyTransactionCallback()` to `withAuditTransaction()` so the mutation and its audit record share the same RLS tenant and transaction.
+The adapter calls `AuditService.log()`. Using the [manual transaction helper](/packages/audit-log/manual-logging) elsewhere does not automatically put RBAC mutations and adapter logging in one transaction.
+
+For automatic audited deletes and restores, use the separate [tenant-scoped lifecycle recipe](/guide/prisma-extension-chaining) with Tenancy 0.16.4, Audit Log 0.8.0 and soft-delete 0.7.6. Soft-delete 0.7.6 excludes Audit Log 0.9.x. On that recipe's dedicated client, pass `tenancyTransactionCallback()` to `withAuditTransaction()` so the mutation and its audit record share the same RLS tenant and transaction.
 
 ## 7. Seed roles and verify boundaries
 

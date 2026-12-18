@@ -18,6 +18,38 @@ import {
 const rootDir = path.resolve(import.meta.dirname, '..')
 const read = (relativePath) => readFile(path.join(rootDir, relativePath), 'utf8')
 
+test('Actions guides, companion versions and generated modules agree on the published alpha', async () => {
+  const actions = packageCatalog.find(pkg => pkg.slug === 'actions')
+  const [guide, install, approval, korean, agents, history, metadata, modules, core, postgres] =
+    await Promise.all([
+      'packages/actions/index.md', 'packages/actions/installation.md', 'packages/actions/approval.md',
+      'ko/packages/actions/index.md', 'public/llms.txt', 'changelog.md', 'api/actions/.generated.json',
+      'api/actions/modules.md', 'api/actions/index.md', 'api/actions/postgres.md',
+    ].map(read))
+  const { version, tag, commit } = JSON.parse(metadata)
+  assert.equal(actions.version, version)
+  assert.equal(actions.supportStatus, 'Preview')
+  assert.equal(actions.apiStatus, 'Generated')
+  assert.equal(tag, 'v' + version)
+  for (const page of [guide, install, korean, agents]) {
+    assert.ok(page.includes('--save-exact @nestarc/actions@' + version))
+  }
+  for (const slug of ['tenancy', 'idempotency', 'audit-log', 'outbox']) {
+    const pkg = packageCatalog.find(item => item.slug === slug)
+    for (const page of [guide, korean]) {
+      assert.ok(page.includes(pkg.version + '](') && page.includes('/packages/' + slug + '/)'))
+    }
+  }
+  assert.ok(history.includes('[actions](#nestarc-actions) | [' + version + ']'))
+  assert.ok(modules.includes('/packages/actions/approval'))
+  assert.ok(modules.includes('@nestarc/actions/postgres'))
+  for (const page of [core, postgres]) assert.ok(page.includes('nestarc/actions/blob/' + commit))
+  assert.match(core, /describeActionFailure/)
+  assert.match(postgres, /PostgresActionStore/)
+  assert.match(approval, /actions\.get\(actor, actionId\)/)
+  assert.match(approval, /retryIfUnchanged\(tx, eventId, failureToken\)/)
+})
+
 test('RAG guides and generated API follow the same published release', async () => {
   const rag = packageCatalog.find(pkg => pkg.slug === 'rag')
   const [guide, installation, korean, roadmap, agents, changelog, api, metadata] = await Promise.all([
@@ -244,7 +276,7 @@ test('current releases retain tenancy safeguards and share Prisma 6/7 auth suppo
   const rbacGuide = await read('guide/rbac-access-control.md')
   const changelog = await read('changelog.md')
 
-  assert.equal(packageCatalog.find(({ slug }) => slug === 'tenancy')?.version, '0.16.6')
+  assert.equal(packageCatalog.find(({ slug }) => slug === 'tenancy')?.version, '0.16.7')
   assert.equal(packageCatalog.find(({ slug }) => slug === 'jobs')?.version, '0.4.2')
   assert.equal(packageCatalog.find(({ slug }) => slug === 'api-keys')?.version, '0.4.0')
 
@@ -259,7 +291,7 @@ test('current releases retain tenancy safeguards and share Prisma 6/7 auth suppo
   assert.match(apiKeysIndex, /Prisma 5\/6\/7/)
   assert.match(apiKeysInstallation, /\^5\.0\.0 \|\| \^6\.0\.0/)
   assert.doesNotMatch(apiKeysInstallation, /Prisma 7 is not yet in the supported range/)
-  assert.match(rbacGuide, /shares NestJS 10\/11 and Prisma 6\/7/)
+  assert.match(rbacGuide, /cover NestJS 10, 11 and 12\.0\.1\+ within 12\.x, with Prisma 6\/7/)
   assert.doesNotMatch(rbacGuide, /No supported single-process four-package install yet/)
 
   assert.match(changelog, /### 0\.15\.0[\s\S]*?`tenancy doctor`/)
@@ -380,7 +412,7 @@ test('audit-log 0.9 adoption keeps published identity and transaction boundaries
     read('packages/audit-log/quickstart.md'),
     read('packages/audit-log/adoption.md'),
   ])
-  assert.equal(auditLog?.version, '0.9.0')
+  assert.equal(auditLog?.version, '0.9.1')
   assert.equal(auditLog?.supportStatus, 'Supported')
   assert.match(`${auditLog?.homeSummary.en} ${auditLog?.solves}`, /atomic-required/)
   assert.match(introduction, /quickstart/)
@@ -401,15 +433,15 @@ test('audit-log 0.9 adoption keeps published identity and transaction boundaries
   assert.match(migration, /\^22\.23\.4 \|\| \^24\.22\.1/)
   assert.match(migration, /soft-delete@0\.7\.6/)
   assert.match(migration, /0\.6[\s\S]*0\.7/)
-  assert.match(quickstart, /audit-log-0\.9\.0\.zip/)
+  assert.match(quickstart, /audit-log-0\.9\.1\.zip/)
   assert.match(quickstart, /smoke:manual/)
   assert.match(quickstart, /rollback/i)
   assert.match(adoption, /metadata\.role/)
   assert.match(adoption, /changes\.role/)
   assert.match(adoption, /authoriz/i)
   const provenance = JSON.parse(await read('api/audit-log/.generated.json'))
-  assert.equal(provenance.version, '0.9.0')
-  assert.equal(provenance.tag, 'v0.9.0')
+  assert.equal(provenance.version, '0.9.1')
+  assert.equal(provenance.tag, 'v0.9.1')
   const api = await read('api/audit-log/index.md')
   assert.match(api, /createOutboxAuditDelivery/)
   assert.match(api, /AuditDeliveryAdapter/)
@@ -521,8 +553,8 @@ test('P0 SEO articles preserve the current soft-delete and audit-log contracts',
   assert.doesNotMatch(softDelete, /softDeleteService\.softDelete/)
 
   assert.match(auditLog, /NestJS Audit Log Code Example/)
-  assert.match(auditLog, /reviewed: 2026-11-15/)
-  assert.match(auditLog, /versionScope: "@nestarc\/audit-log 0\.9\.0/)
+  assert.match(auditLog, /reviewed: 2026-12-18/)
+  assert.match(auditLog, /versionScope: "@nestarc\/audit-log 0\.9\.1/)
   assert.match(auditLog, /applyAuditTableSchema/)
   assert.match(auditLog, /readonly base = new PrismaClient/)
   assert.match(auditLog, /createAuditedClient/)

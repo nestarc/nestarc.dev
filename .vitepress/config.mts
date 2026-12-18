@@ -374,6 +374,39 @@ const sidebar: Record<string, SidebarGroup[]> = {
       ],
     },
   ],
+  '/packages/actions/': [
+    {
+      text: '@nestarc/actions',
+      items: [
+        { text: 'Introduction', link: '/packages/actions/' },
+        { text: 'Install and Run a Read', link: '/packages/actions/installation' },
+        { text: 'Approval and Recovery', link: '/packages/actions/approval' },
+        { text: 'PostgreSQL Adapter', link: '/api/actions/postgres' },
+      ],
+    },
+  ],
+  '/ko/packages/actions/': [
+    {
+      text: '@nestarc/actions',
+      items: [
+        { text: '작업 제안과 승인', link: '/ko/packages/actions/' },
+        { text: '설치 및 조회 예제 (영문)', link: '/packages/actions/installation' },
+        { text: '승인과 복구 (영문)', link: '/packages/actions/approval' },
+        { text: 'API 참조 (영문)', link: '/api/actions/modules' },
+      ],
+    },
+  ],
+  '/ko/packages/audit-log/': [
+    {
+      text: '@nestarc/audit-log',
+      items: [
+        { text: '감사 로그', link: '/ko/packages/audit-log/' },
+        { text: '실행 예제 (영문)', link: '/packages/audit-log/quickstart' },
+        { text: 'Outbox 연동 (영문)', link: '/packages/audit-log/atomic-outbox' },
+        { text: 'API 참조 (영문)', link: '/api/audit-log/' },
+      ],
+    },
+  ],
   '/packages/rag/': [
     {
       text: 'rag',
@@ -554,6 +587,14 @@ export default defineConfig({
         ['/api/inbox/', '2026-10-28'],
         ['/api/inbox/modules', '2026-10-28'],
         ['/api/inbox/testing', '2026-10-28'],
+        ['/ko/packages/audit-log/', '2026-12-18'],
+        ['/ko/packages/actions/', '2026-12-18'],
+        ['/packages/actions/', '2026-12-18'],
+        ['/packages/actions/installation', '2026-12-18'],
+        ['/packages/actions/approval', '2026-12-18'],
+        ['/api/actions/', '2026-12-18'],
+        ['/api/actions/modules', '2026-12-18'],
+        ['/api/actions/postgres', '2026-12-18'],
         ['/ko/packages/rag/', '2026-12-02'],
         ['/packages/rag/', '2026-12-02'],
         ['/packages/rag/installation', '2026-12-02'],

@@ -17,12 +17,18 @@ Start with the [multi-tenant SaaS implementation guide](/guide/multi-tenant-saas
 ::: tip
 Current package version: <PackageVersion slug="tenancy" />
 
+**0.16.7** adds NestJS 12 support and tests two workers on separate PostgreSQL connections under forced RLS. [Upgrade from 0.16.6](./migration#upgrade-to-0-16-7)
+
 **0.16.6** requires a terminal for `tenancy init`, including previews. Run `tenancy check` in CI with the reviewed SQL and Prisma schema. The generated HTTP setup now checks tenant membership, and `tenancyTransactionCallback()` reports when a transaction wrapper returns an invalid row count. [Upgrade from 0.16.5](./migration#upgrade-to-0-16-6)
 
 The runtime and resource-key requirements introduced in 0.16.2 still apply. Use Node.js `^22.23.4 || ^24.22.1`, update the application's HTTP parser dependencies, and migrate empty or ASCII-digit-only `TenantResourceKey` separators. [Security upgrade guide](./migration#upgrade-to-0-16-2)
 
 The earlier 0.16.0 changes add schema-derived TEXT/UUID policies, a restrictive non-empty tenant-context guard, validated RPC restoration, and one canonical database setting key, and remove raw request data from lifecycle events. Applications coming from 0.15 or earlier must also review and reapply generated RLS SQL; see [the 0.16 migration](./migration#upgrade-to-0-16).
 :::
+
+## Delegated work
+
+Before a worker executes an approved [Action](/packages/actions/), the host must recheck who may act for the tenant. Compare the authorized tenant with the stored task, bind that tenant to the transaction, and execute every query on the callback client. [Worker example and isolation test](./installation#delegated-worker-transactions)
 
 ## Features
 
@@ -51,7 +57,7 @@ The earlier 0.16.0 changes add schema-derived TEXT/UUID policies, a restrictive 
 - **Multi-schema support** — `@@schema()` directives generate schema-qualified SQL (e.g., `"auth"."users"`)
 - **ccTLD-aware subdomain extraction** — accurate parsing for `.co.uk`, `.co.jp`, `.com.au`, etc.
 - **Bound setting parameters** — Extension-owned `set_config()` calls use bind parameters; application SQL requires its own parameterization
-- **NestJS 10 & 11** compatible, with **first-class Prisma 7** support and verified Prisma 6/PgBouncer compatibility lanes
+- **NestJS 10, 11 and `^12.0.1`** with Prisma 6 or 7. See the [verified combinations](./migration#upgrade-to-0-16-7) and [PgBouncer checks](./installation).
 
 ## Performance
 
@@ -59,8 +65,8 @@ In four warm, sequential benchmark runs for 0.16.6, the extension added an avera
 
 ## Prerequisites
 
-- Node.js `^22.23.4 || ^24.22.1` for tenancy 0.16.6
-- NestJS 10 or 11
+- Node.js `^22.23.4 || ^24.22.1` for tenancy 0.16.7
+- NestJS 10, 11 or `^12.0.1`. Use TypeScript NodeNext for NestJS 12.
 - Prisma 7 (recommended) or Prisma 6
 - PostgreSQL (with RLS support)
 

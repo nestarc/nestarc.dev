@@ -331,6 +331,11 @@ import PackageCards from './.vitepress/theme/components/PackageCards.vue'
     <div class="problem">Two tenants can have different answers to the same question in their support manuals.</div>
     <div class="solution"><a href="/packages/rag/">Search the reader’s authorized knowledge bases</a> and cite the exact passage and document revision in each answer.</div>
   </div>
+  <div class="pain-card">
+    <div class="label">Delegated Actions</div>
+    <div class="problem">An agent proposes a role change, but the member or grant can change while a person reviews it.</div>
+    <div class="solution"><a href="/packages/actions/">Recheck the approved plan</a> at execution and retrieve the stored result by action ID if the response is lost.</div>
+  </div>
 </div>
 
 <div class="before-after">

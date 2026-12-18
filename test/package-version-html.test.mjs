@@ -16,6 +16,12 @@ test('protects scoped and unscoped npm pins in inline and highlighted code', () 
   assert.equal(protectPackageVersions(output), output)
 })
 
+test('protects the entire prerelease version when installing Actions', () => {
+  const pin = '@nestarc/actions@0.1.0-alpha.0'
+  const input = '<code>npm install --save-exact ' + pin + '</code>'
+  assert.equal(protectPackageVersions(input), input.replace(pin, '<!--email_off-->' + pin + '<!--/email_off-->'))
+})
+
 test('keeps real addresses under email protection even next to a package pin', () => {
   const code = '<code>npm install @nestarc/jobs@0.4.2 # dev@example.org user@1.2.3.example.org</code>'
   assert.equal(protectPackageVersions(code), code.replace('@nestarc/jobs@0.4.2',

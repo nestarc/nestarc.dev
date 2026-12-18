@@ -1,11 +1,11 @@
 ---
-description: "Version-scoped integration checklist for published audit-log 0.9.0: optional atomic Outbox delivery, managed transactions, tenant boundaries, and compatible lifecycle pins."
+description: "Version-scoped integration checklist for published audit-log 0.9.1: optional atomic Outbox delivery, managed transactions, tenant boundaries, and compatible lifecycle pins."
 ---
 
 # Agent Guide
 
-This guide targets published `@nestarc/audit-log@0.9.0`. Use the installed package declarations
-and [0.9.0 release source](https://github.com/nestarc/nestjs-audit-log/blob/v0.9.0/README.md)
+This guide targets published `@nestarc/audit-log@0.9.1`. Use the installed package declarations
+and [0.9.1 release source](https://github.com/nestarc/nestjs-audit-log/blob/v0.9.1/README.md)
 as the version boundary. Start with the [Quick Start](./quickstart), [Incremental Adoption](./adoption),
 or [SQL Server guide](./sql-server).
 
@@ -57,17 +57,27 @@ or [SQL Server guide](./sql-server).
     [retention](./retention); missing checkpoints must stop pruning.
 12. For tenant-scoped PostgreSQL lifecycle writes, pin tenancy 0.16.4, audit-log 0.8.0, and
     soft-delete 0.7.6 with strict peer installation. This is a separate 0.8.0 recipe: soft-delete
-    0.7.6 excludes audit-log 0.9.0. Upgrade soft-delete from 0.7.5 or earlier first;
+    0.7.6 excludes audit-log 0.9.x. Upgrade soft-delete from 0.7.5 or earlier first;
     this composition supports NestJS 10/11 and Prisma 6/7. Create a dedicated
     audit-log → soft-delete client, inject it into `SoftDeleteService`, and pass
     `tenancyTransactionCallback(tenancy, work)` directly to its `withAuditTransaction()`.
     [Lifecycle recipe](./auto-tracking#atomic-soft-delete-lifecycle)
 13. For new PostgreSQL audit delivery, use `delivery: createOutboxAuditDelivery(emitter)` with
-    exact Outbox 0.4.1 and audit-log 0.9.0. Apply both schemas before enabling it. Require the
+    exact Outbox 0.4.1 and audit-log 0.9.1. Apply both schemas before enabling it. Require the
     managed manual writer or `atomic-required` automatic tracking on the same transaction;
     staging failure prevents commit even when caught. Keep network delivery in an Outbox worker.
     The fixed summary excludes changes, arbitrary metadata, and actor IP. Consumers deduplicate
     by tenant/audit ID; no historical backfill, commit ordering, or exactly-once guarantee is added.
+
+For NestJS 12, run `npm run check:routes` in the [Quick Start](./quickstart) to verify the
+strict NodeNext `excludeRoutes` types. For PostgreSQL, compare `query()`, `scan()` and
+`getById()` over the same [UTC interval](./query-api#postgresql-time-zones).
+
+For delegated operations, use the [Actions](/packages/actions/) Prisma example as a separate
+integration. It pins tenancy 0.16.7, audit-log 0.9.1 and Outbox 0.5.0 on NestJS 11.2.8.
+The application supplies the authenticated principal, grant and reviewer. In the example,
+`withManualTransaction()` owns the transaction. The handler uses the bound audit writer
+and the same transaction client as the action ledger. Test replay and rollback at that boundary.
 
 Verify a committed write, rollback, actor and tenant values, redaction, and an authorized history
 query. Test missing-actor and enabled validation/size failures, including caught failures in the

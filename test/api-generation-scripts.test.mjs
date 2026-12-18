@@ -375,6 +375,15 @@ test('derives TypeDoc entry points from every public package export', async () =
     assert.deepEqual(listPackageEntryPoints(fixtureDir), ['src/main.ts'])
     await rm(path.join(fixtureDir, assets[0]))
     assert.throws(() => listPackageEntryPoints(fixtureDir), /no matching TypeScript source/)
+    const sqlExport = { '.': './dist/main.js', './sql/*.sql': './sql/*.sql' }
+    await writeFile(path.join(fixtureDir, 'package.json'), JSON.stringify({ exports: sqlExport }))
+    assert.deepEqual(listPackageEntryPoints(fixtureDir), ['src/main.ts'])
+    await rm(path.join(fixtureDir, 'sql/init.sql'))
+    assert.throws(() => listPackageEntryPoints(fixtureDir), /Wildcard package export/)
+    await writeFile(path.join(fixtureDir, 'package.json'), JSON.stringify({
+      exports: { '.': './dist/main.js', './*': './dist/*.js' },
+    }))
+    assert.throws(() => listPackageEntryPoints(fixtureDir), /Wildcard package export/)
     await writeFile(path.join(fixtureDir, 'package.json'), JSON.stringify({
       exports: { '.': './dist/main.js', './missing-runtime': './dist/missing.js' },
     }))
@@ -437,6 +446,29 @@ test('API generation verifies trusted-publisher artifacts before reading SLSA pr
   assert.match(generator, /installed\?\.version !== expectedVersion/)
   assert.match(generator, /MEDIA_CHANGELOG_LINKED/)
   assert.match(generator, /generated media links to \.\.\/CHANGELOG\.md/)
+})
+
+test('requires the exact signed Actions alpha and source commit for the rebuild policy', async () => {
+  const version = '0.1.0-alpha.0'
+  const commit = '029de494509962da744a12fd5dfb5a6cc7811e31'
+  const integrity = 'sha512-ALarlP6OGbIMfyv/jjoX838RULFT3HGr9RTcH8SjtBr6TSZzyDX//Z/9LB3EfG2EBPVPJE0D3b+PJJvr2fOGxQ=='
+  const options = {
+    releaseProvenance: 'rebuild', repository: 'actions', tag: 'v' + version,
+    auditedVersion: version, auditedIntegrity: integrity,
+  }
+  const verify = (overrides = {}) => verifyReleaseProvenance(
+    { version, dist: { integrity: overrides.integrity ?? integrity } },
+    version, overrides.commit ?? commit, overrides.name ?? '@nestarc/actions',
+    { ...options, ...overrides },
+  )
+  await verify()
+  for (const mismatch of [
+    { name: '@nestarc/other' }, { repository: 'other' }, { tag: 'main' },
+    { commit: 'f'.repeat(40) }, { integrity: 'different' },
+    { auditedVersion: '0.1.0-alpha.1' }, { auditedIntegrity: '' },
+  ]) {
+    await assert.rejects(verify(mismatch), /verified Actions alpha artifact/)
+  }
 })
 
 test('requires npm gitHead to match the immutable release tag commit', async () => {
