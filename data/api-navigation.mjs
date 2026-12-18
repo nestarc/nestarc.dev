@@ -1,6 +1,13 @@
 // Maintained navigation copy for generated TypeDoc pages. Package versions and
 // summaries come from package-catalog.mjs; signatures remain release-generated.
 export const apiNavigation = {
+  actions: {
+    guide: ['Approval and recovery', 'approval'],
+    modules: {
+      'index.md': 'Register handlers and check the caller’s grant. Use ActionsService to propose a write, record a human decision and inspect its receipt.',
+      'postgres.md': 'Connect PostgresActionStore to a host-supplied pool. Apply the SQL migrations before using the ledger.',
+    },
+  },
   inbox: {
     guide: ['Testing application handlers', 'testing'],
     modules: {

@@ -74,12 +74,12 @@ Add these when real users, operators, support workflows, or external clients ent
 If Step 2 was installed with soft-delete 0.7.5 or earlier, upgrade it to 0.7.6 before
 adding audit-log 0.8.0. The [version-pinned lifecycle recipe](#prisma-extension-order) uses
 tenancy 0.16.4, audit-log 0.8.0, and soft-delete 0.7.6 with strict peer validation.
-Soft-delete 0.7.6 excludes audit-log 0.9.0; keep the lifecycle recipe on 0.8.0.
+Soft-delete 0.7.6 excludes audit-log 0.9.x. Keep the lifecycle recipe on 0.8.0.
 :::
 
 <AdoptionStagePackages :step="3" />
 
-Standalone audit-log 0.9.0 provides [managed manual transactions and opt-in validation](/packages/audit-log/manual-logging), operation diagnostics, and [SQL Server history queries](/packages/audit-log/sql-server). Automatic Prisma tracking remains PostgreSQL-only. Version 0.9.0 also adds optional
+Standalone audit-log 0.9.1 provides [managed manual transactions and opt-in validation](/packages/audit-log/manual-logging), operation diagnostics, and [SQL Server history queries](/packages/audit-log/sql-server). Automatic Prisma tracking remains PostgreSQL-only. Version 0.9.0 also adds optional
 [atomic Outbox delivery](/packages/audit-log/atomic-outbox) for new PostgreSQL audit events.
 
 [Audit Trail Guide →](/guide/audit-trail) · [Customer API Keys Walkthrough →](/blog/nestjs-customer-api-keys) · [Feature Flags Guide →](/guide/feature-flags-rollout)
@@ -158,6 +158,16 @@ Add RAG when customers need to search their own manuals or when an assistant nee
 <AdoptionStagePackages :step="7" />
 
 Run the two-tenant example to check your first integration. The same refund question should return a different policy for each tenant, with a revision and location you can trace back to that tenant’s manual. [RAG guide](/packages/rag/) · [Runnable example](https://github.com/nestarc/nestjs-rag/blob/v0.1.1/examples/quickstart.mjs)
+
+---
+
+## Step 8: Delegated Actions
+
+Start with one operation a user wants to delegate. For a role change, let the agent propose the target and new role. Have a person review the change and keep execution in a trusted worker. Actions is an alpha release and can be evaluated independently of RAG.
+
+<AdoptionStagePackages :step="8" />
+
+Try a [read with a restricted grant](/packages/actions/installation) first. Before enabling writes, [verify approval and recovery](/packages/actions/approval) with a revoked grant, a changed member record and a lost response. For a delegated delivery retry, use Outbox 0.5.0 with failure tracking enabled. The Jobs 0.4.2 bridge still uses Outbox 0.4.1.
 
 ---
 

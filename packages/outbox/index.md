@@ -1,5 +1,5 @@
 ---
-description: "Save a NestJS order and its outbox event in one Prisma transaction on PostgreSQL. Deliver events to local handlers or a broker and recover failed deliveries."
+description: "Save a NestJS order and its event in one Prisma transaction. In Outbox 0.5.0, bind an approved retry to one failed delivery and check the receiver."
 ---
 
 <script setup>
@@ -25,18 +25,17 @@ If the transaction rolls back, neither row persists. After commit, a worker poll
 ::: tip Documented release
 Documented package version: <PackageVersion slug="outbox" />
 
-These guides cover published **0.4.1**. Confirm your installed version with `npm ls @nestarc/outbox`; repository main may contain unreleased changes. Use the [0.4.1 README](https://github.com/nestarc/outbox/blob/v0.4.1/README.md) and [release source](https://github.com/nestarc/outbox/tree/v0.4.1) when checking version-specific behavior.
+These guides cover **0.5.0**. Check your installation with `npm ls @nestarc/outbox` and compare it with the [0.5.0 README](https://github.com/nestarc/outbox/blob/v0.5.0/README.md) and [release source](https://github.com/nestarc/outbox/tree/v0.5.0).
 
-Version 0.4 requires periodic polling, fixes admin pagination with microsecond-precise v2 cursors, and validates tenant-provider, hook, and notification settings during module setup. An existing current 0.3.0 schema needs no additional SQL migration, but saved v1 cursors must be discarded. Read [Installation and migration](./installation) before deploying.
+The 0.4.x schema and manual retries keep working. To approve a retry for a specific failure, [enable failure tracking](./installation#failure-tracking). Version 0.5.0 also fixes how admin reads, date filters and retention cutoffs handle PostgreSQL session time zones.
 :::
 
 For durable background execution, use the [jobs bridge](/packages/jobs/outbox-bridge). The [async delivery walkthrough](/guide/async-delivery-workflow) follows an order through Outbox, BullMQ, and a signed webhook.
 
-Jobs 0.4.2 supports Outbox `^0.2.1 || ^0.3.0 || ^0.4.0`. Pair it with Outbox 0.4.1 for the public `OutboxPoller.stop()` API and follow the [stop-before-close sequence](/packages/jobs/outbox-bridge#coordinated-shutdown). The shared Jobs combination supports NestJS 10/11; Outbox alone also supports NestJS 12.
+Keep the reviewed **Jobs 0.4.2 + Outbox 0.4.1** combination on NestJS 10/11 and follow the [stop-before-close sequence](/packages/jobs/outbox-bridge#coordinated-shutdown). Jobs 0.4.2 declares Outbox `^0.2.1 || ^0.3.0 || ^0.4.0`, which excludes 0.5.0. The pinned version lacks the conditional retry API.
 
-For audit events, [audit-log 0.9.0 atomic delivery](/packages/audit-log/atomic-outbox) stages
-`nestarc.audit.recorded.v1` through Outbox 0.4.1 in the same transaction as business and audit
-rows. External delivery remains at least once; receivers deduplicate by tenant and audit ID.
+For audit events, [atomic audit delivery](/packages/audit-log/atomic-outbox) stages
+`nestarc.audit.recorded.v1` in the same transaction as business and audit rows. The original example pairs Audit Log 0.9.0 with Outbox 0.4.1. The [Actions integration](/packages/actions/) also exercises Audit Log 0.9.1 with Outbox 0.5.0. Receivers deduplicate by tenant and audit ID.
 
 ## Features
 
@@ -55,6 +54,12 @@ rows. External delivery remains at least once; receivers deduplicate by tenant a
 ## Investigate a failed event
 
 Use the built-in admin API to [check a timed-out delivery and retry one event](/guide/retry-failed-outbox-events). If your support team needs a self-hosted UI, [Outbox Console](/products/outbox-console/) lets authorized operators inspect failures by tenant and review who requested a retry and why.
+
+### Approve one failed attempt
+
+An event can fail twice under the same ID. If a person approved the first failure, that decision must expire when the next attempt fails. The [conditional tenant retry](./retry-backoff#conditional-tenant-retry) API gives each tracked failure its own `failureToken`. The host can use [Actions](/packages/actions/) to review a proposal and commit the approval receipt and requeue together.
+
+After commit, `applied` means the event is back in `PENDING`. A later `SENT` records a successful local dispatch or publisher acknowledgement. For downstream work, check the receiver's durable receipt by tenant and event ID before reporting success.
 
 ## Delivery modes
 
@@ -93,9 +98,9 @@ The current published package declares these runtime ranges:
 ## Start here
 
 - [Installation and database migration](./installation)
-- [Agent usage guide and 0.4.1 migration checks](./agent-guide)
+- [Agent usage guide and 0.5.0 migration checks](./agent-guide)
 - [Emitting events](./emitting-events)
 - [Handling local events](./handling-events)
 - [Transport adapters](./transports)
 - [Generated API reference](/api/outbox/)
-- [Runnable quick-start application](https://github.com/nestarc/outbox/tree/v0.4.1/examples/quick-start)
+- [Runnable quick-start application](https://github.com/nestarc/outbox/tree/v0.5.0/examples/quick-start)

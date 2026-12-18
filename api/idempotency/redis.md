@@ -6,7 +6,7 @@
 
 ### RedisStorage
 
-Defined in: [src/storage/redis.storage.ts:93](https://github.com/nestarc/idempotency/blob/5dca8af4ef66bf861cd7e264c6975ab2a3f9ab62/src/storage/redis.storage.ts#L93)
+Defined in: [src/storage/redis.storage.ts:93](https://github.com/nestarc/idempotency/blob/2fcaf0d9584e2301b46816adba61736378865fff/src/storage/redis.storage.ts#L93)
 
 Redis-backed implementation of [IdempotencyStorage](index.md#idempotencystorage).
 
@@ -32,7 +32,7 @@ GET-then-SET pattern would leave open.
 new RedisStorage(options): RedisStorage;
 ```
 
-Defined in: [src/storage/redis.storage.ts:98](https://github.com/nestarc/idempotency/blob/5dca8af4ef66bf861cd7e264c6975ab2a3f9ab62/src/storage/redis.storage.ts#L98)
+Defined in: [src/storage/redis.storage.ts:98](https://github.com/nestarc/idempotency/blob/2fcaf0d9584e2301b46816adba61736378865fff/src/storage/redis.storage.ts#L98)
 
 ###### Parameters
 
@@ -54,7 +54,7 @@ Defined in: [src/storage/redis.storage.ts:98](https://github.com/nestarc/idempot
 close(): Promise<void>;
 ```
 
-Defined in: [src/storage/redis.storage.ts:213](https://github.com/nestarc/idempotency/blob/5dca8af4ef66bf861cd7e264c6975ab2a3f9ab62/src/storage/redis.storage.ts#L213)
+Defined in: [src/storage/redis.storage.ts:213](https://github.com/nestarc/idempotency/blob/2fcaf0d9584e2301b46816adba61736378865fff/src/storage/redis.storage.ts#L213)
 
 Closes the internally-managed Redis client. No-op if the client was
 supplied by the consumer (they own its lifecycle).
@@ -80,7 +80,7 @@ complete(
 ttlSeconds): Promise<MutateResult>;
 ```
 
-Defined in: [src/storage/redis.storage.ts:162](https://github.com/nestarc/idempotency/blob/5dca8af4ef66bf861cd7e264c6975ab2a3f9ab62/src/storage/redis.storage.ts#L162)
+Defined in: [src/storage/redis.storage.ts:162](https://github.com/nestarc/idempotency/blob/2fcaf0d9584e2301b46816adba61736378865fff/src/storage/redis.storage.ts#L162)
 
 Transitions a `PROCESSING` record to `COMPLETED` and stores the captured response,
 but ONLY if the record is unexpired and its token matches the caller's.
@@ -122,7 +122,7 @@ create(
 ttlSeconds): Promise<CreateResult>;
 ```
 
-Defined in: [src/storage/redis.storage.ts:136](https://github.com/nestarc/idempotency/blob/5dca8af4ef66bf861cd7e264c6975ab2a3f9ab62/src/storage/redis.storage.ts#L136)
+Defined in: [src/storage/redis.storage.ts:136](https://github.com/nestarc/idempotency/blob/2fcaf0d9584e2301b46816adba61736378865fff/src/storage/redis.storage.ts#L136)
 
 Atomically creates a PROCESSING record. On success, returns an opaque
 token that the caller MUST pass back to `complete()` / `delete()`.
@@ -156,7 +156,7 @@ RangeError if ttlSeconds is invalid, before NX or expiry checks
 delete(key, token): Promise<MutateResult>;
 ```
 
-Defined in: [src/storage/redis.storage.ts:199](https://github.com/nestarc/idempotency/blob/5dca8af4ef66bf861cd7e264c6975ab2a3f9ab62/src/storage/redis.storage.ts#L199)
+Defined in: [src/storage/redis.storage.ts:199](https://github.com/nestarc/idempotency/blob/2fcaf0d9584e2301b46816adba61736378865fff/src/storage/redis.storage.ts#L199)
 
 Removes a record, but ONLY if the caller's token matches. Returns `'ok'`
 if the record was removed OR was absent/expired (idempotent cleanup), and
@@ -187,7 +187,7 @@ later cleanup; delete success does not promise immediate physical removal.
 get(key): Promise<IdempotencyRecord | null>;
 ```
 
-Defined in: [src/storage/redis.storage.ts:117](https://github.com/nestarc/idempotency/blob/5dca8af4ef66bf861cd7e264c6975ab2a3f9ab62/src/storage/redis.storage.ts#L117)
+Defined in: [src/storage/redis.storage.ts:117](https://github.com/nestarc/idempotency/blob/2fcaf0d9584e2301b46816adba61736378865fff/src/storage/redis.storage.ts#L117)
 
 Fetches a record by key. Returns null if the key does not exist or has expired.
 
@@ -213,7 +213,7 @@ Fetches a record by key. Returns null if the key does not exist or has expired.
 onModuleDestroy(): Promise<void>;
 ```
 
-Defined in: [src/storage/redis.storage.ts:228](https://github.com/nestarc/idempotency/blob/5dca8af4ef66bf861cd7e264c6975ab2a3f9ab62/src/storage/redis.storage.ts#L228)
+Defined in: [src/storage/redis.storage.ts:228](https://github.com/nestarc/idempotency/blob/2fcaf0d9584e2301b46816adba61736378865fff/src/storage/redis.storage.ts#L228)
 
 Nest lifecycle hook — fires automatically when the host module is
 destroyed (e.g. during `app.close()`). Delegates to [close](#api-close)
@@ -239,7 +239,7 @@ OnModuleDestroy.onModuleDestroy
 
 ### RedisStorageOptions
 
-Defined in: [src/storage/redis.storage.ts:23](https://github.com/nestarc/idempotency/blob/5dca8af4ef66bf861cd7e264c6975ab2a3f9ab62/src/storage/redis.storage.ts#L23)
+Defined in: [src/storage/redis.storage.ts:23](https://github.com/nestarc/idempotency/blob/2fcaf0d9584e2301b46816adba61736378865fff/src/storage/redis.storage.ts#L23)
 
 Constructor options for [RedisStorage](#api-redisstorage).
 
@@ -257,7 +257,7 @@ uses to lazily build its own client.
 optional client?: Redis;
 ```
 
-Defined in: [src/storage/redis.storage.ts:25](https://github.com/nestarc/idempotency/blob/5dca8af4ef66bf861cd7e264c6975ab2a3f9ab62/src/storage/redis.storage.ts#L25)
+Defined in: [src/storage/redis.storage.ts:25](https://github.com/nestarc/idempotency/blob/2fcaf0d9584e2301b46816adba61736378865fff/src/storage/redis.storage.ts#L25)
 
 A pre-built ioredis client. Wins over `connection` if both are supplied.
 
@@ -269,7 +269,7 @@ A pre-built ioredis client. Wins over `connection` if both are supplied.
 optional clientFactory?: (connection) => Redis;
 ```
 
-Defined in: [src/storage/redis.storage.ts:29](https://github.com/nestarc/idempotency/blob/5dca8af4ef66bf861cd7e264c6975ab2a3f9ab62/src/storage/redis.storage.ts#L29)
+Defined in: [src/storage/redis.storage.ts:29](https://github.com/nestarc/idempotency/blob/2fcaf0d9584e2301b46816adba61736378865fff/src/storage/redis.storage.ts#L29)
 
 Test-only seam: custom factory used in place of `new Redis(connection)`.
 
@@ -291,7 +291,7 @@ Test-only seam: custom factory used in place of `new Redis(connection)`.
 optional connection?: RedisOptions;
 ```
 
-Defined in: [src/storage/redis.storage.ts:27](https://github.com/nestarc/idempotency/blob/5dca8af4ef66bf861cd7e264c6975ab2a3f9ab62/src/storage/redis.storage.ts#L27)
+Defined in: [src/storage/redis.storage.ts:27](https://github.com/nestarc/idempotency/blob/2fcaf0d9584e2301b46816adba61736378865fff/src/storage/redis.storage.ts#L27)
 
 ioredis connection options used to lazily construct an internal client.
 
@@ -303,7 +303,7 @@ ioredis connection options used to lazily construct an internal client.
 optional keyPrefix?: string;
 ```
 
-Defined in: [src/storage/redis.storage.ts:34](https://github.com/nestarc/idempotency/blob/5dca8af4ef66bf861cd7e264c6975ab2a3f9ab62/src/storage/redis.storage.ts#L34)
+Defined in: [src/storage/redis.storage.ts:34](https://github.com/nestarc/idempotency/blob/2fcaf0d9584e2301b46816adba61736378865fff/src/storage/redis.storage.ts#L34)
 
 Prefix prepended to every idempotency key in Redis.
 

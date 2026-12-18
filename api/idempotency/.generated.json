@@ -2,7 +2,7 @@
   "package": "@nestarc/idempotency",
   "slug": "idempotency",
   "repository": "idempotency",
-  "version": "1.0.0",
-  "tag": "v1.0.0",
-  "commit": "5dca8af4ef66bf861cd7e264c6975ab2a3f9ab62"
+  "version": "1.1.0",
+  "tag": "v1.1.0",
+  "commit": "2fcaf0d9584e2301b46816adba61736378865fff"
 }

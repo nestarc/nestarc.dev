@@ -1,8 +1,8 @@
-# Run the audit-log 0.9.0 Quick Start
+# Run the audit-log 0.9.1 Quick Start
 
 See who changed a user's role from `member` to `admin`, then verify the actor,
 tenant, masked fields, and rollback behavior. This standalone example pins the
-published **`@nestarc/audit-log@0.9.0`** package and includes a lockfile.
+published **`@nestarc/audit-log@0.9.1`** package and includes a lockfile.
 
 Requirements: Node.js 22.23.4+ in the 22.x line or Node.js 24.22.1+ in the 24.x line, npm, and Docker Compose
 (or your own disposable PostgreSQL database). No library repository build is needed.
@@ -15,6 +15,7 @@ From this directory:
 cp .env.example .env
 docker compose up -d --wait
 npm ci --strict-peer-deps
+npm run check:routes
 npm run db:setup
 npm run smoke:manual
 npm run smoke
@@ -26,6 +27,10 @@ connects as `test:test` to database `audit_test`, schema `audit_quickstart`.
 If that port is occupied, change the port in both `compose.yaml` and `.env`.
 For an existing disposable database, set `DATABASE_URL` to a separate schema and
 skip `docker compose up`. Never point the smoke commands at a production database.
+
+`check:routes` compiles the installed `excludeRoutes` declaration under strict NodeNext with
+library checks enabled. It checks a valid GET route and rejects both a bare string and a
+route missing its HTTP method.
 
 `db:setup` applies the included user migrations, generates the Prisma 7 client,
 builds the app, and creates audit storage using `auditConfig.schemaOptions`.
@@ -77,9 +82,14 @@ and atomic rollback.
   "role": { "before": "member", "after": "admin" },
   "manualAction": "user.reviewed",
   "backgroundActor": "worker-demo",
+  "utc": "passed",
   "rollback": "passed"
 }
 ```
+
+The UTC check reads the role change in a UTC session, then switches the same PostgreSQL
+transaction to `Asia/Seoul`. A narrow time range must return the same record via `query()`
+and `scan()`. Both results and `getById()` must preserve the original instant.
 
 The `role` pair above summarizes a separate `User.updated` record in `changes.role`.
 Read `src/prisma.service.ts`, `src/user.controller.ts`, and `src/smoke.ts`.
@@ -122,7 +132,7 @@ docker compose down
 
 ## Additional policy verification
 
-`verification/policy-smoke.ts` verifies the published 0.9.0 package against the existing contracts: concurrent HTTP
+`verification/policy-smoke.ts` verifies the published 0.9.1 package against the existing contracts: concurrent HTTP
 and worker context isolation, actor and tenant requirements, shared redaction,
 business and audit-insert failure rollback, caught returning-bulk/actor policy
 errors in atomic mode, manual transaction catch boundaries, tracking exclusions,
@@ -141,11 +151,11 @@ unset DATABASE_URL
 ```
 
 Expected final output: `mode: "policy-verification"`, eight named scenarios, and
-`result: "passed"`. The separate `product-quality/consumer-smoke.ts` checks contracts introduced in 0.8.0 against the installed 0.9.0 package:
+`result: "passed"`. The separate `product-quality/consumer-smoke.ts` checks contracts introduced in 0.8.0 against the installed 0.9.1 package:
 generated Prisma types, managed commit, caught strict-validation rollback,
 observer failure isolation and privacy, and provider capabilities. Its final output
 is `mode: "product-quality-0.8.0"` and `result: "passed"`; the mode names the
-contract baseline, while the dependency and lockfile pin the verified runtime to 0.9.0.
+contract baseline, while the dependency and lockfile pin the verified runtime to 0.9.1.
 
 Both verification commands require the isolated local schema above. This PostgreSQL
 example does not validate SQL Server or a tenancy/soft-delete package composition.

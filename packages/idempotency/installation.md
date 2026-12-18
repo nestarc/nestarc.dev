@@ -1,18 +1,23 @@
 ---
 title: "Handle Idempotency Keys in NestJS"
-description: "Install @nestarc/idempotency 1.0 on Node 22/24 and NestJS 10/11 with public adapter imports, authenticated scoping, and correct response serializer ordering."
+description: "Install @nestarc/idempotency 1.1.0 on Node 22/24 and NestJS 10/11/12 with public adapter imports, authenticated scoping, and correct response serializer ordering."
 ---
 
 # Installation
 
-This guide targets **1.0.0**. Existing 0.4 deployments must follow [Migration to 1.0](/packages/idempotency/migration) before changing serving instances or storage.
+This guide targets **1.1.0**. [Upgrading from 1.0](./migration#upgrade-from-1-0-to-1-1) keeps the same response encoding and storage keys. Existing 0.4 deployments must follow [Migration to 1.0](/packages/idempotency/migration) before changing serving instances or storage.
 
 ## 1. Install
 
-Use Node.js **22 or 24**, NestJS **10 or 11**, and the matching Nest Express/Fastify adapter. TypeScript **5.7.3** is the validated consumer baseline. The package ships CommonJS; validated consumers use `node`, `node16`, or `nodenext` resolution with CommonJS package type, `strict: true`, and `skipLibCheck: false`.
+Use Node.js **22 or 24**. Match `@nestjs/common`, `@nestjs/core` and the Nest Express or Fastify adapter. The package ships CommonJS. Installed consumers compile with `strict: true` and `skipLibCheck: false`.
+
+| NestJS peers | TypeScript tested | Consumer configuration |
+| --- | --- | --- |
+| 10 or 11 | 5.7.3 | CommonJS package with `node`, `node16` or `nodenext` resolution |
+| `^12.7.2` | 5.9.3 | `module` and `moduleResolution` both set to `NodeNext`. Use a current Node 22 or 24 release with synchronous ESM loading enabled. |
 
 ```bash
-npm install '@nestarc/idempotency@^1.0.0'
+npm install --save-exact @nestarc/idempotency@1.1.0
 
 # Only if using Redis:
 npm install 'ioredis@^5'
@@ -193,7 +198,7 @@ The decorator accepts `required` (default `true`) and per-handler `ttl`, `proces
 
 Every mode uses a versioned hash of a tuple, preserving component boundaries. `'endpoint'` includes method and actual path, including path parameter values; it does not infer tenant/user identity. `'global'` shares keys across all callers and endpoints using the store and is suitable only when every caller may share every replayed response.
 
-A custom function returns a nonblank string or nonempty `readonly string[]` of nonblank components. In 1.0 it **adds identity to the endpoint**:
+A custom function returns a nonblank string or nonempty `readonly string[]` of nonblank components. Since 1.0 it **adds identity to the endpoint**.
 
 ```typescript
 IdempotencyModule.forRoot({
@@ -209,6 +214,26 @@ IdempotencyModule.forRoot({
 ```
 
 Use verified identities, not an untrusted tenant header. Actual duplicate/trailing slashes and percent encoding remain distinct. Query strings are excluded; when selected query values affect the operation, include them in a stable-order scope array or fingerprint. A fingerprint rejects changed parameters with `422`; it does not provide authorization.
+
+### Scope a delegated request
+
+Run a guard before the interceptor on **every request**, including replays. Have the guard load the current grant and check permission to submit the command and read the receipt. Populate `request.grant` from verified server data. If access has been revoked, reject the request before looking up a cached response.
+
+```typescript
+import { IdempotencyModule, MemoryStorage } from '@nestarc/idempotency';
+
+type Grant = { tenant: string; principal: string; agent: string };
+
+IdempotencyModule.forRoot({
+  storage: new MemoryStorage(), // Single-process demo
+  scope: (ctx) => {
+    const { grant } = ctx.switchToHttp().getRequest<{ grant: Grant }>();
+    return [grant.tenant, grant.principal, grant.agent];
+  },
+});
+```
+
+The [seat reservation example](./how-it-works#delegated-seat-reservation) uses this scope and returns only a receipt. If two grants for the same agent and user can see different responses, include the verified grant ID or permission revision in the scope as well. When using [Actions](/packages/actions/), keep the business key stable across attempts and check current authorization before returning a result.
 
 ## Keys, fingerprints, and leases
 
@@ -242,4 +267,4 @@ Events contain `outcome`, hashed `namespace`, `keyHash`, optional `statusCode`, 
 
 Status headers are enabled while the response remains writable. `Idempotency-Status` reports `created`, `replayed`, `conflict`, `mismatch`, `bypassed`, `stale`, or `complete_error`; replay also sets `Idempotency-Replayed: true`. `storage_error` is event-only and assigns no status header. Set `observability: { exposeStatusHeaders: false }` to disable package-generated headers. They are generated for the current request and never loaded from cached copies.
 
-The [version-pinned executable consumers](https://github.com/nestarc/idempotency/blob/v1.0.0/test/consumers/README.md) demonstrate strict public imports, module wiring, initialization/shutdown, and real HTTP replay.
+The [version-pinned executable consumers](https://github.com/nestarc/idempotency/blob/v1.1.0/test/consumers/README.md) demonstrate strict public imports, module wiring, initialization/shutdown, and real HTTP replay.

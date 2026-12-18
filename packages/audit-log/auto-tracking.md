@@ -1,5 +1,5 @@
 ---
-description: "Automatically track PostgreSQL Prisma writes with audit-log 0.9.0, optional atomic Outbox delivery, transaction boundaries, and explicit coverage limits."
+description: "Automatically track PostgreSQL Prisma writes with audit-log 0.9.1, optional atomic Outbox delivery, transaction boundaries, and explicit coverage limits."
 ---
 
 # Automatic CUD Tracking
@@ -11,7 +11,7 @@ non-atomic behavior and can leave orphan success rows or stale transaction-local
 rollback.
 :::
 
-These audit-log 0.9.0 examples require Node.js `^22.23.4 || ^24.22.1` and support NestJS 10, 11, and
+These audit-log 0.9.1 examples require Node.js `^22.23.4 || ^24.22.1` and support NestJS 10, 11, and
 12.0.1+. Automatic tracking is PostgreSQL-only. For SQL Server, use
 [manual transactions and history queries](./sql-server); extension configuration is rejected.
 
@@ -21,7 +21,7 @@ operations. The [Incremental Adoption guide](./adoption) shows how to choose you
 
 Writes through a base client, raw SQL, database-side cascades/triggers, unsupported Prisma APIs,
 and intentional exclusions are outside automatic coverage. An atomic audit row guarantees that its
-supported business mutation and audit work share one transaction. In 0.9.0, optional
+supported business mutation and audit work share one transaction. Since 0.9.0, optional
 [`delivery: createOutboxAuditDelivery(emitter)`](./atomic-outbox) stages a summary on that same
 transaction. It requires `atomic-required`; delivery errors also prevent helper commit when caught.
 The separately pinned soft-delete lifecycle example below remains on audit-log 0.8.0.
@@ -181,7 +181,7 @@ sequential single-record operations inside the helper.
 
 This is the **historical, separately pinned** tenant-scoped PostgreSQL recipe using
 **tenancy 0.16.4, audit-log 0.8.0, and soft-delete 0.7.6**. Soft-delete 0.7.6 accepts audit-log
-through `^0.8.0` and excludes 0.9.0; do not substitute the latest standalone audit-log release.
+through `^0.8.0` and excludes 0.9.x; do not substitute the latest standalone audit-log release.
 Upgrade soft-delete from 0.7.5 or earlier before adding audit-log 0.8.0.
 The shared range is NestJS 10/11 and Prisma 6/7 on Node.js `^22.23.4 || ^24.22.1`.
 

@@ -11,29 +11,40 @@ Version history for all nestarc packages. Each package follows [Semantic Version
 
 These are releases of **nestarc's NestJS libraries**. For the NestJS framework itself, use the [NestJS release history](https://github.com/nestjs/nest/releases).
 
-The catalog versions of all **16 published packages** (15 SaaS libraries and one Labs tool) matched npm's `latest` tags on **2026-12-17**. Publication dates below use UTC. **Documented version** identifies this site's API scope. Review each package's migration guidance before upgrading, especially idempotency 1.0's coordinated storage cutover.
+The catalog versions of all **17 published packages** (16 SaaS libraries and one Labs tool) matched npm's `latest` tags on **2026-12-18**. Publication dates below use UTC. **Documented version** identifies this site's API scope. Review each package's migration guidance before upgrading, especially idempotency 1.0's coordinated storage cutover.
 
 | Package and history | npm latest · published | Documented version | Covered changes and next step |
 |---|---|---|---|
-| [tenancy](#nestarc-tenancy) | [0.16.6](https://www.npmjs.com/package/@nestarc/tenancy/v/0.16.6) · 2026-12-08 | 0.16.6 | Run `check` in CI, enforce tenant membership in generated HTTP setup, and forward Prisma binding row counts. [Upgrade from 0.16.5](/packages/tenancy/migration#upgrade-to-0-16-6) |
+| [tenancy](#nestarc-tenancy) | [0.16.7](https://www.npmjs.com/package/@nestarc/tenancy/v/0.16.7) · 2026-12-18 | 0.16.7 | NestJS 12 peers, strict NodeNext consumers and PostgreSQL worker isolation. [Upgrade from 0.16.6](/packages/tenancy/migration#upgrade-to-0-16-7) |
 | [safe-response](#nestarc-safe-response) | [0.16.0](https://www.npmjs.com/package/@nestarc/safe-response/v/0.16.0) · 2026-10-02 | 0.16.0 | Corrected payload, OpenAPI, status, and deprecation contracts; [setup](./packages/safe-response/installation) |
 | [pagination](#nestarc-pagination) | [0.3.2](https://www.npmjs.com/package/@nestarc/pagination/v/0.3.2) · 2026-10-27 | 0.3.2 | Corrected keyset traversal, filtered totals, and count-free offset navigation; [upgrade](./packages/pagination/installation#upgrading-to-0-3-2) |
 | [soft-delete](#nestarc-soft-delete) | [0.7.6](https://www.npmjs.com/package/@nestarc/soft-delete/v/0.7.6) · 2026-11-15 | 0.7.6 | Audit-log 0.8.0 / tenancy 0.16.4 compatibility with PostgreSQL isolation and rollback checks; [upgrade](./packages/soft-delete/installation#compatibility) |
-| [idempotency](#nestarc-idempotency) | [1.0.0](https://www.npmjs.com/package/@nestarc/idempotency/v/1.0.0) · 2026-10-07 | 1.0.0 | Hashed identities, opaque replay storage, and adapter subpaths; [migration](./packages/idempotency/migration) |
-| [audit-log](#nestarc-audit-log) | [0.9.0](https://www.npmjs.com/package/@nestarc/audit-log/v/0.9.0) · 2026-11-15 | 0.9.0 | Atomic PostgreSQL audit-to-Outbox delivery with rollback and consumer deduplication; [delivery guide](./packages/audit-log/atomic-outbox), [upgrade](./packages/audit-log/migration) |
+| [idempotency](#nestarc-idempotency) | [1.1.0](https://www.npmjs.com/package/@nestarc/idempotency/v/1.1.0) · 2026-12-18 | 1.1.0 | NestJS 12.7.2+ within 12.x, strict NodeNext and delegated reservation recovery. [Integration guide](/packages/idempotency/) |
+| [audit-log](#nestarc-audit-log) | [0.9.1](https://www.npmjs.com/package/@nestarc/audit-log/v/0.9.1) · 2026-12-18 | 0.9.1 | Fix NestJS 12 NodeNext route types and PostgreSQL UTC query and scan boundaries. [Run the example](/packages/audit-log/quickstart) |
 | [api-keys](#nestarc-api-keys) | [0.4.0](https://www.npmjs.com/package/@nestarc/api-keys/v/0.4.0) · 2026-08-31 | 0.4.0 | Prisma 6/7 support; [upgrade](./packages/api-keys/installation#upgrade-to-0-4) |
 | [feature-flag](#nestarc-feature-flag) | [0.6.0](https://www.npmjs.com/package/@nestarc/feature-flag/v/0.6.0) · 2026-09-10 | 0.6.0 | Repository/tenant providers and corrected rollout targeting; [upgrade](./packages/feature-flag/agent-guide#version-boundary) |
 | [rbac](#nestarc-rbac) | [0.2.2](https://www.npmjs.com/package/@nestarc/rbac/v/0.2.2) · 2026-09-02 | 0.2.2 | Permission and storage fixes; [setup](./packages/rbac/installation) |
-| [outbox](#nestarc-outbox) | [0.4.1](https://www.npmjs.com/package/@nestarc/outbox/v/0.4.1) · 2026-10-31 | 0.4.1 | Public poller drain and explicit incomplete-shutdown errors; [upgrade](./packages/outbox/installation) |
+| [outbox](#nestarc-outbox) | [0.5.0](https://www.npmjs.com/package/@nestarc/outbox/v/0.5.0) · 2026-12-18 | 0.5.0 | Track failure attempts and retry only the reviewed failure within the tenant transaction. [Enable tracking](/packages/outbox/retry-backoff#conditional-tenant-retry) |
 | [inbox](#nestarc-inbox) | [0.2.0](https://www.npmjs.com/package/@nestarc/inbox/v/0.2.0) · 2026-10-28 | 0.2.0 | Bounded application-testing helpers and operational recovery checks; schema v2 unchanged; [testing](./packages/inbox/testing) |
 | [jobs](#nestarc-jobs) | [0.4.2](https://www.npmjs.com/package/@nestarc/jobs/v/0.4.2) · 2026-10-31 | 0.4.2 | Outbox 0.4 support and verified stop-before-close composition; [setup](./packages/jobs/installation) |
 | [webhook](#nestarc-webhook) | [0.13.3](https://www.npmjs.com/package/@nestarc/webhook/v/0.13.3) · 2026-10-29 | 0.13.3 | Correct signing-key provisioning with encrypting vaults; [endpoint setup](./packages/webhook/endpoint-management) |
 | [data-subject](#nestarc-data-subject) | [0.3.0](https://www.npmjs.com/package/@nestarc/data-subject/v/0.3.0) · 2026-10-11 | 0.3.0 | Allowlisted export, verified erasure, signed previews, and durable recovery; [upgrade](./packages/data-subject/migration), [execution paths](./packages/data-subject/execution) |
+| [actions](#nestarc-actions) | [0.1.0-alpha.0](https://www.npmjs.com/package/@nestarc/actions/v/0.1.0-alpha.0) · 2026-12-18 | 0.1.0-alpha.0 | First alpha. Authorize reads, review proposals and recover an approved write by ID. [Start with a read](/packages/actions/installation) |
 | [rag](#nestarc-rag) | [0.1.1](https://www.npmjs.com/package/@nestarc/rag/v/0.1.1) · 2026-12-17 | 0.1.1 | Stricter embedding checks, BullMQ retry status and logs, and PostgreSQL retrieval statistics. [Upgrade from 0.1.0](/packages/rag/installation#upgrade-from-0-1-0) |
 
 The Labs tool [@nestarc/mcp-guard 0.2.0](https://www.npmjs.com/package/@nestarc/mcp-guard/v/0.2.0), published 2026-05-10 UTC, also matches npm latest. Its [tool guide](/tools/mcp-guard/) covers configuration scanning and discovery; it uses Apache-2.0 rather than the SaaS packages' MIT license.
 
 The entries below preserve selected release history. The [package catalog](/packages/) describes adoption order and support scope; [mcp-guard history](#nestarc-mcp-guard) is listed separately as tooling.
+
+## @nestarc/actions
+
+### 0.1.0-alpha.0 — 2026-12-18
+
+- Register NestJS read and write handlers with explicit parsing and per-phase authorization. The host owns authentication, delegated grants and tool exposure.
+- Store proposed writes in PostgreSQL. Recheck the approved plan and current permissions before committing a mutation and its receipt together. Recover a lost response with `get`.
+- The [approval and recovery guide](/packages/actions/approval) covers role changes, revoked grants and conditional Outbox retries. Pin the alpha while evaluating it on NestJS 11 or 12.
+
+[Release notes](https://github.com/nestarc/actions/blob/v0.1.0-alpha.0/CHANGELOG.md)
 
 ## @nestarc/rag
 
@@ -55,6 +66,13 @@ The entries below preserve selected release history. The [package catalog](/pack
 [Release notes](https://github.com/nestarc/nestjs-rag/blob/v0.1.0/CHANGELOG.md) · [RAG installation](/packages/rag/installation)
 
 ## @nestarc/tenancy
+
+### 0.16.7 — 2026-12-18
+
+- Accept NestJS `^12.0.1` alongside 10 and 11. Optional cache and event integrations support `@nestjs/cache-manager` `^12.0.5` and `@nestjs/event-emitter` `^12.0.3`.
+- Verify strict NodeNext consumers and tenant isolation for concurrent background jobs under PostgreSQL RLS. The upgrade from 0.16.6 requires no schema change. [Migration guidance](/packages/tenancy/migration#upgrade-to-0-16-7)
+
+[Release notes](https://github.com/nestarc/nestjs-tenancy/blob/v0.16.7/CHANGELOG.md)
 
 ### 0.16.6 — 2026-12-08
 
@@ -248,14 +266,21 @@ The installation guide now covers adding tenancy to an existing PostgreSQL/Prism
 
 ## @nestarc/audit-log
 
-> **Current documentation status (2026-11-15): 0.9.0.** PostgreSQL automatic tracking is Supported
+> **Current documentation status (2026-12-18): 0.9.1.** PostgreSQL automatic tracking is Supported
 > for `atomic-required` writes through `withAuditTransaction()`; `best-effort` remains non-atomic.
 > PostgreSQL and SQL Server support manual logging, managed manual transactions, and history
 > queries. SQL Server automatic tracking, scan/export, retention, and partitioning remain unsupported.
 > For atomic soft-delete operations, the [PostgreSQL integration guide](/guide/prisma-extension-chaining)
 > pins tenancy 0.16.4, audit-log 0.8.0, and soft-delete 0.7.6. Upgrade soft-delete to 0.7.6
 > before adding audit-log 0.8.0; the earlier peer ranges exclude it. Soft-delete 0.7.6 does not
-> include audit-log 0.9.0 in its peer range, so that lifecycle recipe stays on 0.8.0.
+> include audit-log 0.9.x in its peer range, so that lifecycle recipe stays on 0.8.0.
+
+### 0.9.1 — 2026-12-18
+
+- Derive `excludeRoutes` objects from NestJS's public middleware types so strict NodeNext consumers on NestJS 12 can resolve the declarations.
+- Keep PostgreSQL query and scan filters and timestamps in UTC across database session time zones. The [downloadable example](/packages/audit-log/quickstart) now uses 0.9.1.
+
+[Release notes](https://github.com/nestarc/nestjs-audit-log/blob/v0.9.1/CHANGELOG.md)
 
 ### 0.9.0 — 2026-11-15
 
@@ -580,6 +605,13 @@ The installation guide now covers adding tenancy to an existing PostgreSQL/Prism
 
 ## @nestarc/idempotency
 
+### 1.1.0 — 2026-12-18
+
+- Add support for NestJS `^12.7.2` alongside 10 and 11. Test strict NodeNext consumers on Express and Fastify with Memory, PostgreSQL and Redis storage.
+- The delegated reservation example checks permission revocation before replay and keeps a durable business key across different HTTP keys and restarts. [Migration guide](/packages/idempotency/migration)
+
+[Release notes](https://github.com/nestarc/idempotency/blob/v1.1.0/CHANGELOG.md)
+
 ### 1.0.0 — 2026-10-07
 
 - Breaking: require Node.js 22 or 24. Import Redis and PostgreSQL adapters from `/redis` and `/postgres`; memory-only imports no longer require optional drivers.
@@ -632,6 +664,21 @@ The installation guide now covers adding tenancy to an existing PostgreSQL/Prism
 ---
 
 ## @nestarc/outbox
+
+### 0.5.0 — 2026-12-18
+
+- Enable per-failure UUIDs with the optional `enable-failure-tokens.sql` migration. Older failures stay untracked. The reverse migration removes tracking and keeps the events.
+- Use `getFailure(tx, eventId)` and `retryIfUnchanged(tx, eventId, failureToken)` on a tenant scope to [retry a reviewed failure](/packages/outbox/retry-backoff#conditional-tenant-retry). Existing operator retries remain available.
+- Keep event timestamps, list filters and purge boundaries consistent across PostgreSQL time zones. Cursor pagination preserves microseconds.
+
+[Release notes](https://github.com/nestarc/outbox/blob/v0.5.0/CHANGELOG.md)
+
+### 0.4.2 — 2026-12-17
+
+- Start polling after Nest module initialization, check worker lifetimes, and skip delivery after losing a claim during lease renewal.
+- Validate finite admin limits, batch entries, publisher transports and the selected table's primary key. Restore the isolated Prisma 7 benchmark.
+
+[Release notes](https://github.com/nestarc/outbox/blob/v0.4.2/CHANGELOG.md)
 
 ### 0.4.1 — 2026-10-31
 

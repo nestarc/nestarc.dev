@@ -1,13 +1,15 @@
 ---
 title: "Redis vs PostgreSQL for Idempotency Keys"
-description: "Compare Redis and PostgreSQL for NestJS idempotency keys. Configure @nestarc/idempotency 1.0 adapters, lease expiry, response storage, and connection cleanup."
+description: "Compare Redis and PostgreSQL for NestJS idempotency keys. Configure @nestarc/idempotency 1.1.0 adapters, lease expiry, response storage, and connection cleanup."
 ---
 
 # Storage Adapters
 
 Use `MemoryStorage` for local development and tests. Redis and Postgres coordinate application replicas through one shared store. Storage durability follows the backend's configuration; it does not establish atomicity with business operations.
 
-::: warning Existing installations
+Version 1.1.0 uses the same storage contract and replay format as 1.0.0. Keep the command history in a durable business table even if you choose PostgreSQL for the HTTP cache. The [delegated reservation example](./how-it-works#delegated-seat-reservation) deliberately discards its memory cache and recovers the original receipt from that table.
+
+::: warning Upgrades from 0.4
 1.0 changes both storage addresses and replay bodies. Use a separate verified empty namespace and the coordinated [migration procedure](/packages/idempotency/migration); sharing the old store or merely waiting for cache expiry is unsupported.
 :::
 
@@ -65,7 +67,7 @@ Each record is a Redis hash. Lua scripts make acquisition, token-owned completio
 
 Pass the chosen client or connection configuration. The application closes an injected `client` with `quit()` after all users stop. With `connection`, the adapter closes its client in `onModuleDestroy()`.
 
-An upgrade needs a **verified unused and isolated** prefix or separate store, not just a new-looking prefix. Legacy global keys were arbitrary and may overlap new addresses. See the [namespace checks in the release runbook](https://github.com/nestarc/idempotency/blob/v1.0.0/docs/migration-1.0.md).
+An upgrade from 0.4 needs a **verified unused and isolated** prefix or separate store, not just a new-looking prefix. Legacy global keys were arbitrary and may overlap new addresses. See the [namespace checks in the release runbook](https://github.com/nestarc/idempotency/blob/v1.0.0/docs/migration-1.0.md).
 
 ## PostgresStorage
 
@@ -120,7 +122,7 @@ CREATE TABLE IF NOT EXISTS idempotency_records (
 
 The exported SQL also creates the expiry index. Use `PostgresStorage.createSchema(pool, tableName)` or matching migration SQL for a custom table. Runtime and migration must use the same table and database search path.
 
-**There are no new SQL columns for 1.0.** The response body remains `TEXT`, containing an opaque versioned string. The upgrade still requires a separate empty table or store. The old pre-0.3 `response_headers JSONB` addition is historical and is covered in [Migration](/packages/idempotency/migration#postgres-schema-history); `CREATE TABLE IF NOT EXISTS` does not alter an existing table.
+**There are no new SQL columns for 1.0.** The response body remains `TEXT`, containing an opaque versioned string. An upgrade from 0.4 requires a separate empty table or store. The old pre-0.3 `response_headers JSONB` addition is historical and is covered in [Migration](/packages/idempotency/migration#postgres-schema-history); `CREATE TABLE IF NOT EXISTS` does not alter an existing table.
 
 ### Optional sweep service
 
@@ -165,4 +167,4 @@ Both direct `create()` and `complete()` reject invalid TTLs with `RangeError` **
 
 `CompleteResponse.body` is an **opaque replay payload**, currently prefixed `@nestarc/idempotency:replay:v1:`. Store and return it byte-for-byte; never parse, stringify, normalize, or infer a business response from it. Preserve lowercase string-valued response headers. Legacy/corrupt completed bodies cannot safely replay; the interceptor returns `409` without re-execution, unless a fingerprint mismatch takes priority with `422`.
 
-Use the version-pinned [storage interface](https://github.com/nestarc/idempotency/blob/v1.0.0/src/interfaces/idempotency-storage.interface.ts) and [shared storage contract suite](https://github.com/nestarc/idempotency/blob/v1.0.0/test/support/shared-storage-contract.ts) to validate an adapter, including concurrent acquisition/completion, expiry boundaries, and invalid TTL ordering. Resource-owning adapters should implement `OnModuleDestroy`.
+Use the version-pinned [storage interface](https://github.com/nestarc/idempotency/blob/v1.1.0/src/interfaces/idempotency-storage.interface.ts) and [shared storage contract suite](https://github.com/nestarc/idempotency/blob/v1.1.0/test/support/shared-storage-contract.ts) to validate an adapter, including concurrent acquisition/completion, expiry boundaries, and invalid TTL ordering. Resource-owning adapters should implement `OnModuleDestroy`.

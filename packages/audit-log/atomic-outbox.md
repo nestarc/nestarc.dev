@@ -1,11 +1,11 @@
 ---
 title: Atomic Audit Delivery with Outbox
-description: "Commit business writes, audit records, and Outbox events together with published audit-log 0.9.0 and Outbox 0.4.1, then recover at-least-once delivery."
+description: "Commit business writes, audit records, and Outbox events together with published audit-log 0.9.1 and Outbox 0.4.1, then recover at-least-once delivery."
 ---
 
 # Atomic Audit Delivery with Outbox
 
-Published **`@nestarc/audit-log@0.9.0`** adds opt-in PostgreSQL delivery through
+Published **`@nestarc/audit-log@0.9.1`** supports opt-in PostgreSQL delivery through
 `createOutboxAuditDelivery()`. A managed transaction commits the business change, its audit row,
 and an Outbox event together. An Outbox worker delivers the event after commit.
 
@@ -15,7 +15,7 @@ its checkpoint. Atomic Outbox delivery stages the request at the producer transa
 not change existing stream behavior or backfill historical audit rows.
 
 ::: info Existing soft-delete composition
-Soft-delete 0.7.6 excludes audit-log 0.9.0 from its optional peer range. Keep the verified
+Soft-delete 0.7.6 excludes audit-log 0.9.x from its optional peer range. Keep the verified
 tenancy 0.16.4 / audit-log 0.8.0 / soft-delete 0.7.6 [lifecycle recipe](./auto-tracking#atomic-soft-delete-lifecycle)
 on its pinned versions. This delivery guide does not establish a new soft-delete combination.
 :::
@@ -25,11 +25,11 @@ on its pinned versions. This delivery guide does not establish a new soft-delete
 In an application with compatible NestJS and Prisma dependencies:
 
 ```bash
-npm install --save-exact --strict-peer-deps @nestarc/audit-log@0.9.0 @nestarc/outbox@0.4.1
+npm install --save-exact --strict-peer-deps @nestarc/audit-log@0.9.1 @nestarc/outbox@0.4.1
 ```
 
 Audit-log requires Node.js `^22.23.4 || ^24.22.1`. The
-[released runnable example](https://github.com/nestarc/nestjs-audit-log/tree/v0.9.0/examples/atomic-outbox)
+[released runnable example](https://github.com/nestarc/nestjs-audit-log/tree/v0.9.1/examples/atomic-outbox)
 pins NestJS 11.2.8 and Prisma CLI/client/PostgreSQL adapter 7.10.1. Use matching Prisma versions
 and follow [installation](./installation) for the generated namespace and module wiring.
 
@@ -171,7 +171,7 @@ business tables and does not authorize the actor.
 
 When the application's PostgreSQL RLS policies use a tenant setting, bind that setting on the
 supplied transaction before any business query. Keep one authorized tenant for its lifetime.
-The [released source regression](https://github.com/nestarc/nestjs-audit-log/blob/v0.9.0/test/e2e/atomic-delivery.e2e-spec.ts)
+The [released source regression](https://github.com/nestarc/nestjs-audit-log/blob/v0.9.1/test/e2e/atomic-delivery.e2e-spec.ts)
 uses a restricted `NOBYPASSRLS` runtime role and forced RLS on business, audit, and delivery
 tables to verify this boundary. The snippets above retain explicit business-query tenant scope;
 they do not install or initialize an application's RLS configuration.
@@ -219,8 +219,8 @@ ID to full history, coordinate source retention with their recovery window.
 
 ## Run the released example and check its scope
 
-Copy the [0.9.0 example directory](https://github.com/nestarc/nestjs-audit-log/tree/v0.9.0/examples/atomic-outbox)
-to an isolated workspace, then follow its README to install exact audit-log 0.9.0 and Outbox 0.4.1:
+Copy the [0.9.1 example directory](https://github.com/nestarc/nestjs-audit-log/tree/v0.9.1/examples/atomic-outbox)
+to an isolated workspace, then follow its README to install exact audit-log 0.9.1 and Outbox 0.4.1:
 
 ```bash
 npm install --strict-peer-deps
@@ -234,7 +234,7 @@ lost-acknowledgement retry, and durable consumer deduplication. Its two-tenant a
 attribution and scoped history reads; the separate source regression covers PostgreSQL RLS.
 The demo publisher models a receiver in PostgreSQL and does not call an external HTTP service.
 
-The [registry consumer check](https://github.com/nestarc/nestjs-audit-log/blob/v0.9.0/scripts/verify-atomic-outbox-consumer.cjs)
+The [registry consumer check](https://github.com/nestarc/nestjs-audit-log/blob/v0.9.1/scripts/verify-atomic-outbox-consumer.cjs)
 installs the published artifact, verifies its integrity and exact Outbox version, runs that smoke,
 and separately loads audit-log without Outbox installed. These checks establish the tested
 contracts and dependency tuple, not a throughput benchmark or validation of every custom adapter.

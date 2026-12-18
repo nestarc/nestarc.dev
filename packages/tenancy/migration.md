@@ -1,10 +1,10 @@
 ---
-description: "Upgrade @nestarc/tenancy through 0.16.6, including interactive CLI setup, CI drift checks, Prisma transaction wrappers, and PostgreSQL RLS."
+description: "Upgrade @nestarc/tenancy through 0.16.7, including interactive CLI setup, CI drift checks, Prisma transaction wrappers, and PostgreSQL RLS."
 ---
 
 # Migration Guide
 
-If you run 0.16.5, start with the [0.16.6 upgrade](#upgrade-to-0-16-6). For earlier releases back to 0.11.x, follow the intervening changes, including the [0.16.2 runtime and resource-key requirements](#upgrade-to-0-16-2) and [0.16.4 audit transaction setup](#upgrade-to-0-16-4).
+From 0.16.6, follow the [0.16.7 upgrade](#upgrade-to-0-16-7) for NestJS 12 support. If you run 0.16.5, start with the [0.16.6 upgrade](#upgrade-to-0-16-6). For earlier releases back to 0.11.x, follow the intervening changes, including the [0.16.2 runtime and resource-key requirements](#upgrade-to-0-16-2) and [0.16.4 audit transaction setup](#upgrade-to-0-16-4).
 
 The 0.12–0.15 release notes do not declare a tenancy-owned database migration. The 0.14 Prisma 7 work changes client generation and runtime construction, while 0.15 adds verification and integration boundaries without changing tenant columns or PostgreSQL RLS policies. Keep application schema migrations separate and run the tenancy drift check and live doctor before and after deployment.
 
@@ -22,13 +22,14 @@ The 0.12–0.15 release notes do not declare a tenancy-owned database migration.
 | 0.16.4 | `^22.23.4 \|\| ^24.22.1` | `^6.0.0 \|\| ^7.0.0` | 10 or 11 | For audit-owned transactions, pass `tenancyTransactionCallback()` to the transaction owner. |
 | 0.16.5 | `^22.23.4 \|\| ^24.22.1` | `^6.0.0 \|\| ^7.0.0` | 10 or 11 | Package update only from 0.16.4. |
 | 0.16.6 | `^22.23.4 \|\| ^24.22.1` | `^6.0.0 \|\| ^7.0.0` | 10 or 11 | Replace unattended CLI generation with `check`. Forward the numeric tenant-binding row count from Prisma transaction wrappers. |
+| 0.16.7 | `^22.23.4 \|\| ^24.22.1` | `^6.0.0 \|\| ^7.0.0` | 10, 11 or `^12.0.1` | On NestJS 12 use TypeScript NodeNext and compatible optional integrations. |
 
-The earlier rows record historical engine declarations. Patch the actual runtime and HTTP parser graph even if the application temporarily retains an older tenancy artifact. The 0.16.6 engine range covers Node 22 and 24.
+The earlier rows record historical engine declarations. Patch the actual runtime and HTTP parser graph even if the application temporarily retains an older tenancy artifact. The 0.16.7 engine range covers Node 22 and 24.
 
 Prisma 6 remains supported through 0.16. If you are upgrading both tenancy and Prisma, the lowest-risk sequence is:
 
-1. Upgrade the runtime to Node `^22.23.4 || ^24.22.1` for the 0.16.6 target, and update the application's HTTP parser graph.
-2. Upgrade `@nestarc/tenancy` through 0.16.6 while staying on Prisma 6, reviewing the 0.16 RLS upgrade and any 0.16.2 resource-key migration separately.
+1. Upgrade the runtime to Node `^22.23.4 || ^24.22.1` for the 0.16.7 target, and update the application's HTTP parser graph.
+2. Upgrade `@nestarc/tenancy` through 0.16.7 while staying on Prisma 6, reviewing the 0.16 RLS upgrade and any 0.16.2 resource-key migration separately.
 3. Verify tenant isolation.
 4. Migrate Prisma 6 to Prisma 7 as a separate deployment.
 
@@ -580,3 +581,25 @@ npm install --save-exact @nestarc/tenancy@0.16.6
 - **Check transaction wrappers.** Return Prisma's numeric `$executeRaw` result to `tenancyTransactionCallback()`. A result of `1` runs the business callback, and `0` signals a conflicting tenant. Other results, including `undefined` and the string `"1"`, now raise `Invalid tenant binding row count`. If the query itself rejects, the owner receives its original error. [Transaction example](./installation#use-a-transaction-opened-by-audit-log)
 
 The upgrade from 0.16.5 requires no database schema or RLS policy migration. [0.16.6 release notes](https://github.com/nestarc/nestjs-tenancy/blob/v0.16.6/CHANGELOG.md#0166---2026-12-08)
+
+## Upgrade to 0.16.7
+
+```bash
+npm install --save-exact @nestarc/tenancy@0.16.7
+npm ls @nestarc/tenancy @nestjs/common @nestjs/core @prisma/client
+```
+
+From 0.16.6, the database schema, RLS policies and transaction APIs stay the same. NestJS 10 and 11 applications can keep their existing Nest major. Version 0.16.7 imports `ModuleMetadata` from the public NestJS entry point and accepts `^12.0.1` for both NestJS common and core. For NestJS 12 use `NodeNext` for both `module` and `moduleResolution` so TypeScript can resolve Nest's ESM declarations from CommonJS.
+
+The [strict consumer tests](https://github.com/nestarc/nestjs-tenancy/blob/v0.16.7/scripts/test-peer-compat.js) install the tarball, compile with TypeScript 5.9.3 and `skipLibCheck: false`, boot Nest and check the CLI and testing exports.
+
+| NestJS | Prisma client | Optional cache and event integrations |
+| --- | --- | --- |
+| 10.4.22 | 6.19.3 | Both Nest integrations at 2.0.0, cache-manager 5.0.0 |
+| 10.4.22 | 7.10.1 | Omitted |
+| 11.2.1 | 6.19.3 | Omitted |
+| 11.2.1 | 7.10.1 | @nestjs/cache-manager 3.1.3, @nestjs/event-emitter 3.1.0, cache-manager 7.2.8 |
+| 12.0.1 | 6.19.3 | Omitted |
+| 12.7.2 | 7.10.1 | @nestjs/cache-manager 12.0.5, @nestjs/event-emitter 12.0.3, cache-manager 7.2.8 |
+
+The optional NestJS 12 peers start at `^12.0.5` for cache-manager and `^12.0.3` for event-emitter. The six checks simulate transactions. A separate [concurrent worker test](./installation#delegated-worker-transactions) uses the last combination with PostgreSQL and a generated Prisma client. [0.16.7 release notes](https://github.com/nestarc/nestjs-tenancy/blob/v0.16.7/CHANGELOG.md#0167---2026-12-18)

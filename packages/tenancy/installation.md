@@ -7,21 +7,21 @@ description: "Install @nestarc/tenancy, generate PostgreSQL row security policie
 
 Use this guide to add PostgreSQL row-level security (RLS) to an existing NestJS app. To try it first, [run the two-tenant example](#run-the-tagged-example) and verify that a cross-tenant request returns `403`.
 
-Select Node.js `^22.23.4 || ^24.22.1` before installing tenancy **0.16.6**.
+Select Node.js `^22.23.4 || ^24.22.1` before installing tenancy **0.16.7**.
 
 ## Add tenancy to an existing app
 
-In a NestJS 10 or 11 application already using Prisma 6 or 7 with PostgreSQL, add tenancy and check the resolved versions.
+Install tenancy in a NestJS 10, 11 or `^12.0.1` application with Prisma 6 or 7 and PostgreSQL. For NestJS 12, match the versions of `@nestjs/common` and `@nestjs/core` and set both TypeScript `module` and `moduleResolution` to `NodeNext`. [Verified package combinations](./migration#upgrade-to-0-16-7)
 
 ```bash
-npm install --save-exact @nestarc/tenancy@0.16.6
-npm ls @nestarc/tenancy @nestjs/core @prisma/client prisma
+npm install --save-exact @nestarc/tenancy@0.16.7
+npm ls @nestarc/tenancy @nestjs/common @nestjs/core @prisma/client prisma
 ```
 
 If you are adding Prisma to the application, install the versions used by the runnable example.
 
 ```bash
-npm install --save-exact @nestarc/tenancy@0.16.6 @prisma/client@7.10.1 @prisma/adapter-pg@7.10.1
+npm install --save-exact @nestarc/tenancy@0.16.7 @prisma/client@7.10.1 @prisma/adapter-pg@7.10.1
 npm install pg dotenv
 npm install --save-dev --save-exact prisma@7.10.1
 ```
@@ -32,17 +32,17 @@ Before upgrading an existing deployment, review [the 0.16.2 deployment sequence]
 
 ## Run the tagged example
 
-To try the complete HTTP example with two seeded tenants, start Docker and run the repository scripts from the release tag matching your installed package. For 0.16.6, use the following commands.
+To try the complete HTTP example with two seeded tenants, start Docker and run the repository scripts from the release tag matching your installed package. For 0.16.7, use the following commands.
 
 ```bash
-git clone --branch v0.16.6 --depth 1 https://github.com/nestarc/nestjs-tenancy.git
+git clone --branch v0.16.7 --depth 1 https://github.com/nestarc/nestjs-tenancy.git
 cd nestjs-tenancy
 npm ci
 npm run example:quickstart:setup
 npm run example:quickstart:start
 ```
 
-The example includes a request that reads Alice's project, a cross-tenant request that returns 403, and a request without valid credentials that returns 401. [Quickstart requests and cleanup](https://github.com/nestarc/nestjs-tenancy/tree/v0.16.6/examples/quickstart)
+The example includes a request that reads Alice's project, a cross-tenant request that returns 403, and a request without valid credentials that returns 401. [Quickstart requests and cleanup](https://github.com/nestarc/nestjs-tenancy/tree/v0.16.7/examples/quickstart)
 
 ## Quick Start
 
@@ -270,7 +270,37 @@ await lifecycle.withAuditTransaction(tenancyTransactionCallback(
 
 The wrapper reads the authorized tenant when the owner invokes it, sets the transaction-local RLS key before running `work`, and passes through the owner's transaction client. Missing tenant context, a root Prisma client, or a setting already bound to a different tenant causes rejection before `work` runs. Use one authorized tenant throughout the callback, perform database work through its `tx`, and supply tenant fields explicitly on inserts. Pass timeout and isolation options to the transaction owner. It controls commit and rollback. [Released composition and client typing](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.6/README.md#atomic-audit-log-integration) · [Callback API](/api/tenancy/#api-tenancytransactioncallback)
 
-If the owner wraps Prisma's transaction client, return Prisma's numeric row count from `$executeRaw`. A count of `1` runs the business callback. A count of `0` rejects with a tenant conflict. In 0.16.6, any other result (including `undefined` or the string `"1"`) rejects with `Invalid tenant binding row count`. If the binding query throws, the original database error reaches the transaction owner.
+If the owner wraps Prisma's transaction client, return Prisma's numeric row count from `$executeRaw`. A count of `1` runs the business callback. A count of `0` rejects with a tenant conflict. Since 0.16.6, any other result (including `undefined` or the string `"1"`) rejects with `Invalid tenant binding row count`. If the binding query throws, the original database error reaches the transaction owner.
+
+### Delegated worker transactions
+
+Suppose a worker receives an approved role change. On each attempt the host authenticates the caller, checks the principal's membership and the agent's current grant, and loads the task from its trusted store. Use the authorized tenant to establish context. Treat the tenant on the stored task as an independent check. A tool argument or queue header cannot establish authorization.
+
+This function runs inside the host's `context.run(authorizedTenant, ...)` and accepts a transaction the owner already opened.
+
+```typescript
+import { TenancyService, tenancyTransactionCallback } from '@nestarc/tenancy';
+import type { Prisma } from './generated/prisma/client';
+
+export async function runTask<T>(
+  service: TenancyService,
+  taskTenant: string,
+  tx: Prisma.TransactionClient,
+  work: (bound: Prisma.TransactionClient) => Promise<T>,
+) {
+  const tenant = service.getCurrentTenant();
+  if (!tenant || service.isTenantBypassed() || tenant !== taskTenant) {
+    throw new Error('Unauthorized worker context');
+  }
+  return tenancyTransactionCallback(service, work)(tx);
+}
+```
+
+Run every business query on `bound`. A different tenant already bound to the transaction causes rejection. Await all work inside the context and let the transaction owner handle rollback.
+
+For [Actions](/packages/actions/), the [Prisma store example](https://github.com/nestarc/actions/blob/v0.1.0-alpha.0/examples/prisma/src/store.ts) uses one audit-owned transaction for the action record, domain write and outbox. It configures `nestarc.tenant_id` for tenancy and the action store. Match that key in the database policies. Tenancy defaults to `app.current_tenant`.
+
+To reproduce the [0.16.7 isolation test](https://github.com/nestarc/nestjs-tenancy/blob/v0.16.7/test/compat/fixture/templates/background.ts), run `npm ci` from the tagged checkout. Set `TENANCY_TEST_DATABASE_URL` to a disposable local PostgreSQL database named `tenancy_test` with a setup administrator, then run `npm run test:compat:postgres`. The fixture creates and removes a temporary schema and restricted login. Two tenants update their own rows concurrently under forced RLS. The test also checks zero business writes for rejected contexts, rollback on failure, and no visible rows on either pooled connection after context cleanup.
 
 ### Migrate from transparent transaction detection
 

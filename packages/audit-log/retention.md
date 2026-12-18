@@ -1,11 +1,11 @@
 ---
-description: "Operate PostgreSQL audit-log 0.9.0 retention with monthly partitions, stream checkpoint guards, rollback-safe flat pruning, and separated database roles."
-lastUpdated: 2026-10-26
+description: "Operate PostgreSQL audit-log 0.9.1 retention with monthly partitions, stream checkpoint guards, rollback-safe flat pruning, and separated database roles."
+lastUpdated: 2026-12-18
 ---
 
 # Retention & Partitioning
 
-These maintenance APIs are PostgreSQL-only in 0.9.0. SQL Server rejects `prune()`,
+These maintenance APIs are PostgreSQL-only in 0.9.1. SQL Server rejects `prune()`,
 `ensurePartitions()`, partitioning, GIN indexes, and rule enforcement before database access.
 Use the [SQL Server guide](./sql-server) for its flat-table installation and storage inspection.
 

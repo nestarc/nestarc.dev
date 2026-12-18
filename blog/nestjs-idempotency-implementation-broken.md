@@ -3,15 +3,15 @@ title: Why Your NestJS Idempotency Implementation Is Probably Broken
 date: 2026-04-10
 description: Three race conditions hiding in typical NestJS idempotency interceptors -- and how the IETF Idempotency-Key draft addresses them.
 author: nestarc
-reviewed: 2026-10-29
+reviewed: 2026-12-18
 versionScope: "@nestarc/idempotency 0.4.x, NestJS 10/11, and IETF Idempotency-Key draft-07"
 ---
 
 # Why Your NestJS Idempotency Implementation Is Probably Broken
 
 ::: info Current release
-The race examples below retain their original 0.4 scope. The current npm release is **1.0.0**:
-use its [installation guide](/packages/idempotency/installation) for Node 22/24, adapter subpath
+The race examples below retain their original 0.4 scope. The current npm release is **1.1.0** and supports NestJS `^12.7.2` alongside 10 and 11.
+Use its [installation guide](/packages/idempotency/installation) for Node 22/24, adapter subpath
 imports, authenticated scoping, and response serialization. Existing 0.4 deployments must follow
 the [1.0 migration procedure](/packages/idempotency/migration); a dependency-only upgrade is not
 sufficient because storage identities and replay bodies changed.

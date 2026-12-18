@@ -1,6 +1,6 @@
 # nestarc
 
-> Open-source NestJS reliability building blocks for multi-tenant SaaS backends.
+> Open-source NestJS packages for multi-tenant SaaS backends and delegated actions.
 
 Canonical site: https://nestarc.dev/
 Organization: https://nestarc.dev/about
@@ -9,6 +9,7 @@ npm: https://www.npmjs.com/org/nestarc
 
 ## Find a SaaS package by task
 
+- Let an agent propose a change, require human approval and recover the committed receipt after a lost response. [@nestarc/actions](https://nestarc.dev/packages/actions/)
 - Isolate each tenant's data with PostgreSQL row-level security and tenant-scoped Prisma transactions. [@nestarc/tenancy](https://nestarc.dev/packages/tenancy/)
 - Give API clients consistent response and error formats across controllers. [@nestarc/safe-response](https://nestarc.dev/packages/safe-response/)
 - Add cursor, keyset, or offset pagination to filtered and sorted Prisma queries. [@nestarc/pagination](https://nestarc.dev/packages/pagination/)
@@ -34,6 +35,28 @@ npm: https://www.npmjs.com/org/nestarc
 - https://nestarc.dev/blog/
 - https://nestarc.dev/faq
 
+## @nestarc/actions 0.1.0-alpha.0
+
+Preview. Pin the alpha with `npm install --strict-peer-deps --save-exact @nestarc/actions@0.1.0-alpha.0`. Use Node.js ^22.23.4 || ^24.22.1, matching NestJS common/core ^11.2.8 || ^12.0.1, reflect-metadata ^0.2.2 and rxjs ^7.8.2. The core can authorize reads without a database, model provider or MCP server. Durable writes use PostgresActionStore from @nestarc/actions/postgres, a host-supplied pg.Pool and the packaged @nestarc/actions/sql/001-actions.sql migration.
+
+- [Delegated actions](https://nestarc.dev/packages/actions/)
+- [Installation and first read](https://nestarc.dev/packages/actions/installation)
+- [PostgreSQL setup, approval and recovery](https://nestarc.dev/packages/actions/approval)
+- [Korean introduction](https://nestarc.dev/ko/packages/actions/)
+- [Public entry points](https://nestarc.dev/api/actions/modules)
+- [Core API](https://nestarc.dev/api/actions/)
+- [PostgreSQL adapter](https://nestarc.dev/api/actions/postgres)
+- [Versioned examples and compatibility checks](https://github.com/nestarc/actions/blob/v0.1.0-alpha.0/test/consumers/README.md)
+
+Register explicit @Action handlers and an authorize policy with ActionsModule.register(). Deny by default. Expose only allowlisted tools. The host verifies tenant, principal, agent and grant, then issues a stable businessKey per intent. Keep identity, authorization and approval out of model input. Authorize receipt access separately with inspect.
+
+1. For a write, propose(actor, name, businessKey, input) stores a preview. If the response is lost, repeat the same proposal with the same key and input.
+2. A separately authenticated human uses review(reviewer, actionId) and decide(reviewer, actionId, decision). Keep these endpoints separate from agent tools.
+3. A trusted worker calls execute(actor, actionId). Recheck the grant, approver, policy version and preview. Write business, audit and Outbox rows through the supplied transaction. A rollback leaves no committed change.
+4. After an uncertain execution, use get(actor, actionId) before retrying. A committed receipt covers local transaction effects only. Verify downstream delivery independently. Stop on rejection or revocation. An expired or stale plan requires fresh intent, a new host-issued key and fresh approval.
+
+The strict NodeNext consumers pair tenancy 0.16.7, audit-log 0.9.1, idempotency 1.1.0 and Outbox 0.5.0 on NestJS 11.2.8 and 12.7.2. Inbox 0.2.0 is included only on NestJS 11. The Prisma example uses a managed manual audit transaction for the role change. The report retry example requires a tracked failure and verified receiver evidence. A missing acknowledgement alone cannot authorize redelivery.
+
 ## @nestarc/rag 0.1.1
 
 Index text and Markdown in PostgreSQL with pgvector. Build RagScope on the server from the authenticated tenant and its granted knowledge bases. Use writable scope for document changes. RagService.retrieve returns passages with a source ID, revision and offsets. The application supplies embeddings and uses those passages when generating an answer.
@@ -49,9 +72,9 @@ Poll getDocumentStatus for the document and compare the returned jobId with the 
 - Public API: https://nestarc.dev/api/rag/
 - Runnable two-tenant example: https://github.com/nestarc/nestjs-rag/blob/v0.1.1/examples/quickstart.mjs
 
-## @nestarc/tenancy 0.16.6
+## @nestarc/tenancy 0.16.7
 
-This guide covers tenancy 0.16.6 with Node.js ^22.23.4 || ^24.22.1, NestJS 10/11, and Prisma 6/7. In an existing NestJS app using PostgreSQL, run `npm ls @nestarc/tenancy @nestjs/core @prisma/client prisma` and use the quickstart tag matching the installed version.
+This guide covers tenancy 0.16.7 with Node.js ^22.23.4 || ^24.22.1, NestJS 10, 11 or ^12.0.1, and Prisma 6/7. In an existing NestJS app using PostgreSQL, run `npm ls @nestarc/tenancy @nestjs/core @prisma/client prisma` and use the quickstart tag matching the installed version.
 
 Run `npx @nestarc/tenancy init` in an interactive terminal and review tenancy-setup.sql and tenancy.module-setup.ts. Both init and init --dry-run exit with code 1 when stdin is not a terminal. In CI, run `npx @nestarc/tenancy check` from the project directory containing the reviewed SQL and Prisma schema. After applying the SQL, use doctor --active with the runtime role and two tenant IDs that each have rows to verify live row visibility.
 
@@ -62,17 +85,20 @@ Run `npx @nestarc/tenancy init` in an interactive terminal and review tenancy-se
 - Public API and subpaths: https://nestarc.dev/api/tenancy/modules
 - Transaction callback API: https://nestarc.dev/api/tenancy/#api-tenancytransactioncallback
 - Audit and soft-delete transactions: https://nestarc.dev/guide/prisma-extension-chaining
+- [NestJS 12 upgrade](https://nestarc.dev/packages/tenancy/migration#upgrade-to-0-16-7)
 - Upgrade from 0.16.5: https://nestarc.dev/packages/tenancy/migration#upgrade-to-0-16-6
 - Security upgrade: https://nestarc.dev/packages/tenancy/migration#upgrade-to-0-16-2
 - Resource-key migration: https://nestarc.dev/packages/tenancy/non-http-resources#migrating-tenant-resource-key-separators
 - CLI check and JSON doctor: https://nestarc.dev/packages/tenancy/cli
 - Benchmark results and methodology: https://nestarc.dev/packages/tenancy/benchmark
-- Runnable source example: https://github.com/nestarc/nestjs-tenancy/tree/v0.16.6/examples/quickstart
-- Release source: https://github.com/nestarc/nestjs-tenancy/releases/tag/v0.16.6
+- Runnable source example: https://github.com/nestarc/nestjs-tenancy/tree/v0.16.7/examples/quickstart
+- Release source: https://github.com/nestarc/nestjs-tenancy/releases/tag/v0.16.7
 
 Upgrade the actual Node binary used by services, containers, CI, and workers. Installing tenancy or updating a lockfile does not patch Node's embedded Brotli decoder. Update every application-owned body-parser copy to at least 1.20.9 in the 1.x line or 2.4.0 in the 2.x line; repository overrides do not propagate to consumers. Apply runtime/parser updates even to recipes pinned to tenancy 0.16.1.
 
 Since 0.16.2, TenantResourceKey rejects empty or ASCII-digit-only separators at construction, regardless of the missing-context policy. Default ':' and other valid separators keep their exact key format; TenantCacheInterceptor is unaffected. Before upgrading affected configurations, stop old readers/writers, invalidate affected disposable caches or migrate durable resources using independently verified tenant ownership, and prohibit fallback reads of ambiguous keys. Never infer ownership by splitting an old key. No database schema or RLS policy migration is required from 0.16.1.
+
+Use TypeScript NodeNext on NestJS 12. The optional NestJS 12 peers are @nestjs/cache-manager ^12.0.5 and @nestjs/event-emitter ^12.0.3. For a background task, restore a verified tenant context and reject a missing, bypassed or mismatched tenant before binding the transaction. Never derive the authorized tenant from a tool argument.
 
 Use tenancyTransaction() on the base client when tenancy opens the transaction. When audit-log owns the transaction, pass tenancyTransactionCallback(tenancyService, work) directly to withAuditTransaction(). If the owner wraps the transaction client, forward the numeric row count from $executeRaw. Numeric 1 runs the callback, numeric 0 signals a conflicting tenant, and any other value raises Invalid tenant binding row count. Database errors propagate to the owner. The helper also rejects a missing tenant or a root client.
 
@@ -82,10 +108,14 @@ The default route cache is shared within the tenant. For personalized responses,
 
 Use a restricted non-owner database role and apply RLS policies. Raw SQL requires explicit transaction-local context.
 
-## @nestarc/audit-log 0.9.0
+## @nestarc/audit-log 0.9.1
 
-Confirm the installed version with `npm ls @nestarc/audit-log`. These guides cover published 0.9.0 with Node.js ^22.23.4 || ^24.22.1, NestJS 10/11/12.0.1+, and Prisma 5/6/7 peers. PostgreSQL is the default provider. SQL Server supports explicit manual logging and tenant-scoped history queries; its pinned validation stack is SQL Server 2025 with Prisma CLI/client/MSSQL adapter 7.10.0. On PostgreSQL, Prisma 7 uses the generated client namespace and PostgreSQL adapter; existing Prisma 5/6 client construction can remain in place.
+Confirm the installed version with `npm ls @nestarc/audit-log`. These guides cover published 0.9.1 with Node.js ^22.23.4 || ^24.22.1, NestJS 10/11/12.0.1+, and Prisma 5/6/7 peers. PostgreSQL is the default provider. SQL Server supports explicit manual logging and tenant-scoped history queries; its pinned validation stack is SQL Server 2025 with Prisma CLI/client/MSSQL adapter 7.10.0. On PostgreSQL, Prisma 7 uses the generated client namespace and PostgreSQL adapter; existing Prisma 5/6 client construction can remain in place.
 
+Version 0.9.1 resolves excludeRoutes declarations through NestJS 12's public middleware API in strict NodeNext. PostgreSQL query() and scan() keep UTC ranges across session time zones. Returned timestamps from both calls and getById() preserve the same instant.
+
+- [Standalone PostgreSQL download](https://nestarc.dev/examples/audit-log-0.9.1.zip)
+- [Korean introduction](https://nestarc.dev/ko/packages/audit-log/)
 - Run the pinned example and verify the first role change: https://nestarc.dev/packages/audit-log/quickstart
 - Adopt one manual business event or one tracked model: https://nestarc.dev/packages/audit-log/adoption
 - Agent usage guide: https://nestarc.dev/packages/audit-log/agent-guide
@@ -95,15 +125,15 @@ Confirm the installed version with `npm ls @nestarc/audit-log`. These guides cov
 - Atomic audit-to-Outbox delivery: https://nestarc.dev/packages/audit-log/atomic-outbox
 - Authorized history queries: https://nestarc.dev/packages/audit-log/query-api
 - SQL Server setup, permissions and provider limits: https://nestarc.dev/packages/audit-log/sql-server
-- Upgrade to 0.9.0: https://nestarc.dev/packages/audit-log/migration
+- Upgrade to 0.9.1: https://nestarc.dev/packages/audit-log/migration
 - Published public API: https://nestarc.dev/api/audit-log/
-- Version-pinned release source: https://github.com/nestarc/nestjs-audit-log/blob/v0.9.0/CHANGELOG.md
+- Version-pinned release source: https://github.com/nestarc/nestjs-audit-log/blob/v0.9.1/CHANGELOG.md
 
 Start with one role change and verify actor, authorized tenant, before/after values, masking, and rollback. A manual user.role.changed event records application-supplied values in metadata.role; an automatic User.updated record uses changes.role. Manual adoption needs only the module and table. withManualTransaction(base, async ({ tx, log }) => ...) owns a new transaction; use tx for business writes and await the bound log(input). Caught audit failures still prevent commit, started writes settle before completion, and expired writers reject. With delivery omitted, a caller-owned transaction can keep log(input, tx) and must propagate audit failures. Automatic adoption uses trackedModels: ['User'] and withAuditTransaction(); caught atomic audit/policy errors still prevent commit.
 
 Version 0.9.0 adds optional delivery: createOutboxAuditDelivery(emitter) stages nestarc.audit.recorded.v1 through the exact PostgreSQL transaction that inserted the audit row. Manual delivery requires the bound log writer from withManualTransaction(); automatic delivery requires atomic-required plus withAuditTransaction(). Enqueue failure prevents commit even when caught. With delivery configured, standalone/caller-owned log() and SQL Server delivery are rejected; without delivery, existing APIs and standalone use remain compatible and no Outbox runtime dependency is required.
 
-The fixed payload carries schemaVersion: 1, auditId, tenantId, actorId, actorType, action, targetType, targetId, source, result and correlationId. The Outbox envelope uses explicit tenant/global scope. Full changes, arbitrary metadata and actor IP are excluded. Install Outbox storage through migrations first. Workers deliver after commit at least once; consumers must durably deduplicate by tenant/audit ID. The idempotency key is lineage metadata, not INSERT deduplication. No exactly-once execution, commit-order guarantee, historical backfill or scan checkpoint changes are introduced. The published 0.9.0 + Outbox 0.4.1 consumer verifies producer-loss recovery and lost-ACK redelivery; separate PostgreSQL E2E tests verify RLS isolation.
+The fixed payload carries schemaVersion: 1, auditId, tenantId, actorId, actorType, action, targetType, targetId, source, result and correlationId. The Outbox envelope uses explicit tenant/global scope. Full changes, arbitrary metadata and actor IP are excluded. Install Outbox storage through migrations first. Workers deliver after commit at least once; consumers must durably deduplicate by tenant/audit ID. The idempotency key is lineage metadata, not INSERT deduplication. No exactly-once execution, commit-order guarantee, historical backfill or scan checkpoint changes are introduced. The pinned audit-log 0.9.1 + Outbox 0.4.1 consumer verifies producer-loss recovery and lost-ACK redelivery; separate PostgreSQL E2E tests verify RLS isolation.
 
 defineAuditConfig() builds module, optional extension, schema, and partition options without database work or Nest registration. actorRequired defaults to false; enabling it requires a non-blank string ID for system actors too. Use actorExtractionStage: 'interceptor' after authentication Guards; middleware remains the default. Actor extraction and tenant audit context do not authenticate, authorize, or scope business queries. Use trusted tenant context and tenant predicates in business queries.
 
@@ -111,7 +141,7 @@ strictManualValidation defaults to false and validates manual event/metadata inp
 
 SQL Server query()/getById() require authorized tenant scope and a reader with SELECT privileges. Exact text filters distinguish case, accents, and trailing spaces; opaque cursors preserve DATETIME2(7) precision. Optional read indexes are an explicit schema operation. SQL Server automatic tracking, scan/export, retention, partitioning, GIN indexes, and rule enforcement remain unsupported.
 
-Atomic tracked createMany, updateMany, createManyAndReturn, and updateManyAndReturn are rejected before mutation; returning-bulk rejection is a breaking change in 0.7.0. Use sequential supported writes inside the helper. deleteMany has a per-record cap. Nested writes to tracked models are rejected even through untracked parents. Base clients, raw SQL, database cascades, and intentional exclusions are not automatically audited. best-effort is non-atomic; returning bulk APIs produce no automatic rows. The lifecycle recipes use the verified tenancy 0.16.4 / audit-log 0.8.0 / soft-delete 0.7.6 composition. Upgrade soft-delete to 0.7.6 before adopting audit-log 0.8.0; earlier soft-delete peer ranges exclude it. Soft-delete 0.7.6 does not declare audit-log 0.9.0 compatibility, so keep that lifecycle recipe on 0.8.0. Install with strict peer validation and use the dedicated lifecycle client and public tenancy callback described below.
+Atomic tracked createMany, updateMany, createManyAndReturn, and updateManyAndReturn are rejected before mutation; returning-bulk rejection is a breaking change in 0.7.0. Use sequential supported writes inside the helper. deleteMany has a per-record cap. Nested writes to tracked models are rejected even through untracked parents. Base clients, raw SQL, database cascades, and intentional exclusions are not automatically audited. best-effort is non-atomic; returning bulk APIs produce no automatic rows. The lifecycle recipes use the verified tenancy 0.16.4 / audit-log 0.8.0 / soft-delete 0.7.6 composition. Upgrade soft-delete to 0.7.6 before adopting audit-log 0.8.0; earlier soft-delete peer ranges exclude it. Soft-delete 0.7.6 does not declare audit-log 0.9.x compatibility, so keep that lifecycle recipe on 0.8.0. Install with strict peer validation and use the dedicated lifecycle client and public tenancy callback described below.
 
 ## @nestarc/feature-flag 0.6.0
 
@@ -166,9 +196,9 @@ Apply packaged SQL before startup; runtime validates schema but never creates or
 
 Enable the opt-in worker explicitly. Commit all handler business writes through context.tx so they commit or roll back with inbox completion and any same-transaction outbox writes. Handler invocation may repeat; the guarantee covers committed database effects while the receipt is retained, not external HTTP/email effects, different event IDs for one business action, or message ordering. Leases, claim tokens and persisted retry times support recovery. DEAD requeue uses an expected version; explicit replay creates a new receipt and deliberately allows another business execution. Completed-payload cleanup preserves dedupe fingerprints, but deleting receipts or restoring older backups shortens dedupe history. RLS still requires application-owned policies and a restricted role. Close Nest before disconnecting Prisma.
 
-## @nestarc/outbox 0.4.1
+## @nestarc/outbox 0.5.0
 
-Confirm the installed version with `npm ls @nestarc/outbox`. These guides cover published 0.4.1 with Node.js >=22, NestJS 10/11/12, Prisma 5/6/7, and PostgreSQL. Pair NestJS 12 with Schedule 12; Prisma 7's PostgreSQL adapter needs pg even when wakeups are disabled.
+Confirm the installed version with `npm ls @nestarc/outbox`. These guides cover published 0.5.0 with Node.js >=22, NestJS 10/11/12, Prisma 5/6/7, and PostgreSQL. Pair NestJS 12 with Schedule 12; Prisma 7's PostgreSQL adapter needs pg even when wakeups are disabled.
 
 - Agent guide: https://nestarc.dev/packages/outbox/agent-guide
 - SQL, providers, upgrade, and shutdown: https://nestarc.dev/packages/outbox/installation
@@ -176,9 +206,13 @@ Confirm the installed version with `npm ls @nestarc/outbox`. These guides cover 
 - Publisher adapters: https://nestarc.dev/packages/outbox/transports
 - Published API: https://nestarc.dev/api/outbox/
 - Korean introduction: https://nestarc.dev/ko/packages/outbox/
-- Release source: https://github.com/nestarc/outbox/blob/v0.4.1/CHANGELOG.md
+- Release source: https://github.com/nestarc/outbox/blob/v0.5.0/CHANGELOG.md
 
-Keep polling enabled: polling.enabled:false now fails initialization even with LISTEN/NOTIFY. Version 2 listPage cursors preserve PostgreSQL microseconds; restart old traversals because v1 cursors are rejected. Current 0.3 schemas need no additional SQL migration. Outbox 0.4.1 exports OutboxPoller.stop({ timeoutMs }), OutboxStopOptions, OutboxShutdownError and OUTBOX_SHUTDOWN_INCOMPLETE. Default drain is 30 seconds; timeout does not cancel active work. With Jobs, use one application-owned signal handler that awaits stop() before app.close(), then disconnects Prisma. Keep dependencies open and retry on incomplete drain; do not also enable automatic Nest signal-close. Preserve message IDs and deduplicate side effects. SENT is acknowledgement, not downstream completion or FIFO. Jobs 0.4.2 accepts Outbox ^0.2.1 || ^0.3.0 || ^0.4.0. The combined workflow now uses Outbox 0.4.1. API-only processes register OutboxEmitter without OutboxModule; relays must keep polling enabled.
+For an approved retry of one failed attempt, opt in with @nestarc/outbox/src/sql/enable-failure-tokens.sql on a current schema. Historical failures have no token. Use OutboxTenantAdminService.forTenant(trustedTenantId). Keep the getFailure(tx, eventId) snapshot and token server-side. Check receiver evidence and current permissions. Call retryIfUnchanged(tx, eventId, failureToken) in the same transaction that consumes the approval and records the execution receipt. On a missing snapshot or conflict, stop and investigate. Never fall back to an unconditional retry. Outbox 0.4.1 and 0.4.2 lack this API.
+
+Keep polling enabled even with LISTEN/NOTIFY. Use singleton handlers and configure tenantProvider at the top level of forRootAsync(). API-only processes can register OutboxEmitter without OutboxModule. Version 2 listPage cursors preserve PostgreSQL microseconds. Restart old traversals because v1 cursors are rejected. Version 0.5.0 keeps admin timestamps, filters and purge boundaries consistent across session time zones.
+
+Jobs 0.4.2 accepts Outbox ^0.2.1 || ^0.3.0 || ^0.4.0. Keep the Jobs shutdown recipe on Outbox 0.4.1. In one host-owned signal handler await OutboxPoller.stop({ timeoutMs }), then app.close(), then disconnect Prisma. Avoid automatic Nest signal-close in this flow. The default drain is 30 seconds. On OutboxShutdownError (OUTBOX_SHUTDOWN_INCOMPLETE), keep dependencies open and retry the drain. Timeout leaves active work running. Preserve event IDs and deduplicate side effects. SENT records acknowledgement without guaranteeing downstream completion or order.
 
 ## @nestarc/jobs 0.4.2
 
@@ -237,16 +271,18 @@ Version 0.7.6 adds optional audit-log ^0.8.0 compatibility while preserving all 
 
 The verified PostgreSQL integration uses tenancy 0.16.4, audit-log 0.8.0, and soft-delete 0.7.6. Use the same base Prisma client to create two clients. Apply the per-query tenancy extension to the ordinary query client. For audit-owned transactions, apply audit-log then soft-delete to the separate lifecycle client and call withAuditTransaction(tenancyTransactionCallback(tenancyService, work)). Configure audit-log's tenantResolver from that TenancyService and inject the same lifecycle client into SoftDeleteService. The combined Node range is ^22.23.4 || ^24.22.1 and the shared NestJS range is 10/11. The latest composition passes Node 22.23.4/24.22.1 × Prisma 6.19.3/7.10.1 checks for strict installation, PostgreSQL FORCE RLS tenant isolation, restore and permanent deletion, and transaction rollback. Standalone soft-delete retains Node ^20.19.0 || ^22.12.0 || >=24.0.0 and Prisma 5/6/7 peers.
 
-## @nestarc/idempotency 1.0.0
+## @nestarc/idempotency 1.1.0
 
-Published 1.0.0 requires Node.js 22 or 24 and NestJS 10/11. Import RedisStorage from @nestarc/idempotency/redis and PostgreSQL storage/sweep APIs from @nestarc/idempotency/postgres. Install optional drivers explicitly; PostgreSQL TypeScript consumers also install @types/pg. Root memory-only imports do not require those drivers.
+Published 1.1.0 supports Node.js 22 or 24 with NestJS 10, 11 or ^12.7.2. For NestJS 12 use a current Node release with synchronous ESM loading and strict TypeScript NodeNext. Match the Express or Fastify adapter to NestJS. Import RedisStorage from @nestarc/idempotency/redis and PostgreSQL storage/sweep APIs from @nestarc/idempotency/postgres. Install optional drivers explicitly; PostgreSQL TypeScript consumers also install @types/pg. Root memory-only imports do not require those drivers.
 
 - Installation: https://nestarc.dev/packages/idempotency/installation
 - Coordinated migration and rollback: https://nestarc.dev/packages/idempotency/migration
 - HTTP and failure semantics: https://nestarc.dev/packages/idempotency/how-it-works
 - Storage adapters and ownership: https://nestarc.dev/packages/idempotency/storage
 - Public import paths: https://nestarc.dev/api/idempotency/modules
-- Release source: https://github.com/nestarc/idempotency/blob/v1.0.0/CHANGELOG.md
+- Release source: https://github.com/nestarc/idempotency/blob/v1.1.0/CHANGELOG.md
+
+Authenticate and authorize in a guard before the interceptor on every request. For delegated actions, scope the HTTP key to the verified tenant, principal and acting agent. An in-flight duplicate gets 409 and a changed payload gets 422. Cache only a receipt ID and reauthorize detail reads. Keep a durable business key across new HTTP keys, tool calls and cache loss. See the [delegated request example](https://github.com/nestarc/idempotency/blob/v1.1.0/test/consumers/postgres/delegated-action.ts).
 
 Move 0.x installations to a separate empty namespace and stop old/new process overlap in both upgrade and rollback. Hashed keys have no legacy fallback; opaque response bodies must be stored unchanged. A namespace switch cannot prevent historical business duplicates: preserve durable business deduplication and reconcile past retries. Custom scope identities augment endpoint isolation. Unsupported response capture retains its processing lease; expiry or ambiguous storage writes still need business reconciliation. Register idempotency before response transformers. Telemetry exposes hashed namespace/keyHash and fixed error classifications; hashes are not anonymity guarantees or metric labels.
 

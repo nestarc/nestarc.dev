@@ -2,7 +2,7 @@ import { NodeTypes, parse } from '@vue/compiler-dom'
 
 // Cloudflare can mistake a dotted npm version for a mail domain. Match whole
 // package pins, including quoted strings in highlighted examples.
-const packagePin = /(^|\s|["']|&quot;|&#39;)((?:@[\w.-]+\/)?[\w-][\w.-]*@\d+\.\d+(?:\.\d+)?)(?=$|\s|["']|&quot;|&#39;)/g
+const packagePin = /(^|\s|["']|&quot;|&#39;)((?:@[\w.-]+\/)?[\w-][\w.-]*@\d+\.\d+(?:\.\d+)?(?:-[\w-]+(?:\.[\w-]+)*)?)(?=$|\s|["']|&quot;|&#39;)/g
 
 export function protectPackageVersions(html) {
   if (!/@\d+\.\d+/.test(html)) return html

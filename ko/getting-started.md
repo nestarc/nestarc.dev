@@ -7,37 +7,37 @@ description: "NestJS에 @nestarc/tenancy를 설치하고 PostgreSQL 행 수준 �
 
 Prisma와 PostgreSQL 행 수준 보안(RLS)을 적용한 NestJS `/users` API를 만듭니다. 두 테넌트에 사용자를 한 명씩 등록한 뒤 각 테넌트에서 자신의 사용자만 조회되는지 확인합니다.
 
-어떤 모듈부터 도입할지 고민된다면 [패키지 비교](/packages/) 또는 [도입 로드맵](/guide/adoption-roadmap)을 먼저 확인하세요.
+어떤 모듈부터 도입할지 고민된다면 [패키지 비교](/ko/packages/) 또는 [도입 로드맵](/guide/adoption-roadmap)을 먼저 확인하세요.
 
 ## 사전 요구사항
 
 | 도구 | 버전 |
 |------|------|
 | Node.js | `^22.23.4` 또는 `^24.22.1` |
-| NestJS | 10 또는 11 |
+| NestJS | Tenancy 0.16.7 기준 10, 11 또는 `^12.0.1` |
 | Prisma | 이 예제는 7.10.1 사용 (tenancy는 6과 7 지원) |
-| PostgreSQL | 14+ |
+| PostgreSQL | RLS를 지원하고 유지보수 중인 버전. [배포 태그의 예제](https://github.com/nestarc/nestjs-tenancy/blob/v0.16.7/examples/quickstart/compose.yaml)는 16.14 사용 |
 
-이 빠른 시작은 **@nestarc/tenancy 0.16.6** 기준입니다. 0.16.1 이하에서 올린다면 실제 Node 실행 파일과 애플리케이션의 HTTP 파서 의존성부터 확인하세요. [0.16.6 변경사항](/ko/packages/tenancy/) · [0.16.2 보안 업그레이드](/packages/tenancy/migration#upgrade-to-0-16-2)
+이 예제는 [@nestarc/tenancy 0.16.7](/ko/packages/tenancy/) 기준입니다. NestJS 12에서는 `@nestjs/common`과 `@nestjs/core` 버전을 맞추고 TypeScript의 `module`과 `moduleResolution`을 모두 `NodeNext`로 설정하세요. [호환성 검증](/packages/tenancy/migration#upgrade-to-0-16-7)에는 NestJS 12.7.2, Prisma 7.10.1, TypeScript 5.9.3 조합이 포함됩니다. 배포 전 실제 Node 실행 파일과 애플리케이션의 HTTP 파서 의존성을 확인하세요. [0.16.2 보안 업그레이드](/packages/tenancy/migration#upgrade-to-0-16-2)
 
 ## 1단계: 설치
 
 NestJS 앱에서 PostgreSQL과 Prisma 6 또는 7을 이미 사용한다면 tenancy만 설치하고 실제 의존성 버전을 확인하세요.
 
 ```bash
-npm install --save-exact @nestarc/tenancy@0.16.6
-npm ls @nestarc/tenancy @nestjs/core @prisma/client prisma
+npm install --save-exact @nestarc/tenancy@0.16.7
+npm ls @nestarc/tenancy @nestjs/common @nestjs/core @prisma/client prisma
 ```
 
 Prisma를 처음 도입한다면 이 예제와 같은 버전의 클라이언트, PostgreSQL 어댑터, CLI를 설치하세요.
 
 ```bash
-npm install --save-exact @nestarc/tenancy@0.16.6 @prisma/client@7.10.1 @prisma/adapter-pg@7.10.1
+npm install --save-exact @nestarc/tenancy@0.16.7 @prisma/client@7.10.1 @prisma/adapter-pg@7.10.1
 npm install --save-dev --save-exact prisma@7.10.1
 npm install pg dotenv
 ```
 
-아래 코드는 Prisma 7의 생성 클라이언트와 `prisma.config.ts`를 사용합니다. 인증 미들웨어와 두 테넌트의 샘플 데이터까지 포함한 앱을 실행하려면 설치한 버전과 같은 태그를 사용하세요. [Prisma 7 설정](/guide/prisma-7) · [v0.16.6 실행 예제](https://github.com/nestarc/nestjs-tenancy/tree/v0.16.6/examples/quickstart)
+아래 코드는 Prisma 7의 생성 클라이언트와 `prisma.config.ts`를 사용합니다. 인증 미들웨어와 두 테넌트의 샘플 데이터까지 포함한 앱을 실행하려면 설치한 버전과 같은 태그를 사용하세요. [Prisma 7 설정](/guide/prisma-7) · [v0.16.7 실행 예제](https://github.com/nestarc/nestjs-tenancy/tree/v0.16.7/examples/quickstart)
 
 ## 2단계: 테이블에 RLS 활성화 {#enable-rls}
 
@@ -240,13 +240,25 @@ RLS 정책과 애플리케이션 역할을 위와 같이 구성하면 PostgreSQL
 
 ## 다음 단계
 
-- [삭제·복구와 감사 기록을 같은 트랜잭션에 저장하기](/guide/prisma-extension-chaining) — tenancy 0.16.4의 `tenancyTransactionCallback()`과 audit-log 0.8.0, soft-delete 0.7.6을 사용하는 예제
+### 에이전트에 역할 변경 위임하기
+
+두 테넌트가 분리되는지 확인한 뒤 [Actions 0.1.0-alpha.0](/ko/packages/actions/)으로 특정 회원의 역할 변경을 제안하고 사람이 검토해 승인하는 흐름을 구성할 수 있습니다. 서버는 실행 시점에 사용자와 에이전트의 권한 및 위임 상태를 다시 확인합니다. 재시도할 때는 같은 업무 키를 유지하고, 응답을 받지 못했다면 반환된 `actionId`로 결과를 조회하세요.
+
+- [Tenancy 0.16.7](/ko/packages/tenancy/)을 사용하는 워커는 권한을 확인한 테넌트와 저장된 작업의 테넌트를 대조하고 기존 Prisma 트랜잭션에 연결합니다.
+- [Idempotency 1.1.0](/ko/packages/idempotency/)은 같은 HTTP 요청에 접수 번호를 다시 돌려줄 수 있습니다. HTTP 키가 바뀌어도 업무가 중복되지 않도록 명령 기록을 데이터베이스에 보관하세요.
+- [Audit Log 0.9.1](/ko/packages/audit-log/)으로 실행 주체와 변경 내용을 기록하고, [Outbox 0.5.0](/ko/packages/outbox/)으로 커밋 후 전달할 이벤트를 같은 트랜잭션에 저장합니다.
+
+Actions의 NestJS 요구사항은 `^11.2.8` 또는 `^12.0.1`입니다. Idempotency 1.1.0도 함께 쓴다면 NestJS 12의 하한은 **12.7.2**입니다. [패키지 통합 검사](https://github.com/nestarc/actions/blob/v0.1.0-alpha.0/test/consumers/README.md)는 위 네 패키지를 NestJS 11.2.8과 12.7.2에 함께 설치해 검증합니다. Inbox 0.2.0을 포함한 데이터베이스 복구 예제는 NestJS 11에서 실행합니다.
+
+### 다른 도입 예제
+
+- [삭제·복구와 감사 기록을 같은 트랜잭션에 저장하기](/guide/prisma-extension-chaining) — tenancy 0.16.4, audit-log 0.8.0, soft-delete 0.7.6으로 검증한 NestJS 10·11 예제입니다. soft-delete 0.7.6의 지원 범위에서 audit-log 0.9.x는 제외됩니다.
 - [테넌트 추출기](/packages/tenancy/extractors) — 헤더, 서브도메인, JWT, 커스텀 전략
 - [라이프사이클 훅](/packages/tenancy/lifecycle-hooks) — 테넌트 해석 이벤트 처리
 - [RBAC](/packages/rbac/) — 테넌트 인식 역할, 권한, 리소스 범위 guard
 - [트랜잭셔널 인박스](/ko/packages/inbox/) — 웹훅·broker 재전달의 중복 DB 변경 방지와 장애 복구
 - [테넌트별 RAG 문서 검색](/ko/packages/rag/) — 사용자가 읽을 수 있는 문서에서 답변에 인용할 구절 찾기
-- [패키지 비교](/packages/) — 모든 SaaS 패키지의 상태, 버전, 도입 목적 비교
+- [패키지 비교](/ko/packages/) — 모든 SaaS 패키지의 상태, 버전, 도입 목적 비교
 - [멀티테넌트 SaaS 처음부터 구축하기](/guide/multi-tenant-saas) — 전체 튜토리얼
 
 `@nestarc/mcp-guard`는 같은 npm 스코프로 배포되지만 NestJS SaaS 모듈과 분리된 도구입니다. MCP 서버와 클라이언트 설정 파일을 정적으로 검사하려면 [mcp-guard](/tools/mcp-guard/)를 참고하세요.

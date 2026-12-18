@@ -94,7 +94,7 @@ Handlers are called **sequentially** by the default `LocalTransport`. If one han
 
 ## Provider Registration
 
-Handlers must be registered as NestJS providers in a module that is loaded **before** the outbox poller starts:
+Register handlers as singleton NestJS providers. Since 0.4.2, startup rejects non-singleton handlers and workers with request-scoped dependencies. The poller starts after Nest modules finish `onModuleInit()`.
 
 ```typescript
 @Module({

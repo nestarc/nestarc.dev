@@ -1,6 +1,6 @@
 ---
 title: "nestarc NestJS Packages: FAQ and Compatibility"
-description: "Frequently asked questions about nestarc — package compatibility, NestJS/Prisma versions, licensing, and troubleshooting."
+description: "Check NestJS and Prisma compatibility, approve agent requests, recover lost responses and troubleshoot tenant isolation, audit records and event delivery."
 ---
 
 # nestarc NestJS Packages: FAQ and Compatibility
@@ -9,20 +9,34 @@ description: "Frequently asked questions about nestarc — package compatibility
 
 ### Do nestarc packages depend on each other?
 
-No other Nestarc package is required for standalone use. Optional integrations still have peer-version constraints: Jobs 0.4.2's Outbox bridge accepts `^0.2.1 || ^0.3.0 || ^0.4.0` and pairs with Outbox 0.4.1 for coordinated shutdown. Soft-delete 0.7.6 adds audit-log 0.8.0 compatibility while retaining its older peer ranges. Use each package's installation guide and the version-pinned composition recipes when combining them.
+Each package works on its own. When combining them, check the optional peer ranges.
+
+- The [Jobs 0.4.2 bridge](/packages/jobs/outbox-bridge) accepts Outbox `^0.2.1 || ^0.3.0 || ^0.4.0`. Its shutdown example uses **0.4.1**. Keep that pairing separate from the **0.5.0** conditional retry example.
+- The [soft-delete lifecycle recipe](/guide/prisma-extension-chaining) pins tenancy **0.16.4**, audit-log **0.8.0** and soft-delete **0.7.6**.
 
 ### Which NestJS versions are supported?
 
-Support is package-specific. API Keys 0.4, RBAC 0.2.2, and Outbox 0.4 accept NestJS 12; tenancy, jobs, and webhook still share NestJS 10/11. `@nestarc/audit-log` 0.9 supports NestJS 10, 11, and 12.0.1+;
-NestJS 12.0.0 is excluded because its published framework peer metadata was corrected in 12.0.1.
-Inbox 0.2.0 requires NestJS `^11.2.8`; it does not declare NestJS 10 or 12 support.
-See the tested combinations for packages that use Prisma. [Compatibility matrix](/guide/prisma-7#compatibility-matrix)
+| Package | NestJS versions |
+| --- | --- |
+| [Actions](/packages/actions/) 0.1.0-alpha.0 | `^11.2.8` or `^12.0.1` |
+| [Tenancy](/packages/tenancy/) 0.16.7 and [Audit Log](/packages/audit-log/) 0.9.1 | 10, 11 or `^12.0.1` |
+| [Idempotency](/packages/idempotency/) 1.1.0 | 10, 11 or `^12.7.2` |
+| [Outbox](/packages/outbox/) 0.5.0 | 10, 11 or 12 |
+| [Inbox](/packages/inbox/) 0.2.0 | `^11.2.8` |
+| Jobs and Webhook | 10 or 11 |
+
+For NestJS 12, use TypeScript NodeNext and matching framework adapters. API Keys 0.4 and RBAC 0.2.2 also accept NestJS 12.
 
 RAG 0.1.1 requires NestJS 11 and Node.js `^24.22.3 || >=26.13.1`. It uses the `pg` driver and PostgreSQL with pgvector. [RAG installation](/packages/rag/installation)
 
 ### Which Prisma versions are supported?
 
-Support is package-specific. tenancy supports Prisma 6/7; soft-delete, audit-log, pagination, API Keys, RBAC, outbox, and webhook support 5/6/7; feature-flag 0.6 requires Prisma 7, and Inbox 0.2.0 requires Prisma `^7.10.1`. Data-subject 0.3.0 declares the optional peer range `^5.0.0 || ^7.10.0`, excluding Prisma 6. See the [compatibility matrix](/guide/prisma-7#compatibility-matrix) and each package's recorded validation combinations.
+- **Prisma 5, 6 or 7** — Soft-delete, Audit Log, Pagination, API Keys, RBAC, Outbox and Webhook.
+- **Prisma 6 or 7** — Tenancy.
+- **Prisma 7** — Feature Flag 0.6 and Inbox 0.2.0. Inbox requires `^7.10.1`.
+- **Prisma 5 or 7** — Data Subject 0.3.0 declares the optional peer range `^5.0.0 || ^7.10.0`.
+
+Actions has no Prisma peer dependency. See the [compatibility matrix](/guide/prisma-7#compatibility-matrix) for tested combinations.
 
 ### Which licenses apply?
 
@@ -31,6 +45,28 @@ The SaaS backend packages and this documentation site use MIT. The Labs tool `@n
 ### Do you support both Express and Fastify?
 
 `@nestarc/safe-response` supports both Express and Fastify out of the box. For tenancy, core interfaces accept structural HTTP objects, but authentication, cookies, path extraction, and response handling need adapter-specific setup. See [HTTP adapter prerequisites](/packages/tenancy/installation#http-adapter-prerequisites).
+
+---
+
+## @nestarc/actions
+
+### Can an agent approve its own change?
+
+No. In [Actions 0.1.0-alpha.0](/packages/actions/), the agent proposes a change. A separately authenticated person reviews the stored preview and decides. A trusted worker rechecks the grant, policy, reviewer and preview before executing. [Approval flow](/packages/actions/approval)
+
+### Do I need a model provider or database?
+
+The core can run authorized reads without either. For durable writes, supply a PostgreSQL pool and apply the packaged ledger migration. Pin this preview release explicitly. [Installation](/packages/actions/installation)
+
+### The response was lost. Should I repeat the request?
+
+- **Proposal** — Repeat it with the same verified actor, business key and input.
+- **Execution** — Call `get(actor, actionId)` to inspect the receipt first. Verify any external delivery separately.
+- **HTTP retry** — [Idempotency 1.1.0](/packages/idempotency/) can replay a stored response. Authorize every replay and scope the key to the verified tenant, principal and agent. Keep the same durable business key even if the HTTP key changes.
+
+### How do I retry only the failure a reviewer approved?
+
+Enable failure tokens in [Outbox 0.5.0](/packages/outbox/installation). Keep the tenant-scoped `getFailure()` snapshot on the server. Verify receiver evidence and call `retryIfUnchanged()` in the same transaction that consumes the approval and records the execution receipt. Stop on a missing token or conflict. A later failure needs a new review.
 
 ---
 
@@ -55,7 +91,7 @@ Choose the helper that matches the transaction owner:
 - For an application-owned transaction, call `tenancyTransaction(basePrisma, tenancyService, callback)`.
 - For an audit-owned transaction, pass `tenancyTransactionCallback(tenancyService, callback)` directly to `withAuditTransaction()`. Build the audited client from the base client and keep the per-query tenancy extension on a separate client. Use the supplied transaction client for model operations.
 
-If the owner wraps the transaction client, return Prisma’s numeric row count from `$executeRaw`. A count of `1` runs the callback. A count of `0` means the transaction is already bound to another tenant. In 0.16.6, any other value, including `undefined` or the string `"1"`, raises `Invalid tenant binding row count`. A database error propagates to the owner.
+If the owner wraps the transaction client, return Prisma’s numeric row count from `$executeRaw`. A count of `1` runs the callback. A count of `0` means the transaction is already bound to another tenant. Since 0.16.6, any other value, including `undefined` or the string `"1"`, raises `Invalid tenant binding row count`. A database error propagates to the owner.
 
 See [Installation](/packages/tenancy/installation#interactive-transactions) for details.
 
@@ -146,11 +182,10 @@ or [run the complete example](/packages/audit-log/quickstart) to verify the firs
 
 ### What changed in audit-log 0.9?
 
-Version 0.9.0 adds optional PostgreSQL [atomic audit-to-Outbox delivery](/packages/audit-log/atomic-outbox). Configure `createOutboxAuditDelivery(emitter)` as `delivery` and use the bound manual writer or `atomic-required` automatic helper. Business, audit and Outbox writes commit together; caught enqueue failures still prevent commit.
+- **0.9.1** fixes `excludeRoutes` types for NestJS 12 with strict NodeNext. PostgreSQL queries and scans preserve UTC ranges and timestamps across session time zones. [Run the example](/packages/audit-log/quickstart)
+- **0.9.0** introduced [atomic PostgreSQL Outbox delivery](/packages/audit-log/atomic-outbox). Use the managed manual writer or `atomic-required` tracking. A failed enqueue prevents commit even if caught. Consumers deduplicate by tenant and audit ID.
 
-The worker delivers a fixed summary after commit, at least once. Consumers deduplicate by tenant and audit ID; full changes, arbitrary metadata and actor IP are not included. Existing API behavior is preserved without `delivery`, and Outbox is not required for standalone use. SQL Server delivery and historical backfill are outside this release.
-
-The soft-delete 0.7.6 lifecycle recipe remains pinned to audit-log 0.8.0 because its optional peer range excludes 0.9.0. Do not bypass peer validation when upgrading.
+SQL Server delivery and historical backfill remain unsupported. Soft-delete 0.7.6 excludes audit-log 0.9.x, so keep its lifecycle recipe on audit-log 0.8.0.
 
 ### What changed in audit-log 0.8?
 

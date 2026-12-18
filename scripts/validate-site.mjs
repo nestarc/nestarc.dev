@@ -886,6 +886,7 @@ async function main() {
     'inbox',
     'jobs',
     'data-subject',
+    'actions',
     'rag',
   ]) {
     catalogSurfaces.push({
@@ -927,7 +928,7 @@ async function main() {
   }
 
   for (const contract of [
-    ...['/products/', '/products/outbox-console/', '/products/outbox-console/docs/', '/pricing/', '/support/', '/support/privacy', '/terms', '/privacy', '/guide/retry-failed-outbox-events']
+    ...['/packages/actions/', '/packages/audit-log/', '/products/', '/products/outbox-console/', '/products/outbox-console/docs/', '/pricing/', '/support/', '/support/privacy', '/terms', '/privacy', '/guide/retry-failed-outbox-events']
       .flatMap(pathname => [
         { pathname, target: '/ko' + pathname, label: 'Korean locale switch' },
         { pathname: '/ko' + pathname, target: pathname, label: 'English locale switch' },

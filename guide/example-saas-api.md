@@ -68,7 +68,7 @@ In an existing NestJS 11 application, install these pinned packages and the shar
 ```bash
 npm install --strict-peer-deps @nestarc/tenancy@0.16.4 @nestarc/safe-response@0.16.0 @nestarc/audit-log@0.8.0 \
   @nestarc/feature-flag@0.6.0 @nestarc/soft-delete@0.7.6 @nestarc/pagination@0.3.0 \
-  @nestarc/idempotency@1.0.0 @prisma/client@^7 @prisma/adapter-pg@^7 pg dotenv \
+  @nestarc/idempotency@1.1.0 @prisma/client@^7 @prisma/adapter-pg@^7 pg dotenv \
   @nestjs/swagger@^11 class-transformer class-validator
 npm install --save-dev prisma@^7
 ```
@@ -250,7 +250,9 @@ Expose the dedicated audit-log → soft-delete client above as `PrismaService.li
 export class AppModule {}
 ```
 
-For idempotency 1.0, import production adapters from `@nestarc/idempotency/redis` or `@nestarc/idempotency/postgres`, scope replay to authenticated identities, and register the idempotency interceptor before response transformers such as safe-response and `ClassSerializerInterceptor`. The snapshot's controller-local interceptor is not a complete registration recipe for that ordering. Existing 0.4 deployments also require the [coordinated storage cutover](/packages/idempotency/migration); replacing the npm version alone is insufficient.
+For Idempotency 1.1.0, import production adapters from `@nestarc/idempotency/redis` or `@nestarc/idempotency/postgres`, scope replay to authenticated identities, and register the idempotency interceptor before response transformers such as safe-response and `ClassSerializerInterceptor`. The snapshot's controller-local interceptor is not a complete registration recipe for that ordering. Existing 0.4 deployments also require the [coordinated storage cutover](/packages/idempotency/migration).
+
+For delegated writes, keep one business key across HTTP retries. The [seat reservation example](/packages/idempotency/how-it-works#delegated-seat-reservation) shows how a unique database constraint protects the operation even after the HTTP cache expires. An [Actions receipt](/packages/actions/approval#recover-a-lost-response) lets an authorized caller check the result after a lost response.
 
 Each package has its own registration or extension point. If you remove one, also remove its Prisma extension, route decorators/interceptors, schema objects, and peer dependencies where applicable.
 

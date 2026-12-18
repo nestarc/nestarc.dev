@@ -6,7 +6,7 @@
 
 ### PostgresStorage
 
-Defined in: [src/storage/postgres.storage.ts:110](https://github.com/nestarc/idempotency/blob/5dca8af4ef66bf861cd7e264c6975ab2a3f9ab62/src/storage/postgres.storage.ts#L110)
+Defined in: [src/storage/postgres.storage.ts:110](https://github.com/nestarc/idempotency/blob/2fcaf0d9584e2301b46816adba61736378865fff/src/storage/postgres.storage.ts#L110)
 
 Postgres-backed implementation of [IdempotencyStorage](index.md#idempotencystorage).
 
@@ -34,7 +34,7 @@ For active cleanup of expired rows see [PostgresSweepService](#api-postgressweep
 new PostgresStorage(options): PostgresStorage;
 ```
 
-Defined in: [src/storage/postgres.storage.ts:116](https://github.com/nestarc/idempotency/blob/5dca8af4ef66bf861cd7e264c6975ab2a3f9ab62/src/storage/postgres.storage.ts#L116)
+Defined in: [src/storage/postgres.storage.ts:116](https://github.com/nestarc/idempotency/blob/2fcaf0d9584e2301b46816adba61736378865fff/src/storage/postgres.storage.ts#L116)
 
 ###### Parameters
 
@@ -56,7 +56,7 @@ Defined in: [src/storage/postgres.storage.ts:116](https://github.com/nestarc/ide
 close(): Promise<void>;
 ```
 
-Defined in: [src/storage/postgres.storage.ts:265](https://github.com/nestarc/idempotency/blob/5dca8af4ef66bf861cd7e264c6975ab2a3f9ab62/src/storage/postgres.storage.ts#L265)
+Defined in: [src/storage/postgres.storage.ts:265](https://github.com/nestarc/idempotency/blob/2fcaf0d9584e2301b46816adba61736378865fff/src/storage/postgres.storage.ts#L265)
 
 ###### Returns
 
@@ -74,7 +74,7 @@ complete(
 ttlSeconds): Promise<MutateResult>;
 ```
 
-Defined in: [src/storage/postgres.storage.ts:201](https://github.com/nestarc/idempotency/blob/5dca8af4ef66bf861cd7e264c6975ab2a3f9ab62/src/storage/postgres.storage.ts#L201)
+Defined in: [src/storage/postgres.storage.ts:201](https://github.com/nestarc/idempotency/blob/2fcaf0d9584e2301b46816adba61736378865fff/src/storage/postgres.storage.ts#L201)
 
 Transitions a `PROCESSING` record to `COMPLETED` and stores the captured response,
 but ONLY if the record is unexpired and its token matches the caller's.
@@ -116,7 +116,7 @@ create(
 ttlSeconds): Promise<CreateResult>;
 ```
 
-Defined in: [src/storage/postgres.storage.ts:171](https://github.com/nestarc/idempotency/blob/5dca8af4ef66bf861cd7e264c6975ab2a3f9ab62/src/storage/postgres.storage.ts#L171)
+Defined in: [src/storage/postgres.storage.ts:171](https://github.com/nestarc/idempotency/blob/2fcaf0d9584e2301b46816adba61736378865fff/src/storage/postgres.storage.ts#L171)
 
 Atomically creates a PROCESSING record. On success, returns an opaque
 token that the caller MUST pass back to `complete()` / `delete()`.
@@ -150,7 +150,7 @@ RangeError if ttlSeconds is invalid, before NX or expiry checks
 static createSchema(pool, tableName?): Promise<void>;
 ```
 
-Defined in: [src/storage/postgres.storage.ts:280](https://github.com/nestarc/idempotency/blob/5dca8af4ef66bf861cd7e264c6975ab2a3f9ab62/src/storage/postgres.storage.ts#L280)
+Defined in: [src/storage/postgres.storage.ts:280](https://github.com/nestarc/idempotency/blob/2fcaf0d9584e2301b46816adba61736378865fff/src/storage/postgres.storage.ts#L280)
 
 Idempotently creates the records table and supporting index.
 Safe to call multiple times. Used by `autoCreateSchema=true` and
@@ -175,7 +175,7 @@ available as a public helper for code-driven migrations.
 delete(key, token): Promise<MutateResult>;
 ```
 
-Defined in: [src/storage/postgres.storage.ts:240](https://github.com/nestarc/idempotency/blob/5dca8af4ef66bf861cd7e264c6975ab2a3f9ab62/src/storage/postgres.storage.ts#L240)
+Defined in: [src/storage/postgres.storage.ts:240](https://github.com/nestarc/idempotency/blob/2fcaf0d9584e2301b46816adba61736378865fff/src/storage/postgres.storage.ts#L240)
 
 Removes a record, but ONLY if the caller's token matches. Returns `'ok'`
 if the record was removed OR was absent/expired (idempotent cleanup), and
@@ -206,7 +206,7 @@ later cleanup; delete success does not promise immediate physical removal.
 get(key): Promise<IdempotencyRecord | null>;
 ```
 
-Defined in: [src/storage/postgres.storage.ts:138](https://github.com/nestarc/idempotency/blob/5dca8af4ef66bf861cd7e264c6975ab2a3f9ab62/src/storage/postgres.storage.ts#L138)
+Defined in: [src/storage/postgres.storage.ts:138](https://github.com/nestarc/idempotency/blob/2fcaf0d9584e2301b46816adba61736378865fff/src/storage/postgres.storage.ts#L138)
 
 Fetches a record by key. Returns null if the key does not exist or has expired.
 
@@ -232,7 +232,7 @@ Fetches a record by key. Returns null if the key does not exist or has expired.
 onModuleDestroy(): Promise<void>;
 ```
 
-Defined in: [src/storage/postgres.storage.ts:271](https://github.com/nestarc/idempotency/blob/5dca8af4ef66bf861cd7e264c6975ab2a3f9ab62/src/storage/postgres.storage.ts#L271)
+Defined in: [src/storage/postgres.storage.ts:271](https://github.com/nestarc/idempotency/blob/2fcaf0d9584e2301b46816adba61736378865fff/src/storage/postgres.storage.ts#L271)
 
 ###### Returns
 
@@ -252,7 +252,7 @@ OnModuleDestroy.onModuleDestroy
 onModuleInit(): Promise<void>;
 ```
 
-Defined in: [src/storage/postgres.storage.ts:132](https://github.com/nestarc/idempotency/blob/5dca8af4ef66bf861cd7e264c6975ab2a3f9ab62/src/storage/postgres.storage.ts#L132)
+Defined in: [src/storage/postgres.storage.ts:132](https://github.com/nestarc/idempotency/blob/2fcaf0d9584e2301b46816adba61736378865fff/src/storage/postgres.storage.ts#L132)
 
 ###### Returns
 
@@ -264,7 +264,7 @@ Defined in: [src/storage/postgres.storage.ts:132](https://github.com/nestarc/ide
 
 ### PostgresSweepService
 
-Defined in: [src/services/postgres-sweep.service.ts:38](https://github.com/nestarc/idempotency/blob/5dca8af4ef66bf861cd7e264c6975ab2a3f9ab62/src/services/postgres-sweep.service.ts#L38)
+Defined in: [src/services/postgres-sweep.service.ts:38](https://github.com/nestarc/idempotency/blob/2fcaf0d9584e2301b46816adba61736378865fff/src/services/postgres-sweep.service.ts#L38)
 
 Optional service that periodically deletes expired idempotency records.
 
@@ -291,7 +291,7 @@ replicas will see a lock contention and skip — no DELETE storms.
 new PostgresSweepService(storage, options?): PostgresSweepService;
 ```
 
-Defined in: [src/services/postgres-sweep.service.ts:42](https://github.com/nestarc/idempotency/blob/5dca8af4ef66bf861cd7e264c6975ab2a3f9ab62/src/services/postgres-sweep.service.ts#L42)
+Defined in: [src/services/postgres-sweep.service.ts:42](https://github.com/nestarc/idempotency/blob/2fcaf0d9584e2301b46816adba61736378865fff/src/services/postgres-sweep.service.ts#L42)
 
 ###### Parameters
 
@@ -314,7 +314,7 @@ Defined in: [src/services/postgres-sweep.service.ts:42](https://github.com/nesta
 onModuleDestroy(): Promise<void>;
 ```
 
-Defined in: [src/services/postgres-sweep.service.ts:61](https://github.com/nestarc/idempotency/blob/5dca8af4ef66bf861cd7e264c6975ab2a3f9ab62/src/services/postgres-sweep.service.ts#L61)
+Defined in: [src/services/postgres-sweep.service.ts:61](https://github.com/nestarc/idempotency/blob/2fcaf0d9584e2301b46816adba61736378865fff/src/services/postgres-sweep.service.ts#L61)
 
 ###### Returns
 
@@ -334,7 +334,7 @@ OnModuleDestroy.onModuleDestroy
 onModuleInit(): Promise<void>;
 ```
 
-Defined in: [src/services/postgres-sweep.service.ts:52](https://github.com/nestarc/idempotency/blob/5dca8af4ef66bf861cd7e264c6975ab2a3f9ab62/src/services/postgres-sweep.service.ts#L52)
+Defined in: [src/services/postgres-sweep.service.ts:52](https://github.com/nestarc/idempotency/blob/2fcaf0d9584e2301b46816adba61736378865fff/src/services/postgres-sweep.service.ts#L52)
 
 ###### Returns
 
@@ -356,7 +356,7 @@ sweep(): Promise<{
 }>;
 ```
 
-Defined in: [src/services/postgres-sweep.service.ts:69](https://github.com/nestarc/idempotency/blob/5dca8af4ef66bf861cd7e264c6975ab2a3f9ab62/src/services/postgres-sweep.service.ts#L69)
+Defined in: [src/services/postgres-sweep.service.ts:69](https://github.com/nestarc/idempotency/blob/2fcaf0d9584e2301b46816adba61736378865fff/src/services/postgres-sweep.service.ts#L69)
 
 Runs one sweep cycle. Returns the number of rows deleted (0 if another
 replica holds the advisory lock for this cycle).
@@ -373,7 +373,7 @@ replica holds the advisory lock for this cycle).
 
 ### PostgresStorageOptions
 
-Defined in: [src/storage/postgres.storage.ts:22](https://github.com/nestarc/idempotency/blob/5dca8af4ef66bf861cd7e264c6975ab2a3f9ab62/src/storage/postgres.storage.ts#L22)
+Defined in: [src/storage/postgres.storage.ts:22](https://github.com/nestarc/idempotency/blob/2fcaf0d9584e2301b46816adba61736378865fff/src/storage/postgres.storage.ts#L22)
 
 Constructor options for [PostgresStorage](#api-postgresstorage).
 
@@ -391,7 +391,7 @@ lazily build its own pool.
 optional autoCreateSchema?: boolean;
 ```
 
-Defined in: [src/storage/postgres.storage.ts:38](https://github.com/nestarc/idempotency/blob/5dca8af4ef66bf861cd7e264c6975ab2a3f9ab62/src/storage/postgres.storage.ts#L38)
+Defined in: [src/storage/postgres.storage.ts:38](https://github.com/nestarc/idempotency/blob/2fcaf0d9584e2301b46816adba61736378865fff/src/storage/postgres.storage.ts#L38)
 
 If true, run `CREATE TABLE IF NOT EXISTS` and matching index on
 module init. Defaults to false. Recommended only for development.
@@ -404,7 +404,7 @@ module init. Defaults to false. Recommended only for development.
 optional connection?: PoolConfig;
 ```
 
-Defined in: [src/storage/postgres.storage.ts:26](https://github.com/nestarc/idempotency/blob/5dca8af4ef66bf861cd7e264c6975ab2a3f9ab62/src/storage/postgres.storage.ts#L26)
+Defined in: [src/storage/postgres.storage.ts:26](https://github.com/nestarc/idempotency/blob/2fcaf0d9584e2301b46816adba61736378865fff/src/storage/postgres.storage.ts#L26)
 
 pg PoolConfig used to lazily construct an internal pool.
 
@@ -416,7 +416,7 @@ pg PoolConfig used to lazily construct an internal pool.
 optional pool?: Pool;
 ```
 
-Defined in: [src/storage/postgres.storage.ts:24](https://github.com/nestarc/idempotency/blob/5dca8af4ef66bf861cd7e264c6975ab2a3f9ab62/src/storage/postgres.storage.ts#L24)
+Defined in: [src/storage/postgres.storage.ts:24](https://github.com/nestarc/idempotency/blob/2fcaf0d9584e2301b46816adba61736378865fff/src/storage/postgres.storage.ts#L24)
 
 A pre-built pg Pool. Wins over `connection` if both are supplied.
 
@@ -428,7 +428,7 @@ A pre-built pg Pool. Wins over `connection` if both are supplied.
 optional poolFactory?: (connection) => Pool;
 ```
 
-Defined in: [src/storage/postgres.storage.ts:28](https://github.com/nestarc/idempotency/blob/5dca8af4ef66bf861cd7e264c6975ab2a3f9ab62/src/storage/postgres.storage.ts#L28)
+Defined in: [src/storage/postgres.storage.ts:28](https://github.com/nestarc/idempotency/blob/2fcaf0d9584e2301b46816adba61736378865fff/src/storage/postgres.storage.ts#L28)
 
 Test-only seam: custom factory used in place of `new Pool(connection)`.
 
@@ -450,7 +450,7 @@ Test-only seam: custom factory used in place of `new Pool(connection)`.
 optional tableName?: string;
 ```
 
-Defined in: [src/storage/postgres.storage.ts:33](https://github.com/nestarc/idempotency/blob/5dca8af4ef66bf861cd7e264c6975ab2a3f9ab62/src/storage/postgres.storage.ts#L33)
+Defined in: [src/storage/postgres.storage.ts:33](https://github.com/nestarc/idempotency/blob/2fcaf0d9584e2301b46816adba61736378865fff/src/storage/postgres.storage.ts#L33)
 
 Table name used for idempotency records.
 
@@ -466,7 +466,7 @@ Table name used for idempotency records.
 
 ### SweepOptions
 
-Defined in: [src/services/postgres-sweep.service.ts:17](https://github.com/nestarc/idempotency/blob/5dca8af4ef66bf861cd7e264c6975ab2a3f9ab62/src/services/postgres-sweep.service.ts#L17)
+Defined in: [src/services/postgres-sweep.service.ts:17](https://github.com/nestarc/idempotency/blob/2fcaf0d9584e2301b46816adba61736378865fff/src/services/postgres-sweep.service.ts#L17)
 
 #### Properties
 
@@ -478,7 +478,7 @@ Defined in: [src/services/postgres-sweep.service.ts:17](https://github.com/nesta
 enabled: boolean;
 ```
 
-Defined in: [src/services/postgres-sweep.service.ts:19](https://github.com/nestarc/idempotency/blob/5dca8af4ef66bf861cd7e264c6975ab2a3f9ab62/src/services/postgres-sweep.service.ts#L19)
+Defined in: [src/services/postgres-sweep.service.ts:19](https://github.com/nestarc/idempotency/blob/2fcaf0d9584e2301b46816adba61736378865fff/src/services/postgres-sweep.service.ts#L19)
 
 When false, the service is wired up but never schedules a sweep.
 
@@ -490,6 +490,6 @@ When false, the service is wired up but never schedules a sweep.
 optional intervalMs?: number;
 ```
 
-Defined in: [src/services/postgres-sweep.service.ts:21](https://github.com/nestarc/idempotency/blob/5dca8af4ef66bf861cd7e264c6975ab2a3f9ab62/src/services/postgres-sweep.service.ts#L21)
+Defined in: [src/services/postgres-sweep.service.ts:21](https://github.com/nestarc/idempotency/blob/2fcaf0d9584e2301b46816adba61736378865fff/src/services/postgres-sweep.service.ts#L21)
 
 Sweep cadence. Defaults to 60_000 (1 minute).

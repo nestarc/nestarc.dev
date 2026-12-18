@@ -4,7 +4,7 @@ const SEMVER = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[
 
 const PACKAGE_SUPPORT_STATUSES = new Set(['Supported', 'Preview'])
 const PACKAGE_API_STATUSES = new Set(['Generated', 'Curated'])
-const PACKAGE_RELEASE_PROVENANCE = new Set(['gitHead', 'slsa'])
+const PACKAGE_RELEASE_PROVENANCE = new Set(['gitHead', 'slsa', 'rebuild'])
 const TOOL_SUPPORT_STATUSES = new Set(['Labs'])
 
 export class PackageCatalogValidationError extends Error {

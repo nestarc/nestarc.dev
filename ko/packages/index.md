@@ -1,14 +1,16 @@
 ---
 title: nestarc 핵심 패키지 한국어 가이드
-description: 멀티테넌시, 멱등성, 트랜잭셔널 인박스·아웃박스, 기능 플래그, 웹훅 발송, 테넌트별 RAG 검색을 한국어로 살펴보세요.
+description: 에이전트 작업 승인, 멀티테넌시, 멱등성, 감사 로그, 인박스·아웃박스, 기능 플래그, 웹훅 발송, 테넌트별 RAG 검색을 한국어로 살펴보세요.
 ---
 
 # 핵심 패키지 한국어 가이드
 
 한국어로 핵심 개념과 도입 경계를 먼저 확인한 뒤, 버전별 설정과 전체 API는 연결된 영문 패키지 문서에서 검증하세요.
 
+- [에이전트의 작업 제안과 승인](/ko/packages/actions/)
 - [멀티테넌시와 PostgreSQL RLS](/ko/packages/tenancy/)
 - [NestJS 멱등성 처리](/ko/packages/idempotency/)
+- [감사 로그와 업무 변경 기록](/ko/packages/audit-log/)
 - [트랜잭셔널 인박스와 메시지 중복 처리 방지](/ko/packages/inbox/)
 - [트랜잭셔널 아웃박스](/ko/packages/outbox/)
 - [데이터베이스 기반 기능 플래그](/ko/packages/feature-flag/)

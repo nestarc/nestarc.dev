@@ -6,7 +6,7 @@ import { AuditContext, AuditService } from '@nestarc/audit-log';
 import type { AuditQueryResult } from '@nestarc/audit-log';
 import { AppModule } from './app.module';
 import { PrismaService } from './prisma.service';
-import { tenantScope } from './audit-options';
+import { auditConfig, tenantScope } from './audit-options';
 
 async function main() {
   const app = await NestFactory.create(AppModule, { logger: false });
@@ -64,6 +64,30 @@ async function main() {
     assert.equal(background.entries[0].tenantId, 'demo-tenant');
 
     const prisma = app.get(PrismaService);
+    // Check the same instant with two session time zones on one connection.
+    await prisma.base.$transaction(async tx => {
+      const scoped = new AuditService({ ...auditConfig.moduleOptions, prisma: tx });
+      const scope = { tenantId: 'demo-tenant' };
+      await tx.$executeRaw`SET LOCAL TIME ZONE 'UTC'`;
+      const reference = await scoped.getById(roleChange.id, scope);
+      assert.ok(reference);
+      await tx.$executeRaw`SET LOCAL TIME ZONE 'Asia/Seoul'`;
+      const instant = reference.createdAt.getTime();
+      const range = {
+        ...scope, action: 'User.updated', targetId: created.id,
+        from: new Date(instant - 1), to: new Date(instant + 1),
+      };
+      const { entries, total } = await scoped.query(range);
+      assert.equal(total, 1);
+      const scanned = [];
+      for await (const page of scoped.scan(range)) scanned.push(...page.entries);
+      assert.equal(scanned.length, 1);
+      for (const row of [entries[0], scanned[0], await scoped.getById(roleChange.id, scope)]) {
+        assert.equal(row?.id, reference.id);
+        assert.equal(row?.createdAt.getTime(), instant);
+      }
+    });
+
     const rolledBackEmail = `${randomUUID()}@example.com`;
     let rolledBackId: string | undefined;
     await tenantScope.run({ tenantId: 'demo-tenant' }, () =>
@@ -81,7 +105,7 @@ async function main() {
     assert.equal(rolledBackAudit.entries.length, 0);
     console.log(JSON.stringify({ action: automatic.action, targetType: automatic.targetType, source: automatic.source,
       actorId: automatic.actorId, tenantId: automatic.tenantId, password: automatic.changes?.password,
-      role: roleChange.changes?.role, manualAction: manual.action, backgroundActor: background.entries[0].actorId, rollback: 'passed' }, null, 2));
+      role: roleChange.changes?.role, manualAction: manual.action, backgroundActor: background.entries[0].actorId, utc: 'passed', rollback: 'passed' }, null, 2));
   } finally { await app.close(); }
 }
 void main().catch(error => { console.error(error); process.exitCode = 1; });

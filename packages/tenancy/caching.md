@@ -6,10 +6,17 @@ description: "Scope NestJS response cache keys by tenant with TenantCacheInterce
 
 PostgreSQL RLS protects database rows, but it does not protect Redis, in-memory response caches, or other application cache stores. If two tenants hit the same route and the cache key is only the URL, an unscoped response cache can leak one tenant's data to another tenant.
 
-Install Nest's optional cache runtime when you want response caching:
+Install the optional cache runtime that matches your Nest version. The [0.16.7 compatibility checks](./migration#upgrade-to-0-16-7) include these combinations.
 
 ```bash
-npm install @nestjs/cache-manager cache-manager
+# NestJS 10
+npm install @nestjs/cache-manager@2.0.0 cache-manager@5.0.0
+
+# NestJS 11
+npm install @nestjs/cache-manager@3.1.3 cache-manager@7.2.8
+
+# NestJS 12
+npm install @nestjs/cache-manager@12.0.5 cache-manager@7.2.8
 ```
 
 Register Nest caching alongside the tenancy module. Keep core tenancy imports from `@nestarc/tenancy`:
@@ -124,7 +131,7 @@ export class AppModule {}
 
 When a response schema changes and old and new instances share a cache store, give each schema its own `tenantPrefix` and `sharedPrefix`, as in the provider above. Instances serving v2 use the same pair of prefixes. Requests handled by a v1 instance continue to read its own entries. The shared prefix covers routes marked with `@SharedTenantCache()`, including public catalog responses.
 
-If an update invalidates cached data during the rollout, expire the affected entries for each schema version still serving traffic. [Tagged cache configuration example](https://github.com/nestarc/nestjs-tenancy/blob/v0.16.6/README.md#separating-response-caches-during-a-rolling-deployment)
+If an update invalidates cached data during the rollout, expire the affected entries for each schema version still serving traffic. [Tagged cache configuration example](https://github.com/nestarc/nestjs-tenancy/blob/v0.16.7/README.md#separating-response-caches-during-a-rolling-deployment)
 
 ## Missing tenant context
 

@@ -2,7 +2,7 @@
   "package": "@nestarc/outbox",
   "slug": "outbox",
   "repository": "outbox",
-  "version": "0.4.1",
-  "tag": "v0.4.1",
-  "commit": "6eb99cd0f1bcffb2f6d977f24e05ecf2cb8287f5"
+  "version": "0.5.0",
+  "tag": "v0.5.0",
+  "commit": "50a98c5b337709bea9cf032ff252614a72fc69b0"
 }

@@ -1,6 +1,6 @@
 ---
 title: Adopt Audit Logging One Workflow at a Time
-description: "Add @nestarc/audit-log 0.9.0 to an existing NestJS app: start with one manual event or Prisma model, then opt into atomic Outbox delivery when needed."
+description: "Add @nestarc/audit-log 0.9.1 to an existing NestJS app: start with one manual event or Prisma model, then opt into atomic Outbox delivery when needed."
 ---
 
 # Adopt one workflow at a time
@@ -21,7 +21,7 @@ Want to try both first? [Run the downloadable example](./quickstart). It verifie
 Install the published version in your existing app:
 
 ```sh
-npm install --save-exact @nestarc/audit-log@0.9.0
+npm install --save-exact @nestarc/audit-log@0.9.1
 ```
 
 Keep your application's Prisma version and client setup. Follow [installation](./installation) to create the audit table and register `AuditLogModule` with your **base** Prisma client. The snippets below assume a `User` model with `id`, `tenantId`, and `role`, an injected `AuditService` named `audit`, and an authorized `userId` and `tenantId`.
@@ -168,4 +168,4 @@ Inventory API handlers, jobs, scripts, and related-model writes that change the 
 | Exclusions | Untracked models and `@NoAudit()` paths do not generate automatic records. Explicit manual events remain explicit calls. |
 | Best-effort | It is non-atomic and may retain success records or stale transaction-local diffs after rollback. |
 
-Review the [automatic tracking contract](./auto-tracking) for supported operations. The optional soft-delete lifecycle recipe remains separately pinned to audit-log 0.8.0; soft-delete 0.7.6 excludes 0.9.0. Once the first workflow is verified, add [history queries](./query-api), [Atomic Outbox Delivery](./atomic-outbox), [exports](./streaming-export), or [retention](./retention) as needed on PostgreSQL. SQL Server supports the history-query path; automatic tracking, Outbox delivery, scan/export, and retention remain unsupported.
+Review the [automatic tracking contract](./auto-tracking) for supported operations. The optional soft-delete lifecycle recipe remains separately pinned to audit-log 0.8.0; soft-delete 0.7.6 excludes 0.9.x. Once the first workflow is verified, add [history queries](./query-api), [Atomic Outbox Delivery](./atomic-outbox), [exports](./streaming-export), or [retention](./retention) as needed on PostgreSQL. SQL Server supports the history-query path; automatic tracking, Outbox delivery, scan/export, and retention remain unsupported.

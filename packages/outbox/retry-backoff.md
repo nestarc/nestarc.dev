@@ -1,6 +1,6 @@
 ---
 title: "Configure Outbox Retries and Backoff in NestJS"
-description: "Retry strategies and backoff configuration for @nestarc/outbox — fixed vs exponential, max retries, stuck event recovery, and manual reprocessing."
+description: "Configure retry delays, recover expired claims, and use Outbox 0.5.0 to approve one tenant's failed delivery without requeueing a later failure."
 ---
 
 # Retry & Backoff
@@ -90,7 +90,7 @@ Since 0.3, the next retry time is stored in `next_attempt_at` using PostgreSQL's
 
 `retry.maxDelay` defaults to 86,400,000 ms and caps exponential delay. The maximum permitted bound is 2,147,483,647 ms. `maxRetries` remains a per-record delivery-attempt limit.
 
-`polling.enabled: false` is rejected at module initialization in 0.4.0. A notification at emit time cannot discover a retry that becomes due later; periodic polling remains required.
+Since 0.4.0, module initialization rejects `polling.enabled: false`. A notification at emit time cannot discover a retry that becomes due later. Periodic polling remains required.
 
 ## Lease recovery
 
@@ -111,7 +111,7 @@ OutboxModule.forRoot({
 
 ## Manual Reprocessing
 
-Use an authorized operator service or fixed tenant scope instead of raw SQL resetting counters:
+After checking receiver evidence, an authorized operator can retry the current failure by ID using an operator service or a fixed tenant scope. A later failure keeps the event ID. Use [conditional tenant retry](#conditional-tenant-retry) when an approval must apply to just one attempt.
 
 ```typescript
 const result = await tenantAdmin.retry(eventId);
@@ -126,6 +126,53 @@ switch (result.outcome) {
 Only `FAILED` rows move to `PENDING`. Retry preserves the lifetime counter, clears error/completion fields, and makes the row due now. `markFailed()` accepts only `PENDING`; admin operations never cancel an active `PROCESSING` callback. See [Admin setup](./installation#_6-operate-failed-events-with-the-admin-api).
 
 For a tenant-scoped UI with a history of retry requests, see [Outbox Console](/products/outbox-console/).
+
+## Conditional tenant retry {#conditional-tenant-retry}
+
+Suppose a report delivery fails, a reviewer approves a retry and another worker retries it first. The second attempt also fails. The event ID still matches, but the first approval is now stale. With [failure tracking enabled](./installation#failure-tracking), Outbox 0.5.0 gives each failure its own `failureToken`.
+
+Only `OutboxTenantAdminService.forTenant(trustedTenantId)` exposes these methods. The host authenticates the caller and derives the tenant. The `OutboxRetryTransaction` argument accepts an active Prisma interactive transaction or a PostgreSQL client bound to the caller's transaction. Never pass a pool or root client.
+
+| Tenant method | Result |
+| --- | --- |
+| `getFailure(tx, eventId)` | An `OutboxFailure` with `id`, `tenantId`, `eventType`, `payload` and `failureToken`, or `null` when the row is unavailable or ineligible |
+| `retryIfUnchanged(tx, eventId, failureToken)` | An `OutboxConditionalRetryResult` with `outcome` equal to `applied` or `conflict` |
+
+### Review a failure
+
+Here `admin` is an injected `OutboxTenantAdminService`. The application supplies `reviews` and its policy and receipt methods. Save the tenant, event ID and token on the server in a short transaction. Return a review ID and a redacted summary. Keep the raw payload and token out of model inputs. Close the transaction before waiting for a human decision.
+
+```typescript
+const scope = admin.forTenant(trustedTenantId);
+const reviewId = await prisma.$transaction(async (tx) => {
+  const failed = await scope.getFailure(tx, eventId);
+  if (!failed) throw new Error('No eligible failure');
+  return reviews.save(tx, {
+    tenantId: failed.tenantId,
+    eventId: failed.id,
+    failureToken: failed.failureToken,
+  });
+});
+```
+
+### Execute the approved retry
+
+In a later request, derive the tenant again. Lock the saved approval and recheck the caller's permission, the target revision and the receiver's recorded evidence. If the receiver already committed, record that outcome. If the result is unknown, investigate before requeueing.
+
+```typescript
+const scope = admin.forTenant(trustedTenantId);
+await prisma.$transaction(async (tx) => {
+  const approved = await reviews.lockAndAuthorize(tx, trustedTenantId, reviewId);
+  await reviews.requireRetryEvidence(tx, approved);
+  const result = await scope.retryIfUnchanged(tx, approved.eventId, approved.failureToken);
+  if (result.outcome === 'conflict') throw new Error('Review the current failure');
+  await reviews.consumeAndRecordReceipt(tx, approved);
+});
+```
+
+One `UPDATE` compares tenant, ID, `FAILED` status and token. At PostgreSQL `READ COMMITTED`, only one concurrent caller can apply the same failure. A stale token, another tenant, an untracked row, missing migration or disabled trigger yields `conflict`. Malformed UUIDs and database errors throw. Roll back on error or conflict. **Never fall back to `retry()` or `retryMany()`** after a failed check.
+
+When using [Actions](/packages/actions/), pass the handler's `ActionTransaction` through the adapter so the approval receipt and requeue share one commit. The host verifies receiver evidence and current authority. After commit, `applied` means the same event ID is due in `PENDING` with its retry count preserved. A later `SENT` records local or publisher success. Confirm downstream completion with the receiver's durable receipt and deduplicate by tenant and event ID.
 
 ## Monitoring
 

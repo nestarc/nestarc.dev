@@ -327,6 +327,11 @@ import PackageCards from '../.vitepress/theme/components/PackageCards.vue'
     <div class="problem">고객마다 환불 정책이 다르면 같은 질문에도 다른 문서를 인용해야 합니다.</div>
     <div class="solution"><a href="/ko/packages/rag/">테넌트별 RAG 검색</a>으로 사용자에게 허용된 지식 베이스에서 근거 구절과 원문 위치를 찾습니다.</div>
   </div>
+  <div class="pain-card">
+    <div class="label">에이전트 작업 승인</div>
+    <div class="problem">에이전트가 회원 권한 변경을 제안한 뒤 승인 전에 대상이나 위임 권한이 바뀔 수 있습니다.</div>
+    <div class="solution"><a href="/ko/packages/actions/">Actions</a>로 담당자가 검토한 내용을 실행 직전에 다시 확인하고, 응답이 끊기면 작업 ID로 결과를 조회합니다.</div>
+  </div>
 </div>
 
 <div class="before-after">

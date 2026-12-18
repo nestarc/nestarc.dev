@@ -1,8 +1,8 @@
 # @nestarc/outbox usage and API reference
 
-This reference describes **0.4.1**. It is shipped inside the npm tarball under `USAGE.md`; read the document from the package version you installed. For the 0.3.0 contract, use the [v0.3.0 README](https://github.com/nestarc/outbox/blob/v0.3.0/README.md). Historical plans and reports are not package usage instructions.
+This reference describes **0.5.0**. Read `USAGE.md` from the npm package version you installed. For the 0.3.0 contract, use the [v0.3.0 README](https://github.com/nestarc/outbox/blob/v0.3.0/README.md).
 
-Start with [installation and the quick start](https://github.com/nestarc/outbox/blob/6eb99cd0f1bcffb2f6d977f24e05ecf2cb8287f5/README.md#installation). PostgreSQL is the only supported database; PostgreSQL 16 is the automated verification baseline. An older minimum version has not been established by this project's tests.
+Start with [installation and the quick start](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/README.md#installation). PostgreSQL is the only supported database; PostgreSQL 16 is the automated verification baseline. An older minimum version has not been established by this project's tests.
 
 - [Configuration](#configuration)
 - [Prisma 7 client](#prisma-7-client)
@@ -19,7 +19,7 @@ Start with [installation and the quick start](https://github.com/nestarc/outbox/
 
 ## Configuration
 
-Use these runtime settings in `forRoot()` or the `forRootAsync()` factory result. With async registration, `transport`, `tenantProvider`, and `isGlobal` belong at the top level; `tenancy.provider` is only a synchronous registration option. See [the async example](https://github.com/nestarc/outbox/blob/6eb99cd0f1bcffb2f6d977f24e05ecf2cb8287f5/README.md#async-registration).
+Use these runtime settings in `forRoot()` or the `forRootAsync()` factory result. With async registration, `transport`, `tenantProvider`, and `isGlobal` belong at the top level; `tenancy.provider` is only a synchronous registration option. See [the async example](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/README.md#async-registration).
 
 | Option                            | Type                                    | Default                             | Description                                                                                                                                                                                  |
 | --------------------------------- | --------------------------------------- | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -51,6 +51,19 @@ Use these runtime settings in `forRoot()` or the `forRootAsync()` factory result
 Runtime option validation rejects invalid supported values with `OutboxConfigurationError` and code `OUTBOX_INVALID_CONFIGURATION`. This includes `polling.enabled: false`: LISTEN/NOTIFY cannot replace periodic polling. Hook members and notification/tenant-provider callbacks must be functions when supplied; tenancy policy and object shapes are validated too.
 
 Async factories must not return provider-registration fields; those are rejected separately. Nest dependency injection, custom callback execution, and database connectivity can also produce their own errors. `OutboxWakeupUnavailableError` remains exported for compatibility but is not a current startup failure path.
+
+Use singleton providers for `@OnOutboxEvent()` handlers. Nest request scope
+propagates through dependencies, so even an indirect dependency on `REQUEST`
+can prevent initialization. Outbox rejects request-scoped or transient handlers
+and workers that depend on request scope. Check the options factory, Prisma,
+transport and local tenant provider. A singleton tenant provider can read
+`AsyncLocalStorage` without injecting `REQUEST`.
+
+Finish handler and transport setup in `onModuleInit()`. During application
+bootstrap, Outbox activates polling and LISTEN once all modules have finished
+`onModuleInit()`. Other `onApplicationBootstrap()` hooks may still be running.
+Manual poll requests on the module's worker are ignored before activation.
+
 Rows read by the poller and admin APIs are also checked before exposure or
 delivery; corrupt status, retry, date, payload, or headers values throw
 `OutboxPersistedInvariantError` with code
@@ -122,7 +135,10 @@ Invalid input throws `OutboxEnvelopeError` with stable code
 The reason is one of `invalid_type`, `empty`, `too_long`, `invalid_date`,
 `unsupported_json_value`, `circular`, `too_deep`, or `too_large`.
 
-`emitMany()` validates the complete input before staging its first row. When
+`emitMany()` validates the complete input before staging its first row. A missing
+array element raises `OutboxEnvelopeError` with its index, e.g. `events[1000]`.
+An event can itself have an `event` payload field. The emitter recognizes its
+`getEventType()` and `toPayload()` methods before checking for a wrapper. When
 the Prisma transaction client exposes `$executeRawUnsafe`, it inserts at most
 1,000 rows (12,000 bind values) per statement, staying below both PostgreSQL's
 65,535 bind limit and practical JavaScript variadic-call limits. Every chunk
@@ -183,11 +199,12 @@ const tenantStats = await tenantAdmin.getStats();
 ```
 
 Every tenant-scoped read, aggregate, mutation, and purge includes the expected
-`tenant_id` predicate in its SQL. A cross-tenant id is reported as `not_found`;
-the API does not reveal whether that row exists. The package intentionally does
-not import or implement RBAC, authentication, guards, or HTTP controllers.
+`tenant_id` predicate in its SQL. A cross-tenant ID has the same outcome as
+a missing row. Standard single-event mutations return `not_found`, while
+[conditional tenant retry](#conditional-tenant-retry) returns `conflict`.
+The application owns RBAC, authentication, guards and HTTP controllers.
 
-Available methods:
+Methods available on both scopes include
 
 - `getStats()`
 - `list(options?)`
@@ -207,6 +224,17 @@ current time so it is explicitly due now. `markFailed()` only changes
 changing `retry_count`. `purgeSent()` only deletes `SENT` rows whose
 `processed_at` is before the requested cutoff. No admin mutation overwrites an
 active `PROCESSING` claim.
+
+Both global and tenant-scoped `list()`, `listPage()`, and `purgeSent()` default
+to 50 rows. Finite limits are truncated and clamped to 1–500. Non-numeric
+values, `NaN`, and infinities raise `OutboxConfigurationError` with
+`option: 'limit'` before any SQL runs.
+
+Before retrying a timed-out delivery, check the receiver for a previous
+commit using the event ID. The [failed event guide](https://nestarc.dev/guide/retry-failed-outbox-events)
+walks through that decision. [Outbox Console](https://nestarc.dev/products/outbox-console/?src=github)
+provides an optional self-hosted UI for inspecting a single event and
+recording who requested a retry and why.
 
 `list()` remains the compatibility range API. It now has a deterministic
 display order of `created_at DESC, id DESC`; its `before`/`after` values are
@@ -254,10 +282,10 @@ The allowed source-state matrix is:
 SQL source predicates skip ineligible rows atomically. `retryMany()`
 deduplicates ids and executes at most 10,000 ids per statement, below the
 PostgreSQL bind limit. Chunks commit independently through the configured
-Prisma client: if a later chunk fails, its Promise rejects after earlier chunks
-may have committed. Retrying the complete id list is safe because only rows
-still in `FAILED` qualify, and the returned count includes only rows changed by
-that invocation.
+Prisma client. If a later chunk fails, earlier chunks may have committed.
+A retried event can reach `FAILED` again and qualify for a second retry.
+Check the current status and receiver history before resubmitting only the IDs
+that still need a retry. The returned count covers that invocation alone.
 
 Admin pages use `(created_at DESC, id DESC)` indexes, including a tenant/status
 composite path; retention deletes use partial `SENT(processed_at, id)` indexes.
@@ -273,6 +301,84 @@ rows have no automatic TTL. Applications own data classification, redaction
 before emit/error recording, access control, backup policy, and any approved
 archive or failed-row deletion workflow. Do not put credentials or unnecessary
 personal data in payloads, headers, or error text.
+
+### Conditional tenant retry
+
+Use this optional API when approval covers one specific failure. A new attempt
+can fail again under the same event ID. Bind the approved tenant, event ID and
+`failureToken` to the application's review record. Keep that record server-side.
+The token proves freshness only. The host authenticates the caller, checks
+permission at execution, and decides whether the receiver needs another delivery.
+
+#### Deployment
+
+1. Start with a current outbox schema. As the schema owner, set `search_path`
+   to the trusted schema that owns `outbox_events`. Schedule the table lock and
+   run [enable-failure-tokens.sql](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/sql/enable-failure-tokens.sql) once, as a
+   complete file including its transaction and PL/pgSQL function. It adds a
+   nullable UUID column and a row trigger. The standard setup and upgrade files
+   leave this feature off.
+2. The trigger covers every writer, including older pollers and `markFailed()`.
+   It generates a new UUID on entry to `FAILED`, rotates it on edits to tracked
+   failures, and clears it on exit. Existing failed rows keep a null token, even
+   after edits. Review those through the existing operator process. A later
+   failure after a trusted manual retry gets its own token.
+3. Deploy the application with conditional retry enabled. The runtime needs
+   SELECT on the full outbox row and UPDATE on the retry fields. Keep DDL and
+   trigger controls with the schema owner. Never bypass the trigger for imports
+   or replication into a writable queue. If tracking was interrupted, invalidate
+   outstanding approvals and reinstall tracking before accepting new ones.
+4. To roll back, stop conditional retries, drain in-flight transactions and
+   invalidate all pending approvals. Run
+   [disable-failure-tokens.sql](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/sql/disable-failure-tokens.sql) once with
+   the same schema settings. It removes the trigger, function, constraint and
+   tokens while preserving events. Existing `retry()` and `retryMany()` remain
+   available before, during and after a mixed-version deployment.
+
+Resolve either file through the public package export, for example
+`require.resolve('@nestarc/outbox/src/sql/enable-failure-tokens.sql')`.
+
+#### Review and execute
+
+Only `OutboxTenantAdminService.forTenant(trustedTenantId)` exposes these methods.
+Pass an active Prisma interactive transaction or a PostgreSQL query client
+bound to the caller's transaction. The caller owns BEGIN, COMMIT and ROLLBACK.
+A query wrapper cannot prove that the connection is in a transaction. Never
+pass a pool or a root client. These methods never use the configured Prisma
+client as a fallback.
+
+```typescript
+const scope = admin.forTenant(trustedTenantId);
+
+// Review in a short transaction. Persist the reviewed fields with the request.
+const failure = await prisma.$transaction((tx) => scope.getFailure(tx, eventId));
+if (!failure) throw new Error('No eligible failure');
+await saveReview(failure.tenantId, failure.id, failure.failureToken);
+
+// Later, load the approved values from the host's locked record.
+await prisma.$transaction(async (tx) => {
+  const approved = await loadAndAuthorizeReview(tx, trustedTenantId, reviewId);
+  const result = await scope.retryIfUnchanged(
+    tx,
+    approved.eventId,
+    approved.failureToken,
+  );
+  if (result.outcome === 'conflict') throw new Error('Review again');
+  await consumeApprovalAndRecordReceipt(tx, approved);
+});
+```
+
+The application supplies the review, permission and receipt functions.
+`getFailure()` returns an `OutboxFailure` with the payload, event type and
+failure token, or `null` for an ineligible row. Share only redacted review
+fields outside the host. A missing migration, disabled trigger, untracked
+failure, wrong tenant or changed state yields no eligible snapshot.
+`retryIfUnchanged()` binds tenant, ID, `FAILED` and token in a single UPDATE.
+At READ COMMITTED, only one concurrent caller can apply that failure. A zero-row
+match returns `{ outcome: 'conflict' }` without revealing other tenants' events.
+Malformed UUIDs and database errors throw. Roll back on error and never fall
+back to unconditional retry. An `applied` result queues the same ID immediately
+on commit and preserves `retry_count`. Delivery remains at least once.
 
 ## Tenant policies
 
@@ -298,6 +404,10 @@ await outbox.emit(tx, new CatalogRebuiltEvent(), {
 not query the provider. It cannot be combined with `tenantId`.
 
 If `LocalTransport` receives a record with `tenantId` and the provider implements `runWithTenant()`, local handlers run inside that tenant context.
+
+Run manual `poll()` calls outside a tenant request. A global record has no
+tenant to restore, so the caller's ambient context can still be visible to
+handlers. Use `tenantScope: 'global'` for intentionally global follow-up events.
 
 ## Observability Hooks
 
@@ -386,12 +496,18 @@ attempt, the retry delays are:
 `FAILED` events are kept in the table for observability and can be reprocessed
 with `OutboxOperatorService.retry()` or `retryMany()`.
 
+For delivery exceptions, Outbox escapes NUL characters as the two printable
+characters `\0` in `last_error` and uses `Unprintable error` when string
+conversion fails. These failures follow the usual retry policy. A hook error
+alone never consumes a delivery attempt.
+
 ## Multi-Instance Safety
 
 When multiple application instances run against the same database (horizontal scaling, rolling deployments), each record is claimed on demand using `SELECT ... FOR UPDATE SKIP LOCKED`, a private claim token, and an expiring lease.
 
 - A poller claims only the next record immediately before starting its callback. It does not hold a batch of unstarted claims.
 - The active callback renews its lease. Recovery only returns an expired `PROCESSING` lease to `PENDING`, without spending retry budget.
+- After `onDispatchStart`, the worker waits for any in-flight renewal. If it has already lost the claim, it skips the handler or publisher and all completion writes.
 - Every completion compares the event id, `PROCESSING` state, claim token, and unexpired lease. A stale callback cannot write `SENT`, retry, or `FAILED` over a newer claimant.
 
 Delivery remains **at least once**, not exactly once. If heartbeat access is lost, the old callback cannot be forcibly cancelled: its eventual database completion is discarded, but external side effects that occurred before lease loss may overlap with a later retry. Publisher and handler side effects must therefore be idempotent, normally using `record.id` or an application-defined stable key.
@@ -519,8 +635,13 @@ rows explicitly before retrying the migration; the runtime will not dispatch
 them silently. Index replacement and CHECK validation can acquire locks, so
 schedule a maintenance window for large tables.
 
-At Nest initialization the package inventories the table, columns, required
-indexes, and constraints. An old or incomplete database fails before polling
+At Nest initialization the package checks the `outbox_events` table selected
+by the connection's `search_path`. It checks columns, required indexes and
+constraints on that same table, including a valid primary key on `id` alone.
+The primary key name can vary. An old or incomplete database fails before polling
 with `OutboxSchemaError` (`OUTBOX_SCHEMA_MISMATCH`), including
 `requiredVersion`, the detected `actualVersion`, and missing objects. This is a
-diagnostic check, not an automatic migration; apply the shipped SQL explicitly.
+diagnostic check. For a new database, apply `src/sql/create-outbox-table.sql`.
+If the primary key is missing, check for null or duplicate IDs and restore
+`PRIMARY KEY (id)` before restarting. No migration is required for an intact
+0.3.0 schema.

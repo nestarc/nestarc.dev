@@ -1,8 +1,23 @@
 ---
-description: "Migrate @nestarc/idempotency 0.4 to 1.0 with new imports, Node 22/24, isolated storage, durable command deduplication, coordinated cutover, and rollback."
+description: "Upgrade @nestarc/idempotency from 1.0 to 1.1 for NestJS 12 support, or migrate 0.4 with isolated storage, durable command IDs and a coordinated cutover."
 ---
 
-# Migration to 1.0
+# Migration guide
+
+## Upgrade from 1.0 to 1.1
+
+Version **1.1.0** adds NestJS `^12.7.2` to the supported NestJS 10 and 11 lines. Node.js 22 and 24 remain supported. The [1.1.0 release](https://github.com/nestarc/idempotency/blob/v1.1.0/CHANGELOG.md#110---2026-12-18) leaves the 1.0 adapter imports, storage keys, replay encoding and SQL schema intact. Existing 1.0 deployments can keep their storage namespace.
+
+```bash
+npm install --save-exact @nestarc/idempotency@1.1.0
+npm ls @nestarc/idempotency @nestjs/common @nestjs/core
+```
+
+Match the HTTP adapter to the NestJS version. On NestJS 12, use the [NodeNext configuration](./installation#_1-install) and test simultaneous requests, body mismatches and replay on your deployed storage. For agent requests also test revoked access and changed HTTP keys against the [durable reservation example](./how-it-works#delegated-seat-reservation).
+
+## Migration to 1.0
+
+The rest of this guide covers the **0.4 to 1.x** transition. These steps also apply if you upgrade directly from 0.4 to 1.1.0.
 
 `@nestarc/idempotency` **1.0.0**, released October 7, 2026, changes request identity and response storage as well as public imports. This guide summarizes the [version-pinned migration runbook](https://github.com/nestarc/idempotency/blob/v1.0.0/docs/migration-1.0.md) and the released [1.0 README](https://github.com/nestarc/idempotency/blob/v1.0.0/README.md#upgrading-from-04-to-10). The runbook's introductory “unreleased” wording is historical; the tagged package and changelog identify 1.0.0.
 

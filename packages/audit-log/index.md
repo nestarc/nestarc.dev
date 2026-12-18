@@ -15,7 +15,7 @@ Configure `@nestarc/audit-log` with your NestJS app's actor and tenant context t
   <a class="audit-start-secondary" href="./adoption">Add to an existing app →</a>
 </div>
 
-Published **0.9.0** · [What's new](#whats-new-in-0-9-0) · [API reference](/api/audit-log/)
+Published **0.9.1** · [What's new](#whats-new-in-0-9-1) · [API reference](/api/audit-log/)
 
 <span id="from-a-business-update-to-an-audit-record"></span>
 
@@ -61,13 +61,18 @@ Both paths include actor and tenant context, sensitive-field masking, and an API
 
 <span id="whats-new-in-0-7-0"></span>
 
-## What's new in 0.9.0 {#whats-new-in-0-9-0}
+## What's new in 0.9.1 {#whats-new-in-0-9-1}
+
+- **NestJS 12 declarations.** Strict TypeScript projects using NodeNext can resolve `excludeRoutes` through Nest's public middleware API. [Check your route configuration](./migration#from-0-9-0).
+- **PostgreSQL timestamps.** [History queries](./query-api#postgresql-time-zones) and [scans](./streaming-export) keep the same UTC instants when the database session uses another time zone.
+
+## Introduced in 0.9.0 {#whats-new-in-0-9-0}
 
 - **Stage audit delivery atomically.** Opt into `createOutboxAuditDelivery()` to commit a business change, audit row, and Outbox event in the same PostgreSQL transaction.
 - **Recover after commit.** An Outbox worker delivers a fixed summary with stable audit identity; consumers deduplicate at-least-once delivery by tenant and audit ID.
 - **Keep existing adoption paths.** Without `delivery`, existing manual, automatic, SQL Server, export, and stream APIs retain their behavior.
 
-Follow [Atomic Outbox Delivery](./atomic-outbox) for the released audit-log 0.9.0 / Outbox 0.4.1 example, payload limits, and managed transaction requirements. Read [Migrating to 0.9.0](./migration) before enabling delivery. Soft-delete 0.7.6 still requires the separately pinned audit-log 0.8.0 lifecycle recipe below.
+Follow [Atomic Outbox Delivery](./atomic-outbox) for the released audit-log 0.9.1 / Outbox 0.4.1 example, payload limits, and managed transaction requirements. Read [Migrating to 0.9.1](./migration) before enabling delivery. Soft-delete 0.7.6 still requires the separately pinned audit-log 0.8.0 lifecycle recipe below.
 
 ## Introduced in 0.8.0 {#whats-new-in-0-8-0}
 
@@ -76,7 +81,7 @@ Follow [Atomic Outbox Delivery](./atomic-outbox) for the released audit-log 0.9.
 - **Observe outcomes.** `onAuditOperation` reports manual log and managed transaction outcomes without event contents. `getCapabilities()` reports the configured provider's API support without database I/O.
 - **Read SQL Server history.** Use tenant-scoped `query()` and `getById()`, optional read indexes, and read-only storage inspection. See the [SQL Server guide](./sql-server).
 
-These 0.8.0 capabilities remain available in 0.9.0. Caller-owned manual transactions require delivery to be omitted; the new delivery path uses the managed helper's bound writer.
+These 0.8.0 capabilities remain available in 0.9.1. Caller-owned manual transactions require delivery to be omitted; the new delivery path uses the managed helper's bound writer.
 
 <span id="version-scope"></span>
 
@@ -90,6 +95,13 @@ The Supported claim applies to supported tracked operations through `withAuditTr
 
 Explicit `best-effort` is non-atomic and outside that support claim. It can leave success records after a caller rolls back, or produce stale transaction-local diffs. For manual events, use `withManualTransaction()` to reject commit after caught audit failures. Without delivery, caller-owned transactions can await `log(input, tx)` and propagate failures to roll back the business change. With delivery enabled, use only managed manual writers or `atomic-required` automatic tracking. SQL Server automatic tracking, Outbox delivery, scan/export, retention, and partitioning remain unsupported.
 
+## Record a delegated role change
+
+When an agent changes a member's role, record who authorized the change and who executed it.
+The [Actions](/packages/actions/) Prisma example commits the final receipt, role change,
+audit row and two pending Outbox events together. Replaying that receipt leaves one audit row.
+The [standalone example](./quickstart) works independently of Actions.
+
 ## Grow after the first verified record
 
 - [NestJS audit log code example](/blog/nestjs-audit-log-without-refactoring) — follow a role change from request to recorded history.
@@ -99,7 +111,7 @@ Explicit `best-effort` is non-atomic and outside that support claim. It can leav
 - [Atomic Outbox Delivery](./atomic-outbox) — stage new audit events with the producer transaction and recover downstream delivery.
 - [Streaming export](./streaming-export) and [durable streams](./durable-streams) — exports and checkpointed delivery, including polling limits.
 - [Retention](./retention) — append-only storage, privileges, and partition maintenance.
-- [Soft-delete integration](./auto-tracking#atomic-soft-delete-lifecycle) — separately pinned tenancy 0.16.4 / audit-log 0.8.0 / soft-delete 0.7.6 lifecycle recipe. Soft-delete 0.7.6 excludes audit-log 0.9.0.
+- [Soft-delete integration](./auto-tracking#atomic-soft-delete-lifecycle) — separately pinned tenancy 0.16.4 / audit-log 0.8.0 / soft-delete 0.7.6 lifecycle recipe. Soft-delete 0.7.6 excludes audit-log 0.9.x.
 - [Benchmark guide](./benchmark) — measure the atomic path against an unaudited transaction.
 - [Agent guide](./agent-guide) — version-pinned integration checklist for coding agents.
 
