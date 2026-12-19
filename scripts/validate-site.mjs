@@ -484,12 +484,20 @@ async function main() {
     if (reason) fail(`${route}: ${reason}`)
 
     if (route !== '/404.html') {
-      const footer = extractElementByClass(html, 'footer', 'site-footer')
-      const policies = footer && extractElementByClass(footer, 'nav', 'site-legal')
-      const policyLinks = policies ? extractAttributes(policies, 'href') : []
       const prefix = route.startsWith('/ko/') ? '/ko' : ''
-      if (policyLinks.length !== 2 || !['/terms', '/privacy'].every(path => policyLinks.includes(prefix + path))) {
-        fail(`${route}: missing or incorrect localized site policy links in footer`)
+      const menu = extractElementByClass(html, 'nav', 'VPNavBarMenu')
+      const supportLinks = tagsWithAttribute(menu ?? '', 'a', 'href', prefix + '/support/')
+      const supportClasses = extractAttributes(supportLinks[0] ?? '', 'class').join(' ').split(/\s+/)
+      if (supportLinks.length !== 1 || !supportClasses.includes('VPNavBarMenuLink')) {
+        fail(`${route}: expected exactly one localized top-level Support link in main navigation`)
+      }
+
+      const footer = extractElementByClass(html, 'footer', 'site-footer')
+      const footerNav = footer && extractElementByClass(footer, 'nav', 'site-footer__links')
+      const footerLinks = extractAttributes(footerNav ?? '', 'href')
+      const expectedLinks = ['/support/', '/terms', '/privacy'].map(path => prefix + path)
+      if (footerLinks.length !== expectedLinks.length || !expectedLinks.every(link => footerLinks.includes(link))) {
+        fail(`${route}: missing or incorrect localized support or policy links in footer`)
       }
 
       const canonicalTags = tagsWithAttribute(html, 'link', 'rel', 'canonical')

@@ -115,7 +115,6 @@ function productLinks(locale: 'en' | 'ko') {
     { text: 'Outbox Console', link: base + '/products/outbox-console/' },
     { text: ko ? '설치 안내' : 'Installation', link: base + '/products/outbox-console/docs/' },
     { text: ko ? '가격 및 라이선스' : 'Pricing and licensing', link: base + '/pricing/' },
-    { text: ko ? '고객 지원' : 'Support', link: base + '/support/' },
     ...consolePolicies.map(policy => ({
       text: policy[locale], link: base + policy.path,
     })),
@@ -691,10 +690,11 @@ export default defineConfig({
           { text: '시작하기', link: '/ko/getting-started' },
           { text: '한국어 핵심 가이드', link: '/ko/packages/' },
           { text: '패키지', items: packagesNavKo, activeMatch: '^/(?:ko/)?packages/' },
-          { text: '제품', items: productLinks('ko'), activeMatch: '^/ko/(products|pricing|support)/' },
+          { text: '제품', items: productLinks('ko'), activeMatch: '^/ko/(products|pricing)/' },
           { text: '도구', items: toolingNavKo, activeMatch: '^/tools/' },
           { text: '가이드', link: '/guide/' },
           { text: '블로그', link: '/blog/' },
+          { text: '고객 지원', link: '/ko/support/', activeMatch: '^/ko/support/' },
           {
             text: '더보기',
             items: [
@@ -715,10 +715,11 @@ export default defineConfig({
     nav: [
       { text: 'Getting Started', link: '/getting-started' },
       { text: 'Packages', items: packagesNav, activeMatch: '^/packages/' },
-      { text: 'Products', items: productLinks('en'), activeMatch: '^/(products|pricing|support)/' },
+      { text: 'Products', items: productLinks('en'), activeMatch: '^/(products|pricing)/' },
       { text: 'Tooling', items: toolingNav, activeMatch: '^/tools/' },
       { text: 'Guide', link: '/guide/' },
       { text: 'Blog', link: '/blog/' },
+      { text: 'Support', link: '/support/', activeMatch: '^/support/' },
       {
         text: 'More',
         items: [

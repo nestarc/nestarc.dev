@@ -141,6 +141,31 @@ html[lang='ko'] .VPHero .tagline {
 .DocSearch {
   --docsearch-primary-color: var(--vp-c-brand-1) !important;
 }
+
+/* The sidebar and the site title leave different amounts of room for navigation. */
+@media (min-width: 768px) {
+  .VPNavBar .content-body {
+    container: site-nav / inline-size;
+  }
+}
+
+@container site-nav (width < 1120px) {
+  .VPNavBar .VPNavBarSearch { padding-left: 16px; }
+  .VPNavBar .DocSearch-Button-Placeholder,
+  .VPNavBar .DocSearch-Button-Keys { display: none; }
+  .VPNavBar .DocSearch-Search-Icon { margin-right: 0; }
+  .VPNavBarMenu .VPNavBarMenuLink,
+  .VPNavBarMenu .VPNavBarMenuGroup > .button { padding-inline: 8px; }
+}
+
+@container site-nav (width < 740px) {
+  .VPNavBarMenu .VPNavBarMenuLink,
+  .VPNavBarMenu .VPNavBarMenuGroup > .button {
+    padding-inline: 5px;
+    font-size: 13px;
+  }
+}
+
 /* Visible review context for technical articles. */
 .article-trust {
   margin-bottom: 1rem;
