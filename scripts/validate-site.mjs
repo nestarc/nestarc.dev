@@ -3,8 +3,7 @@ import path from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 import { packageCatalog, toolCatalog } from '../data/package-catalog.mjs'
-import { reviewPolicyPath } from '../.vitepress/console-policy-guard.mjs'
-import { consolePolicies, consolePolicyRoutes } from '../.vitepress/seo-metadata.mjs'
+import { consolePolicyPath } from '../.vitepress/console-policy-guard.mjs'
 import { consoleLink } from '../.vitepress/theme/console-offer.mjs'
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -13,8 +12,8 @@ const siteOrigin = 'https://nestarc.dev'
 
 const forbiddenPublicRoutes = [
   {
-    pattern: reviewPolicyPath,
-    reason: 'unpublished Outbox Console policy previews must not appear in the public build',
+    pattern: consolePolicyPath,
+    reason: 'Outbox Console policies belong on console.nestarc.dev. Exclude local archives and previews',
   },
   {
     pattern: /^\/docs\/superpowers(?:\/|$)/,
@@ -445,13 +444,9 @@ async function fileExists(absolutePath) {
   }
 }
 
-async function validateProductNavigation(routeToPage) {
+function validateProductNavigation(routeToPage) {
   const consoleOrigin = new URL(process.env.VITE_CONSOLE_ORIGIN || 'https://console.nestarc.dev').origin
   const demo = consoleOrigin + '/demo/outbox-console/'
-  const sources = await Promise.all(consolePolicyRoutes.map(route =>
-    fileExists(path.join(rootDir, route, 'index.md'))))
-  const enabled = sources.every(Boolean)
-  if (!enabled && sources.some(Boolean)) fail('Outbox Console requires all six policy source pages or none')
 
   for (const prefix of ['', '/ko']) {
     const products = prefix + '/products/'
@@ -491,21 +486,6 @@ async function validateProductNavigation(routeToPage) {
         return params.get('src')?.trim() && params.get('lang') === lang
       })
       if (!hasDemo) fail(`${pathname}: must link to ${demo} with src and lang=${lang}`)
-    }
-    for (const policy of consolePolicies) {
-      const route = prefix + policy.path
-      if (routeToPage.has(route) !== enabled) fail(route + ': published policy does not match source availability')
-      if (!enabled) continue
-      const guides = policy.path.endsWith('/terms/') ? ['pricing', 'docs'] : ['pricing']
-      for (const guide of guides) {
-        validateRequiredEntryLink({
-          routeToPage, pathname: route, target: `https://console.nestarc.dev${prefix}/${guide}/`, scope: 'Outbox Console policies',
-        })
-      }
-      const languageMenu = extractElementByClass(routeToPage.get(route)?.html ?? '', 'div', 'VPNavBarTranslations')
-      const alternate = prefix ? policy.path : '/ko' + policy.path
-      if (!extractAttributes(languageMenu ?? '', 'href').includes(alternate))
-        fail(route + ': language switch must link to ' + alternate)
     }
   }
 }
@@ -603,7 +583,6 @@ async function main() {
             ['/ko/products/', 'CollectionPage'],
             ['/products/outbox-console/', 'SoftwareApplication'],
             ['/ko/products/outbox-console/', 'SoftwareApplication'],
-            ...consolePolicyRoutes.map(route => [route, 'WebPage']),
             ['/support/', 'ContactPage'],
             ['/ko/support/', 'ContactPage'],
             ['/support/privacy', 'WebPage'],
@@ -638,10 +617,6 @@ async function main() {
           }
           if (structuredData.url !== expectedCanonical) {
             fail(`${route}: JSON-LD URL must equal the absolute canonical URL`)
-          }
-          if (consolePolicyRoutes.includes(route)) {
-            const language = route.startsWith('/ko/') ? 'ko' : 'en'
-            if (structuredData.inLanguage !== language) fail(route + ': JSON-LD inLanguage must be ' + language)
           }
           const breadcrumbItems = structuredData.breadcrumb?.itemListElement
           if (route !== '/' && !breadcrumbItems?.length) {
@@ -953,7 +928,7 @@ async function main() {
     })
   }
 
-  await validateProductNavigation(routeToPage)
+  validateProductNavigation(routeToPage)
 
   if (!routeToPage.get('/getting-started')?.html.includes('<!--email_off-->@nestarc/tenancy@')) {
     fail('/getting-started: the versioned tenancy install command needs a Cloudflare email protection exception')

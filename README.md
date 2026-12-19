@@ -143,8 +143,19 @@ The Console hosts installation at `/docs/` and pricing at `/pricing/`, with a `/
 prefix for Korean. Publish those pages before deploying the matching 301 rules in
 `public/_redirects`. The redirects preserve old bookmarks to
 `/products/outbox-console/docs/` and `/pricing/` in both languages.
-Published v1 policies stay on nestarc.dev with their source checksums intact.
-VitePress updates their installation and pricing links when rendering the pages.
+
+Outbox Console also hosts the English and Korean v1 license terms, refund policy
+and privacy notice. The old URLs permanently redirect to the same language and
+version under `https://console.nestarc.dev/products/outbox-console/legal/v1/`
+or `https://console.nestarc.dev/ko/products/outbox-console/legal/v1/`.
+Keep those redirects in place when a new version is published.
+
+The six original Markdown files remain here for comparison with
+`outbox-console/sales/policies/v1/site.sha256`. VitePress excludes the archives
+from public pages, local search and the sitemap. Use `NESTARC_POLICY_PREVIEW=1`
+only in an isolated review copy. Production offers require all three approved
+Console v2 URLs. Moving v1 leaves online checkout paused.
+General website terms, privacy and support notices remain on `nestarc.dev`.
 
 ## Customer support
 

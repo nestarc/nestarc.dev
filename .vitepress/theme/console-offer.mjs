@@ -72,9 +72,8 @@ export function trackConsoleSource(router, browser) {
 
 function validLiveOffer({ amount, currency, sandbox, terms, refund, privacy }) {
   if (amount !== 9900 || currency !== 'usd' || sandbox !== false || typeof terms !== 'string') return false
-  const version = /\/(v[1-9]\d*)\/terms\/$/.exec(terms)?.[1]
-  if (!version) return false
-  const root = 'https://nestarc.dev/products/outbox-console/legal/' + version + '/'
+  // The v1 archive is public for reference. Only v2 can accompany a paid offer.
+  const root = 'https://console.nestarc.dev/products/outbox-console/legal/v2/'
   return terms === root + 'terms/' && refund === root + 'refund/' && privacy === root + 'privacy/'
 }
 

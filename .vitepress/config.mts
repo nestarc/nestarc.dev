@@ -12,7 +12,6 @@ import {
   toolCatalog,
 } from '../data/package-catalog.mjs'
 import {
-  consolePolicyRoutes,
   editorialLastUpdatedForPage,
   headForPage,
   metadataForPage,
@@ -65,8 +64,8 @@ checkConsolePolicySources((route: string) =>
   statSync(path.resolve(route.slice(1), 'index.md'), { throwIfNoEntry: false })?.isFile(), policyPreview)
 // Static files bypass transformPageData, including in a preview.
 for (const prefix of ['', 'ko/']) {
-  if (existsSync(path.resolve('public', prefix + 'products/outbox-console/legal/v2'))) {
-    throw new Error('Unpublished Outbox Console policies cannot be served from public/.')
+  if (existsSync(path.resolve('public', prefix + 'products/outbox-console/legal'))) {
+    throw new Error('Outbox Console policies cannot be served from public/.')
   }
 }
 
@@ -505,7 +504,7 @@ export default defineConfig({
   markdown: {
     config(md) {
       configureApiMarkdown(md)
-      configureConsolePolicyMarkdown(md)
+      if (policyPreview) configureConsolePolicyMarkdown(md)
     },
   },
   transformHtml: protectPackageVersions,
@@ -529,6 +528,8 @@ export default defineConfig({
   lastUpdated: true,
   srcExclude: [
     'README.md',
+    // Retain both language archives for checksum verification and isolated previews only.
+    ...(policyPreview ? [] : ['**/products/outbox-console/legal/v1/**']),
     '.notes/**',
     'docs/SEO_DIRECTION.md',
     'docs/seo-reports/**',
@@ -557,7 +558,6 @@ export default defineConfig({
         ['/ko/products/', '2026-12-12'],
         ['/products/outbox-console/', '2026-12-12'],
         ['/ko/products/outbox-console/', '2026-12-12'],
-        ...consolePolicyRoutes.map(route => [route, '2026-12-13'] as const),
         ['/support/', '2026-12-12'],
         ['/ko/support/', '2026-12-12'],
         ['/support/privacy', '2026-12-12'],

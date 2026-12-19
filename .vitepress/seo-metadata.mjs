@@ -6,13 +6,6 @@ const organizationId = `${siteOrigin}/#organization`
 const defaultShareImage = `${siteOrigin}/og-default.png`
 const organizationLogo = `${siteOrigin}/organization-logo.svg`
 
-export const consolePolicies = [
-  { path: '/products/outbox-console/legal/v1/terms/', en: 'License terms', ko: '라이선스 약관' },
-  { path: '/products/outbox-console/legal/v1/refund/', en: 'Refund policy', ko: '환불 정책' },
-  { path: '/products/outbox-console/legal/v1/privacy/', en: 'Privacy policy', ko: '개인정보 처리방침' },
-]
-export const consolePolicyRoutes = consolePolicies.flatMap(({ path }) => [path, '/ko' + path])
-
 const collectionPageTypes = new Map([
   ['api/index.md', 'CollectionPage'],
   ['blog/index.md', 'Blog'],
@@ -256,8 +249,7 @@ export function structuredDataForPage(pageData) {
   }
 
   const localPath = relativePath.replace(/^ko\//, '')
-  if (['support/index.md', 'support/privacy.md'].includes(localPath)
-    || consolePolicyRoutes.includes(canonicalPath)) {
+  if (['support/index.md', 'support/privacy.md'].includes(localPath)) {
     return {
       ...common,
       '@type': localPath === 'support/index.md' ? 'ContactPage' : 'WebPage',

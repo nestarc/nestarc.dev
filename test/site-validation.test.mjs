@@ -3,7 +3,8 @@ import { existsSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import test from 'node:test'
-import { checkConsolePolicyPage, checkConsolePolicySources } from '../.vitepress/console-policy-guard.mjs'
+import MarkdownIt from 'markdown-it'
+import { checkConsolePolicyPage, checkConsolePolicySources, configureConsolePolicyMarkdown } from '../.vitepress/console-policy-guard.mjs'
 import { consoleLink, consoleVisitSource, displayOffer, trackConsoleSource, visitOffer, visitSource } from '../.vitepress/theme/console-offer.mjs'
 import {
   extractAttributes,
@@ -239,7 +240,7 @@ test('site policies have localized WebPage metadata with their own canonical URL
   }
 })
 
-test('console pages identify the product, policies and support in both locales', () => {
+test('console pages identify the product and support in both locales', () => {
   for (const prefix of ['', 'ko/']) {
     const data = path => structuredDataForPage({
       relativePath: prefix + path + '/index.md', title: 'Example', description: 'Example description',
@@ -258,11 +259,10 @@ test('console pages identify the product, policies and support in both locales',
     })
     assert.equal(privacy['@type'], 'WebPage')
     assert.equal(privacy.breadcrumb.itemListElement.at(-2).item, support.url)
-    const chain = data('products/outbox-console/legal/v1/terms').breadcrumb.itemListElement
-    assert.deepEqual(chain.slice(-3).map(item => item.item), [
+    const chain = data('products/outbox-console').breadcrumb.itemListElement
+    assert.deepEqual(chain.slice(-2).map(item => item.item), [
       'https://nestarc.dev/' + prefix + 'products/',
       'https://nestarc.dev/' + prefix + 'products/outbox-console/',
-      'https://nestarc.dev/' + prefix + 'products/outbox-console/legal/v1/terms/',
     ])
   }
 })
@@ -272,10 +272,10 @@ const offer = {
   terms: 'https://example.org/terms', refund: 'https://example.org/refund', privacy: 'https://example.org/privacy',
 }
 
-test('only the migrated Console guides redirect externally, keeping both languages and slash variants', async () => {
+test('only migrated Console guides and v1 policies redirect externally in both languages and slash variants', async () => {
   const rules = await redirectRules()
   const external = rules.filter(([, target]) => !target.startsWith('/'))
-  assert.equal(external.length, 8)
+  assert.equal(external.length, 20)
   for (const prefix of ['', '/ko']) {
     for (const [oldPage, newPage] of [['/pricing', '/pricing/'], ['/products/outbox-console/docs', '/docs/']]) {
       const route = prefix + oldPage
@@ -286,10 +286,17 @@ test('only the migrated Console guides redirect externally, keeping both languag
         assert.deepEqual(rules.filter(([from]) => from === source), [[source, expected, '301']])
       }
     }
+    for (const kind of ['terms', 'refund', 'privacy']) {
+      const route = prefix + '/products/outbox-console/legal/v1/' + kind + '/'
+      for (const source of [route, route.slice(0, -1)]) {
+        const expected = 'https://console.nestarc.dev' + route
+        assert.deepEqual(rules.filter(([from]) => from === source), [[source, expected, '301']])
+      }
+    }
   }
 })
 
-test('Console v1 stays mandatory and v2 review requires all six pages in isolation', () => {
+test('Console v1 archives and v2 drafts can render only in isolated, complete previews', () => {
   const routes = version => ['', '/ko'].flatMap(prefix => ['terms', 'refund', 'privacy'].map(kind =>
     prefix + '/products/outbox-console/legal/' + version + '/' + kind + '/'))
   const published = routes('v1')
@@ -303,7 +310,8 @@ test('Console v1 stays mandatory and v2 review requires all six pages in isolati
     assert.throws(() => check(false), /Incomplete Outbox Console policies/)
     assert.throws(() => check(true), /Incomplete Outbox Console policies/)
     pages.add(route)
-    checkConsolePolicyPage(route, undefined)
+    assert.throws(() => checkConsolePolicyPage(route, undefined), /Unpublished/)
+    checkConsolePolicyPage(route, undefined, true)
     checkConsolePolicyPage(route, true, true)
     assert.throws(() => checkConsolePolicyPage(route, true), /Unpublished/)
   }
@@ -321,13 +329,30 @@ test('Console v1 stays mandatory and v2 review requires all six pages in isolati
     }
     checkConsolePolicyPage(route, true, true)
   }
-  for (const suffix of ['terms', 'README', 'privacy/index.html', 'refund.md']) {
-    const route = '/ko/products/outbox-console/legal/v2/' + suffix
-    assert.throws(() => checkConsolePolicyPage(route, true, true), /Unpublished/)
+  for (const version of ['v1', 'v2']) {
+    for (const suffix of ['terms', 'README', 'privacy/index.html', 'refund.md']) {
+      const route = '/ko/products/outbox-console/legal/' + version + '/' + suffix
+      assert.throws(() => checkConsolePolicyPage(route, true, true), /Unpublished/)
+    }
   }
 })
 
-test('the six published Console policies retain their original links and publication dates', async () => {
+test('isolated policy previews link directly to the localized guides without rewriting site policies', () => {
+  const md = new MarkdownIt()
+  configureConsolePolicyMarkdown(md)
+  for (const prefix of ['', '/ko']) {
+    const links = `[Docs](${prefix}/products/outbox-console/docs/) [Pricing](${prefix}/pricing/) [Privacy](${prefix}/privacy)`
+    for (const version of ['v1', 'v2']) {
+      const relativePath = `${prefix}/products/outbox-console/legal/${version}/terms/index.md`.slice(1)
+      const html = md.render(links, { relativePath })
+      assert.ok(html.includes(`href="https://console.nestarc.dev${prefix}/docs/"`))
+      assert.ok(html.includes(`href="https://console.nestarc.dev${prefix}/pricing/"`))
+      assert.ok(html.includes(`href="${prefix}/privacy"`))
+    }
+  }
+})
+
+test('the six archived Console policies retain their original links and publication dates', async () => {
   for (const prefix of ['', 'ko/']) {
     for (const kind of ['terms', 'refund', 'privacy']) {
       const route = '/' + prefix + 'products/outbox-console/legal/v1/' + kind + '/'
@@ -343,35 +368,33 @@ test('the six published Console policies retain their original links and publica
   }
 })
 
-test('live checkout requires US$99 and one exact, versioned set of production policies', async t => {
+test('live checkout requires US$99 and the exact Console v2 policy URLs', async t => {
   const origin = 'https://console.nestarc.dev'
-  const live = version => {
-    const base = 'https://nestarc.dev/products/outbox-console/legal/' + version + '/'
+  const live = (version, host = origin) => {
+    const base = host + '/products/outbox-console/legal/' + version + '/'
     return {
       available: true, amount: 9900, currency: 'usd', sandbox: false,
       terms: base + 'terms/', refund: base + 'refund/', privacy: base + 'privacy/',
     }
   }
-  const current = live('v1')
-  for (const version of ['v1', 'v12']) {
-    const shown = displayOffer(live(version), 'en-US', origin)
-    assert.equal(shown.price.replace(/\s/g, ''), 'USD99.00')
-    assert.equal(shown.sandbox, false)
-    const input = Object.freeze(live(version))
-    const korean = displayOffer(input, 'ko-KR', origin)
-    const sandbox = displayOffer({ ...input, sandbox: true }, 'ko-KR', 'https://staging-console.nestarc.dev')
-    for (const key of ['terms', 'refund', 'privacy']) {
-      assert.equal(shown[key], input[key])
-      assert.equal(korean[key], 'https://nestarc.dev/ko/products/outbox-console/legal/' + version + '/' + key + '/')
-      assert.equal(sandbox[key], input[key])
-    }
-    assert.equal(displayOffer({ ...input, ...korean }, 'ko-KR', origin), null)
+  const current = Object.freeze(live('v2'))
+  const shown = displayOffer(current, 'en-US', origin)
+  assert.equal(shown.price.replace(/\s/g, ''), 'USD99.00')
+  assert.equal(shown.sandbox, false)
+  const korean = displayOffer(current, 'ko-KR', origin)
+  const preview = displayOffer({ ...current, sandbox: true }, 'ko-KR', 'https://staging-console.nestarc.dev')
+  for (const key of ['terms', 'refund', 'privacy']) {
+    assert.equal(shown[key], current[key])
+    assert.equal(korean[key], origin + '/ko/products/outbox-console/legal/v2/' + key + '/')
+    assert.equal(preview[key], current[key])
   }
+  assert.equal(displayOffer({ ...current, ...korean }, 'ko-KR', origin), null)
   for (const invalid of [
     { available: false }, { amount: 9899 }, { amount: '9900' }, { currency: 'USD' }, { currency: 'eur' },
     { sandbox: true }, { sandbox: 'false' }, { sandbox: undefined },
-    live('v0'), live('v01'), live('v-1'), live('v1.2'), live('v1/../v2'),
-    { refund: live('v2').refund }, { privacy: live('v2').privacy }, { terms: current.refund },
+    live('v0'), live('v01'), live('v-1'), live('v1.2'), live('v1/../v2'), live('v1'), live('v12'),
+    live('v1', 'https://nestarc.dev'), live('v2', 'https://nestarc.dev'),
+    { refund: live('v1').refund }, { privacy: live('v1').privacy }, { terms: current.refund },
     { terms: current.terms.replace('nestarc.dev', 'other.example') },
     { refund: current.refund.slice(0, -1) }, { privacy: current.privacy + '?source=checkout' },
     { terms: current.terms + '#terms' }, { refund: current.refund.replace('https:', 'http:') },
