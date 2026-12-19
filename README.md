@@ -184,6 +184,23 @@ General website terms, privacy and support notices remain on `nestarc.dev`.
 함께 바꾼 뒤 `npm run docs:check`를 실행한다. 기존 v1 원문과 리디렉션은 유지한다.
 실제 주문을 열기 전에 모의 응답으로만 가격, 세금 안내, 정책 링크와 구매 버튼을 점검한다.
 
+#### Privacy checks before publication · 게시 전 개인정보 점검
+
+| Scope | English | 한국어 |
+| --- | --- | --- |
+| [Product page](.vitepress/theme/console-offer.mjs) | The browser checks offer availability and separately sends a page view with a source category. Both requests omit cookies and the referring URL. Verify that Console excludes DNT and GPC requests from counts. | 제품 소개 페이지는 구매 가능 여부를 조회하고 조회 이벤트와 유입 분류를 별도로 보낸다. 두 요청 모두 쿠키와 유입 URL을 제외한다. Console에서 DNT·GPC 요청을 집계에서 제외하는지 확인한다. |
+| [Support cases](support-server/retention.js) | Web cases and confirmed email cases share the same rules. Files become eligible for deletion 90 days after closure and cases after 12 calendar months. Staff approval of a deletion request makes both eligible immediately. Case deletion removes the support purchase reference. The sales ledger is separate. | 웹 문의와 확인을 마친 이메일 문의는 종료 후 첨부파일 90일, 문의 12개월이 지나면 삭제 대상이 된다. 관리자가 삭제 요청을 승인하면 둘 다 즉시 대상이 된다. 문의 삭제 시 지원센터의 구매 참조값도 삭제한다. 판매 원장은 별도로 관리한다. |
+| [Email-only cases](support-server/mail-worker.js) | STOP removes the delivery address and pending jobs. A case-specific verifier remains for deletion requests until [approval](migrations/0007_support_guest_deletion.sql) or case removal. | 이메일 전용 문의에서 STOP으로 수신을 거부하면 발송 주소와 대기 작업을 지운다. 삭제 요청을 위한 문의별 검증값은 삭제 승인 또는 문의 삭제 시까지 남는다. |
+| [Operator inbox](support-server/mailbox-storage.js) | Case cleanup excludes this inbox. Confirm the retention period and exceptions separately. For approved removals, verify deletion of both the R2 original and D1 records including replies. | 별도 메일함은 문의 정리 대상에서 제외된다. 보관 기간과 예외를 따로 확정한다. 삭제 승인 건은 R2 원본과 답변을 포함한 D1 기록이 모두 삭제됐는지 확인한다. |
+
+The [scheduled cleanup](support-server/retention-worker.js) defaults to a dry run. Check the
+deployed mode and recent runs against the operator steps in both languages. Test an isolated
+restore and reapply deletions, including pending R2 removals, before reopening access. Keep evidence private.
+
+예약 정리 작업의 기본값은 모의 실행이다. 실제 설정과 최근 실행 기록을 두 언어에 안내된 운영자 절차와
+대조한다. 격리 환경에서 복원을 시험하고 접근을 다시 허용하기 전에 이전에 삭제된 자료와 R2 삭제 대기 건을
+다시 처리한다. 증빙은 비공개로 보관한다.
+
 ## Customer support
 
 The English and Korean pages at `/support/` and `/ko/support/` share one private case inbox.
