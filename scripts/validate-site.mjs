@@ -9,6 +9,9 @@ import { consoleLink } from '../.vitepress/theme/console-offer.mjs'
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const distDir = path.join(rootDir, '.vitepress', 'dist')
 const siteOrigin = 'https://nestarc.dev'
+// Move this pin with both general privacy notices after Console publication.
+// It never changes the archived v1 routes or enables an offer.
+const publishedConsolePrivacyVersion = 'v1'
 
 const forbiddenPublicRoutes = [
   {
@@ -444,6 +447,15 @@ async function fileExists(absolutePath) {
   }
 }
 
+export function validateConsolePrivacyLink(hrefs, prefix, version = publishedConsolePrivacyVersion) {
+  if (!['v1', 'v2'].includes(version)) throw new Error('Unknown Console privacy version')
+  const target = 'https://console.nestarc.dev' + prefix + '/products/outbox-console/legal/' + version + '/privacy/'
+  const links = hrefs.filter(href => href.includes('/products/outbox-console/legal/') && href.includes('/privacy'))
+  if (links.length !== 1 || links[0] !== target) {
+    throw new Error(prefix + '/privacy must link to exactly one Console privacy notice at ' + target)
+  }
+}
+
 function validateProductNavigation(routeToPage) {
   const consoleOrigin = new URL(process.env.VITE_CONSOLE_ORIGIN || 'https://console.nestarc.dev').origin
   const demo = consoleOrigin + '/demo/outbox-console/'
@@ -466,10 +478,12 @@ function validateProductNavigation(routeToPage) {
     for (const oldRoute of [product + 'docs/', prefix + '/pricing/']) {
       if (routeToPage.has(oldRoute)) fail(oldRoute + ': migrated Console guide must redirect without a local copy')
     }
-    validateRequiredEntryLink({
-      routeToPage, pathname: prefix + '/privacy', scope: 'Outbox Console privacy notice',
-      target: 'https://console.nestarc.dev' + prefix + '/products/outbox-console/legal/v1/privacy/',
-    })
+    const privacy = extractEntryBody(routeToPage.get(prefix + '/privacy')?.html ?? '')
+    try {
+      validateConsolePrivacyLink(extractAttributes(privacy ?? '', 'href'), prefix)
+    } catch (error) {
+      fail(error.message)
+    }
     for (const target of [
       consoleLink(consoleOrigin, prefix + '/docs/', 'direct', lang),
       consoleLink(consoleOrigin, prefix + '/pricing/', 'direct', lang),

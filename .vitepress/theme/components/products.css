@@ -203,6 +203,7 @@
 }
 .outbox-contact a:first-child { color: var(--heading); font-weight: 650; }
 .outbox-overview .console-offer { margin-top: 24px; }
+.outbox-overview .console-offer p + p { margin-top: 8px; }
 
 @media (max-width: 959px) {
   .product-feature { grid-template-columns: 59% 41%; }

@@ -1,6 +1,7 @@
 <script setup>
 import { computed, nextTick, ref, watch } from 'vue'
 import { useData } from 'vitepress'
+import { supportPortalLink } from '../console-offer.mjs'
 
 const props = defineProps({
   ticket: { type: Object, required: true },
@@ -29,14 +30,7 @@ const supportStatus = computed(() => ({
 const expiry = computed(() => props.purchase?.expiresAt
   ? new Date(props.purchase.expiresAt).toLocaleDateString(t('en-US', 'ko-KR'), { dateStyle: 'medium' })
   : '')
-const portal = computed(() => {
-  if (!props.portalUrl) return null
-  try {
-    const url = new URL(props.portalUrl)
-    return url.protocol === 'https:' || (url.protocol === 'http:' && ['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname))
-      ? url.href : null
-  } catch { return null }
-})
+const portal = computed(() => supportPortalLink(props.portalUrl, lang.value))
 
 function dismiss() {
   confirming.value = linking.value = invalid.value = false

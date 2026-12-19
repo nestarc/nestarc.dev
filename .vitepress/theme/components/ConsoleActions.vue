@@ -33,10 +33,11 @@ onBeforeUnmount(() => request.abort())
     :docs="link(base + '/docs/')" :pricingUrl="link(base + '/pricing/')" />
   <div v-if="offer" class="console-offer" aria-live="polite">
     <p>
-      <strong v-if="offer.sandbox">Paddle Sandbox · </strong><strong>{{ offer.price }}</strong> · {{ ko ? '일회성 결제' : 'One-time payment' }} ·
-      <a class="console-buy" :href="link('/checkout')" rel="noreferrer">{{ ko ? 'Paddle에서 구매하기' : 'Buy with Paddle' }}</a>
+      <strong v-if="offer.sandbox">Paddle Sandbox · </strong><strong>{{ offer.price }}</strong> · {{ ko ? '일회성 결제' : 'One-time payment' }}
     </p>
+    <p id="console-tax-notice">{{ offer.taxNotice }}</p>
     <p>
+      <a class="console-buy" :href="link('/checkout')" rel="noreferrer" aria-describedby="console-tax-notice">{{ ko ? 'Paddle에서 구매하기' : 'Buy with Paddle' }}</a> ·
       <a :href="offer.terms" rel="noreferrer">{{ ko ? '이용 약관' : 'Terms' }}</a> ·
       <a :href="offer.refund" rel="noreferrer">{{ ko ? '환불 정책' : 'Refund policy' }}</a> ·
       <a :href="offer.privacy" rel="noreferrer">{{ ko ? '개인정보 처리방침' : 'Privacy policy' }}</a>

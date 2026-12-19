@@ -9,6 +9,16 @@ export function consoleLink(origin, path, source, lang) {
   return url.href
 }
 
+// The support API supplies the paired portal. Send only the selected language.
+export function supportPortalLink(portal, lang) {
+  if (!portal || !URL.canParse(portal)) return null
+  const url = new URL(portal)
+  const local = url.protocol === 'http:' && ['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname)
+  if ((!local && url.protocol !== 'https:') || url.href !== url.origin + '/portal') return null
+  url.searchParams.set('lang', lang === 'ko' ? 'ko' : 'en')
+  return url.href
+}
+
 // README links are shared by npm and GitHub. Classify known hosts locally only.
 export function visitSource(search, fallback = 'direct', referrer = '') {
   const values = new URLSearchParams(search).getAll('src')
@@ -94,7 +104,10 @@ export function displayOffer(offer, locale, origin) {
     }
     const format = new Intl.NumberFormat(locale, { style: 'currency', currency, currencyDisplay: 'code' })
     const scale = 10 ** format.resolvedOptions().maximumFractionDigits
-    return { price: format.format(amount / scale), ...policies, sandbox: offer.sandbox === true }
+    const taxNotice = locale === 'ko-KR'
+      ? '세금은 구매 지역과 과세 구분에 따라 달라집니다. 최종 결제 금액은 결제창에서 확인하세요.'
+      : 'Taxes vary by location and tax status. Check the final total at checkout.'
+    return { price: format.format(amount / scale), taxNotice, ...policies, sandbox: offer.sandbox === true }
   } catch {
     return null
   }

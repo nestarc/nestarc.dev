@@ -162,6 +162,28 @@ only in an isolated review copy. Production offers require all three approved
 Console v2 URLs. Moving v1 leaves online checkout paused.
 General website terms, privacy and support notices remain on `nestarc.dev`.
 
+### Coordinating a future policy release
+
+1. Keep `publishedConsolePrivacyVersion` in [site validation](scripts/validate-site.mjs)
+   at `v1` during review. Preparing or publishing a policy does not open checkout.
+2. After approval, verify all six English and Korean policy pages on Console against
+   the approved text with orders still paused. Check the current policy links on the
+   landing, installation, pricing, checkout and portal pages in both languages.
+3. In one change, update the Console privacy link and revision date in
+   [privacy.md](privacy.md) and [ko/privacy.md](ko/privacy.md) along with the version
+   in site validation. Run `npm run docs:check`. Leave the v1 originals, redirects and
+   their monitoring in place. If the current policy changes back, revert all three files together.
+4. Check both product pages with checkout paused. A valid production offer requires
+   `available: true`, `sandbox: false`, USD 99 and all three exact v2 URLs. Only then
+   should the price, tax and final total guidance, policy links and purchase link appear.
+   Test that state with a mock offer before opening orders.
+
+**정책 전환 순서** — 검토 중에는 일반 개인정보처리방침의 링크와 검증 버전을 v1으로 유지한다.
+승인 후에도 주문을 중지한 채 Console 한·영 정책 6개의 본문과 주요 화면의 링크를 확인한다.
+그다음 두 언어의 일반 개인정보처리방침에서 제품 정책 링크와 수정일을 갱신하고 검증 버전도
+함께 바꾼 뒤 `npm run docs:check`를 실행한다. 기존 v1 원문과 리디렉션은 유지한다.
+실제 주문을 열기 전에 모의 응답으로만 가격, 세금 안내, 정책 링크와 구매 버튼을 점검한다.
+
 ## Customer support
 
 The English and Korean pages at `/support/` and `/ko/support/` share one private case inbox.
@@ -371,3 +393,17 @@ Only an opaque purchase reference is stored with the case. On each read the sale
 checks the current entitlement and the support period. Only staff see a transaction ID.
 An unavailable sales server leaves the thread usable and displays an unverified status.
 Test paid, expired, revoked and reused codes in isolation before enabling real purchases.
+
+Keep this integration off while Console only reports readiness. Once the sales server
+is connected with new orders paused, verify both origins and the paired secret. Check
+that the staff health response reports `checks.sales === true`. From a customer's case,
+confirm that the code link opens `/portal?lang=en` or `/portal?lang=ko` according to
+the page language, including when the browser prefers the other language.
+Use test orders in isolation. Reserve the production code and refund checks for a
+separately approved operator purchase before public checkout.
+
+**구매 인증 점검** — 상태 조회 전용 단계에서는 지원센터 구매 인증을 비활성 상태로 유지한다.
+신규 주문이 중지된 판매 서버를 연결한 뒤 양쪽 주소와 공유 키 설정을 맞추고 관리자 상태 검사에서
+`checks.sales === true`를 확인한다. 브라우저 기본 언어가 달라도 문의 화면에서 포털로 같은
+언어가 이어지는지 확인한다. 먼저 격리 환경에서 만료·재사용·회수를 시험하고, 운영 검증은
+별도 승인을 받은 운영자 한정 구매와 환불 시험에서 진행한다.

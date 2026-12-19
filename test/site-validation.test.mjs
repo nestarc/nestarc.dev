@@ -11,6 +11,7 @@ import {
   extractSrcsetUrls,
   outputPathForUrl,
   robotsDisallowsPath,
+  validateConsolePrivacyLink,
   validateSitemapLocation,
   wildcardRobotsDisallowRules,
 } from '../scripts/validate-site.mjs'
@@ -296,6 +297,24 @@ test('only migrated Console guides and v1 policies redirect externally in both l
   }
 })
 
+test('both general privacy notices link only to the selected Console version and language', async () => {
+  const md = new MarkdownIt()
+  for (const prefix of ['', '/ko']) {
+    const source = await readFile(path.join(rootDir, prefix, 'privacy.md'), 'utf8')
+    validateConsolePrivacyLink(extractAttributes(md.render(source), 'href'), prefix)
+    const target = 'https://console.nestarc.dev' + prefix + '/products/outbox-console/legal/'
+    for (const version of ['v1', 'v2']) {
+      const expected = target + version + '/privacy/'
+      const other = target + (version === 'v1' ? 'v2' : 'v1') + '/privacy/'
+      const wrongLanguage = expected.replace('.dev' + prefix + '/', prefix ? '.dev/' : '.dev/ko/')
+      validateConsolePrivacyLink([prefix + '/support/privacy', expected], prefix, version)
+      for (const links of [[], [other], [expected, other], [wrongLanguage], [expected + '?draft']]) {
+        assert.throws(() => validateConsolePrivacyLink(links, prefix, version), /Console privacy notice/)
+      }
+    }
+  }
+})
+
 test('Console v1 archives and v2 drafts can render only in isolated, complete previews', () => {
   const routes = version => ['', '/ko'].flatMap(prefix => ['terms', 'refund', 'privacy'].map(kind =>
     prefix + '/products/outbox-console/legal/' + version + '/' + kind + '/'))
@@ -382,6 +401,8 @@ test('live checkout requires US$99 and the exact Console v2 policy URLs', async 
   assert.equal(shown.price.replace(/\s/g, ''), 'USD99.00')
   assert.equal(shown.sandbox, false)
   const korean = displayOffer(current, 'ko-KR', origin)
+  assert.match(shown.taxNotice, /Taxes vary by location and tax status.*final total at checkout/)
+  assert.match(korean.taxNotice, /구매 지역과 과세 구분.*최종 결제 금액.*결제창/)
   const preview = displayOffer({ ...current, sandbox: true }, 'ko-KR', 'https://staging-console.nestarc.dev')
   for (const key of ['terms', 'refund', 'privacy']) {
     assert.equal(shown[key], current[key])

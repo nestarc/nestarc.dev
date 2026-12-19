@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import { DatabaseSync } from 'node:sqlite'
 import { test } from 'node:test'
+import { supportPortalLink } from '../.vitepress/theme/console-offer.mjs'
 import { linkPurchase, readPurchase, salesSettings } from '../support-server/purchase.js'
 
 const owner = { id: 'github:1', admin: false }
@@ -81,6 +82,23 @@ test('sales is opt-in and restricted to the matching staging or production porta
     await assert.rejects(link(), fails(503))
   }
   assert.equal(requests.length, 0)
+})
+
+test('support portal links carry only the selected language to the paired portal', () => {
+  for (const setting of [staging, production]) {
+    const { portalUrl } = salesSettings(setting)
+    for (const lang of ['en', 'ko']) {
+      assert.equal(supportPortalLink(portalUrl, lang), setting.SUPPORT_SALES_ORIGIN + '/portal?lang=' + lang)
+    }
+    for (const suffix of ['?case=private', '?lang=en', '#token', '/other']) {
+      assert.equal(supportPortalLink(portalUrl + suffix, 'ko'), null)
+    }
+  }
+  assert.equal(supportPortalLink('http://127.0.0.1:4310/portal', 'ko'), 'http://127.0.0.1:4310/portal?lang=ko')
+  for (const bad of [null, '', '/portal', 'javascript:alert(1)', 'http://console.nestarc.dev/portal',
+    'https://user:password@console.nestarc.dev/portal']) {
+    assert.equal(supportPortalLink(bad, 'en'), null)
+  }
 })
 
 test('only the owner of an open Outbox Console case can spend a code', async t => {
