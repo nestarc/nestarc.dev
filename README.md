@@ -132,11 +132,19 @@ For tenancy, the generated README is a short navigation page linking to the immu
 
 The English and Korean product pages link to the Console landing page at the root of
 `VITE_CONSOLE_ORIGIN` (default `https://console.nestarc.dev`). The secondary button opens
-the sample demo. Both links carry the visit source and the page language.
+the sample demo. The landing, demo, installation and pricing links carry the visit
+source and the page language.
 
 To override the landing page at build time, set `VITE_CONSOLE_LANDING_URL` to a path
 starting with `/` or a full URL on the same origin. An invalid or cross-origin URL
 leaves the demo as the primary button.
+
+The Console hosts installation at `/docs/` and pricing at `/pricing/`, with a `/ko`
+prefix for Korean. Publish those pages before deploying the matching 301 rules in
+`public/_redirects`. The redirects preserve old bookmarks to
+`/products/outbox-console/docs/` and `/pricing/` in both languages.
+Published v1 policies stay on nestarc.dev with their source checksums intact.
+VitePress updates their installation and pricing links when rendering the pages.
 
 ## Customer support
 

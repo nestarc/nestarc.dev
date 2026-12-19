@@ -256,7 +256,7 @@ export function structuredDataForPage(pageData) {
   }
 
   const localPath = relativePath.replace(/^ko\//, '')
-  if (['support/index.md', 'support/privacy.md', 'pricing/index.md'].includes(localPath)
+  if (['support/index.md', 'support/privacy.md'].includes(localPath)
     || consolePolicyRoutes.includes(canonicalPath)) {
     return {
       ...common,

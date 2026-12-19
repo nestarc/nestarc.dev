@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitepress'
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import path from 'node:path'
-import { checkConsolePolicyPage, checkConsolePolicySources } from './console-policy-guard.mjs'
+import { checkConsolePolicyPage, checkConsolePolicySources, configureConsolePolicyMarkdown } from './console-policy-guard.mjs'
 import { configureApiMarkdown } from './api-page.mjs'
 import { packageLink } from './package-locales.mjs'
 import { protectPackageVersions } from './package-version-html.mjs'
@@ -502,7 +502,12 @@ for (const item of toolCatalog) {
 }
 
 export default defineConfig({
-  markdown: { config: configureApiMarkdown },
+  markdown: {
+    config(md) {
+      configureApiMarkdown(md)
+      configureConsolePolicyMarkdown(md)
+    },
+  },
   transformHtml: protectPackageVersions,
   vite: {
     resolve: {
@@ -552,10 +557,6 @@ export default defineConfig({
         ['/ko/products/', '2026-12-12'],
         ['/products/outbox-console/', '2026-12-12'],
         ['/ko/products/outbox-console/', '2026-12-12'],
-        ['/products/outbox-console/docs/', '2026-12-12'],
-        ['/ko/products/outbox-console/docs/', '2026-12-12'],
-        ['/pricing/', '2026-12-13'],
-        ['/ko/pricing/', '2026-12-13'],
         ...consolePolicyRoutes.map(route => [route, '2026-12-13'] as const),
         ['/support/', '2026-12-12'],
         ['/ko/support/', '2026-12-12'],
@@ -684,7 +685,7 @@ export default defineConfig({
           { text: '시작하기', link: '/ko/getting-started' },
           { text: '한국어 핵심 가이드', link: '/ko/packages/' },
           { text: '패키지', items: packagesNavKo, activeMatch: '^/(?:ko/)?packages/' },
-          { text: '제품', items: productLinks('ko'), activeMatch: '^/ko/(products|pricing)/' },
+          { text: '제품', items: productLinks('ko'), activeMatch: '^/ko/products/' },
           { text: '도구', items: toolingNavKo, activeMatch: '^/tools/' },
           { text: '가이드', link: '/guide/' },
           { text: '블로그', link: '/blog/' },
@@ -709,7 +710,7 @@ export default defineConfig({
     nav: [
       { text: 'Getting Started', link: '/getting-started' },
       { text: 'Packages', items: packagesNav, activeMatch: '^/packages/' },
-      { text: 'Products', items: productLinks('en'), activeMatch: '^/(products|pricing)/' },
+      { text: 'Products', items: productLinks('en'), activeMatch: '^/products/' },
       { text: 'Tooling', items: toolingNav, activeMatch: '^/tools/' },
       { text: 'Guide', link: '/guide/' },
       { text: 'Blog', link: '/blog/' },

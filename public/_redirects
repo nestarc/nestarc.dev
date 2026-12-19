@@ -1,3 +1,13 @@
+# The Console serves the installation and licensing guides in both languages.
+/products/outbox-console/docs/ https://console.nestarc.dev/docs/ 301
+/products/outbox-console/docs https://console.nestarc.dev/docs/ 301
+/ko/products/outbox-console/docs/ https://console.nestarc.dev/ko/docs/ 301
+/ko/products/outbox-console/docs https://console.nestarc.dev/ko/docs/ 301
+/pricing/ https://console.nestarc.dev/pricing/ 301
+/pricing https://console.nestarc.dev/pricing/ 301
+/ko/pricing/ https://console.nestarc.dev/ko/pricing/ 301
+/ko/pricing https://console.nestarc.dev/ko/pricing/ 301
+
 # English .html URLs below still appeared beside their clean canonical URLs in
 # Search Console on 2026-08-20. Keep an explicit permanent edge redirect for
 # each observed duplicate instead of relying only on the platform clean-URL rule.

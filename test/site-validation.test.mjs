@@ -157,14 +157,17 @@ test('separates package landing, guide, and generated API search intent', () => 
   assert.match(directory.description, /integrations\/tenancy/)
 })
 
-test('legacy crawler URLs permanently redirect to published canonical pages', async () => {
+async function redirectRules() {
   const redirects = await readFile(path.join(rootDir, 'public/_redirects'), 'utf8')
-  const rules = redirects
+  return redirects
     .split(/\r?\n/)
     .map((line) => line.trim())
     .filter((line) => line && !line.startsWith('#'))
     .map((line) => line.split(/\s+/))
+}
 
+test('legacy crawler URLs permanently redirect to published canonical pages', async () => {
+  const rules = (await redirectRules()).filter(([, target]) => target.startsWith('/'))
   assert.equal(rules.length, 78)
   for (const page of ['operations', 'self-hosting']) {
     const source = `/ko/packages/webhook/${page}.html`
@@ -236,7 +239,7 @@ test('site policies have localized WebPage metadata with their own canonical URL
   }
 })
 
-test('console pages identify the product, pricing, support and installation guide in both locales', () => {
+test('console pages identify the product, policies and support in both locales', () => {
   for (const prefix of ['', 'ko/']) {
     const data = path => structuredDataForPage({
       relativePath: prefix + path + '/index.md', title: 'Example', description: 'Example description',
@@ -245,7 +248,6 @@ test('console pages identify the product, pricing, support and installation guid
     assert.equal(data('products/outbox-console')['@type'], 'SoftwareApplication')
     assert.equal(data('products/outbox-console').screenshot,
       'https://nestarc.dev/outbox-console-preview-' + (prefix ? 'ko' : 'en') + '.png')
-    assert.equal(data('pricing')['@type'], 'WebPage')
     const support = data('support')
     assert.equal(support['@type'], 'ContactPage')
     assert.equal(support.url, 'https://nestarc.dev/' + prefix + 'support/')
@@ -256,11 +258,11 @@ test('console pages identify the product, pricing, support and installation guid
     })
     assert.equal(privacy['@type'], 'WebPage')
     assert.equal(privacy.breadcrumb.itemListElement.at(-2).item, support.url)
-    const chain = data('products/outbox-console/docs').breadcrumb.itemListElement
+    const chain = data('products/outbox-console/legal/v1/terms').breadcrumb.itemListElement
     assert.deepEqual(chain.slice(-3).map(item => item.item), [
       'https://nestarc.dev/' + prefix + 'products/',
       'https://nestarc.dev/' + prefix + 'products/outbox-console/',
-      'https://nestarc.dev/' + prefix + 'products/outbox-console/docs/',
+      'https://nestarc.dev/' + prefix + 'products/outbox-console/legal/v1/terms/',
     ])
   }
 })
@@ -270,14 +272,20 @@ const offer = {
   terms: 'https://example.org/terms', refund: 'https://example.org/refund', privacy: 'https://example.org/privacy',
 }
 
-test('both pricing pages disclose the license, support period and buyer contacts without a live offer', async () => {
-  for (const prefix of ['', 'ko/']) {
-    const markdown = await readFile(path.join(rootDir, prefix, 'pricing/index.md'), 'utf8')
-    const body = markdown.split('</script>').at(-1)
-    for (const phrase of ['US$99', 'GitHub', 'https://paddle.net/', '/' + prefix + 'support/?product=outbox-console',
-      ...(prefix ? ['팀 인원 무제한', '자동 갱신은 없습니다', '같은 주 버전', '12개월', '마이크로서비스']
-        : ['Unlimited team members', 'no automatic renewal', 'same major version', '12 months', 'microservices']),
-    ]) assert.ok(body.includes(phrase), 'Missing public pricing detail: ' + phrase)
+test('only the migrated Console guides redirect externally, keeping both languages and slash variants', async () => {
+  const rules = await redirectRules()
+  const external = rules.filter(([, target]) => !target.startsWith('/'))
+  assert.equal(external.length, 8)
+  for (const prefix of ['', '/ko']) {
+    for (const [oldPage, newPage] of [['/pricing', '/pricing/'], ['/products/outbox-console/docs', '/docs/']]) {
+      const route = prefix + oldPage
+      assert.equal(existsSync(path.join(rootDir, route, 'index.md')), false)
+      assert.equal(existsSync(path.join(rootDir, route + '.md')), false)
+      for (const source of [route, route + '/']) {
+        const expected = 'https://console.nestarc.dev' + prefix + newPage
+        assert.deepEqual(rules.filter(([from]) => from === source), [[source, expected, '301']])
+      }
+    }
   }
 })
 
@@ -319,13 +327,13 @@ test('Console v1 stays mandatory and v2 review requires all six pages in isolati
   }
 })
 
-test('the six published Console policies are reachable from pricing before checkout opens', async () => {
+test('the six published Console policies retain their original links and publication dates', async () => {
   for (const prefix of ['', 'ko/']) {
-    const pricing = await readFile(path.join(rootDir, prefix, 'pricing/index.md'), 'utf8')
     for (const kind of ['terms', 'refund', 'privacy']) {
       const route = '/' + prefix + 'products/outbox-console/legal/v1/' + kind + '/'
-      assert.ok(pricing.includes('](' + route + ')'))
       const policy = await readFile(path.join(rootDir, route, 'index.md'), 'utf8')
+      assert.ok(policy.includes('](/' + prefix + 'pricing/)'))
+      if (kind === 'terms') assert.ok(policy.includes('](/' + prefix + 'products/outbox-console/docs/)'))
       assert.match(policy, prefix ? /v1 · 2026년 12월 13일 게시/ : /v1 · Published December 13, 2026/)
       assert.doesNotMatch(policy, /policyReview|미시행|검토본|Not in effect|localhost|staging-console/i)
       assert.ok(policy.includes('](/' + prefix + 'support/?product=outbox-console)'))

@@ -288,8 +288,9 @@ function validateRequiredEntryLink({ routeToPage, pathname, target, scope }) {
     return
   }
 
+  const exact = target.includes('?') || target.startsWith('https://')
   const hasTarget = extractAttributes(html, 'href').some((href) =>
-    target.includes('?') ? href === target : canonicalRouteFromHref(href, pathname) === target)
+    exact ? href === target : canonicalRouteFromHref(href, pathname) === target)
   if (!hasTarget) {
     fail(`${pathname}: ${scope} must link to ${target}`)
   }
@@ -455,7 +456,7 @@ async function validateProductNavigation(routeToPage) {
   for (const prefix of ['', '/ko']) {
     const products = prefix + '/products/'
     const product = prefix + '/products/outbox-console/'
-    const pricing = prefix + '/pricing/'
+    const lang = prefix ? 'ko' : 'en'
     const menu = extractElementByClass(routeToPage.get(products)?.html ?? '', 'nav', 'VPNavBarMenu')
     // Products is the active dropdown on the product listing page.
     const dropdown = extractElementByClass(menu ?? '', 'div', 'active')
@@ -467,10 +468,16 @@ async function validateProductNavigation(routeToPage) {
     for (const target of [product, prefix + '/packages/', '/tools/mcp-guard/']) {
       validateRequiredEntryLink({ routeToPage, pathname: products, target, scope: 'Products' })
     }
-    for (const target of [product + 'docs/', pricing, prefix + '/guide/retry-failed-outbox-events']) {
+    for (const oldRoute of [product + 'docs/', prefix + '/pricing/']) {
+      if (routeToPage.has(oldRoute)) fail(oldRoute + ': migrated Console guide must redirect without a local copy')
+    }
+    for (const target of [
+      consoleLink(consoleOrigin, prefix + '/docs/', 'direct', lang),
+      consoleLink(consoleOrigin, prefix + '/pricing/', 'direct', lang),
+      prefix + '/guide/retry-failed-outbox-events',
+    ]) {
       validateRequiredEntryLink({ routeToPage, pathname: product, target, scope: 'Outbox Console' })
     }
-    const lang = prefix ? 'ko' : 'en'
     const landing = consoleLink(consoleOrigin, process.env.VITE_CONSOLE_LANDING_URL || '/', 'direct', lang)
     const buttons = extractElementByClass(routeToPage.get(product)?.html ?? '', 'div', 'product-buttons')
     if (landing && extractAttributes(buttons ?? '', 'href')[0] !== landing) {
@@ -489,7 +496,12 @@ async function validateProductNavigation(routeToPage) {
       const route = prefix + policy.path
       if (routeToPage.has(route) !== enabled) fail(route + ': published policy does not match source availability')
       if (!enabled) continue
-      validateRequiredEntryLink({ routeToPage, pathname: pricing, target: route, scope: 'Outbox Console policies' })
+      const guides = policy.path.endsWith('/terms/') ? ['pricing', 'docs'] : ['pricing']
+      for (const guide of guides) {
+        validateRequiredEntryLink({
+          routeToPage, pathname: route, target: `https://console.nestarc.dev${prefix}/${guide}/`, scope: 'Outbox Console policies',
+        })
+      }
       const languageMenu = extractElementByClass(routeToPage.get(route)?.html ?? '', 'div', 'VPNavBarTranslations')
       const alternate = prefix ? policy.path : '/ko' + policy.path
       if (!extractAttributes(languageMenu ?? '', 'href').includes(alternate))
@@ -591,8 +603,6 @@ async function main() {
             ['/ko/products/', 'CollectionPage'],
             ['/products/outbox-console/', 'SoftwareApplication'],
             ['/ko/products/outbox-console/', 'SoftwareApplication'],
-            ['/pricing/', 'WebPage'],
-            ['/ko/pricing/', 'WebPage'],
             ...consolePolicyRoutes.map(route => [route, 'WebPage']),
             ['/support/', 'ContactPage'],
             ['/ko/support/', 'ContactPage'],
@@ -629,7 +639,7 @@ async function main() {
           if (structuredData.url !== expectedCanonical) {
             fail(`${route}: JSON-LD URL must equal the absolute canonical URL`)
           }
-          if (consolePolicyRoutes.includes(route) || route === '/pricing/' || route === '/ko/pricing/') {
+          if (consolePolicyRoutes.includes(route)) {
             const language = route.startsWith('/ko/') ? 'ko' : 'en'
             if (structuredData.inLanguage !== language) fail(route + ': JSON-LD inLanguage must be ' + language)
           }
@@ -955,7 +965,7 @@ async function main() {
 
   for (const contract of [
     ...['', '/ko'].flatMap(prefix =>
-      ['/products/', '/products/outbox-console/', '/products/outbox-console/docs/', '/pricing/']
+      ['/products/', '/products/outbox-console/']
         .map(pathname => ({
           pathname: prefix + pathname,
           target: prefix + '/support/?product=outbox-console',
@@ -972,7 +982,7 @@ async function main() {
   }
 
   for (const contract of [
-    ...['/packages/actions/', '/packages/audit-log/', '/products/', '/products/outbox-console/', '/products/outbox-console/docs/', '/pricing/', '/support/', '/support/privacy', '/terms', '/privacy', '/guide/retry-failed-outbox-events']
+    ...['/packages/actions/', '/packages/audit-log/', '/products/', '/products/outbox-console/', '/support/', '/support/privacy', '/terms', '/privacy', '/guide/retry-failed-outbox-events']
       .flatMap(pathname => [
         { pathname, target: '/ko' + pathname, label: 'Korean locale switch' },
         { pathname: '/ko' + pathname, target: pathname, label: 'English locale switch' },

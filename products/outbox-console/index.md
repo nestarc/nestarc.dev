@@ -61,7 +61,7 @@ Your app controls which tenants operators can view and which event types they ca
 
 ## Install in your NestJS app {#check-compatibility}
 
-The release candidate supports NestJS 11 with Express, PostgreSQL and [@nestarc/outbox 0.4.1](/packages/outbox/). It uses your existing login, tenant permissions and Outbox worker.
+Outbox Console 1.1.1 supports NestJS 11 with Express, PostgreSQL and [@nestarc/outbox](/packages/outbox/) 0.4.1. It uses your existing login, tenant permissions and Outbox worker.
 
 </template>
 </OutboxOverview>

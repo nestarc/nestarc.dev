@@ -61,7 +61,7 @@ import OutboxOverview from '../../../.vitepress/theme/components/OutboxOverview.
 
 ## NestJS 앱에 설치하기 {#설치-환경-확인}
 
-현재 출시 후보 버전은 NestJS 11과 Express, PostgreSQL, [@nestarc/outbox 0.4.1](/ko/packages/outbox/)을 지원합니다. 기존 로그인과 고객사별 권한, Outbox 워커를 그대로 사용합니다.
+Outbox Console 1.1.1은 NestJS 11과 Express, PostgreSQL, [@nestarc/outbox](/ko/packages/outbox/) 0.4.1을 지원합니다. 기존 로그인과 고객사별 권한, Outbox 워커를 그대로 사용합니다.
 
 </template>
 </OutboxOverview>
