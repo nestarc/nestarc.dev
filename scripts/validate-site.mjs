@@ -12,6 +12,8 @@ const siteOrigin = 'https://nestarc.dev'
 // Move this pin with both general privacy notices after Console publication.
 // It never changes the archived v1 routes or enables an offer.
 const publishedConsolePrivacyVersion = 'v1'
+// Site revision dates, independent of the product's publication and effective dates.
+const consolePrivacyRevisions = { v1: '2026-12-19' }
 
 const forbiddenPublicRoutes = [
   {
@@ -456,7 +458,34 @@ export function validateConsolePrivacyLink(hrefs, prefix, version = publishedCon
   }
 }
 
+export function validateConsolePrivacyPair(bodies, version = publishedConsolePrivacyVersion, revision = consolePrivacyRevisions[version]) {
+  const date = new Date(revision + 'T00:00:00Z')
+  if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== revision) {
+    throw new Error('Missing or invalid site privacy revision for ' + version)
+  }
+  const notices = {
+    '': 'Last updated ' + date.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' }),
+    '/ko': `최종 수정일 ${date.getUTCFullYear()}년 ${date.getUTCMonth() + 1}월 ${date.getUTCDate()}일`,
+  }
+  for (const [prefix, label] of Object.entries(notices)) {
+    const html = bodies[prefix] ?? ''
+    validateConsolePrivacyLink(extractAttributes(html, 'href'), prefix, version)
+    const dates = [...html.matchAll(/<strong>((?:Last updated|최종 수정일)[^<]*)<\/strong>/g)]
+    if (dates.length !== 1 || dates[0][1] !== label) {
+      throw new Error(prefix + '/privacy must use the reviewed revision date for ' + version)
+    }
+  }
+}
+
 function validateProductNavigation(routeToPage) {
+  try {
+    validateConsolePrivacyPair({
+      '': extractEntryBody(routeToPage.get('/privacy')?.html ?? ''),
+      '/ko': extractEntryBody(routeToPage.get('/ko/privacy')?.html ?? ''),
+    })
+  } catch (error) {
+    fail(error.message)
+  }
   const consoleOrigin = new URL(process.env.VITE_CONSOLE_ORIGIN || 'https://console.nestarc.dev').origin
   const demo = consoleOrigin + '/demo/outbox-console/'
 
@@ -477,12 +506,6 @@ function validateProductNavigation(routeToPage) {
     }
     for (const oldRoute of [product + 'docs/', prefix + '/pricing/']) {
       if (routeToPage.has(oldRoute)) fail(oldRoute + ': migrated Console guide must redirect without a local copy')
-    }
-    const privacy = extractEntryBody(routeToPage.get(prefix + '/privacy')?.html ?? '')
-    try {
-      validateConsolePrivacyLink(extractAttributes(privacy ?? '', 'href'), prefix)
-    } catch (error) {
-      fail(error.message)
     }
     for (const target of [
       consoleLink(consoleOrigin, prefix + '/docs/', 'direct', lang),

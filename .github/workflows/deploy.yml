@@ -23,3 +23,5 @@ jobs:
       - run: npm ci
 
       - run: npm run docs:check
+      - run: npm exec -- playwright install --with-deps chromium
+      - run: npm run test:offer

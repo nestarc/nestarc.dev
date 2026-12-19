@@ -9,11 +9,14 @@ export const origin = 'https://nestarc-support-staging.pages.dev'
 export const address = 'customer@example.com'
 export const mailbox = 'support-test@nestarc.dev'
 
-function memoryD1(sql) {
+function migrate(sql) {
   const migrations = new URL('../migrations/', import.meta.url)
   for (const file of readdirSync(migrations).filter(name => name.endsWith('.sql')).sort()) {
     sql.exec(readFileSync(new URL(file, migrations), 'utf8'))
   }
+}
+
+function memoryD1(sql) {
   const meta = sql.prepare('SELECT changes() AS changes, last_insert_rowid() AS last_row_id')
   return {
     prepare(text) {
@@ -92,12 +95,9 @@ export function tokenFrom(message) {
   return match[1]
 }
 
-export function fixture(t, overrides = {}) {
-  const sql = new DatabaseSync(':memory:')
-  t.after(() => sql.close())
-  const sent = []
-  const files = new Map()
-  const env = {
+// A restored test database already has its schema. Only give it local storage bindings.
+export function storageBindings(sql, files) {
+  return {
     SUPPORT_DB: memoryD1(sql),
     SUPPORT_FILES: {
       async head(key) { return files.has(key) ? { size: files.get(key).byteLength } : null },
@@ -105,6 +105,17 @@ export function fixture(t, overrides = {}) {
       async get(key) { return files.has(key) ? { body: files.get(key), size: files.get(key).byteLength } : null },
       async delete(keys) { for (const key of [keys].flat()) files.delete(key) },
     },
+  }
+}
+
+export function fixture(t, overrides = {}) {
+  const sql = new DatabaseSync(':memory:')
+  t.after(() => sql.close())
+  migrate(sql)
+  const sent = []
+  const files = new Map()
+  const env = {
+    ...storageBindings(sql, files),
     SUPPORT_GITHUB_CLIENT_ID: 'fixture-client',
     SUPPORT_GITHUB_CLIENT_SECRET: 'fixture-secret',
     SUPPORT_ADMIN_IDS: '2',

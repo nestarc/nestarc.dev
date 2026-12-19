@@ -184,6 +184,18 @@ General website terms, privacy and support notices remain on `nestarc.dev`.
 함께 바꾼 뒤 `npm run docs:check`를 실행한다. 기존 v1 원문과 리디렉션은 유지한다.
 실제 주문을 열기 전에 모의 응답으로만 가격, 세금 안내, 정책 링크와 구매 버튼을 점검한다.
 
+Keep the reviewed site revision in `consolePrivacyRevisions` alongside the current link version.
+When only the direct Console v2 URLs are public, leave both site notices on v1.
+Change both dates and links after the Console switches its current links. Roll them back together.
+After a local build, run `npm exec -- playwright install chromium` once and `npm run test:offer`.
+Chromium serves the built pages from disk and intercepts all requests, including purchase availability
+and analytics. It never opens checkout.
+
+Console에서 v2 주소만 먼저 공개할 때는 이 사이트의 두 링크를 v1으로 유지한다.
+현행 정책이 바뀐 뒤에만 두 언어의 수정일, 링크와 검증기의 `consolePrivacyRevisions` 및 버전을
+함께 갱신한다. 복귀할 때도 모두 되돌린다. 로컬 빌드 후 위 명령으로 두 언어의 구매 버튼을
+검사한다. 모든 요청은 가로채며 운영 주문이나 조회 이벤트를 전송하지 않는다.
+
 #### Privacy checks before publication · 게시 전 개인정보 점검
 
 | Scope | English | 한국어 |
@@ -316,8 +328,65 @@ reconcile deleted data and outstanding file removals before exposing the restore
 
 The staff-only `/support-api/health` checks D1, R2 and the optional sales connection.
 Set `SUPPORT_RETENTION_START_MS` to the initial live cleanup rollout time in Unix milliseconds.
-A missing or stale success record is flagged after 36 hours. Check the scheduled Worker logs
-for aggregate results and failures. Do not log HTTP query strings, OAuth codes or request bodies.
+Check [retention health](support-server/health.js) alongside the deployed Worker mode,
+the latest scheduled results, failures and the `support_file_deletions` backlog.
+A dry run records no successful deletion run. `checks.retention` can be `null` even when
+`healthy` is true. With the start time configured, a missing success after 36 hours
+returns `false`. A success older than 36 hours also returns `false`. A recent success
+can mask a later failure, so check the latest run and each unresolved object.
+Keep query strings, OAuth codes and message contents out of logs.
+
+**예약 정리 점검** — 배포된 Worker의 실제 모드와 최근 실행 결과·실패 기록,
+`support_file_deletions` 대기 건수를 함께 확인한다. 모의 실행은 실제 정리 성공으로
+기록되지 않는다. 관리자 상태 검사에서 `healthy`가 참이어도 `checks.retention`이
+`null`이면 실행 여부는 미확인이다. 설정한 시작 시각부터 36시간이 지나도록 성공 기록이
+없거나 마지막 성공 후 36시간이 지나면 `false`가 된다. 최근 성공 후 발생한 실패는
+이 값에 바로 드러나지 않으므로 최신 실행 기록과 미처리 파일도 확인한다.
+
+#### Private review and restore record · 비공개 검토 및 복원 기록
+
+Copy the blank fields into a restricted record outside Git. Keep the minimum identifiers
+needed for recovery. Exclude addresses, message text, keys and payment details.
+For the separate operator inbox, the owner records when work actually ends. Reading or
+replying does not establish resolution. Reopen the review if the matter resumes.
+The proposed 12-month review period for this inbox remains unapproved. No expiry is enabled.
+
+아래 빈 양식은 Git 외부의 접근이 제한된 곳에서 작성한다. 복원 대조에 필요한 최소 식별값만
+남기고 이메일 주소·본문·키·결제 정보는 제외한다. 별도 메일함은 담당자가 실제 처리 완료일을
+기록한다. 읽음이나 답변 시각으로 추정하지 않으며 추가 처리가 생기면 다시 검토한다.
+별도 메일함의 처리 완료 후 12개월 검토안은 미승인 상태이며 자동 삭제 기한은 없다.
+
+| Record / 기록 | English | 한국어 |
+| --- | --- | --- |
+| Scope / 대상 | Environment, case or inbox ID, attachment IDs, owner, resolution time (UTC) | 환경, 문의 또는 메일 ID, 첨부 ID, 담당자, 처리 완료 시각(UTC) |
+| Review / 검토 | Decision, hold reason, next review, approver and approval time | 결정, 보류 사유, 재검토일, 승인자와 승인 시각 |
+| Result / 결과 | Operator and time, D1 rows and replies remaining, R2 presence, retries and verification time | 실행자와 시각, D1 잔여 행·답변 수, R2 원본 유무, 재시도와 검증 시각 |
+| Restore / 복원 | Snapshot reference, later holds or changes, replay outcome, verifier and release decision | 사본 참조값, 이후 보류·변경 내역, 재처리 결과, 확인자와 접근 재개 결정 |
+
+1. Restore into isolation with access, mail delivery and schedules disabled. Compare the
+   private completion record with current holds, subsequent changes and pending file removals.
+   Replay only confirmed removals. The regular sweep can affect other eligible cases.
+   Stop if the scope differs, a hold exists or evidence conflicts.
+2. For approved cases check the D1 message, audit and purchase references, R2 files and retry queue.
+   For the separate inbox use [reviewMailboxRemoval](support-server/mailbox-storage.js) privately
+   with the known message ID before and after removal. Resolve queued, sending or uncertain replies
+   first. Confirm the R2 original and D1 row are absent and the reply count is zero.
+   A lookup error leaves verification pending. Check preserved records before restoring access.
+
+1. 외부 접근·메일 발송·예약 작업을 끈 격리 환경에 복원한다. 비공개 삭제 완료 기록을
+   최신 보류 내역, 이후 변경 사항, 파일 삭제 대기열과 대조한다. 확인된 건만 재처리한다.
+   일반 일괄 정리는 다른 대상에도 영향을 줄 수 있다. 범위가 다르거나 보류·불일치가 있으면 중단한다.
+2. 승인된 일반 문의는 D1 메시지·감사 기록·구매 참조와 R2 파일·재시도 대기열을 확인한다.
+   별도 메일함은 확인된 메일 ID로 삭제 전후에 비공개 환경에서 `reviewMailboxRemoval`을 실행한다.
+   대기·발송 중·결과 불명인 답변부터 확인한다. R2 원본과 D1 메일 행이 없고 답변이 0건인지 확인한다.
+   조회 오류가 나면 검증을 보류한다. 보존 대상도 정상인지 확인한 뒤 접근을 재개한다.
+
+Run the [local rehearsal](test/support-restore.test.mjs) with synthetic data only.
+다음 시험은 가상 데이터와 로컬 저장소만 사용한다.
+
+```sh
+node --test test/support-restore.test.mjs
+```
 
 ### Optional support by email
 

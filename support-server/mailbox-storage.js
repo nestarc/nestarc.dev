@@ -57,6 +57,23 @@ export async function readOriginal(env, id) {
     additionalData: aad(id) }, await cipher(env), bytes.subarray(12)))
 }
 
+// For private retention checks only. No public route, message contents or deletion authority.
+export async function reviewMailboxRemoval(env, id) {
+  if (typeof id !== 'string' || !/^[a-f0-9]{64}$/.test(id)) throw new Error('Expected an inbox message ID')
+  const [object, row] = await Promise.all([
+    env.SUPPORT_FILES.head(key(id)),
+    env.SUPPORT_DB.prepare(`SELECT
+      EXISTS (SELECT 1 FROM support_mailbox_messages WHERE id = ?) AS message,
+      count(*) AS replies, count(*) FILTER (WHERE status IN ('queued','sending','uncertain')) AS unsettled
+      FROM support_mailbox_replies WHERE message_id = ?`).bind(id, id).first(),
+  ])
+  if ((object !== null && !Number.isSafeInteger(object?.size)) || ![0, 1].includes(row?.message) ||
+      !Number.isSafeInteger(row.replies) || !Number.isSafeInteger(row.unsettled)) {
+    throw new Error('Incomplete inbox check')
+  }
+  return { original: object !== null, message: !!row.message, replies: row.replies, unsettled: row.unsettled }
+}
+
 export async function routeMail(message, env, config, receive) {
   const recipient = normalizeAddress(message.to)
   if (!addresses.has(recipient)) reject()

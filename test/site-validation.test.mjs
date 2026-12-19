@@ -12,6 +12,7 @@ import {
   outputPathForUrl,
   robotsDisallowsPath,
   validateConsolePrivacyLink,
+  validateConsolePrivacyPair,
   validateSitemapLocation,
   wildcardRobotsDisallowRules,
 } from '../scripts/validate-site.mjs'
@@ -385,6 +386,29 @@ test('the six archived Console policies retain their original links and publicat
       assert.ok(addresses.every(address => ['support@nestarc.dev', 'privacy@nestarc.dev'].includes(address)))
     }
   }
+})
+
+test('switching or reverting the two privacy notices requires the reviewed versions and dates together', async () => {
+  const md = new MarkdownIt()
+  const read = async prefix => md.render(await readFile(path.join(rootDir, prefix, 'privacy.md'), 'utf8'))
+  const [en, ko] = await Promise.all([read(''), read('ko')])
+  validateConsolePrivacyPair({ '': en, '/ko': ko })
+  const sample = (v, english, korean) => Object.fromEntries(['', '/ko'].map(prefix => [
+    prefix, `<strong>${prefix ? '최종 수정일 ' + korean : 'Last updated ' + english}</strong>` +
+      `<a href="https://console.nestarc.dev${prefix}/products/outbox-console/legal/${v}/privacy/">Policy</a>`,
+  ]))
+  const old = sample('v1', 'December 19, 2026', '2026년 12월 19일')
+  const updated = sample('v2', 'February 29, 2028', '2028년 2월 29일')
+  const check = pair => validateConsolePrivacyPair(pair, 'v2', '2028-02-29')
+  check(updated)
+  for (const prefix of ['', '/ko']) {
+    for (const html of ['', old[prefix], old[prefix].replace('/v1/', '/v2/'), updated[prefix] + '<strong>Last updated today</strong>']) {
+      assert.throws(() => check({ ...updated, [prefix]: html }), /privacy/)
+    }
+  }
+  assert.throws(() => validateConsolePrivacyPair(updated, 'v2', '2027-02-29'), /revision/)
+  assert.throws(() => validateConsolePrivacyPair(updated, 'v1', '2026-12-19'), /privacy/)
+  validateConsolePrivacyPair(old, 'v1', '2026-12-19')
 })
 
 test('live checkout requires US$99 and the exact Console v2 policy URLs', async t => {
