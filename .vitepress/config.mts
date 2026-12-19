@@ -12,7 +12,6 @@ import {
   toolCatalog,
 } from '../data/package-catalog.mjs'
 import {
-  consolePolicies,
   consolePolicyRoutes,
   editorialLastUpdatedForPage,
   headForPage,
@@ -113,11 +112,6 @@ function productLinks(locale: 'en' | 'ko') {
   return [
     { text: ko ? '제품 목록' : 'All products', link: base + '/products/' },
     { text: 'Outbox Console', link: base + '/products/outbox-console/' },
-    { text: ko ? '설치 안내' : 'Installation', link: base + '/products/outbox-console/docs/' },
-    { text: ko ? '가격 및 라이선스' : 'Pricing and licensing', link: base + '/pricing/' },
-    ...consolePolicies.map(policy => ({
-      text: policy[locale], link: base + policy.path,
-    })),
   ]
 }
 

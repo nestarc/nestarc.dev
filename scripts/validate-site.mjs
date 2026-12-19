@@ -438,22 +438,32 @@ async function fileExists(absolutePath) {
   }
 }
 
-async function validateConsolePolicies(routeToPage) {
+async function validateProductNavigation(routeToPage) {
   const sources = await Promise.all(consolePolicyRoutes.map(route =>
     fileExists(path.join(rootDir, route, 'index.md'))))
   const enabled = sources.every(Boolean)
   if (!enabled && sources.some(Boolean)) fail('Outbox Console requires all six policy source pages or none')
 
   for (const prefix of ['', '/ko']) {
+    const products = prefix + '/products/'
+    const product = prefix + '/products/outbox-console/'
     const pricing = prefix + '/pricing/'
-    const menu = extractElementByClass(routeToPage.get(pricing)?.html ?? '', 'nav', 'VPNavBarMenu')
-    if (!menu) fail(pricing + ': missing main navigation')
-    const menuLinks = extractAttributes(menu ?? '', 'href')
+    const menu = extractElementByClass(routeToPage.get(products)?.html ?? '', 'nav', 'VPNavBarMenu')
+    // Products is the active dropdown on the product listing page.
+    const dropdown = extractElementByClass(menu ?? '', 'div', 'active')
+    const links = extractAttributes(dropdown ?? '', 'href')
+    if (links.length !== 2 || links[0] !== products || links[1] !== product) {
+      fail(products + ': Products menu must contain only the product list and Outbox Console, in that order')
+    }
+
+    for (const target of [product + 'docs/', pricing]) {
+      validateRequiredEntryLink({ routeToPage, pathname: product, target, scope: 'Outbox Console' })
+    }
     for (const policy of consolePolicies) {
       const route = prefix + policy.path
       if (routeToPage.has(route) !== enabled) fail(route + ': published policy does not match source availability')
-      if (menuLinks.includes(route) !== enabled) fail(pricing + ': unexpected policy menu state for ' + route)
       if (!enabled) continue
+      validateRequiredEntryLink({ routeToPage, pathname: pricing, target: route, scope: 'Outbox Console policies' })
       const languageMenu = extractElementByClass(routeToPage.get(route)?.html ?? '', 'div', 'VPNavBarTranslations')
       const alternate = prefix ? policy.path : '/ko' + policy.path
       if (!extractAttributes(languageMenu ?? '', 'href').includes(alternate))
@@ -907,7 +917,7 @@ async function main() {
     })
   }
 
-  await validateConsolePolicies(routeToPage)
+  await validateProductNavigation(routeToPage)
 
   if (!routeToPage.get('/getting-started')?.html.includes('<!--email_off-->@nestarc/tenancy@')) {
     fail('/getting-started: the versioned tenancy install command needs a Cloudflare email protection exception')
