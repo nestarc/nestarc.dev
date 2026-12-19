@@ -4,7 +4,7 @@ import { useData } from 'vitepress'
 
 const { lang } = useData()
 const ko = computed(() => lang.value === 'ko')
-const src = computed(() => ko.value ? '/outbox-console-preview-ko.png' : '/outbox-console-preview.png')
+const src = computed(() => ko.value ? '/outbox-console-preview-ko.png' : '/outbox-console-preview-en.png')
 const description = computed(() => ko.value
   ? 'Outbox Console에서 invoice.issued 이벤트의 마지막 오류와 재처리 이력을 확인하는 화면'
   : 'Outbox Console showing the last error and retry history for a failed invoice.issued event')

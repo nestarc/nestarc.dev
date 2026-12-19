@@ -244,7 +244,7 @@ test('console pages identify the product, pricing, support and installation guid
     assert.equal(data('products')['@type'], 'CollectionPage')
     assert.equal(data('products/outbox-console')['@type'], 'SoftwareApplication')
     assert.equal(data('products/outbox-console').screenshot,
-      'https://nestarc.dev/outbox-console-preview' + (prefix ? '-ko' : '') + '.png')
+      'https://nestarc.dev/outbox-console-preview-' + (prefix ? 'ko' : 'en') + '.png')
     assert.equal(data('pricing')['@type'], 'WebPage')
     const support = data('support')
     assert.equal(support['@type'], 'ContactPage')
