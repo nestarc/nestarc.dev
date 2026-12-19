@@ -130,11 +130,13 @@ For tenancy, the generated README is a short navigation page linking to the immu
 
 ## Outbox Console product page
 
-The English and Korean product pages lead with the sample demo by default.
-Once the Console landing page is published, set `VITE_CONSOLE_LANDING_URL` at
-build time to its URL on `VITE_CONSOLE_ORIGIN` (default `https://console.nestarc.dev`)
-or a path starting with `/` on that origin. Rebuild to make the product site the primary link.
-The demo remains available. Both links carry the visit source and the page language.
+The English and Korean product pages link to the Console landing page at the root of
+`VITE_CONSOLE_ORIGIN` (default `https://console.nestarc.dev`). The secondary button opens
+the sample demo. Both links carry the visit source and the page language.
+
+To override the landing page at build time, set `VITE_CONSOLE_LANDING_URL` to a path
+starting with `/` or a full URL on the same origin. An invalid or cross-origin URL
+leaves the demo as the primary button.
 
 ## Customer support
 

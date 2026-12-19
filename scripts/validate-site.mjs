@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { packageCatalog, toolCatalog } from '../data/package-catalog.mjs'
 import { reviewPolicyPath } from '../.vitepress/console-policy-guard.mjs'
 import { consolePolicies, consolePolicyRoutes } from '../.vitepress/seo-metadata.mjs'
+import { consoleLink } from '../.vitepress/theme/console-offer.mjs'
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const distDir = path.join(rootDir, '.vitepress', 'dist')
@@ -470,6 +471,11 @@ async function validateProductNavigation(routeToPage) {
       validateRequiredEntryLink({ routeToPage, pathname: product, target, scope: 'Outbox Console' })
     }
     const lang = prefix ? 'ko' : 'en'
+    const landing = consoleLink(consoleOrigin, process.env.VITE_CONSOLE_LANDING_URL || '/', 'direct', lang)
+    const buttons = extractElementByClass(routeToPage.get(product)?.html ?? '', 'div', 'product-buttons')
+    if (landing && extractAttributes(buttons ?? '', 'href')[0] !== landing) {
+      fail(`${product}: the first product button must link to ${landing}`)
+    }
     for (const pathname of [products, product]) {
       const body = extractEntryBody(routeToPage.get(pathname)?.html ?? '')
       const hasDemo = extractAttributes(body ?? '', 'href').some(href => {

@@ -14,7 +14,7 @@ const offer = ref(null)
 const loading = ref(false)
 const request = new AbortController()
 const link = path => consoleLink(origin, path, source.value, lang.value)
-const landing = import.meta.env.VITE_CONSOLE_LANDING_URL
+const landing = import.meta.env.VITE_CONSOLE_LANDING_URL || '/'
 
 onMounted(async () => {
   source.value = getSource()
