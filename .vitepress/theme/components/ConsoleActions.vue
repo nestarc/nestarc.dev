@@ -1,7 +1,7 @@
 <script setup>
 import { inject, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useData } from 'vitepress'
-import { visitOffer } from '../console-offer.mjs'
+import { consoleLink, visitOffer } from '../console-offer.mjs'
 
 const { page } = defineProps({ page: { type: String, required: true } })
 const { lang } = useData()
@@ -13,8 +13,8 @@ const getSource = inject('consoleVisitSource', () => source.value)
 const offer = ref(null)
 const loading = ref(false)
 const request = new AbortController()
-const link = path => origin + path + '?src=' + source.value
-const local = path => base + path
+const link = path => consoleLink(origin, path, source.value, lang.value)
+const landing = import.meta.env.VITE_CONSOLE_LANDING_URL
 
 onMounted(async () => {
   source.value = getSource()
@@ -34,13 +34,13 @@ onBeforeUnmount(() => request.abort())
 <template>
   <a v-if="page === 'docs'" :href="link('/portal')" rel="noreferrer">{{ ko ? '고객 포털' : 'customer portal' }}</a>
   <template v-else>
-    <p>
+    <slot v-if="page === 'product' || page === 'products'"
+      :demo="link('/demo/outbox-console/')" :portal="link('/portal')" :landing="link(landing)" />
+    <p v-else>
       <strong><a class="console-demo" :href="link('/demo/outbox-console/')" rel="noreferrer">{{ ko ? '샘플 데모 열기' : 'Try the demo' }}</a></strong>
-      · <a v-if="page === 'product'" :href="local('/products/outbox-console/docs/')">{{ ko ? '설치 안내' : 'Installation guide' }}</a>
-      <a v-else :href="local('/products/outbox-console/')">{{ ko ? '제품 살펴보기' : 'Explore Outbox Console' }}</a>
-      <template v-if="page !== 'pricing'"> · <a :href="local('/pricing/')">{{ ko ? '가격 및 라이선스' : 'Pricing and licensing' }}</a></template>
+      · <a :href="base + '/products/outbox-console/'">{{ ko ? '제품 살펴보기' : 'Explore Outbox Console' }}</a>
     </p>
-    <template v-if="page !== 'products'">
+    <template v-if="page === 'pricing' || offer">
       <div class="console-offer" aria-live="polite">
         <template v-if="offer">
           <p>
@@ -55,14 +55,12 @@ onBeforeUnmount(() => request.abort())
         </template>
         <p v-else-if="loading">{{ ko ? '결제 가능 여부 확인 중…' : 'Checking checkout availability…' }}</p>
         <p v-else>
-          {{ page === 'pricing'
-            ? (ko ? '위 금액은 예고 가격입니다.' : 'The amount above is the announced price.')
-            : (ko ? '예고 가격은 제품 1개당 US$99 일회성 결제입니다.' : 'The announced price is US$99 once per product.') }}
+          {{ ko ? '위 금액은 예고 가격입니다.' : 'The amount above is the announced price.' }}
           {{ ko ? '현재 온라인 결제를 이용할 수 없습니다.' : 'Online checkout is currently unavailable.' }}
         </p>
       </div>
     </template>
-    <p>
+    <p v-if="page === 'pricing'">
       <a :href="base + '/support/?product=outbox-console'">{{ ko ? '구매 문의 및 고객 지원' : 'Sales and support' }}</a> ·
       <a :href="link('/portal')" rel="noreferrer">{{ ko ? '고객 포털' : 'Customer portal' }}</a>
     </p>

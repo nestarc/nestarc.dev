@@ -1,5 +1,14 @@
 const sources = new Set(['home', 'github', 'guide', 'docs', 'direct', 'products', 'search', 'npm'])
 
+export function consoleLink(origin, path, source, lang) {
+  if (!path || (!path.startsWith('/') && !URL.canParse(path)) || !URL.canParse(path, origin)) return null
+  const url = new URL(path, origin)
+  if (url.origin !== origin || !['https:', 'http:'].includes(url.protocol) || url.username || url.password) return null
+  url.searchParams.set('src', source)
+  url.searchParams.set('lang', lang)
+  return url.href
+}
+
 // README links are shared by npm and GitHub. Classify known hosts locally only.
 export function visitSource(search, fallback = 'direct', referrer = '') {
   const values = new URLSearchParams(search).getAll('src')

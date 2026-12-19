@@ -221,7 +221,7 @@ export function structuredDataForPage(pageData) {
       applicationCategory: 'DeveloperApplication',
       operatingSystem: 'Cross-platform',
       softwareRequirements: 'NestJS 11, Express, PostgreSQL, @nestarc/outbox 0.4.1',
-      screenshot: siteOrigin + '/outbox-console-preview.png',
+      screenshot: siteOrigin + (relativePath.startsWith('ko/') ? '/outbox-console-preview-ko.png' : '/outbox-console-preview.png'),
     }
   }
 

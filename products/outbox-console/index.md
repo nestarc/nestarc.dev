@@ -1,38 +1,67 @@
 ---
+layout: page
+sidebar: false
 title: Nestarc Outbox Console for NestJS
 description: Inspect failed Outbox events by tenant, request one retry with a reason and check worker status and request history in your own NestJS app.
 ---
 
 <script setup>
-import ConsoleActions from '../../.vitepress/theme/components/ConsoleActions.vue'
+import OutboxOverview from '../../.vitepress/theme/components/OutboxOverview.vue'
 </script>
 
-# Nestarc Outbox Console
+<OutboxOverview>
+<template #intro>
 
-Find a failed event and request a retry without giving operators database access. The console runs in your NestJS app and uses your existing login, tenant permissions and Outbox worker.
+# Outbox Console {#nestarc-outbox-console}
 
-<ConsoleActions page="product" />
+Investigate failed events and request retries in your NestJS app without giving operators database access.
 
-<img src="/outbox-console-preview.png" width="1440" height="920" alt="Outbox Console showing a tenant’s failed events alongside the selected event and its retry history">
+</template>
+<template #recovery>
 
-## Try one recovery
+## Recover a failed event {#try-one-recovery}
 
-The demo uses sample events and a simulated worker. The console interface is in Korean. Refreshing the demo page resets your changes.
+Try these steps with sample events and a simulated worker. Refresh the demo to start over.
 
-1. Choose **아크미** (Acme). Open a failed `invoice.issued` event and inspect the last error.
-2. Select **재처리 요청** (request retry). Check the tenant and event ID, enter a short reason and confirm once.
-3. **재처리 접수** confirms that Outbox queued the event. Refresh the event to see whether the worker finished. **작업 이력** shows the operator, time, reason and request ID.
+</template>
+<template #event>
 
-If the response is lost, open **확인 필요** and look up your original request ID before deciding whether another retry is appropriate.
+### Find the failure
 
-## What your team controls
+Select **Acme** and open the first `invoice.issued` event. The last error shows that the receiving service timed out.
 
-Your application decides which tenants each operator can read and which event types are safe to retry. A viewer can inspect the same history without write access. The console displays an error summary and keeps raw event payloads and headers out of the browser.
+</template>
+<template #retry>
 
-The console queues one failed event at a time. Your worker handles delivery. A completed publication still needs verification in the receiving system if the customer is waiting for a business result.
+### Request a retry
 
-## Check compatibility
+Check the tenant and event ID. Select **Request retry**, enter a reason and confirm once to queue the event.
 
-The current release candidate targets NestJS 11 with Express, PostgreSQL and [@nestarc/outbox 0.4.1](/packages/outbox/). Install the private package, create a history table and connect your host session. The UI and API share the host origin at `/admin/outbox`.
+</template>
+<template #history>
 
-[Read the installation guide](/products/outbox-console/docs/) · [Review the recovery workflow](/guide/retry-failed-outbox-events)
+### Check the outcome
+
+Refresh the event to check the worker’s status. **Activity history** shows who requested the retry, when and why.
+
+</template>
+<template #operations>
+
+<details>
+<summary>Before retrying a live event</summary>
+
+Check the receiving system first. A timeout can occur after the receiver has processed the event. Retry only when you know it is safe, then verify the result with the receiver. If the retry response is lost, look up the original request ID in **Needs review**.
+
+Your app controls which tenants operators can view and which event types they can retry. Viewers can read the history. The browser receives an error summary and never receives raw payloads or headers.
+
+</details>
+
+</template>
+<template #install>
+
+## Install in your NestJS app {#check-compatibility}
+
+The release candidate supports NestJS 11 with Express, PostgreSQL and [@nestarc/outbox 0.4.1](/packages/outbox/). It uses your existing login, tenant permissions and Outbox worker.
+
+</template>
+</OutboxOverview>

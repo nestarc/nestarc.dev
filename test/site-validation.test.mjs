@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import test from 'node:test'
 import { checkConsolePolicyPage, checkConsolePolicySources } from '../.vitepress/console-policy-guard.mjs'
-import { consoleVisitSource, displayOffer, trackConsoleSource, visitOffer, visitSource } from '../.vitepress/theme/console-offer.mjs'
+import { consoleLink, consoleVisitSource, displayOffer, trackConsoleSource, visitOffer, visitSource } from '../.vitepress/theme/console-offer.mjs'
 import {
   extractAttributes,
   extractSrcsetUrls,
@@ -243,6 +243,8 @@ test('console pages identify the product, pricing, support and installation guid
     })
     assert.equal(data('products')['@type'], 'CollectionPage')
     assert.equal(data('products/outbox-console')['@type'], 'SoftwareApplication')
+    assert.equal(data('products/outbox-console').screenshot,
+      'https://nestarc.dev/outbox-console-preview' + (prefix ? '-ko' : '') + '.png')
     assert.equal(data('pricing')['@type'], 'WebPage')
     const support = data('support')
     assert.equal(support['@type'], 'ContactPage')
@@ -414,6 +416,17 @@ test('HTTP policies require the exact loopback sandbox origin and matching polic
   const shown = await visitOffer(origin, 'pricing', 'direct', 'en-US')
   assert.equal(shown.terms, sandboxOffer(origin).terms)
   assert.equal(shown.price, displayOffer(offer, 'en-US').price)
+})
+
+test('Console links include the locale and only use a configured landing page on the Console origin', () => {
+  const origin = 'https://console.nestarc.dev'
+  for (const path of [undefined, '', ' ', 'not a URL', '//other.example/', 'javascript:alert(1)', 'https://[', 'https://user@console.nestarc.dev/']) {
+    assert.equal(consoleLink(origin, path, 'products', 'en'), null)
+  }
+  assert.equal(consoleLink(origin, '/demo/outbox-console/', 'products', 'ko'),
+    origin + '/demo/outbox-console/?src=products&lang=ko')
+  assert.equal(consoleLink(origin, origin + '/?plan=team&src=old&lang=ko#features', 'guide', 'en'),
+    origin + '/?plan=team&src=guide&lang=en#features')
 })
 
 test('clean Console URLs classify same-origin entry pages and retain attribution through pricing', () => {

@@ -267,6 +267,11 @@ function canonicalRouteFromHref(rawHref, sourceRoute) {
   return pathname
 }
 
+function extractEntryBody(html) {
+  return extractElementByClass(html, 'main', 'product-page')
+    ?? extractElementByClass(html, 'div', 'vp-doc')
+}
+
 function validateRequiredEntryLink({ routeToPage, pathname, target, scope }) {
   const page = pageForPath(routeToPage, pathname)
   if (!page) {
@@ -276,7 +281,7 @@ function validateRequiredEntryLink({ routeToPage, pathname, target, scope }) {
 
   const html = scope === 'sidebar'
     ? extractElementByClass(page.html, 'aside', 'VPSidebar')
-    : extractElementByClass(page.html, 'div', 'vp-doc')
+    : extractEntryBody(page.html)
   if (!html) {
     fail(`${pathname}: missing ${scope} element for entry-link contract`)
     return
@@ -439,6 +444,8 @@ async function fileExists(absolutePath) {
 }
 
 async function validateProductNavigation(routeToPage) {
+  const consoleOrigin = new URL(process.env.VITE_CONSOLE_ORIGIN || 'https://console.nestarc.dev').origin
+  const demo = consoleOrigin + '/demo/outbox-console/'
   const sources = await Promise.all(consolePolicyRoutes.map(route =>
     fileExists(path.join(rootDir, route, 'index.md'))))
   const enabled = sources.every(Boolean)
@@ -456,8 +463,21 @@ async function validateProductNavigation(routeToPage) {
       fail(products + ': Products menu must contain only the product list and Outbox Console, in that order')
     }
 
-    for (const target of [product + 'docs/', pricing]) {
+    for (const target of [product, prefix + '/packages/', '/tools/mcp-guard/']) {
+      validateRequiredEntryLink({ routeToPage, pathname: products, target, scope: 'Products' })
+    }
+    for (const target of [product + 'docs/', pricing, prefix + '/guide/retry-failed-outbox-events']) {
       validateRequiredEntryLink({ routeToPage, pathname: product, target, scope: 'Outbox Console' })
+    }
+    const lang = prefix ? 'ko' : 'en'
+    for (const pathname of [products, product]) {
+      const body = extractEntryBody(routeToPage.get(pathname)?.html ?? '')
+      const hasDemo = extractAttributes(body ?? '', 'href').some(href => {
+        if (!href.startsWith(demo + '?')) return false
+        const params = new URL(href).searchParams
+        return params.get('src')?.trim() && params.get('lang') === lang
+      })
+      if (!hasDemo) fail(`${pathname}: must link to ${demo} with src and lang=${lang}`)
     }
     for (const policy of consolePolicies) {
       const route = prefix + policy.path

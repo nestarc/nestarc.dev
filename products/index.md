@@ -1,22 +1,46 @@
 ---
-title: Self-hosted products for NestJS teams
-description: Explore Nestarc Outbox Console, a commercial interface for operations teams using the open-source NestJS transactional outbox.
+layout: page
+sidebar: false
+title: Nestarc products for NestJS teams
+description: Explore Outbox Console for failed events, open-source NestJS packages for SaaS applications and mcp-guard for checking MCP configurations.
 ---
 
 <script setup>
-import ConsoleActions from '../.vitepress/theme/components/ConsoleActions.vue'
+import ProductCatalog from '../.vitepress/theme/components/ProductCatalog.vue'
 </script>
 
-# Products
+<ProductCatalog>
+<template #intro>
 
-## Nestarc Outbox Console
+# Nestarc products {#products}
 
-When a customer asks why a delivery failed, an operator can find the event, inspect its last error and request a retry. The next person on duty can see who made the request and why.
+Self-hosted software and open-source tools for NestJS teams.
 
-Outbox Console runs inside your NestJS application. It uses the same login and tenant permissions as your team. Try the workflow with sample events before connecting your own database.
+</template>
+<template #featured>
 
-<ConsoleActions page="products" />
+## Outbox Console {#nestarc-outbox-console}
 
-## Open-source packages
+Find failed events by tenant, request a retry and see who took action, right inside your NestJS app.
 
-The [NestJS package catalog](/packages/) includes [@nestarc/outbox](/packages/outbox/), the library that stores and delivers events. You can run its worker and use its administrative APIs independently of the commercial console.
+</template>
+<template #resources>
+
+## Open source {#open-source-packages}
+
+</template>
+<template #packages>
+
+### NestJS packages
+
+Use [@nestarc/outbox](/packages/outbox/) for event delivery and explore packages for tenant isolation and access control.
+
+</template>
+<template #tool>
+
+### mcp-guard
+
+Scan MCP servers and client configurations for risky permissions and exposed secrets.
+
+</template>
+</ProductCatalog>

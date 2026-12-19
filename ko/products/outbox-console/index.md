@@ -1,38 +1,67 @@
 ---
+layout: page
+sidebar: false
 title: NestJS 실패 이벤트 운영 도구 Nestarc Outbox Console
 description: 기존 NestJS 앱에서 고객사별 실패 이벤트를 찾아 사유와 함께 한 건씩 재처리하고 워커 상태와 작업 이력을 확인하세요.
 ---
 
 <script setup>
-import ConsoleActions from '../../../.vitepress/theme/components/ConsoleActions.vue'
+import OutboxOverview from '../../../.vitepress/theme/components/OutboxOverview.vue'
 </script>
 
-# Nestarc Outbox Console
+<OutboxOverview>
+<template #intro>
 
-운영자가 데이터베이스에 직접 접속하지 않고도 실패한 이벤트를 찾아 재처리를 요청할 수 있습니다. 콘솔은 기존 NestJS 앱에서 실행되며 사내 로그인, 고객사별 권한과 Outbox 워커를 그대로 사용합니다.
+# Outbox Console {#nestarc-outbox-console}
 
-<ConsoleActions page="product" />
+운영자가 데이터베이스에 직접 접속하지 않고도 NestJS 앱에서 이벤트 실패 원인을 확인하고 재처리를 요청할 수 있습니다.
 
-<img src="/outbox-console-preview.png" width="1440" height="920" alt="고객사별 실패 이벤트 목록 옆에 선택한 이벤트의 상세 정보와 재처리 이력을 표시한 Outbox Console">
+</template>
+<template #recovery>
 
-## 실패 이벤트 한 건 복구해 보기
+## 실패 이벤트 한 건 복구하기 {#실패-이벤트-한-건-복구해-보기}
 
-데모에서는 샘플 이벤트와 모의 워커를 사용합니다. 페이지를 새로 열면 변경 사항이 초기화됩니다.
+샘플 이벤트와 모의 워커로 복구 과정을 체험해 보세요. 데모를 새로고침하면 처음부터 다시 시작할 수 있습니다.
 
-1. **아크미**를 선택하고 실패한 `invoice.issued` 이벤트를 열어 마지막 오류를 확인합니다.
-2. **재처리 요청**을 누릅니다. 고객사와 이벤트 ID를 대조하고 사유를 입력한 뒤 한 번만 제출합니다.
-3. **재처리 접수**는 이벤트가 대기열에 들어갔다는 뜻입니다. 상세를 새로고침해 워커 처리 결과를 확인하세요. **작업 이력**에는 작업자, 요청 시각, 사유와 요청 ID가 남습니다.
+</template>
+<template #event>
 
-응답이 끊겼다면 **확인 필요**에서 원래 요청 ID를 조회한 뒤 다시 요청할지 판단하세요.
+### 실패 원인 찾기
 
-## 운영 권한과 처리 범위
+**아크미**를 선택하고 첫 번째 `invoice.issued` 이벤트를 엽니다. 마지막 오류에 ‘수신 서비스 응답 시간 초과’가 표시됩니다.
 
-회사에서 운영자별로 조회 가능한 고객사와 재처리를 허용할 이벤트 유형을 지정합니다. 조회 전용 담당자도 같은 이력을 읽을 수 있습니다. 화면에는 오류 요약을 제공하며 원본 이벤트 내용과 헤더는 브라우저에 전달하지 않습니다.
+</template>
+<template #retry>
 
-콘솔은 실패한 이벤트를 한 번에 한 건씩 대기열에 넣습니다. 실제 전달은 기존 워커가 담당합니다. 워커가 발행을 마친 뒤 고객이 기다리는 업무까지 완료됐는지는 수신 시스템에서 확인하세요.
+### 재처리 요청하기
 
-## 설치 환경 확인
+고객사와 이벤트 ID를 확인하세요. **재처리 요청**을 누르고 사유를 입력한 뒤 한 번만 제출하면 이벤트가 대기열에 들어갑니다.
 
-현재 출시 후보 버전은 NestJS 11과 Express, PostgreSQL, [@nestarc/outbox 0.4.1](/ko/packages/outbox/)을 지원합니다. 비공개 패키지를 설치하고 작업 이력 테이블과 기존 로그인 세션을 연결하세요. 콘솔 화면과 API는 기존 앱의 `/admin/outbox` 경로에서 제공됩니다.
+</template>
+<template #history>
 
-[설치 안내 읽기](/ko/products/outbox-console/docs/) · [실패 이벤트 복구 절차 살펴보기](/ko/guide/retry-failed-outbox-events)
+### 처리 결과 확인하기
+
+이벤트 상세를 새로고침해 워커의 처리 상태를 확인하세요. **작업 이력**에는 누가 언제 어떤 이유로 재처리를 요청했는지 기록됩니다.
+
+</template>
+<template #operations>
+
+<details>
+<summary>운영 환경에서 재처리하기 전에 확인할 사항</summary>
+
+응답 시간이 초과돼도 수신 시스템에서 이미 처리를 마쳤을 수 있습니다. 먼저 수신 기록을 확인하고 다시 전달해도 안전할 때만 재처리하세요. 처리 결과도 수신 시스템에서 확인합니다. 재처리 요청 중 응답이 끊겼다면 **확인 필요**에서 원래 요청 ID를 조회하세요.
+
+기존 앱에서 운영자별로 조회할 수 있는 고객사와 재처리할 수 있는 이벤트 유형을 지정합니다. 읽기 전용 계정으로도 작업 이력을 볼 수 있습니다. 브라우저에는 오류 요약만 전달하며 원본 이벤트 내용과 헤더는 보내지 않습니다.
+
+</details>
+
+</template>
+<template #install>
+
+## NestJS 앱에 설치하기 {#설치-환경-확인}
+
+현재 출시 후보 버전은 NestJS 11과 Express, PostgreSQL, [@nestarc/outbox 0.4.1](/ko/packages/outbox/)을 지원합니다. 기존 로그인과 고객사별 권한, Outbox 워커를 그대로 사용합니다.
+
+</template>
+</OutboxOverview>
