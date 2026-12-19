@@ -134,7 +134,9 @@ listReports() {
 
 When the same application also supports user sessions, compose a custom `subjectResolver` that tries the API key resolver and then maps the authenticated user. Do not let an unvalidated request object become an RBAC subject.
 
-For [delegated actions](/packages/actions/), check both the principal's and agent's permissions against the same tenant and resource. Recheck the grant when executing an approved write. Keep review and approval behind separate authenticated endpoints.
+For [delegated actions](/packages/actions/), check the principal's and agent's permissions against the same tenant and resource. Keep review and approval behind separate authenticated endpoints. At execution, recheck both the delegation and the reviewer's current permission.
+
+What if the reviewer lost that permission and later regained it? The same user ID can pass a fresh role check. To prevent an old approval from authorizing the change, give each grant of reviewer authority a fresh `issuanceId`. In your host policy, [bind the approval to that issuance](/packages/actions/approval#approval-binding) and check it again at execution.
 
 ## 6. Audit policy changes and denials
 

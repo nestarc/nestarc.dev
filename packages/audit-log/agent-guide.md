@@ -75,7 +75,9 @@ strict NodeNext `excludeRoutes` types. For PostgreSQL, compare `query()`, `scan(
 
 For delegated operations, use the [Actions](/packages/actions/) Prisma example as a separate
 integration. It pins tenancy 0.16.7, audit-log 0.9.1 and Outbox 0.5.0 on NestJS 11.2.8.
-The application supplies the authenticated principal, grant and reviewer. In the example,
+The application supplies the authenticated principal, grant and reviewer. The Actions 0.2.0
+example enables [approval binding](/packages/actions/approval#approval-binding) and applies
+`003-approval-bindings.sql` after `001-actions.sql`.
 `withManualTransaction()` owns the transaction. The handler uses the bound audit writer
 and the same transaction client as the action ledger. Test replay and rollback at that boundary.
 

@@ -242,13 +242,13 @@ With the RLS policy and application role configured as above, PostgreSQL filters
 
 ### Let an agent propose a role change
 
-Once the two tenants are isolated, use [Actions 0.1.0-alpha.0](/packages/actions/) to propose a change for one member, ask a human to review it and execute the approved plan. The host verifies the principal, agent and grant again at execution. Keep the same business key across retries and use the returned `actionId` to look up a committed result after a lost response.
+Once the two tenants are isolated, use [Actions 0.2.0](/packages/actions/) to let an agent propose a role change for one member. A human reviews it and the worker checks permissions again. [Compare what happens when the reviewer loses and regains access](/blog/nestjs-ai-agent-human-approval). Keep the same business key across retries and use the returned `actionId` to look up a committed result after a lost response.
 
 - Have the worker compare its authorized tenant with the stored task, then use [Tenancy 0.16.7](/packages/tenancy/installation#delegated-worker-transactions) to bind that tenant to the existing Prisma transaction.
 - [Idempotency 1.1.0](/packages/idempotency/how-it-works#delegated-seat-reservation) can replay an HTTP receipt. Keep a durable command record so a new HTTP key cannot repeat the change.
 - [Audit Log 0.9.1](/packages/audit-log/) records who acted. [Outbox 0.5.0](/packages/outbox/) stores an event in the same transaction for delivery after commit.
 
-Actions requires NestJS `^11.2.8` or `^12.0.1`. With Idempotency 1.1.0 the NestJS 12 minimum rises to **12.7.2**. The [strict consumer checks](https://github.com/nestarc/actions/blob/v0.1.0-alpha.0/test/consumers/README.md) cover those four releases together on NestJS 11.2.8 and 12.7.2. The database recovery example includes Inbox 0.2.0 and runs on NestJS 11.
+Actions requires NestJS `^11.2.8` or `^12.0.1`. With Idempotency 1.1.0 the NestJS 12 minimum rises to **12.7.2**. The [strict consumer checks](https://github.com/nestarc/actions/blob/v0.2.0/test/consumers/README.md) cover those four releases together on NestJS 11.2.8 and 12.7.2. The database recovery example includes Inbox 0.2.0 and runs on NestJS 11.
 
 ### Other starting points
 
@@ -287,7 +287,7 @@ Your NestJS App
 | Package | Role |
 |---------|------|
 | [@nestarc/tenancy](/packages/tenancy/) | Row-level tenant isolation via PostgreSQL RLS |
-| [@nestarc/actions](/packages/actions/) | Delegated operations with grant checks, human approval and a PostgreSQL execution record (alpha) |
+| [@nestarc/actions](/packages/actions/) | Human approval for agent actions, optional permission binding and PostgreSQL receipts |
 | [@nestarc/safe-response](/packages/safe-response/) | Standardized API response wrapping + Swagger |
 | [@nestarc/audit-log](/packages/audit-log/) | PostgreSQL automatic tracking and PostgreSQL/SQL Server transactional manual events |
 | [@nestarc/feature-flag](/packages/feature-flag/) | DB-based feature flags with tenant overrides |

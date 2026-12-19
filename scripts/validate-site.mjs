@@ -988,6 +988,9 @@ async function main() {
           scope: 'Outbox Console support',
         }))),
     { pathname: '/guide/', target: '/guide/async-delivery-workflow', scope: 'landing' },
+    { pathname: '/packages/actions/', target: '/blog/nestjs-ai-agent-human-approval', scope: 'Actions walkthrough' },
+    { pathname: '/blog/nestjs-ai-agent-human-approval', target: '/packages/actions/installation', scope: 'Actions first read' },
+    { pathname: '/blog/nestjs-ai-agent-human-approval', target: '/packages/actions/approval', scope: 'Actions approval setup' },
     ...['/guide/async-delivery-workflow', '/packages/outbox/installation', '/packages/outbox/retry-backoff', '/blog/http-202-is-not-delivery-nestjs']
       .map(pathname => ({ pathname, target: '/guide/retry-failed-outbox-events', scope: 'Outbox recovery' })),
     { pathname: '/guide/adoption-roadmap', target: '/guide/async-delivery-workflow', scope: 'adoption' },

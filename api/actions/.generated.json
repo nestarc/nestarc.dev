@@ -2,7 +2,7 @@
   "package": "@nestarc/actions",
   "slug": "actions",
   "repository": "actions",
-  "version": "0.1.0-alpha.0",
-  "tag": "v0.1.0-alpha.0",
-  "commit": "029de494509962da744a12fd5dfb5a6cc7811e31"
+  "version": "0.2.0",
+  "tag": "v0.2.0",
+  "commit": "f18df41a5d8c127e7c62c7147374ecc56c7e7289"
 }

@@ -242,13 +242,13 @@ RLS 정책과 애플리케이션 역할을 위와 같이 구성하면 PostgreSQL
 
 ### 에이전트에 역할 변경 위임하기
 
-두 테넌트가 분리되는지 확인한 뒤 [Actions 0.1.0-alpha.0](/ko/packages/actions/)으로 특정 회원의 역할 변경을 제안하고 사람이 검토해 승인하는 흐름을 구성할 수 있습니다. 서버는 실행 시점에 사용자와 에이전트의 권한 및 위임 상태를 다시 확인합니다. 재시도할 때는 같은 업무 키를 유지하고, 응답을 받지 못했다면 반환된 `actionId`로 결과를 조회하세요.
+두 테넌트가 분리되는지 확인한 뒤 [Actions 0.2.0](/ko/packages/actions/)으로 에이전트가 제안한 회원 역할 변경을 사람이 검토하도록 구성하세요. 승인 권한을 회수한 뒤 다시 부여해도 [기존 승인으로 실행하지 못하게 설정](/ko/packages/actions/#approval-binding)할 수 있습니다. 같은 요청을 재시도할 때는 업무 키를 유지하고, 응답을 받지 못했다면 `actionId`로 결과를 조회하세요.
 
 - [Tenancy 0.16.7](/ko/packages/tenancy/)을 사용하는 워커는 권한을 확인한 테넌트와 저장된 작업의 테넌트를 대조하고 기존 Prisma 트랜잭션에 연결합니다.
 - [Idempotency 1.1.0](/ko/packages/idempotency/)은 같은 HTTP 요청에 접수 번호를 다시 돌려줄 수 있습니다. HTTP 키가 바뀌어도 업무가 중복되지 않도록 명령 기록을 데이터베이스에 보관하세요.
 - [Audit Log 0.9.1](/ko/packages/audit-log/)으로 실행 주체와 변경 내용을 기록하고, [Outbox 0.5.0](/ko/packages/outbox/)으로 커밋 후 전달할 이벤트를 같은 트랜잭션에 저장합니다.
 
-Actions의 NestJS 요구사항은 `^11.2.8` 또는 `^12.0.1`입니다. Idempotency 1.1.0도 함께 쓴다면 NestJS 12의 하한은 **12.7.2**입니다. [패키지 통합 검사](https://github.com/nestarc/actions/blob/v0.1.0-alpha.0/test/consumers/README.md)는 위 네 패키지를 NestJS 11.2.8과 12.7.2에 함께 설치해 검증합니다. Inbox 0.2.0을 포함한 데이터베이스 복구 예제는 NestJS 11에서 실행합니다.
+Actions의 NestJS 요구사항은 `^11.2.8` 또는 `^12.0.1`입니다. Idempotency 1.1.0도 함께 쓴다면 NestJS 12의 하한은 **12.7.2**입니다. [패키지 통합 검사](https://github.com/nestarc/actions/blob/v0.2.0/test/consumers/README.md)는 위 네 패키지를 NestJS 11.2.8과 12.7.2에 함께 설치해 검증합니다. Inbox 0.2.0을 포함한 데이터베이스 복구 예제는 NestJS 11에서 실행합니다.
 
 ### 다른 도입 예제
 

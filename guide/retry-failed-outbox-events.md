@@ -68,7 +68,7 @@ For a delegated retry, use [Actions](/packages/actions/) with Outbox 0.5.0 and [
 3. A trusted worker rechecks the grant, approval and receiver evidence. Pass the approved values to `scope.retryIfUnchanged(tx, eventId, failureToken)` in the same transaction that records execution. On `conflict`, roll back and review the current failure. Never fall back to `retry(eventId)`.
 4. Report the event as queued once `applied` commits. If the response is lost, [look up the action receipt](/packages/actions/approval#recover-a-lost-response) with `actions.get(actor, actionId)` under the original delegation before deciding whether more work is needed.
 
-The [conditional retry example](/packages/outbox/retry-backoff#conditional-tenant-retry) shows both transactions. The [Actions recovery test](https://github.com/nestarc/actions/blob/v0.1.0-alpha.0/test/consumers/recovery.cjs) follows this report through two approvals, a second failure and a lost acknowledgement. Its receiver records evidence in the same PostgreSQL database. For a separate receiving service, reconcile its durable records before authorizing a retry.
+The [conditional retry example](/packages/outbox/retry-backoff#conditional-tenant-retry) shows both transactions. The [Actions recovery test](https://github.com/nestarc/actions/blob/v0.2.0/test/consumers/recovery.cjs) follows this report through two approvals, a second failure and a lost acknowledgement. Its receiver records evidence in the same PostgreSQL database. For a separate receiving service, reconcile its durable records before authorizing a retry.
 
 ## 4. Verify the business result
 

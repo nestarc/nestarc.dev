@@ -236,6 +236,12 @@ For [Idempotency 1.1.0](/packages/idempotency/), a matching request can replay a
 
 With [Actions](/packages/actions/approval#recover-a-lost-response), look up the original `actionId` under the verified delegation. An executed receipt confirms the local transaction. A retry result of `queued` still needs a separate delivery check.
 
+### Actions returns STALE_PLAN after approval
+
+Check whether the policy version, parsed input or target preview changed. If you enabled [approval binding](/packages/actions/approval#approval-binding), also check whether the reviewer lost and regained permission, the target generation changed or the approval predates the binding policy. An approval without a binding cannot establish which permission the reviewer held at the time.
+
+Revoke the obsolete approval. Confirm intent again, issue a new business key and request a fresh approval. Never backfill a missing binding from current permissions.
+
 ### A conditional retry returns null or conflict
 
 Check `npm ls @nestarc/outbox` and the [optional migration](/packages/outbox/installation#failure-tracking). Outbox 0.4.1 and 0.4.2 lack the conditional API. In 0.5.0, `getFailure()` returns `null` for an ineligible event, including a failure predating the migration. Verify the authorized tenant, current state and trigger. If `retryIfUnchanged()` returns `conflict`, roll back and inspect the current attempt. Avoid substituting `retry()` for an approved retry.

@@ -234,3 +234,31 @@ html[lang='ko'] .VPHero .tagline {
 html:not(.dark) .site-policy .vp-doc a {
   color: var(--vp-c-brand-2);
 }
+
+.actions-guide .vp-doc :is(h1, h2) {
+  text-wrap: balance;
+}
+
+:lang(ko).actions-guide .vp-doc :is(h1, h2, p, li) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+html:not(.dark) .actions-guide .vp-doc a {
+  color: var(--vp-c-brand-2);
+}
+
+/* Keep the package pin visible alongside the copy button on narrow screens. */
+@media (max-width: 700px) {
+  .actions-guide .vp-doc .language-sh pre code {
+    width: 100%;
+    padding-right: 60px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+  .actions-guide .vp-doc .language-sh .line > span {
+    display: inline-block;
+    max-width: 100%;
+  }
+}

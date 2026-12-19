@@ -100,7 +100,7 @@ test('accepts the checked-in catalog and does not mutate its input', () => {
       .filter(({ releaseProvenance }) => releaseProvenance === 'slsa')
       .map(({ slug }) => slug)
       .sort(),
-    ['api-keys', 'audit-log', 'idempotency', 'inbox', 'jobs', 'outbox', 'rag', 'rbac', 'safe-response'],
+    ['actions', 'api-keys', 'audit-log', 'idempotency', 'inbox', 'jobs', 'outbox', 'rag', 'rbac', 'safe-response'],
   )
 })
 

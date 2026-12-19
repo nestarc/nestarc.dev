@@ -16,7 +16,7 @@ Check your package and Prisma versions in the [compatibility matrix](#compatibil
 
 Prisma 7 requires Node.js `^20.19.0`, `^22.12.0`, or `>=24.0.0`. Choose a runtime supported by every package you install. Tenancy 0.16.7 and Audit Log 0.9.1 require Node.js `^22.23.4 || ^24.22.1`. API Keys 0.4 declares Node.js 22.13+ within the 22.x line or Node.js 24.x. Outbox 0.5.0 requires Node 22+, while Jobs 0.4 and Idempotency 1.1.0 support Node 22/24.
 
-For [Actions with Tenancy, Idempotency, Audit Log and Outbox](/packages/actions/#how-the-packages-fit-together), the [published-package checks](https://github.com/nestarc/actions/blob/v0.1.0-alpha.0/test/consumers/README.md#verify-published-packages) cover NestJS 11.2.8 and 12.7.2 with Prisma 7.10.1. Use TypeScript `NodeNext` on NestJS 12. Idempotency 1.1.0 sets the shared NestJS 12 minimum at 12.7.2. The PostgreSQL recovery example with Inbox runs on NestJS 11.
+For [Actions 0.2.0 with Tenancy, Idempotency, Audit Log and Outbox](/packages/actions/#how-the-packages-fit-together), the [published-package checks](https://github.com/nestarc/actions/blob/v0.2.0/test/consumers/README.md#verify-published-packages) cover NestJS 11.2.8 and 12.7.2 with Prisma 7.10.1. Use TypeScript `NodeNext` on NestJS 12. Idempotency 1.1.0 sets the shared NestJS 12 minimum at 12.7.2. The PostgreSQL recovery example with Inbox runs on NestJS 11.
 
 ## Install the PostgreSQL Adapter
 

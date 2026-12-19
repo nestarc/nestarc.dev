@@ -163,11 +163,13 @@ Run the two-tenant example to check your first integration. The same refund ques
 
 ## Step 8: Delegated Actions
 
-Start with one operation a user wants to delegate. For a role change, let the agent propose the target and new role. Have a person review the change and keep execution in a trusted worker. Actions is an alpha release and can be evaluated independently of RAG.
+Start with a [read under a restricted grant](/packages/actions/installation). You can run it without a database, model provider or RAG. For a write, let the agent propose a member's new role, have a person review it and let a trusted worker execute it.
 
 <AdoptionStagePackages :step="8" />
 
-Try a [read with a restricted grant](/packages/actions/installation) first. Before enabling writes, [verify approval and recovery](/packages/actions/approval) with a revoked grant, a changed member record and a lost response. For a delegated delivery retry, use Outbox 0.5.0 with failure tracking enabled. The Jobs 0.4.2 bridge still uses Outbox 0.4.1.
+Before enabling writes, [verify approval and recovery](/packages/actions/approval) with a revoked grant, a changed member record and a lost response. Then try [approval binding in Actions 0.2.0](/packages/actions/approval#approval-binding). Revoke and restore the reviewer's permission after approval. The worker should return `STALE_PLAN` and leave the member's role unchanged.
+
+For a delegated delivery retry, use Outbox 0.5.0 with failure tracking enabled. The Jobs 0.4.2 bridge still uses Outbox 0.4.1.
 
 ---
 

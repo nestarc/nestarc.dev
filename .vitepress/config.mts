@@ -373,6 +373,7 @@ const sidebar: Record<string, SidebarGroup[]> = {
         { text: 'Introduction', link: '/packages/actions/' },
         { text: 'Install and Run a Read', link: '/packages/actions/installation' },
         { text: 'Approval and Recovery', link: '/packages/actions/approval' },
+        { text: 'Role Change Walkthrough', link: '/blog/nestjs-ai-agent-human-approval' },
         { text: 'PostgreSQL Adapter', link: '/api/actions/postgres' },
       ],
     },
@@ -382,7 +383,8 @@ const sidebar: Record<string, SidebarGroup[]> = {
       text: '@nestarc/actions',
       items: [
         { text: '작업 제안과 승인', link: '/ko/packages/actions/' },
-        { text: '설치 및 조회 예제 (영문)', link: '/packages/actions/installation' },
+        { text: '설치와 첫 조회', link: '/ko/packages/actions/#first-read' },
+        { text: '권한 재발급과 기존 승인', link: '/ko/packages/actions/#approval-binding' },
         { text: '승인과 복구 (영문)', link: '/packages/actions/approval' },
         { text: 'API 참조 (영문)', link: '/api/actions/modules' },
       ],

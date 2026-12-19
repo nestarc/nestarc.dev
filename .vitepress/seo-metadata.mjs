@@ -18,7 +18,7 @@ const collectionPageTypes = new Map([
 ])
 
 const packageLandingTitles = {
-  actions: 'Delegated Actions and Human Approval for NestJS',
+  actions: 'Human Approval for AI Agent Actions in NestJS',
   'api-keys': 'Secure NestJS API Keys with @nestarc/api-keys',
   'audit-log': 'NestJS Audit Logging with Prisma and @nestarc/audit-log',
   'data-subject': 'NestJS GDPR and CCPA Workflows with @nestarc/data-subject',

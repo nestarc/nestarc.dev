@@ -44,7 +44,7 @@ export async function runTask<T>(
 }
 ```
 
-[Actions의 Prisma 예제](https://github.com/nestarc/actions/blob/v0.1.0-alpha.0/examples/prisma/src/store.ts)는 감사 로그와 업무 변경, 액션 상태, 발송할 이벤트를 한 트랜잭션에 기록합니다. 이 예제는 `nestarc.tenant_id`를 사용하므로 tenancy의 기본값 `app.current_tenant`와 구분해 모듈과 RLS 정책의 키를 맞추세요.
+[Actions 0.2.0의 Prisma 예제](https://github.com/nestarc/actions/blob/v0.2.0/examples/prisma/src/store.ts)는 감사 로그와 업무 변경, 액션 상태, 발송할 이벤트를 한 트랜잭션에 기록합니다. 예제의 액션 원장과 [승인 권한 발급 ID를 저장하는 테이블](/ko/packages/actions/#approval-binding)은 RLS 정책에서 `nestarc.tenant_id`를 사용합니다. Tenancy의 기본값은 `app.current_tenant`이므로 예제를 적용할 때 `dbSettingKey`를 `nestarc.tenant_id`로 맞추세요.
 
 [0.16.7의 PostgreSQL 검증 코드](https://github.com/nestarc/nestjs-tenancy/blob/v0.16.7/test/compat/fixture/templates/background.ts)는 NestJS 12.7.2와 Prisma 7.10.1에서 RLS를 강제하고 제한된 DB 역할로 두 테넌트의 작업을 동시에 실행합니다. 문맥이 없거나 일치하지 않거나 우회가 활성화되면 업무 쓰기가 시작되지 않습니다. 롤백과 연결 풀 재사용 후에도 다른 테넌트의 행이 보이지 않는지 검사합니다. [실행 방법](/packages/tenancy/installation#delegated-worker-transactions)
 

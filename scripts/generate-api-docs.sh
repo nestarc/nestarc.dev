@@ -163,9 +163,8 @@ for entry in "${PACKAGES[@]}"; do
   case "$RELEASE_PROVENANCE" in
     gitHead)
       ;;
-    slsa|rebuild)
+    slsa)
       # Bind the npm signature check to the installed version and digest.
-      # The catalog requires either signed provenance or an exact rebuild.
       PROVENANCE_AUDIT_DIR="$WORK_DIR/.provenance-audit/$PKG"
       mkdir -p "$PROVENANCE_AUDIT_DIR"
       node -e '
@@ -275,23 +274,6 @@ for entry in "${PACKAGES[@]}"; do
     npm ci --ignore-scripts --no-audit --no-fund
   else
     npm install --ignore-scripts --no-audit --no-fund
-  fi
-
-  # Compare the first Actions release byte for byte with the signed npm
-  # artifact before TypeDoc reads its source.
-  if [ "$RELEASE_PROVENANCE" = "rebuild" ]; then
-    node "$PKG_DIR/node_modules/typescript/bin/tsc" -p tsconfig.json
-    npm pack --ignore-scripts --json --pack-destination "$WORK_DIR" > "$WORK_DIR/pack.json"
-    node -e '
-      const { createHash } = require("node:crypto");
-      const { readFileSync } = require("node:fs");
-      const [dir, expected] = process.argv.slice(1);
-      const [pack] = require(dir + "/pack.json");
-      const bytes = readFileSync(dir + "/" + pack.filename);
-      if ("sha512-" + createHash("sha512").update(bytes).digest("base64") !== expected) {
-        throw new Error("Rebuilt package differs from the signed npm release");
-      }
-    ' "$WORK_DIR" "$AUDITED_INTEGRITY"
   fi
 
   # Follow the package's public exports so every supported subpath receives

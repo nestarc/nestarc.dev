@@ -298,7 +298,7 @@ export async function runTask<T>(
 
 Run every business query on `bound`. A different tenant already bound to the transaction causes rejection. Await all work inside the context and let the transaction owner handle rollback.
 
-For [Actions](/packages/actions/), the [Prisma store example](https://github.com/nestarc/actions/blob/v0.1.0-alpha.0/examples/prisma/src/store.ts) uses one audit-owned transaction for the action record, domain write and outbox. It configures `nestarc.tenant_id` for tenancy and the action store. Match that key in the database policies. Tenancy defaults to `app.current_tenant`.
+The [Actions 0.2.0 Prisma store](https://github.com/nestarc/actions/blob/v0.2.0/examples/prisma/src/store.ts) uses one audit-owned transaction for the action record, domain write and Outbox events. The ledger and [approval binding table](/packages/actions/approval#approval-binding) both use `nestarc.tenant_id` in their RLS policies. Set `dbSettingKey` to `nestarc.tenant_id` when adapting the example. Tenancy defaults to `app.current_tenant`.
 
 To reproduce the [0.16.7 isolation test](https://github.com/nestarc/nestjs-tenancy/blob/v0.16.7/test/compat/fixture/templates/background.ts), run `npm ci` from the tagged checkout. Set `TENANCY_TEST_DATABASE_URL` to a disposable local PostgreSQL database named `tenancy_test` with a setup administrator, then run `npm run test:compat:postgres`. The fixture creates and removes a temporary schema and restricted login. Two tenants update their own rows concurrently under forced RLS. The test also checks zero business writes for rejected contexts, rollback on failure, and no visible rows on either pooled connection after context cleanup.
 

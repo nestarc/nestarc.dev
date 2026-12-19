@@ -156,7 +156,9 @@ Two requests with **different HTTP keys** can both reach the handler. The handle
 
 These are application rules in the example. It only accepts one seat. For variable inputs, store and compare a digest of the approved parameters with the durable command. A new HTTP key would otherwise bypass the first key's fingerprint check.
 
-When [Actions](/packages/actions/) owns the workflow, reuse the business key across proposals for the same operation. Retain the returned `actionId` for approval, execution and authorized lookup. A tool call ID may change on each attempt. Keep mutable status and sensitive results behind a fresh authorization check.
+With [Actions](/packages/actions/), reuse the business key when retrying the same proposal. Retain the returned `actionId` for approval, execution and authorized lookup. A tool call ID may change on each attempt. Keep mutable status and sensitive results behind a fresh authorization check.
+
+If a worker gets `STALE_PLAN` because the [reviewer's permission was reissued](/packages/actions/approval#approval-binding), confirm the user's intent again. Use a **new** business key for the new proposal and obtain fresh approval.
 
 ## Source verification
 

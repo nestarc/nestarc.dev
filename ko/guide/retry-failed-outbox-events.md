@@ -68,7 +68,7 @@ const current = await scope.getById(eventId);
 3. 신뢰할 수 있는 워커가 현재 위임 권한과 승인, 수신 기록을 다시 확인합니다. 실행 결과를 기록하는 트랜잭션에서 승인된 값으로 `scope.retryIfUnchanged(tx, eventId, failureToken)`을 호출합니다. `conflict`가 반환되면 롤백하고 현재 실패 건을 다시 검토하세요. 기존 `retry(eventId)`로 우회하면 안 됩니다.
 4. `applied`를 받고 트랜잭션이 커밋되면 큐에 다시 등록됐다고 안내합니다. 응답이 끊겼다면 원래 위임 정보와 작업 ID로 `actions.get(actor, actionId)`를 호출해 [실행 결과를 조회](/ko/packages/actions/#recover-a-lost-response)한 뒤 다음 조치를 결정합니다.
 
-[조건부 재시도 예제](/packages/outbox/retry-backoff#conditional-tenant-retry)에서 검토와 실행 트랜잭션을 확인할 수 있습니다. [Actions 복구 테스트](https://github.com/nestarc/actions/blob/v0.1.0-alpha.0/test/consumers/recovery.cjs)는 두 건의 승인, 재실패, 응답 유실을 다룹니다. 예제는 같은 PostgreSQL 데이터베이스에 수신 기록을 남깁니다. 수신 서비스가 분리돼 있다면 승인 전에 해당 서비스의 처리 기록을 대조하세요.
+[조건부 재시도 예제](/packages/outbox/retry-backoff#conditional-tenant-retry)에서 검토와 실행 트랜잭션을 확인할 수 있습니다. [Actions 복구 테스트](https://github.com/nestarc/actions/blob/v0.2.0/test/consumers/recovery.cjs)는 두 건의 승인, 재실패, 응답 유실을 다룹니다. 예제는 같은 PostgreSQL 데이터베이스에 수신 기록을 남깁니다. 수신 서비스가 분리돼 있다면 승인 전에 해당 서비스의 처리 기록을 대조하세요.
 
 ## 4. 실제 보고서가 갱신됐는지 검증하기
 

@@ -1,25 +1,33 @@
 ---
-title: "Delegated actions and human approval for NestJS"
-description: "Let an agent propose a role change, require human approval, and recover the result from a PostgreSQL receipt after a lost response."
+title: "Human Approval for AI Agent Actions in NestJS"
+pageClass: actions-guide
+description: "Try @nestarc/actions in NestJS. Let an AI agent propose a role change, require human approval and block old approvals when a reviewer regains access."
 ---
 
 <script setup>
+import ApprovalExample from '../../.vitepress/theme/components/ApprovalExample.vue'
 import PackageVersion from '../../.vitepress/theme/components/PackageVersion.vue'
 </script>
 
-# Delegated actions for NestJS
+# Human approval for AI agents in NestJS
 
-A support agent needs to promote a member to admin. Who granted it access? Which tenant and member will change? If the worker loses its connection after committing the change, how can the agent tell what happened?
+With `@nestarc/actions`, an agent proposes a role change, a person approves it and a trusted worker rechecks permissions before granting admin access. Look up the result by `actionId` if the response gets lost.
 
-`@nestarc/actions` gives each proposed write an `actionId`. A person reviews the proposed change, a trusted worker executes it, and the application can look up the result by ID. The application authenticates each caller, checks permissions and implements the business operation.
+**Preview** · <PackageVersion slug="actions" /> · [npm](https://www.npmjs.com/package/@nestarc/actions/v/0.2.0) · [GitHub](https://github.com/nestarc/actions/tree/v0.2.0) · [한국어](/ko/packages/actions/)
 
-**Preview** · <PackageVersion slug="actions" /> · [npm](https://www.npmjs.com/package/@nestarc/actions/v/0.1.0-alpha.0) · [Tagged source](https://github.com/nestarc/actions/tree/v0.1.0-alpha.0) · [한국어](/ko/packages/actions/)
-
-This is an alpha release. Pin the version while evaluating it in a NestJS 11 or 12 application.
+**[Try a read without a DB](./installation)** · [Approve a write](./approval)
 
 ```sh
-npm install --strict-peer-deps --save-exact @nestarc/actions@0.1.0-alpha.0
+npm install --strict-peer-deps --save-exact @nestarc/actions@0.2.0
 ```
+
+## Is the approval still valid? {#approval-example}
+
+The reviewer approved the promotion under permission `p1`. With the optional `bindApproval` check enabled, see what happens if that permission changes before execution. All other checks pass in this example.
+
+<ApprovalExample />
+
+[Try the PostgreSQL test](/blog/nestjs-ai-agent-human-approval#run-the-test) or [enable approval bindings](./approval#approval-binding). Existing 0.1.0 policies can keep their ledger without migrating. The binding check requires migration 003 and a policy change.
 
 ## Choose the first operation
 
@@ -29,11 +37,11 @@ npm install --strict-peer-deps --save-exact @nestarc/actions@0.1.0-alpha.0
 | Promote a tenant member | [Propose a write](./approval) with a stable business key and a PostgreSQL store. | The member keeps their role until approval and execution. A changed plan needs fresh approval. |
 | Recover a lost response | [Inspect the receipt](./approval#recover-a-lost-response) with the original delegation. | The committed result is available without reapplying the role change. |
 
-Publish only the tools the agent needs. In the [NestJS 12 AI and MCP example](https://github.com/nestarc/actions/blob/v0.1.0-alpha.0/examples/nest12/README.md), a fake model can propose a change and check its status. A separate authenticated human decides, and a trusted worker executes. Keep credentials, grant IDs, approval and execution outside model input.
+Publish only the tools the agent needs. In the [NestJS 12 AI and MCP example](https://github.com/nestarc/actions/blob/v0.2.0/examples/nest12/README.md), a fake model can propose a change and check its status. A separate authenticated human decides, and a trusted worker executes. Keep credentials, grant IDs, approval and execution outside model input.
 
 ## How the packages fit together
 
-The core can run independently. The [published-package checks](https://github.com/nestarc/actions/blob/v0.1.0-alpha.0/test/consumers/README.md#verify-published-packages) cover the following versions on NestJS 11 and 12.
+The core can run independently. The [published-package checks](https://github.com/nestarc/actions/blob/v0.2.0/test/consumers/README.md#verify-published-packages) cover the following versions on NestJS 11 and 12.
 
 | Package | Responsibility in a delegated write |
 |---|---|
@@ -42,6 +50,6 @@ The core can run independently. The [published-package checks](https://github.co
 | [Audit Log 0.9.1](/packages/audit-log/) | Record the domain change and accountable identities in the same transaction as the write. |
 | [Outbox 0.5.0](/packages/outbox/) | Stage external delivery at commit. A conditional retry can target the specific failed attempt a person reviewed. |
 
-The [NestJS 11 Prisma example](https://github.com/nestarc/actions/blob/v0.1.0-alpha.0/examples/prisma/README.md) binds the ledger, business update, audit and Outbox to one transaction. A receipt confirms that transaction. Check the receiver separately for effects outside PostgreSQL.
+The [NestJS 11 Prisma example](https://github.com/nestarc/actions/blob/v0.2.0/examples/prisma/README.md) binds the ledger, business update, audit and Outbox to one transaction. A receipt confirms that transaction. Check the receiver separately for effects outside PostgreSQL.
 
 [API overview](/api/actions/modules) · [Core API](/api/actions/) · [PostgreSQL adapter](/api/actions/postgres)

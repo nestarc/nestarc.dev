@@ -18,7 +18,7 @@ import {
 const rootDir = path.resolve(import.meta.dirname, '..')
 const read = (relativePath) => readFile(path.join(rootDir, relativePath), 'utf8')
 
-test('Actions guides, companion versions and generated modules agree on the published alpha', async () => {
+test('Actions guides, companion versions and generated modules agree on the published release', async () => {
   const actions = packageCatalog.find(pkg => pkg.slug === 'actions')
   const [guide, install, approval, korean, agents, history, metadata, modules, core, postgres] =
     await Promise.all([
@@ -33,6 +33,7 @@ test('Actions guides, companion versions and generated modules agree on the publ
   assert.equal(tag, 'v' + version)
   for (const page of [guide, install, korean, agents]) {
     assert.ok(page.includes('--save-exact @nestarc/actions@' + version))
+    assert.doesNotMatch(page, /0\.1\.0-alpha\.0/)
   }
   for (const slug of ['tenancy', 'idempotency', 'audit-log', 'outbox']) {
     const pkg = packageCatalog.find(item => item.slug === slug)
@@ -46,8 +47,40 @@ test('Actions guides, companion versions and generated modules agree on the publ
   for (const page of [core, postgres]) assert.ok(page.includes('nestarc/actions/blob/' + commit))
   assert.match(core, /describeActionFailure/)
   assert.match(postgres, /PostgresActionStore/)
+  for (const anchor of ['api-bindapproval', 'api-approvalbinding']) {
+    assert.ok(modules.includes('postgres.md#' + anchor))
+    assert.ok(postgres.includes('id="' + anchor + '"'))
+  }
+  for (const page of [approval, korean, agents]) {
+    for (const term of ['bindApproval', 'issuanceId', 'generationId', '003-approval-bindings.sql', 'STALE_PLAN']) {
+      assert.ok(page.includes(term), 'Missing approval binding guidance for ' + term)
+    }
+  }
   assert.match(approval, /actions\.get\(actor, actionId\)/)
   assert.match(approval, /retryIfUnchanged\(tx, eventId, failureToken\)/)
+})
+
+test('both Actions home features and runnable examples point to the catalog release', async () => {
+  const { version } = packageCatalog.find(pkg => pkg.slug === 'actions')
+  const [home, koHome, install, koGuide, article] = await Promise.all([
+    'index.md', 'ko/index.md', 'packages/actions/installation.md', 'ko/packages/actions/index.md',
+    'blog/nestjs-ai-agent-human-approval.md',
+  ].map(read))
+  for (const [page, prefix] of [[home, ''], [koHome, '/ko']]) {
+    const features = page.split('features:')[1].split('---')[0]
+    assert.ok(features.includes('link: ' + prefix + '/packages/actions/'))
+    assert.ok(features.includes('Actions ' + version))
+  }
+  for (const page of [install, koGuide, article]) {
+    assert.ok(page.includes('--branch v' + version + ' https://github.com/nestarc/actions.git'))
+    assert.match(page, /npm ci --strict-peer-deps --ignore-scripts/)
+  }
+  for (const page of [install, koGuide]) {
+    assert.match(page, /npm run example/)
+    assert.match(page, /report-2.*FORBIDDEN/)
+  }
+  assert.match(article, /npm run test:postgres/)
+  assert.match(article, /STALE_PLAN/)
 })
 
 test('RAG guides and generated API follow the same published release', async () => {

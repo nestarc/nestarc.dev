@@ -7,7 +7,7 @@ description: 에이전트 작업 승인, 멀티테넌시, 멱등성, 감사 로�
 
 한국어로 핵심 개념과 도입 경계를 먼저 확인한 뒤, 버전별 설정과 전체 API는 연결된 영문 패키지 문서에서 검증하세요.
 
-- [에이전트의 작업 제안과 승인](/ko/packages/actions/)
+- [AI 에이전트 작업 승인](/ko/packages/actions/) · [DB 없이 첫 조회 실행하기](/ko/packages/actions/#first-read)
 - [멀티테넌시와 PostgreSQL RLS](/ko/packages/tenancy/)
 - [NestJS 멱등성 처리](/ko/packages/idempotency/)
 - [감사 로그와 업무 변경 기록](/ko/packages/audit-log/)

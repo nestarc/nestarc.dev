@@ -1,13 +1,31 @@
 ---
-title: "Install @nestarc/actions and run a NestJS read handler"
-description: "Run a report lookup with a fixed test grant on NestJS 11 or 12. Verify denial for a different report before enabling approved writes."
+title: "Run a NestJS agent tool without a database"
+pageClass: actions-guide
+description: "Try a report lookup without a model key or database. Install @nestarc/actions 0.2.0 on NestJS 11 or 12 and see how a grant blocks access to another report."
 ---
 
 # Install Actions and run a read
 
-Use a NestJS application with TypeScript's `experimentalDecorators` enabled. The read below runs in a Nest application context, so it needs no HTTP listener, PostgreSQL server or AI provider.
+## Try the example without an app {#first-read}
 
-| Dependency | Supported versions for the alpha |
+Use Git, Node.js 24.23.0 and npm 11. This runs the [report lookup](https://github.com/nestarc/actions/blob/v0.2.0/examples/read.cjs) from the release tag. You can leave PostgreSQL, HTTP and the model provider out of this first run.
+
+```sh
+git clone --depth 1 --branch v0.2.0 https://github.com/nestarc/actions.git
+cd actions
+npm ci --strict-peer-deps --ignore-scripts
+npm run example
+```
+
+Expect `{ reportId: 'report-1', status: 'ready' }`. In `examples/read.cjs`, change only the report ID in the `service.read` call to `report-2`. Run `npm run example` again. The grant covers only the first report, so the second request fails with `FORBIDDEN`.
+
+Ready to test a write? [Run the approval test with Docker](/blog/nestjs-ai-agent-human-approval#run-the-test) in the same checkout.
+
+## Install in an existing NestJS app
+
+Run the install command in your own project. The TypeScript example uses `experimentalDecorators`.
+
+| Dependency | Supported versions for Actions 0.2.0 |
 |---|---|
 | Node.js | `^22.23.4` or `^24.22.1` |
 | `@nestjs/common` and `@nestjs/core` | `^11.2.8` or `^12.0.1` on the same major |
@@ -15,7 +33,7 @@ Use a NestJS application with TypeScript's `experimentalDecorators` enabled. The
 | `rxjs` | `^7.8.2` |
 
 ```sh
-npm install --strict-peer-deps --save-exact @nestarc/actions@0.1.0-alpha.0
+npm install --strict-peer-deps --save-exact @nestarc/actions@0.2.0
 ```
 
 ## Allow one report
@@ -94,4 +112,4 @@ Expect `{ reportId: 'report-1', status: 'ready' }`. Change the ID **only in the 
 - Keep reads free of side effects. Without a store, `read` can run but the supplied transaction rejects SQL. With the PostgreSQL adapter, reads use a read-only transaction.
 - Filter returned fields for the caller. `ActionsService.list()` is a server-side inventory. Choose exposed tools separately.
 
-For a JavaScript version, see the [tagged read example](https://github.com/nestarc/actions/blob/v0.1.0-alpha.0/examples/read.cjs). Next, [add a PostgreSQL store and an approval step](./approval) or inspect the [core API](/api/actions/).
+Next, [add a PostgreSQL store and an approval step](./approval) or inspect the [core API](/api/actions/).

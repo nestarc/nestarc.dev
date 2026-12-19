@@ -1,5 +1,5 @@
 ---
-description: "nestarc — 멀티테넌트 SaaS를 위한 오픈소스 NestJS 빌딩 블록."
+description: "멀티테넌트 SaaS를 위한 오픈소스 NestJS 패키지로 테넌트 격리, AI 에이전트 작업 승인, 감사 로그, 이벤트 전달을 구현하세요."
 layout: home
 
 hero:
@@ -15,6 +15,10 @@ hero:
       link: /packages/
 
 features:
+  - title: AI 에이전트 작업 승인하기
+    details: 에이전트가 제안한 관리자 권한 부여를 사람이 검토합니다. 언제 다시 승인을 받아야 하는지 예제로 확인하세요.
+    link: /ko/packages/actions/
+    linkText: Actions 0.2.0 체험하기
   - title: 안전한 경계 만들기
     details: 애플리케이션 안에서 테넌트 격리, 예측 가능한 API 계약, 인가, 감사 추적을 적용합니다.
     link: /ko/getting-started
@@ -329,8 +333,8 @@ import PackageCards from '../.vitepress/theme/components/PackageCards.vue'
   </div>
   <div class="pain-card">
     <div class="label">에이전트 작업 승인</div>
-    <div class="problem">에이전트가 회원 권한 변경을 제안한 뒤 승인 전에 대상이나 위임 권한이 바뀔 수 있습니다.</div>
-    <div class="solution"><a href="/ko/packages/actions/">Actions</a>로 담당자가 검토한 내용을 실행 직전에 다시 확인하고, 응답이 끊기면 작업 ID로 결과를 조회합니다.</div>
+    <div class="problem">승인자의 권한을 회수했다가 다시 부여하면 예전 승인도 유효할까요?</div>
+    <div class="solution"><a href="/ko/packages/actions/#approval-binding">승인 당시의 권한 발급 ID를 비교</a>해 이전 승인으로 역할이 변경되는 것을 막습니다.</div>
   </div>
 </div>
 

@@ -98,8 +98,10 @@ Explicit `best-effort` is non-atomic and outside that support claim. It can leav
 ## Record a delegated role change
 
 When an agent changes a member's role, record who authorized the change and who executed it.
-The [Actions](/packages/actions/) Prisma example commits the final receipt, role change,
-audit row and two pending Outbox events together. Replaying that receipt leaves one audit row.
+The [Actions 0.2.0](/packages/actions/) Prisma example uses [approval binding](/packages/actions/approval#approval-binding)
+to block an old approval if the reviewer loses permission and later regains it.
+On success it commits the final receipt, role change, audit row and two pending Outbox events
+together. Replaying that receipt leaves one audit row.
 The [standalone example](./quickstart) works independently of Actions.
 
 ## Grow after the first verified record

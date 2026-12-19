@@ -448,27 +448,16 @@ test('API generation verifies trusted-publisher artifacts before reading SLSA pr
   assert.match(generator, /generated media links to \.\.\/CHANGELOG\.md/)
 })
 
-test('requires the exact signed Actions alpha and source commit for the rebuild policy', async () => {
-  const version = '0.1.0-alpha.0'
-  const commit = '029de494509962da744a12fd5dfb5a6cc7811e31'
-  const integrity = 'sha512-ALarlP6OGbIMfyv/jjoX838RULFT3HGr9RTcH8SjtBr6TSZzyDX//Z/9LB3EfG2EBPVPJE0D3b+PJJvr2fOGxQ=='
-  const options = {
-    releaseProvenance: 'rebuild', repository: 'actions', tag: 'v' + version,
-    auditedVersion: version, auditedIntegrity: integrity,
-  }
-  const verify = (overrides = {}) => verifyReleaseProvenance(
-    { version, dist: { integrity: overrides.integrity ?? integrity } },
-    version, overrides.commit ?? commit, overrides.name ?? '@nestarc/actions',
-    { ...options, ...overrides },
+test('Actions requires signed provenance and rejects the retired alpha rebuild policy', async () => {
+  const release = JSON.parse(await readFile(path.join(rootDir, 'api/actions/.generated.json'), 'utf8'))
+  const { repository, version, commit, tag } = release
+  assert.ok(apiPackageTsv().split('\n').includes([repository, 'actions', version, tag, 'slsa'].join('\t')))
+  const verify = releaseProvenance => verifyReleaseProvenance(
+    { version, gitHead: commit }, version, commit, release.package,
+    { repository, tag, releaseProvenance },
   )
-  await verify()
-  for (const mismatch of [
-    { name: '@nestarc/other' }, { repository: 'other' }, { tag: 'main' },
-    { commit: 'f'.repeat(40) }, { integrity: 'different' },
-    { auditedVersion: '0.1.0-alpha.1' }, { auditedIntegrity: '' },
-  ]) {
-    await assert.rejects(verify(mismatch), /verified Actions alpha artifact/)
-  }
+  await assert.rejects(verify('slsa'), /does not advertise SLSA provenance v1/)
+  await assert.rejects(verify('rebuild'), /unsupported release provenance policy rebuild/)
 })
 
 test('requires npm gitHead to match the immutable release tag commit', async () => {

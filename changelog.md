@@ -11,7 +11,7 @@ Version history for all nestarc packages. Each package follows [Semantic Version
 
 These are releases of **nestarc's NestJS libraries**. For the NestJS framework itself, use the [NestJS release history](https://github.com/nestjs/nest/releases).
 
-The catalog versions of all **17 published packages** (16 SaaS libraries and one Labs tool) matched npm's `latest` tags on **2026-12-18**. Publication dates below use UTC. **Documented version** identifies this site's API scope. Review each package's migration guidance before upgrading, especially idempotency 1.0's coordinated storage cutover.
+The catalog versions of all **17 published packages** (16 SaaS libraries and one Labs tool) matched npm's `latest` tags on **2026-12-19**. Publication dates below use UTC. **Documented version** identifies this site's API scope. Review each package's migration guidance before upgrading, especially idempotency 1.0's coordinated storage cutover.
 
 | Package and history | npm latest · published | Documented version | Covered changes and next step |
 |---|---|---|---|
@@ -29,7 +29,7 @@ The catalog versions of all **17 published packages** (16 SaaS libraries and one
 | [jobs](#nestarc-jobs) | [0.4.2](https://www.npmjs.com/package/@nestarc/jobs/v/0.4.2) · 2026-10-31 | 0.4.2 | Outbox 0.4 support and verified stop-before-close composition; [setup](./packages/jobs/installation) |
 | [webhook](#nestarc-webhook) | [0.13.3](https://www.npmjs.com/package/@nestarc/webhook/v/0.13.3) · 2026-10-29 | 0.13.3 | Correct signing-key provisioning with encrypting vaults; [endpoint setup](./packages/webhook/endpoint-management) |
 | [data-subject](#nestarc-data-subject) | [0.3.0](https://www.npmjs.com/package/@nestarc/data-subject/v/0.3.0) · 2026-10-11 | 0.3.0 | Allowlisted export, verified erasure, signed previews, and durable recovery; [upgrade](./packages/data-subject/migration), [execution paths](./packages/data-subject/execution) |
-| [actions](#nestarc-actions) | [0.1.0-alpha.0](https://www.npmjs.com/package/@nestarc/actions/v/0.1.0-alpha.0) · 2026-12-18 | 0.1.0-alpha.0 | First alpha. Authorize reads, review proposals and recover an approved write by ID. [Start with a read](/packages/actions/installation) |
+| [actions](#nestarc-actions) | [0.2.0](https://www.npmjs.com/package/@nestarc/actions/v/0.2.0) · 2026-12-19 | 0.2.0 | Block old approvals after a reviewer regains permission. [Try the role change](/packages/actions/) · [Enable approval bindings](/packages/actions/approval#approval-binding) |
 | [rag](#nestarc-rag) | [0.1.1](https://www.npmjs.com/package/@nestarc/rag/v/0.1.1) · 2026-12-17 | 0.1.1 | Stricter embedding checks, BullMQ retry status and logs, and PostgreSQL retrieval statistics. [Upgrade from 0.1.0](/packages/rag/installation#upgrade-from-0-1-0) |
 
 The Labs tool [@nestarc/mcp-guard 0.2.0](https://www.npmjs.com/package/@nestarc/mcp-guard/v/0.2.0), published 2026-05-10 UTC, also matches npm latest. Its [tool guide](/tools/mcp-guard/) covers configuration scanning and discovery; it uses Apache-2.0 rather than the SaaS packages' MIT license.
@@ -38,11 +38,26 @@ The entries below preserve selected release history. The [package catalog](/pack
 
 ## @nestarc/actions
 
+### 0.2.0 — 2026-12-19
+
+- Use [`bindApproval`](/api/actions/postgres#api-bindapproval) in the host policy to record the reviewer's permission issuance at approval and require a match at execution. [`ApprovalBinding`](/api/actions/postgres#api-approvalbinding) also accepts an optional target `generationId`.
+- Existing policies keep the v1 ledger, receipts and business keys with migration 001. The role-change and Prisma examples now opt into `003-approval-bindings.sql`. Pause and drain old workers, apply 003 after 001 and update every writer before resuming. Revoke outstanding unbound approvals and obtain fresh intent.
+
+[Release notes](https://github.com/nestarc/actions/blob/v0.2.0/CHANGELOG.md) · [Test a permission change](/blog/nestjs-ai-agent-human-approval) · [Upgrade and rollback](/packages/actions/approval#approval-binding)
+
+### 0.1.0 — 2026-12-18
+
+- Upgrade from the alpha in place with the same public TypeScript API and v1 ledger. No SQL change is required.
+- Decisions and executions recheck expiry after writing the ledger event. An `EXPIRED` error rolls back the transaction. A parser that rejects a previously stored input at approval or execution yields `STALE_PLAN`. Invalid new input still yields `INVALID_INPUT`.
+- Returned summaries and results are independent copies, protecting records held by custom stores.
+
+[Release notes](https://github.com/nestarc/actions/blob/v0.1.0/CHANGELOG.md)
+
 ### 0.1.0-alpha.0 — 2026-12-18
 
 - Register NestJS read and write handlers with explicit parsing and per-phase authorization. The host owns authentication, delegated grants and tool exposure.
 - Store proposed writes in PostgreSQL. Recheck the approved plan and current permissions before committing a mutation and its receipt together. Recover a lost response with `get`.
-- The [approval and recovery guide](/packages/actions/approval) covers role changes, revoked grants and conditional Outbox retries. Pin the alpha while evaluating it on NestJS 11 or 12.
+- The first examples covered role changes, revoked grants and conditional Outbox retries.
 
 [Release notes](https://github.com/nestarc/actions/blob/v0.1.0-alpha.0/CHANGELOG.md)
 

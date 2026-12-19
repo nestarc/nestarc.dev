@@ -37,12 +37,11 @@ npm run docs:check
 
 `catalog:releases` compares the pinned catalog versions with npm's `latest` dist-tags without changing generation inputs. `docs:check` validates the catalog schema and repository routes, verifies generated API provenance and local links, builds the site, and checks the rendered output.
 
-[Actions 0.1.0-alpha.0](./packages/actions/index.md) has no npm `gitHead` or SLSA attestation.
-For this release only, the generator checks the registry signature and pinned SHA-512,
-compiles the exact tagged commit with its locked dependencies and compares the rebuilt
-tarball with the signed artifact before generating the [core and PostgreSQL API](./api/actions/modules.md).
-Use `npm run api:generate -- actions` to reproduce the check. Review provenance again
-before updating the alpha version.
+[Actions 0.2.0](./packages/actions/index.md) publishes npm SLSA provenance.
+Run `npm run api:generate -- actions` to verify the registry signature, package digest
+and tagged commit before generating the [core and PostgreSQL API](./api/actions/modules.md).
+The [approval guide](./packages/actions/approval.md) covers the optional
+`bindApproval` helper and migration 003. Existing policies can keep using migration 001 alone.
 
 Inbox 0.2.0 uses a **Generated** API reference after verification of its npm SLSA provenance
 against the immutable release source. It includes the root runtime API and the new

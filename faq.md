@@ -18,7 +18,7 @@ Each package works on its own. When combining them, check the optional peer rang
 
 | Package | NestJS versions |
 | --- | --- |
-| [Actions](/packages/actions/) 0.1.0-alpha.0 | `^11.2.8` or `^12.0.1` |
+| [Actions](/packages/actions/) 0.2.0 | `^11.2.8` or `^12.0.1` |
 | [Tenancy](/packages/tenancy/) 0.16.7 and [Audit Log](/packages/audit-log/) 0.9.1 | 10, 11 or `^12.0.1` |
 | [Idempotency](/packages/idempotency/) 1.1.0 | 10, 11 or `^12.7.2` |
 | [Outbox](/packages/outbox/) 0.5.0 | 10, 11 or 12 |
@@ -52,11 +52,19 @@ The SaaS backend packages and this documentation site use MIT. The Labs tool `@n
 
 ### Can an agent approve its own change?
 
-No. In [Actions 0.1.0-alpha.0](/packages/actions/), the agent proposes a change. A separately authenticated person reviews the stored preview and decides. A trusted worker rechecks the grant, policy, reviewer and preview before executing. [Approval flow](/packages/actions/approval)
+Expose only proposal and status tools to the agent. In the [Actions 0.2.0 example](/packages/actions/), the host authenticates the human reviewer separately and rejects self-approval. A trusted worker rechecks the grant, policy, reviewer and preview before executing. [Approval flow](/packages/actions/approval)
+
+### Does a reviewer getting access back restore their old approvals?
+
+With [approval bindings](/packages/actions/approval#approval-binding) enabled, a reissued permission has a fresh `issuanceId`. Attempting to execute the old approval raises `STALE_PLAN`. Confirm the intent, issue a new business key and ask for approval again. [Run the permission test](/blog/nestjs-ai-agent-human-approval#run-the-test)
+
+### Do I need migration 003 to upgrade Actions?
+
+Existing 0.1.0 policies can continue using 001 alone. Apply `003-approval-bindings.sql` if you use `bindApproval`, including the 0.2.0 role-change and Prisma examples. Enable it in both the approval and execution paths.
 
 ### Do I need a model provider or database?
 
-The core can run authorized reads without either. For durable writes, supply a PostgreSQL pool and apply the packaged ledger migration. Pin this preview release explicitly. [Installation](/packages/actions/installation)
+You can [run the first read](/packages/actions/installation) without either. For durable writes, supply a PostgreSQL pool and apply the packaged ledger migration.
 
 ### The response was lost. Should I repeat the request?
 

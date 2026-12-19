@@ -1,5 +1,5 @@
 ---
-description: "nestarc — open-source NestJS building blocks for multi-tenant SaaS backends."
+description: "Open-source NestJS packages for multi-tenant SaaS. Isolate tenants, require human approval for AI agent actions, audit changes and deliver events."
 layout: home
 
 hero:
@@ -15,6 +15,10 @@ hero:
       link: /packages/
 
 features:
+  - title: Review AI agent actions
+    details: Let an agent propose a role change. See when a worker must ask for fresh approval before granting admin access.
+    link: /packages/actions/
+    linkText: Try Actions 0.2.0
   - title: Establish safe boundaries
     details: Enforce tenant isolation, predictable API contracts, authorization, and auditability inside your application.
     link: /getting-started
@@ -333,8 +337,8 @@ import PackageCards from './.vitepress/theme/components/PackageCards.vue'
   </div>
   <div class="pain-card">
     <div class="label">Delegated Actions</div>
-    <div class="problem">An agent proposes a role change, but the member or grant can change while a person reviews it.</div>
-    <div class="solution"><a href="/packages/actions/">Recheck the approved plan</a> at execution and retrieve the stored result by action ID if the response is lost.</div>
+    <div class="problem">A reviewer loses approval rights and gets them back before the worker runs. Is the old approval still valid?</div>
+    <div class="solution"><a href="/blog/nestjs-ai-agent-human-approval">Walk through a role change</a> and see why the worker can reject the old approval.</div>
   </div>
 </div>
 

@@ -5,7 +5,7 @@ export const apiNavigation = {
     guide: ['Approval and recovery', 'approval'],
     modules: {
       'index.md': 'Register handlers and check the caller’s grant. Use ActionsService to propose a write, record a human decision and inspect its receipt.',
-      'postgres.md': 'Connect PostgresActionStore to a host-supplied pool. Apply the SQL migrations before using the ledger.',
+      'postgres.md': 'Connect PostgresActionStore to a host-supplied pool after migration 001. With optional migration 003, use [`bindApproval`](postgres.md#api-bindapproval) and [`ApprovalBinding`](postgres.md#api-approvalbinding) to tie approvals to the reviewer’s original permission.',
     },
   },
   inbox: {

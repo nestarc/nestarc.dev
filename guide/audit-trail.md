@@ -592,7 +592,9 @@ const page = await audit.query({
 
 ### Delegated role changes
 
-When a person approves an agent's proposal, retain the principal, agent, grant and reviewer identities on the server. The [Actions Prisma example](https://github.com/nestarc/actions/blob/v0.1.0-alpha.0/examples/prisma/src/smoke.ts) records the agent as actor, includes the principal, grant and approver in audit metadata and correlates the change by action ID. The [PostgreSQL recovery test](https://github.com/nestarc/actions/blob/v0.1.0-alpha.0/test/consumers/README.md#run-the-recovery-workflow) runs it with Tenancy 0.16.7, Audit Log 0.9.1 and Outbox 0.5.0 on NestJS 11.
+The [Actions 0.2.0 Prisma example](https://github.com/nestarc/actions/blob/v0.2.0/examples/prisma/src/smoke.ts) records the agent as actor and stores the principal, grant, approver and policy version in audit metadata. The action ID links the audit row to the execution receipt. The [PostgreSQL recovery test](https://github.com/nestarc/actions/blob/v0.2.0/test/consumers/README.md#run-the-recovery-workflow) runs it with Tenancy 0.16.7, Audit Log 0.9.1 and Outbox 0.5.0 on NestJS 11.
+
+The [role-change policy](https://github.com/nestarc/actions/blob/v0.2.0/examples/role-change.cjs) stores the reviewer's permission issuance ID separately in `nestarc_approval_bindings`. If the reviewer loses permission and regains it before execution, [the binding check](/packages/actions/approval#approval-binding) blocks the old approval before the handler writes a role change or audit row.
 
 The member update, audit row, queued audit and domain events, and execution receipt share one transaction. If the response is lost, [retrieve the original receipt](/packages/actions/approval#recover-a-lost-response). Verify external delivery separately using the [receiver's processing record](/guide/retry-failed-outbox-events).
 
