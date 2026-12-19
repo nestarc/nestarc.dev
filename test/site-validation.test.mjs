@@ -403,8 +403,8 @@ test('live checkout requires US$99 and the exact Console v2 policy URLs', async 
   const sandbox = { ...offer, sandbox: true }
   t.mock.method(globalThis, 'fetch', async url => url.endsWith('/offer')
     ? Response.json(sandbox) : new Response(null, { status: 204 }))
-  assert.equal(await visitOffer(origin, 'pricing', 'direct', 'en-US'), null)
-  const staging = await visitOffer('https://staging-console.nestarc.dev', 'product', 'direct', 'ko-KR')
+  assert.equal(await visitOffer(origin, 'direct', 'en-US'), null)
+  const staging = await visitOffer('https://staging-console.nestarc.dev', 'direct', 'ko-KR')
   assert.equal(staging.sandbox, true)
   assert.equal(staging.terms, sandbox.terms)
 })
@@ -444,7 +444,7 @@ test('HTTP policies require the exact loopback sandbox origin and matching polic
   assert.equal(displayOffer(sandboxOffer(origin), 'en-US', 'https://console.example.org'), null)
   t.mock.method(globalThis, 'fetch', async url => url === origin + '/offer'
     ? Response.json(sandboxOffer(origin)) : new Response(null, { status: 204 }))
-  const shown = await visitOffer(origin, 'pricing', 'direct', 'en-US')
+  const shown = await visitOffer(origin, 'direct', 'en-US')
   assert.equal(shown.terms, sandboxOffer(origin).terms)
   assert.equal(shown.price, displayOffer(offer, 'en-US').price)
 })
@@ -460,27 +460,30 @@ test('Console links include the locale and only use a configured landing page on
     origin + '/?plan=team&src=guide&lang=en#features')
 })
 
-test('clean Console URLs classify same-origin entry pages and retain attribution through pricing', () => {
+test('Console product pages retain attribution across languages and ignore migrated routes', () => {
   const origin = 'https://nestarc.dev'
   for (const prefix of ['', '/ko']) {
     const product = new URL(prefix + '/products/outbox-console/', origin)
-    const pricing = new URL(prefix + '/pricing/', origin)
+    const translated = new URL((prefix ? '' : '/ko') + '/products/outbox-console/', origin)
     for (const [path, expected] of [
       ['/', 'home'], ['/guide/retry-failed-outbox-events', 'guide'], ['/packages/outbox/', 'docs'],
-      ['/products/', 'products'], ['/products/outbox-console/docs/', 'docs'], ['/support/', 'direct'],
+      ['/products/', 'products'], ['/support/', 'direct'],
     ]) {
       const source = consoleVisitSource(product, origin + prefix + path + '?q=private#example')
       assert.equal(source, expected)
-      assert.equal(consoleVisitSource(pricing, product.href, source), expected)
-      assert.equal(consoleVisitSource(product, pricing.href, source), expected)
+      assert.equal(consoleVisitSource(translated, product.href, source), expected)
+    }
+    for (const path of ['/pricing/', '/products/outbox-console/docs/']) {
+      const migrated = new URL(prefix + path + '?src=github', origin)
+      assert.equal(consoleVisitSource(migrated, product.href, 'github'), 'direct')
+      assert.equal(consoleVisitSource(product, migrated.href, 'github'), 'direct')
     }
     assert.equal(consoleVisitSource(product, 'https://example.org/guide/'), 'direct')
     assert.equal(consoleVisitSource(product, 'https://www.google.com/search?q=private'), 'search')
     const products = new URL(prefix + '/products/', origin)
     const listingSource = consoleVisitSource(products, 'https://www.npmjs.com/')
     assert.equal(consoleVisitSource(product, products.href, listingSource), 'npm')
-    assert.equal(consoleVisitSource(pricing, products.href, listingSource), 'npm')
-    assert.equal(consoleVisitSource(product, pricing.href, 'private'), 'direct')
+    assert.equal(consoleVisitSource(product, translated.href, 'private'), 'direct')
     assert.equal(consoleVisitSource(new URL('?src=github', product), 'https://www.npmjs.com/'), 'npm')
     assert.equal(consoleVisitSource(new URL('?src=home', product), ''), 'home')
     assert.equal(consoleVisitSource(new URL('?src=home&src=docs', product), origin + '/'), 'direct')
@@ -503,20 +506,20 @@ test('Console sources survive reload and back without carrying over to a new vis
     router.route = { component: {}, path }
     return readSource()
   }
-  assert.equal(open('a', '/products/outbox-console/?src=github'), 'github')
-  assert.equal(open('b', '/pricing/'), 'github')
+  assert.equal(open('a', '/products/?src=github'), 'github')
+  assert.equal(open('b', '/products/outbox-console/'), 'github')
   assert.equal(open('c', '/support/?product=outbox-console'), 'direct')
-  assert.equal(open('b', '/pricing/', { scrollPosition: 70 }), 'github')
+  assert.equal(open('b', '/products/outbox-console/', { scrollPosition: 70 }), 'github')
   assert.deepEqual(browser.history.state, { scrollPosition: 70, consoleSource: 'github' })
   const reloaded = { route: {} }
   const afterReload = trackConsoleSource(reloaded, { ...browser, navigation: undefined })
-  reloaded.onAfterPageLoad('/pricing/')
+  reloaded.onAfterPageLoad('/products/outbox-console/')
   assert.equal(afterReload(), 'github')
   assert.equal(open('d', '/guide/retry-failed-outbox-events'), 'direct')
-  assert.equal(open('e', '/pricing/'), 'guide')
+  assert.equal(open('e', '/products/outbox-console/'), 'guide')
 })
 
-test('each console visit sends only an allowed source and event, independently of checkout availability', async t => {
+test('product visits send only a source category and product view, independently of the offer request', async t => {
   assert.equal(visitSource('?src=alice%40example.org'), 'direct')
   assert.equal(visitSource('?src=github&src=guide'), 'direct')
   assert.equal(visitSource('', 'products'), 'products')
@@ -525,20 +528,20 @@ test('each console visit sends only an allowed source and event, independently o
   assert.equal(visitSource('', 'direct', 'https://www.google.com/search?q=private'), 'search')
   assert.equal(visitSource('', 'direct', 'https://www.google.com.example.org/'), 'direct')
   const origin = 'https://console.example.org'
-  const events = []
+  const requests = []
   t.mock.method(globalThis, 'fetch', async (url, options) => {
+    requests.push({ url, method: options.method ?? 'GET', body: options.body && JSON.parse(options.body),
+      credentials: options.credentials, referrerPolicy: options.referrerPolicy })
     if (url === origin + '/events') {
-      events.push({ method: options.method, body: JSON.parse(options.body), credentials: options.credentials,
-        referrerPolicy: options.referrerPolicy })
       throw new Error('Analytics unavailable')
     }
     return Response.json(offer)
   })
-  for (const page of ['product', 'pricing']) {
-    const source = visitSource('?src=github&email=private')
-    assert.equal((await visitOffer(origin, page, source, 'en-US')).terms, offer.terms)
-  }
-  assert.deepEqual(events, ['product_view', 'pricing_view'].map(event => ({
-    method: 'POST', body: { event, source: 'github' }, credentials: 'omit', referrerPolicy: 'no-referrer',
-  })))
+  const source = visitSource('?src=github&email=private')
+  assert.equal((await visitOffer(origin, source, 'en-US')).terms, offer.terms)
+  const anonymous = { credentials: 'omit', referrerPolicy: 'no-referrer' }
+  assert.deepEqual(requests, [
+    { ...anonymous, url: origin + '/events', method: 'POST', body: { event: 'product_view', source: 'github' } },
+    { ...anonymous, url: origin + '/offer', method: 'GET', body: undefined },
+  ])
 })

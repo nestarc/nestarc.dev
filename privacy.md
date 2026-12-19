@@ -7,7 +7,7 @@ pageClass: site-policy
 
 # Privacy Policy
 
-**Last updated December 12, 2026**
+**Last updated December 19, 2026**
 
 This policy explains how Nestarc handles information when you use **nestarc.dev** or contact us. You can read and search public documentation without an account. For privacy questions and requests, email [privacy@nestarc.dev](mailto:privacy@nestarc.dev).
 
@@ -16,7 +16,7 @@ This policy explains how Nestarc handles information when you use **nestarc.dev*
 - **Access and security** — Our hosting provider may process your IP address, request path and time, browser information and response status to deliver pages, diagnose problems and respond to abuse.
 - **Website analytics** — We use [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/get-started/rum-beacon/) to understand page visits, referring pages, browser and country statistics, and loading performance. This analytics tool does not use cookies to identify visitors. [Cloudflare's documentation](https://developers.cloudflare.com/web-analytics/faq/) describes a six-month window for viewing statistics.
 - **Documentation search and preferences** — Search runs in your browser. The current tab's session storage holds your search query. Local storage holds your theme and search display preferences. Closing the tab ends the search session. Clearing site data in your browser removes saved preferences.
-- **Product pages** — The Outbox Console product and pricing pages request pricing and send the type of page view and a referral category to the Nestarc product server. These analytics requests omit cookies and the full referring URL.
+- **Outbox Console** — On the [product page](/products/outbox-console/), your browser asks console.nestarc.dev whether a purchase offer is available. A separate request sends a product page view and a referral category. Both requests omit cookies and the referring URL. Links to the Console site can carry the category and page language. The Console site counts pricing page views when it serves the page. It excludes requests carrying a Do Not Track or Global Privacy Control signal from both counts. See the [Outbox Console privacy notice](https://console.nestarc.dev/products/outbox-console/legal/v1/privacy/) for details.
 
 ## Contacting support
 

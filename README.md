@@ -108,6 +108,11 @@ The live check requests every sitemap URL without following redirects and checks
 content type, absolute self-canonical, robots meta tags and `X-Robots-Tag`, title, H1, and absence
 of the VitePress 404 template. Requests and body reads have a 15-second timeout. Site-level
 checks cover the sitemap dates, discovery files, missing-page behavior, and metadata samples.
+The check also verifies all 20 English and Korean redirects for Console installation,
+pricing and v1 policies, with and without trailing slashes. Each must return a single 301
+to its exact Console URL. The 10 destinations must return 200 with matching HTML language,
+`Content-Language`, self-canonical URL and, for policies, the original v1 policy identifier.
+Requests send `DNT: 1` so pricing checks stay out of visit counts.
 The weekly workflow runs the same command. These checks identify technical indexing obstacles;
 Google's selected canonical and actual index status still require Search Console URL inspection.
 Fetch combines repeated response headers, so a bare `noindex` or `none` after another crawler's

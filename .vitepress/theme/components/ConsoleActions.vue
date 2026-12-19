@@ -20,7 +20,7 @@ onMounted(async () => {
   if (page !== 'product') return
   const timer = setTimeout(() => request.abort(), 8000)
   try {
-    offer.value = await visitOffer(origin, page, source.value, ko ? 'ko-KR' : 'en-US', request.signal)
+    offer.value = await visitOffer(origin, source.value, ko ? 'ko-KR' : 'en-US', request.signal)
   } finally {
     clearTimeout(timer)
   }

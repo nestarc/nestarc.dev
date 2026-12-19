@@ -466,6 +466,10 @@ function validateProductNavigation(routeToPage) {
     for (const oldRoute of [product + 'docs/', prefix + '/pricing/']) {
       if (routeToPage.has(oldRoute)) fail(oldRoute + ': migrated Console guide must redirect without a local copy')
     }
+    validateRequiredEntryLink({
+      routeToPage, pathname: prefix + '/privacy', scope: 'Outbox Console privacy notice',
+      target: 'https://console.nestarc.dev' + prefix + '/products/outbox-console/legal/v1/privacy/',
+    })
     for (const target of [
       consoleLink(consoleOrigin, prefix + '/docs/', 'direct', lang),
       consoleLink(consoleOrigin, prefix + '/pricing/', 'direct', lang),

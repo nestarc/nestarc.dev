@@ -7,7 +7,7 @@ pageClass: site-policy
 
 # 개인정보처리방침
 
-**최종 수정일 2026년 12월 12일**
+**최종 수정일 2026년 12월 19일**
 
 Nestarc는 **nestarc.dev**에서 문서를 제공하고 문의에 답변하는 과정에서 아래와 같이 정보를 처리합니다. 공개 문서를 읽거나 검색할 때는 가입할 필요가 없습니다. 개인정보에 관한 문의와 권리 행사는 [privacy@nestarc.dev](mailto:privacy@nestarc.dev)로 보내세요.
 
@@ -16,7 +16,7 @@ Nestarc는 **nestarc.dev**에서 문서를 제공하고 문의에 답변하는 �
 - **접속과 보안** — 페이지를 전송하고 장애나 비정상 요청에 대응하기 위해 호스팅 서비스가 IP 주소, 요청 경로와 시각, 브라우저 정보와 응답 상태를 처리할 수 있습니다.
 - **방문 통계** — [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/get-started/rum-beacon/)로 방문한 페이지, 유입 페이지, 브라우저, 국가별 통계와 로딩 성능을 확인합니다. 이 분석 도구는 방문자를 식별하는 쿠키를 사용하지 않습니다. [Cloudflare 안내](https://developers.cloudflare.com/web-analytics/faq/)에 따르면 조회 가능한 통계 기간은 최근 6개월입니다.
 - **문서 검색과 설정** — 검색은 브라우저에서 실행됩니다. 검색어는 현재 탭의 세션 저장소에, 화면 테마와 검색 결과 표시 설정은 로컬 저장소에 저장됩니다. 탭을 닫으면 검색 세션이 종료되고, 브라우저의 사이트 데이터를 지우면 저장된 설정도 삭제됩니다.
-- **제품 페이지** — Outbox Console 제품·가격 페이지는 가격 정보를 요청하고 조회 유형과 유입 경로 분류를 Nestarc 제품 서버로 보냅니다. 이 통계 요청에는 쿠키나 유입 페이지의 전체 주소를 넣지 않습니다.
+- **Outbox Console** — [제품 소개 페이지](/ko/products/outbox-console/)에서 브라우저는 console.nestarc.dev에 구매 가능 여부를 확인합니다. 별도 요청으로 제품 페이지 조회 사실과 유입 경로 분류를 보냅니다. 두 요청 모두 쿠키와 유입 페이지 주소를 포함하지 않습니다. Console 사이트로 이동하는 링크에는 유입 경로 분류와 페이지 언어가 포함될 수 있습니다. 가격 페이지 조회 수는 Console 사이트가 해당 페이지를 제공할 때 집계합니다. 추적 거부(DNT) 또는 글로벌 개인정보 보호 제어(GPC) 신호가 있는 요청은 두 페이지의 조회 수 집계에서 제외합니다. 자세한 내용은 [Outbox Console 개인정보 처리방침](https://console.nestarc.dev/ko/products/outbox-console/legal/v1/privacy/)을 확인하세요.
 
 ## 고객 지원을 이용할 때
 

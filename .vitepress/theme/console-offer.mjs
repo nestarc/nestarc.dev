@@ -27,8 +27,7 @@ export function consoleVisitSource(target, referrer, previous = 'direct') {
   const local = path => path.replace(/^\/ko\//, '/')
   const page = local(target.pathname)
   if (page === '/products/') return visitSource(target.search, 'products', referrer)
-  if (page === '/products/outbox-console/docs/') return visitSource(target.search, 'docs', referrer)
-  if (page !== '/products/outbox-console/' && page !== '/pricing/') return 'direct'
+  if (page !== '/products/outbox-console/') return 'direct'
 
   let source = 'direct'
   if (URL.canParse(referrer)) {
@@ -38,8 +37,8 @@ export function consoleVisitSource(target, referrer, previous = 'direct') {
       if (path === '/') source = 'home'
       else if (path === '/products/') source = previous === 'direct' ? 'products' : previous
       else if (path.startsWith('/guide/')) source = 'guide'
-      else if (path.startsWith('/packages/') || path === '/products/outbox-console/docs/') source = 'docs'
-      else if (path === '/products/outbox-console/' || path === '/pricing/') source = previous
+      else if (path.startsWith('/packages/')) source = 'docs'
+      else if (path === '/products/outbox-console/') source = previous
     }
   }
   return visitSource(target.search, source, referrer)
@@ -103,20 +102,19 @@ export function displayOffer(offer, locale, origin) {
 
 const anonymous = { credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error' }
 
-async function trackView(origin, page, source) {
-  const event = page === 'pricing' ? 'pricing_view' : 'product_view'
+async function trackProductView(origin, source) {
   await fetch(origin + '/events', {
     ...anonymous,
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ event, source }),
+    body: JSON.stringify({ event: 'product_view', source }),
     keepalive: true,
   })
 }
 
-export async function visitOffer(origin, page, source, locale, signal) {
+export async function visitOffer(origin, source, locale, signal) {
   // The price request and the rest of the page never wait for analytics.
-  void trackView(origin, page, source).catch(() => {})
+  void trackProductView(origin, source).catch(() => {})
   try {
     const response = await fetch(origin + '/offer', { ...anonymous, cache: 'no-store', signal })
     return response.ok ? displayOffer(await response.json(), locale, origin) : null
