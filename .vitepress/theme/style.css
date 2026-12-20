@@ -239,7 +239,7 @@ html:not(.dark) .site-policy .vp-doc a {
   text-wrap: balance;
 }
 
-:lang(ko).actions-guide .vp-doc :is(h1, h2, p, li) {
+:lang(ko).actions-guide .vp-doc :is(h1, h2, h3, p, li) {
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
@@ -257,8 +257,11 @@ html:not(.dark) .actions-guide .vp-doc a {
     overflow-wrap: anywhere;
     word-break: normal;
   }
-  .actions-guide .vp-doc .language-sh .line > span {
+  .actions-guide .vp-doc .language-sh .line:only-child > span {
     display: inline-block;
     max-width: 100%;
+  }
+  .actions-guide .vp-doc .language-sh pre code:has(.line + .line) {
+    font-size: 13px;
   }
 }

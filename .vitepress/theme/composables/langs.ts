@@ -6,6 +6,8 @@ const translatedRoutes: Record<string, Record<string, string>> = {}
 
 for (const route of [
   '/',
+  '/about',
+  '/faq',
   '/getting-started',
   '/packages/',
   ...koreanPackageSlugs.map(slug => `/packages/${slug}/`),

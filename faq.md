@@ -1,9 +1,66 @@
 ---
-title: "nestarc NestJS Packages: FAQ and Compatibility"
-description: "Check NestJS and Prisma compatibility, approve agent requests, recover lost responses and troubleshoot tenant isolation, audit records and event delivery."
+title: "FAQ for Nestarc Actions and NestJS SaaS packages"
+pageClass: actions-guide
+description: "Decide when to use @nestarc/actions, handle approvals and lost responses, and check NestJS and Prisma compatibility for Nestarc SaaS packages."
 ---
 
-# nestarc NestJS Packages: FAQ and Compatibility
+# Nestarc FAQ {#nestarc-nestjs-packages-faq-and-compatibility}
+
+[Approvals and recovery](#nestarc-actions) · [Package compatibility](#general) · [SaaS quickstart](/getting-started#saas-api)
+
+## Choosing Nestarc Actions {#choosing-actions}
+
+### When should I use `@nestarc/actions`?
+
+Use [Actions](/packages/actions/) when an AI agent can request a change that needs human approval. For example, a reviewer approves promoting a member to admin. If the member's role changes before the worker runs, the worker detects the stale plan and stops. A new proposal needs fresh approval.
+
+For tenant isolation, request deduplication or event delivery alone, [choose the SaaS package you need](/packages/). Each works independently of Actions.
+
+### Can I keep my agent framework or MCP server?
+
+Yes. The [NestJS 12 example](https://github.com/nestarc/actions/blob/v0.2.0/examples/nest12/README.md) exposes proposal and status tools to an agent. Your NestJS backend handles authorization, approval and execution. The model only supplies allowed inputs such as the member ID and requested role.
+
+### What does my application need to enforce?
+
+Verify identities and tenant membership on the server. Issue a stable business key for each intended change. In [your handler and policy](/packages/actions/approval#bind-the-handler-and-policy), check the current delegation and permissions for the target, include its version in the preview and guard the write against concurrent changes using the supplied transaction.
+
+### What does Preview mean for production use?
+
+Actions 0.2.0 is published as **Preview**. Its API and operating requirements may change. Before rollout, [test the workflow](/packages/actions/approval#verify-the-workflow) with your own policies and database. Cover revoked permissions, changed targets, concurrent execution and lost responses.
+
+## @nestarc/actions
+
+### Can an agent approve its own change?
+
+The [Actions 0.2.0 example](/packages/actions/) prevents this by authenticating the human reviewer separately and rejecting self-approval. Keep approval and execution endpoints out of the agent’s tools. A trusted worker rechecks the grant, policy, reviewer and preview before executing. [Approval flow](/packages/actions/approval)
+
+### Does a reviewer getting access back restore their old approvals?
+
+The example blocks execution with `FORBIDDEN` while permission is missing. If you enable [approval bindings](/packages/actions/approval#approval-binding) and issue a fresh `issuanceId` when you restore permission, the old approval now fails with `STALE_PLAN`. Confirm the intent, issue a new business key and ask for approval again. [Run the permission test](/blog/nestjs-ai-agent-human-approval#run-the-test)
+
+### Do I need migration 003 to upgrade Actions?
+
+Existing 0.1.0 policies can continue using 001 alone. Apply `003-approval-bindings.sql` if you use `bindApproval`, including the 0.2.0 role-change and Prisma examples. Enable it in both the approval and execution paths.
+
+### Do I need a model provider or database?
+
+You can [run the first read](/packages/actions/installation) without a model API key or database. For durable writes, supply a PostgreSQL pool and apply `001-actions.sql`. Prisma is optional.
+
+### What does an execution receipt prove?
+
+The worker commits the role change and its receipt in one PostgreSQL transaction when the handler writes through the supplied `tx`. The receipt confirms that database change. For an email or webhook, check the receiver’s records separately. A database rollback cannot undo an external call.
+
+### The response was lost. Should I repeat the request?
+
+- **Proposal** — Repeat it with the same verified actor, tenant, action name, business key and normalized input.
+- **Execution** — Call `get(actor, actionId)` to [check the status](/packages/actions/approval#recover-a-lost-response). If it is `executed`, use the stored result. Stop on `rejected` or `revoked`. For `expired`, confirm the intent and request approval with a new key.
+- **HTTP retry** — [Idempotency 1.1.0](/packages/idempotency/) can replay a stored response. Authorize every replay and scope the key to the verified tenant, principal and agent. Keep the same durable business key even if the HTTP key changes.
+
+### How do I retry only the failure a reviewer approved?
+
+Enable failure tokens in [Outbox 0.5.0](/packages/outbox/installation). Keep the tenant-scoped `getFailure()` snapshot on the server. Verify that the receiver rolled back the attempt and deduplicates retries. Call `retryIfUnchanged()` in the same transaction that consumes the approval and records the execution receipt. Stop on a missing token or conflict. A later failure needs a new review. [Retry an approved failure](/guide/retry-failed-outbox-events#approved-retry)
+
+---
 
 ## General
 
@@ -45,36 +102,6 @@ The SaaS backend packages and this documentation site use MIT. The Labs tool `@n
 ### Do you support both Express and Fastify?
 
 `@nestarc/safe-response` supports both Express and Fastify out of the box. For tenancy, core interfaces accept structural HTTP objects, but authentication, cookies, path extraction, and response handling need adapter-specific setup. See [HTTP adapter prerequisites](/packages/tenancy/installation#http-adapter-prerequisites).
-
----
-
-## @nestarc/actions
-
-### Can an agent approve its own change?
-
-Expose only proposal and status tools to the agent. In the [Actions 0.2.0 example](/packages/actions/), the host authenticates the human reviewer separately and rejects self-approval. A trusted worker rechecks the grant, policy, reviewer and preview before executing. [Approval flow](/packages/actions/approval)
-
-### Does a reviewer getting access back restore their old approvals?
-
-With [approval bindings](/packages/actions/approval#approval-binding) enabled, a reissued permission has a fresh `issuanceId`. Attempting to execute the old approval raises `STALE_PLAN`. Confirm the intent, issue a new business key and ask for approval again. [Run the permission test](/blog/nestjs-ai-agent-human-approval#run-the-test)
-
-### Do I need migration 003 to upgrade Actions?
-
-Existing 0.1.0 policies can continue using 001 alone. Apply `003-approval-bindings.sql` if you use `bindApproval`, including the 0.2.0 role-change and Prisma examples. Enable it in both the approval and execution paths.
-
-### Do I need a model provider or database?
-
-You can [run the first read](/packages/actions/installation) without either. For durable writes, supply a PostgreSQL pool and apply the packaged ledger migration.
-
-### The response was lost. Should I repeat the request?
-
-- **Proposal** — Repeat it with the same verified actor, business key and input.
-- **Execution** — Call `get(actor, actionId)` to inspect the receipt first. Verify any external delivery separately.
-- **HTTP retry** — [Idempotency 1.1.0](/packages/idempotency/) can replay a stored response. Authorize every replay and scope the key to the verified tenant, principal and agent. Keep the same durable business key even if the HTTP key changes.
-
-### How do I retry only the failure a reviewer approved?
-
-Enable failure tokens in [Outbox 0.5.0](/packages/outbox/installation). Keep the tenant-scoped `getFailure()` snapshot on the server. Verify receiver evidence and call `retryIfUnchanged()` in the same transaction that consumes the approval and records the execution receipt. Stop on a missing token or conflict. A later failure needs a new review.
 
 ---
 

@@ -49,7 +49,6 @@ test('uses page-appropriate structured data for home, hubs, articles, docs, and 
   assert.equal(structuredDataForPage(page('blog/index.md'))['@type'], 'Blog')
   assert.equal(structuredDataForPage(page('guide/index.md'))['@type'], 'CollectionPage')
   assert.equal(structuredDataForPage(page('tools/mcp-guard/index.md'))['@type'], 'SoftwareApplication')
-  assert.equal(structuredDataForPage(page('faq.md'))['@type'], 'WebPage')
   assert.equal(structuredDataForPage(page('guide/example.md'))['@type'], 'TechArticle')
   assert.equal(structuredDataForPage(page('api/webhook/index.md'))['@type'], 'APIReference')
 
@@ -171,7 +170,7 @@ async function redirectRules() {
 
 test('legacy crawler URLs permanently redirect to published canonical pages', async () => {
   const rules = (await redirectRules()).filter(([, target]) => target.startsWith('/'))
-  assert.equal(rules.length, 78)
+  assert.equal(rules.length, 77)
   for (const page of ['operations', 'self-hosting']) {
     const source = `/ko/packages/webhook/${page}.html`
     assert.deepEqual(rules.find(([from]) => from === source), [source, `/packages/webhook/${page}`, '301'])
@@ -228,16 +227,16 @@ test('legacy crawler URLs permanently redirect to published canonical pages', as
   )
 })
 
-test('site policies have localized WebPage metadata with their own canonical URLs', () => {
-  for (const name of ['terms', 'privacy']) {
+test('About, FAQ and site policies have localized metadata with their own canonical URLs', () => {
+  for (const name of ['about', 'faq', 'terms', 'privacy']) {
     for (const prefix of ['', 'ko/']) {
-      const policy = structuredDataForPage({
-        relativePath: prefix + name + '.md', title: name, description: 'Nestarc website policies',
+      const page = structuredDataForPage({
+        relativePath: prefix + name + '.md', title: name, description: 'Example description',
       })
-      assert.equal(policy['@type'], 'WebPage')
-      assert.equal(policy.inLanguage, prefix ? 'ko' : 'en')
-      assert.equal(policy.url, 'https://nestarc.dev/' + prefix + name)
-      assert.equal(policy.breadcrumb.itemListElement.at(-1).item, policy.url)
+      assert.equal(page['@type'], name === 'about' ? 'AboutPage' : 'WebPage')
+      assert.equal(page.inLanguage, prefix ? 'ko' : 'en')
+      assert.equal(page.url, 'https://nestarc.dev/' + prefix + name)
+      assert.equal(page.breadcrumb.itemListElement.at(-1).item, page.url)
     }
   }
 })

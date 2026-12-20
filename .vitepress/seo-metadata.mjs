@@ -231,38 +231,22 @@ export function structuredDataForPage(pageData) {
     }
   }
 
-  if (/^(?:ko\/)?(?:terms|privacy)\.md$/.test(relativePath)) {
-    return {
-      ...common,
-      '@type': 'WebPage',
-      publisher: organization(),
-      inLanguage: relativePath.startsWith('ko/') ? 'ko' : 'en',
-    }
-  }
-
-  if (relativePath === 'about.md') {
+  const localPath = relativePath.replace(/^ko\//, '')
+  if (localPath === 'about.md') {
     return {
       ...common,
       '@type': 'AboutPage',
       mainEntity: organization(),
+      inLanguage: relativePath.startsWith('ko/') ? 'ko' : 'en',
     }
   }
 
-  const localPath = relativePath.replace(/^ko\//, '')
-  if (['support/index.md', 'support/privacy.md'].includes(localPath)) {
+  if (['faq.md', 'terms.md', 'privacy.md', 'support/index.md', 'support/privacy.md'].includes(localPath)) {
     return {
       ...common,
       '@type': localPath === 'support/index.md' ? 'ContactPage' : 'WebPage',
       publisher: organization(),
       inLanguage: relativePath.startsWith('ko/') ? 'ko' : 'en',
-    }
-  }
-
-  if (relativePath === 'faq.md') {
-    return {
-      ...common,
-      '@type': 'WebPage',
-      publisher: organization(),
     }
   }
 

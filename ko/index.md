@@ -16,7 +16,7 @@ hero:
       link: /packages/
     - theme: alt
       text: SaaS 시작하기
-      link: /ko/getting-started
+      link: /ko/getting-started#saas-api
 
 features:
   - title: 변경 제안 검토하기
@@ -61,7 +61,7 @@ Actions는 단독으로 사용할 수 있습니다. 백엔드에 필요한 기�
 
 ## 멀티테넌트 SaaS 가이드
 
-[PostgreSQL 행 수준 보안으로 시작](/ko/getting-started)하거나 [멀티테넌트 NestJS API 튜토리얼(영문)](/guide/multi-tenant-saas)을 따라 해 보세요. Prisma를 사용한다면 [호환성(영문)](/guide/prisma-7)과 [테넌트 격리와 감사 로그를 함께 적용하는 방법(영문)](/guide/prisma-extension-chaining)을 확인하세요.
+[PostgreSQL 행 수준 보안으로 시작](/ko/getting-started#saas-api)하거나 [멀티테넌트 NestJS API 튜토리얼(영문)](/guide/multi-tenant-saas)을 따라 해 보세요. Prisma를 사용한다면 [호환성(영문)](/guide/prisma-7)과 [테넌트 격리와 감사 로그를 함께 적용하는 방법(영문)](/guide/prisma-extension-chaining)을 확인하세요.
 
 ## 도구
 

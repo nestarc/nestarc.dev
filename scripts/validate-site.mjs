@@ -292,7 +292,7 @@ function validateRequiredEntryLink({ routeToPage, pathname, target, scope }) {
     return
   }
 
-  const exact = target.includes('?') || target.startsWith('https://')
+  const exact = target.includes('?') || target.includes('#') || target.startsWith('https://')
   const hasTarget = extractAttributes(html, 'href').some((href) =>
     exact ? href === target : canonicalRouteFromHref(href, pathname) === target)
   if (!hasTarget) {
@@ -615,6 +615,10 @@ async function main() {
         try {
           const structuredData = JSON.parse(structuredDataScripts[0])
           const routeTypes = new Map([
+            ['/about', 'AboutPage'],
+            ['/ko/about', 'AboutPage'],
+            ['/faq', 'WebPage'],
+            ['/ko/faq', 'WebPage'],
             ['/api/', 'CollectionPage'],
             ['/blog/', 'Blog'],
             ['/community/', 'CollectionPage'],
@@ -645,11 +649,7 @@ async function main() {
                     ? 'SoftwareSourceCode'
                     : route === '/tools/mcp-guard/'
                       ? 'SoftwareApplication'
-                      : route === '/about'
-                        ? 'AboutPage'
-                        : route === '/faq'
-                          ? 'WebPage'
-                          : 'TechArticle')
+                      : 'TechArticle')
           if (structuredData['@context'] !== 'https://schema.org') {
             fail(`${route}: JSON-LD must use the schema.org context`)
           }
@@ -979,6 +979,18 @@ async function main() {
     validateCatalogSurface({ routeToPage, ...contract })
   }
 
+  const introPages = ['/about', '/faq', '/getting-started']
+  for (const prefix of ['', '/ko']) {
+    for (const page of introPages) {
+      const tutorial = page === '/getting-started' ? '/packages/tenancy/' : '/getting-started#saas-api'
+      for (const target of ['/packages/actions/', '/packages/', tutorial]) {
+        validateRequiredEntryLink({
+          routeToPage, pathname: prefix + page, target: prefix + target, scope: 'Actions and SaaS',
+        })
+      }
+    }
+  }
+
   for (const contract of [
     ...['', '/ko'].flatMap(prefix =>
       ['/products/', '/products/outbox-console/']
@@ -1001,13 +1013,11 @@ async function main() {
   }
 
   for (const contract of [
-    ...['/packages/actions/', '/packages/audit-log/', '/products/', '/products/outbox-console/', '/support/', '/support/privacy', '/terms', '/privacy', '/guide/retry-failed-outbox-events']
+    ...[...introPages, '/packages/actions/', '/packages/audit-log/', '/products/', '/products/outbox-console/', '/support/', '/support/privacy', '/terms', '/privacy', '/guide/retry-failed-outbox-events']
       .flatMap(pathname => [
         { pathname, target: '/ko' + pathname, label: 'Korean locale switch' },
         { pathname: '/ko' + pathname, target: pathname, label: 'English locale switch' },
       ]),
-    { pathname: '/getting-started', target: '/ko/getting-started', label: 'Korean locale switch' },
-    { pathname: '/ko/getting-started', target: '/getting-started', label: 'English locale switch' },
     { pathname: '/packages/', target: '/ko/packages/', label: 'Korean packages locale switch' },
     { pathname: '/ko/packages/', target: '/packages/', label: 'English packages locale switch' },
     { pathname: '/packages/feature-flag/', target: '/ko/packages/feature-flag/', label: 'Korean feature-flag locale switch' },

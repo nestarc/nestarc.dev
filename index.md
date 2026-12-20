@@ -16,7 +16,7 @@ hero:
       link: /packages/
     - theme: alt
       text: SaaS Quickstart
-      link: /getting-started
+      link: /getting-started#saas-api
 
 features:
   - title: Review the proposal
@@ -61,7 +61,7 @@ You can also build a multi-tenant service without Actions. **Supported** package
 
 ## Multi-tenant SaaS guides {#evidence-over-slogans}
 
-[Build a multi-tenant NestJS API](/guide/multi-tenant-saas) or start with [PostgreSQL row-level security](/getting-started). For Prisma, [check compatibility](/guide/prisma-7) and [combine tenant isolation with auditing](/guide/prisma-extension-chaining).
+[Build a multi-tenant NestJS API](/guide/multi-tenant-saas) or start with [PostgreSQL row-level security](/getting-started#saas-api). For Prisma, [check compatibility](/guide/prisma-7) and [combine tenant isolation with auditing](/guide/prisma-extension-chaining).
 
 ## Tooling
 

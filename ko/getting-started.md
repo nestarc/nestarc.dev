@@ -1,15 +1,36 @@
 ---
-title: "Prisma와 PostgreSQL RLS로 NestJS 멀티테넌트 API 만들기"
-description: "NestJS에 @nestarc/tenancy를 설치하고 PostgreSQL 행 수준 보안 정책을 적용한 뒤, Prisma로 조회할 때 각 테넌트의 사용자만 보이는지 확인합니다."
+title: "NestJS에서 AI 에이전트 작업과 멀티테넌트 API 시작하기"
+description: "DB 없이 @nestarc/actions로 AI 에이전트의 조회 권한을 확인하고 역할 변경을 승인해 보세요. Prisma와 PostgreSQL 행 수준 보안으로 멀티테넌트 API를 만드는 예제도 제공합니다."
+pageClass: actions-guide
+outline: [2, 3]
 ---
 
 # 시작하기
 
+[AI 에이전트 작업](#agent-actions)과 [멀티테넌트 SaaS API](#saas-api) 중 필요한 예제부터 시작하세요. 두 예제는 각각 독립적으로 실행할 수 있습니다.
+
+## AI 에이전트의 권한 확인하기 {#agent-actions}
+
+[`@nestarc/actions`](/ko/packages/actions/)(**Preview**)로 에이전트에게 보고서 한 건의 조회 권한만 부여해 봅니다. [첫 조회 예제](/ko/packages/actions/#first-read)는 Git, Node.js 24.23.0, npm 11로 실행합니다. 모델 API 키나 데이터베이스, 별도의 NestJS 앱은 필요 없습니다.
+
+```sh
+git clone --depth 1 --branch v0.2.0 https://github.com/nestarc/actions.git
+cd actions
+npm ci --strict-peer-deps --ignore-scripts
+npm run example
+```
+
+`{ reportId: 'report-1', status: 'ready' }`가 출력됩니다. `examples/read.cjs`에서 `service.read`를 호출하는 부분의 ID만 `report-2`로 바꾸고 `npm run example`을 다시 실행하세요. 첫 번째 보고서만 허용했으므로 이번에는 `FORBIDDEN`이 표시됩니다.
+
+데이터를 변경할 때는 에이전트가 제안한 [회원 역할 변경을 사람이 승인](/ko/packages/actions/#approved-writes)하도록 설정하세요. 워커가 위임 권한과 승인자의 권한, 회원의 현재 역할을 다시 확인한 뒤 변경 사항과 실행 기록을 하나의 PostgreSQL 트랜잭션에 저장합니다. 응답이 끊기면 [`actionId`로 결과를 조회](/ko/packages/actions/#recover-a-lost-response)하세요.
+
+## 멀티테넌트 SaaS API 만들기 {#saas-api}
+
 Prisma와 PostgreSQL 행 수준 보안(RLS)을 적용한 NestJS `/users` API를 만듭니다. 두 테넌트에 사용자를 한 명씩 등록한 뒤 각 테넌트에서 자신의 사용자만 조회되는지 확인합니다.
 
-어떤 모듈부터 도입할지 고민된다면 [패키지 비교](/ko/packages/) 또는 [도입 로드맵](/guide/adoption-roadmap)을 먼저 확인하세요.
+어떤 모듈부터 도입할지 고민된다면 [한국어 핵심 가이드](/ko/packages/), [전체 패키지 비교(영문)](/packages/) 또는 [도입 로드맵(영문)](/guide/adoption-roadmap)을 확인하세요.
 
-## 사전 요구사항
+### 사전 요구사항
 
 | 도구 | 버전 |
 |------|------|
@@ -20,7 +41,7 @@ Prisma와 PostgreSQL 행 수준 보안(RLS)을 적용한 NestJS `/users` API를 
 
 이 예제는 [@nestarc/tenancy 0.16.7](/ko/packages/tenancy/) 기준입니다. NestJS 12에서는 `@nestjs/common`과 `@nestjs/core` 버전을 맞추고 TypeScript의 `module`과 `moduleResolution`을 모두 `NodeNext`로 설정하세요. [호환성 검증](/packages/tenancy/migration#upgrade-to-0-16-7)에는 NestJS 12.7.2, Prisma 7.10.1, TypeScript 5.9.3 조합이 포함됩니다. 배포 전 실제 Node 실행 파일과 애플리케이션의 HTTP 파서 의존성을 확인하세요. [0.16.2 보안 업그레이드](/packages/tenancy/migration#upgrade-to-0-16-2)
 
-## 1단계: 설치
+### 1단계: 설치
 
 NestJS 앱에서 PostgreSQL과 Prisma 6 또는 7을 이미 사용한다면 tenancy만 설치하고 실제 의존성 버전을 확인하세요.
 
@@ -39,7 +60,7 @@ npm install pg dotenv
 
 아래 코드는 Prisma 7의 생성 클라이언트와 `prisma.config.ts`를 사용합니다. 인증 미들웨어와 두 테넌트의 샘플 데이터까지 포함한 앱을 실행하려면 설치한 버전과 같은 태그를 사용하세요. [Prisma 7 설정](/guide/prisma-7) · [v0.16.7 실행 예제](https://github.com/nestarc/nestjs-tenancy/tree/v0.16.7/examples/quickstart)
 
-## 2단계: 테이블에 RLS 활성화 {#enable-rls}
+### 2단계: 테이블에 RLS 활성화 {#enable-rls}
 
 아래 예제는 RLS 정책을 직접 작성합니다. CLI를 쓴다면 [Prisma 스키마로 RLS 정책 생성하기(영문)](/packages/tenancy/installation#_1-enable-rls-on-your-postgresql-tables)를 참고해 대화형 터미널에서 `npx @nestarc/tenancy init`을 실행하고 생성된 SQL을 검토하세요. CI에서는 `tenancy-setup.sql`과 Prisma 스키마가 있는 프로젝트 디렉터리에서 `npx @nestarc/tenancy check`를 실행합니다.
 
@@ -88,7 +109,7 @@ Prisma Migrate를 사용한다면 임시 SQL로 실행하지 말고 열, 인덱�
 `ENABLE`과 `FORCE`가 모두 필요합니다. `FORCE`가 없으면 테이블 소유자 역할이 RLS를 우회합니다. 자세한 내용은 [멀티테넌시에서 자주 발생하는 5가지 문제](/blog/nestjs-multi-tenancy-pitfalls)를 참고하세요.
 :::
 
-## 3단계: 모듈 등록
+### 3단계: 모듈 등록
 
 ```typescript
 // app.module.ts
@@ -114,7 +135,7 @@ export class AppModule {}
 이 로컬 예제는 요청의 `X-Tenant-Id`를 그대로 사용합니다. 운영 환경에서는 `app.init()` 또는 `app.listen()` 전에 `app.use(authenticate)`를 등록해 호출자를 인증하고, 선택한 테넌트에 접근할 권한을 확인하세요. JWT에서 테넌트를 읽는다면 추출기가 읽을 토큰을 같은 미들웨어에서 검증하세요. [인증 미들웨어 예제](/packages/tenancy/extractors#authentication-before-tenant-extraction) · [헤더와 JWT 교차 검증](/packages/tenancy/lifecycle-hooks#tenant-id-forgery-prevention)
 :::
 
-## 4단계: Prisma 확장
+### 4단계: Prisma 확장
 
 ```typescript
 // prisma.service.ts
@@ -160,7 +181,7 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE users TO app_user;
 
 자격 증명을 분리하려면 `prisma.config.ts`는 `env('MIGRATION_DATABASE_URL')`을 사용하고 위 adapter는 계속 `DATABASE_URL`을 사용하게 하세요. 전자는 스키마 마이그레이션용 소유자 연결이고, 후자는 제한된 런타임 연결입니다.
 
-## 5단계: API 엔드포인트 생성
+### 5단계: API 엔드포인트 생성
 
 ```typescript
 // users/users.service.ts
@@ -210,7 +231,7 @@ export class UsersController {
 }
 ```
 
-## 6단계: 확인
+### 6단계: 확인
 
 ```bash
 # tenant A 사용자 생성
@@ -242,9 +263,10 @@ RLS 정책과 애플리케이션 역할을 위와 같이 구성하면 PostgreSQL
 
 ### 에이전트에 역할 변경 위임하기
 
-두 테넌트가 분리되는지 확인한 뒤 [Actions 0.2.0](/ko/packages/actions/)으로 에이전트가 제안한 회원 역할 변경을 사람이 검토하도록 구성하세요. 승인 권한을 회수한 뒤 다시 부여해도 [기존 승인으로 실행하지 못하게 설정](/ko/packages/actions/#approval-binding)할 수 있습니다. 같은 요청을 재시도할 때는 업무 키를 유지하고, 응답을 받지 못했다면 `actionId`로 결과를 조회하세요.
+Tenancy와 [Actions 0.2.0](/ko/packages/actions/)을 함께 쓴다면 승인 권한을 회수한 뒤 다시 부여해도 [기존 승인으로 실행하지 못하게 설정](/ko/packages/actions/#approval-binding)할 수 있습니다. 같은 요청을 재시도할 때는 업무 키를 유지하고, 응답을 받지 못했다면 `actionId`로 결과를 조회하세요.
 
 - [Tenancy 0.16.7](/ko/packages/tenancy/)을 사용하는 워커는 권한을 확인한 테넌트와 저장된 작업의 테넌트를 대조하고 기존 Prisma 트랜잭션에 연결합니다.
+- 위의 `/users` 예제는 `app.current_tenant`를 사용합니다. Actions의 Prisma 예제를 적용할 때는 Tenancy의 `dbSettingKey`와 업무 테이블의 RLS 정책에서 모두 액션 원장과 같은 `nestarc.tenant_id`를 사용하세요.
 - [Idempotency 1.1.0](/ko/packages/idempotency/)은 같은 HTTP 요청에 접수 번호를 다시 돌려줄 수 있습니다. HTTP 키가 바뀌어도 업무가 중복되지 않도록 명령 기록을 데이터베이스에 보관하세요.
 - [Audit Log 0.9.1](/ko/packages/audit-log/)으로 실행 주체와 변경 내용을 기록하고, [Outbox 0.5.0](/ko/packages/outbox/)으로 커밋 후 전달할 이벤트를 같은 트랜잭션에 저장합니다.
 
@@ -258,7 +280,7 @@ Actions의 NestJS 요구사항은 `^11.2.8` 또는 `^12.0.1`입니다. Idempoten
 - [RBAC](/packages/rbac/) — 테넌트 인식 역할, 권한, 리소스 범위 guard
 - [트랜잭셔널 인박스](/ko/packages/inbox/) — 웹훅·broker 재전달의 중복 DB 변경 방지와 장애 복구
 - [테넌트별 RAG 문서 검색](/ko/packages/rag/) — 사용자가 읽을 수 있는 문서에서 답변에 인용할 구절 찾기
-- [패키지 비교](/ko/packages/) — 모든 SaaS 패키지의 상태, 버전, 도입 목적 비교
+- [한국어 핵심 가이드](/ko/packages/) · [전체 SaaS 패키지의 상태와 버전 비교(영문)](/packages/)
 - [멀티테넌트 SaaS 처음부터 구축하기](/guide/multi-tenant-saas) — 전체 튜토리얼
 
 `@nestarc/mcp-guard`는 같은 npm 스코프로 배포되지만 NestJS SaaS 모듈과 분리된 도구입니다. MCP 서버와 클라이언트 설정 파일을 정적으로 검사하려면 [mcp-guard](/tools/mcp-guard/)를 참고하세요.

@@ -68,7 +68,7 @@ test('both homepages lead with Actions and keep the SaaS package and quickstart 
     assert.match(hero, /@nestarc\/actions/)
     assert.equal(links[0], prefix + '/packages/actions/')
     assert.ok(links.includes('/packages/'))
-    assert.ok(links.includes(prefix + '/getting-started'))
+    assert.ok(links.includes(prefix + '/getting-started#saas-api'))
     for (const path of ['/guide/adoption-roadmap', '/guide/multi-tenant-saas', '/guide/prisma-extension-chaining']) {
       assert.ok(page.includes(path), 'Missing SaaS guide ' + path)
     }
@@ -77,20 +77,20 @@ test('both homepages lead with Actions and keep the SaaS package and quickstart 
 
 test('both Actions home features and runnable examples point to the catalog release', async () => {
   const { version } = packageCatalog.find(pkg => pkg.slug === 'actions')
-  const [home, koHome, install, koGuide, article] = await Promise.all([
+  const [home, koHome, install, koGuide, article, start, koStart] = await Promise.all([
     'index.md', 'ko/index.md', 'packages/actions/installation.md', 'ko/packages/actions/index.md',
-    'blog/nestjs-ai-agent-human-approval.md',
+    'blog/nestjs-ai-agent-human-approval.md', 'getting-started.md', 'ko/getting-started.md',
   ].map(read))
   for (const [page, prefix] of [[home, ''], [koHome, '/ko']]) {
     const features = page.split('features:')[1].split('---')[0]
     assert.ok(features.includes('link: ' + prefix + '/packages/actions/'))
     assert.ok(features.includes('Actions ' + version))
   }
-  for (const page of [install, koGuide, article]) {
+  for (const page of [install, koGuide, article, start, koStart]) {
     assert.ok(page.includes('--branch v' + version + ' https://github.com/nestarc/actions.git'))
     assert.match(page, /npm ci --strict-peer-deps --ignore-scripts/)
   }
-  for (const page of [install, koGuide]) {
+  for (const page of [install, koGuide, start, koStart]) {
     assert.match(page, /npm run example/)
     assert.match(page, /report-2.*FORBIDDEN/)
   }

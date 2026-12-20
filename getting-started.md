@@ -1,15 +1,36 @@
 ---
-title: "Build a Multi-Tenant NestJS API with Prisma and PostgreSQL RLS"
-description: "Set up @nestarc/tenancy in NestJS, apply PostgreSQL row-level security policies, and verify that each tenant can read only its own users through Prisma."
+title: "Get Started with AI Agent Actions or Multi-Tenant APIs in NestJS"
+description: "Try @nestarc/actions without a database, then approve a role change. Or build a multi-tenant NestJS API with Prisma and PostgreSQL row-level security."
+pageClass: actions-guide
+outline: [2, 3]
 ---
 
 # Getting Started
+
+Choose [AI agent actions](#agent-actions) or [a multi-tenant SaaS API](#saas-api). You can run either example on its own.
+
+## Check agent permissions {#agent-actions}
+
+Use [`@nestarc/actions`](/packages/actions/) (**Preview**) to let an agent read one report. The [first read](/packages/actions/installation#first-read) uses Git, Node.js 24.23.0 and npm 11. You can run it without a model API key, database or existing NestJS app.
+
+```sh
+git clone --depth 1 --branch v0.2.0 https://github.com/nestarc/actions.git
+cd actions
+npm ci --strict-peer-deps --ignore-scripts
+npm run example
+```
+
+Expect `{ reportId: 'report-1', status: 'ready' }`. In `examples/read.cjs`, change only the ID in the `service.read` call to `report-2` and rerun `npm run example`. The grant covers only the first report, so the second request fails with `FORBIDDEN`.
+
+Next, [require human approval for a role change](/packages/actions/approval). The agent proposes the change. After a reviewer approves it, the worker rechecks the delegation, the reviewer’s permissions and the member’s current role. It saves the change and receipt in one PostgreSQL transaction. If the response is lost, [look up the result by `actionId`](/packages/actions/approval#recover-a-lost-response).
+
+## Build a multi-tenant SaaS API {#saas-api}
 
 Build a NestJS `/users` endpoint with Prisma and PostgreSQL row-level security (RLS). Create a user for each of two tenants, then verify that each tenant sees only its own user.
 
 Not sure which module to adopt first? Start with the [package comparison](/packages/) or the [Adoption Roadmap](/guide/adoption-roadmap).
 
-## Prerequisites
+### Prerequisites
 
 | Tool | Version |
 |------|---------|
@@ -20,7 +41,7 @@ Not sure which module to adopt first? Start with the [package comparison](/packa
 
 This walkthrough uses [Tenancy 0.16.7](/packages/tenancy/). For NestJS 12, match `@nestjs/common` and `@nestjs/core` and set both TypeScript `module` and `moduleResolution` to `NodeNext`. The [compatibility checks](/packages/tenancy/migration#upgrade-to-0-16-7) include NestJS 12.7.2 with Prisma 7.10.1 and TypeScript 5.9.3. Verify the deployed Node binary and application HTTP parser dependencies before rollout. [0.16.2 security upgrade](/packages/tenancy/migration#upgrade-to-0-16-2)
 
-## Step 1: Install
+### Step 1: Install
 
 If your NestJS app already uses PostgreSQL and a supported Prisma client, add tenancy and check the installed versions.
 
@@ -39,7 +60,7 @@ npm install pg dotenv
 
 The following steps use the Prisma 7 generated client and `prisma.config.ts`. To run the complete example with authentication and two seeded tenants, use the matching release tag. [Prisma 7 setup](/guide/prisma-7) · [v0.16.7 runnable example](https://github.com/nestarc/nestjs-tenancy/tree/v0.16.7/examples/quickstart)
 
-## Step 2: Enable RLS
+### Step 2: Enable RLS
 
 The example below uses handwritten SQL. To [generate RLS policies from your Prisma schema](/packages/tenancy/installation#_1-enable-rls-on-your-postgresql-tables), run `npx @nestarc/tenancy init` in an interactive terminal. In CI, run `npx @nestarc/tenancy check` from the project directory containing the reviewed `tenancy-setup.sql` and Prisma schema.
 
@@ -88,7 +109,7 @@ If you use Prisma Migrate, put the column, index, and RLS statements in the same
 Both `ENABLE` and `FORCE` are required. Without `FORCE`, the table owner role bypasses RLS entirely. See [5 Common Multi-Tenancy Pitfalls](/blog/nestjs-multi-tenancy-pitfalls) for details.
 :::
 
-## Step 3: Register the Module
+### Step 3: Register the Module
 
 ```typescript
 // app.module.ts
@@ -114,7 +135,7 @@ export class AppModule {}
 This local example trusts the `X-Tenant-Id` header. In production, register authentication middleware with `app.use()` before `app.init()` or `app.listen()`. Verify the caller’s credentials and check their membership in the selected tenant before allowing tenant-scoped work. [Authentication and tenant selection](/packages/tenancy/extractors#authentication-before-tenant-extraction)
 :::
 
-## Step 4: Extend Prisma
+### Step 4: Extend Prisma
 
 ```typescript
 // prisma.service.ts
@@ -160,7 +181,7 @@ Set the runtime `DATABASE_URL` to that role (for example, `postgresql://app_user
 
 For separate credentials, point `prisma.config.ts` at `env('MIGRATION_DATABASE_URL')` and keep the adapter above on `DATABASE_URL`. The former owns schema migrations; the latter is the restricted runtime connection.
 
-## Step 5: Create an API Endpoint
+### Step 5: Create an API Endpoint
 
 ```typescript
 // users/users.service.ts
@@ -210,7 +231,7 @@ export class UsersController {
 }
 ```
 
-## Step 6: Test It
+### Step 6: Test It
 
 ```bash
 # Create a user as tenant A
@@ -242,9 +263,10 @@ With the RLS policy and application role configured as above, PostgreSQL filters
 
 ### Let an agent propose a role change
 
-Once the two tenants are isolated, use [Actions 0.2.0](/packages/actions/) to let an agent propose a role change for one member. A human reviews it and the worker checks permissions again. [Compare what happens when the reviewer loses and regains access](/blog/nestjs-ai-agent-human-approval). Keep the same business key across retries and use the returned `actionId` to look up a committed result after a lost response.
+If you combine Tenancy with [Actions 0.2.0](/packages/actions/), [test what happens when the reviewer loses and regains access](/blog/nestjs-ai-agent-human-approval). Keep the same business key across retries and use the returned `actionId` to look up a committed result after a lost response.
 
 - Have the worker compare its authorized tenant with the stored task, then use [Tenancy 0.16.7](/packages/tenancy/installation#delegated-worker-transactions) to bind that tenant to the existing Prisma transaction.
+- The `/users` example uses `app.current_tenant`. The Actions Prisma example uses `nestarc.tenant_id`. When adapting that example, set Tenancy’s `dbSettingKey` and the RLS policies on your business tables to use `nestarc.tenant_id` too.
 - [Idempotency 1.1.0](/packages/idempotency/how-it-works#delegated-seat-reservation) can replay an HTTP receipt. Keep a durable command record so a new HTTP key cannot repeat the change.
 - [Audit Log 0.9.1](/packages/audit-log/) records who acted. [Outbox 0.5.0](/packages/outbox/) stores an event in the same transaction for delivery after commit.
 

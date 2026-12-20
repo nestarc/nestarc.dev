@@ -1,31 +1,50 @@
 ---
-title: About nestarc
-description: Learn who maintains nestarc, how its NestJS documentation is reviewed, and where to verify package releases and source code.
+title: About Nestarc
+pageClass: actions-guide
+description: "Learn how Nestarc helps teams run AI agent actions safely in NestJS, use its open-source SaaS packages independently and verify published releases."
 ---
 
-# About nestarc
+# About Nestarc
 
-nestarc is an open-source organization building NestJS reliability modules for multi-tenant SaaS backends. The canonical website is [nestarc.dev](https://nestarc.dev/), the source repositories live in the [nestarc GitHub organization](https://github.com/nestarc), and published releases are available from the [@nestarc npm organization](https://www.npmjs.com/org/nestarc).
+Nestarc builds open-source tools for running AI agent actions safely in your own NestJS backend. Our main project, [`@nestarc/actions`](/packages/actions/) (**Preview**), helps you check delegated permissions, require human approval and verify what changed.
 
-The organization name may overlap with unrelated businesses. The GitHub organization, npm scope, and this domain are the authoritative identity links for this software project.
+## What happens after approval?
+
+An agent proposes making a member an admin. A reviewer approves, then loses the right to approve role changes. Should the worker still grant admin access?
+
+Before the write, the worker rechecks the delegation, the reviewer's authority and the proposed change against your application's policy. If the reviewer no longer has permission, the member keeps their role. If you give each new grant a unique ID, `bindApproval` lets you [require a new approval when access is restored](/packages/actions/approval#approval-binding).
+
+When the checks pass, the worker saves the role change and its receipt in one PostgreSQL transaction. If the response gets lost, [look up the result by `actionId`](/packages/actions/approval#recover-a-lost-response).
+
+[Compare approval outcomes](/packages/actions/#approval-example) · [Try a read without a database](/packages/actions/installation#first-read) · [Approve a role change](/packages/actions/approval)
+
+## SaaS packages and developer tools
+
+Use Actions on its own or [compare the SaaS packages](/packages/) to choose what your application needs. Each package can also run independently of Actions.
+
+- [Build a multi-tenant API](/getting-started#saas-api) with Tenancy and manage role permissions with [RBAC](/packages/rbac/).
+- Handle duplicate requests with [Idempotency](/packages/idempotency/) and record who changed what with [Audit Log](/packages/audit-log/).
+- Queue outgoing events with [Outbox](/packages/outbox/) and deduplicate incoming events with [Inbox](/packages/inbox/).
+
+The separate Labs tool [mcp-guard](/tools/mcp-guard/) scans MCP configurations for risky permissions before you connect a server.
 
 ## Maintainers and authorship
 
-Documentation and package references are maintained under the **nestarc** organization identity. We do not assign a personal byline where a named author or reviewer has not been publicly established. Issues, pull requests, release commits, and repository history provide the public maintenance record for each package.
+To distinguish this project from others with a similar name, use the official [nestarc.dev](https://nestarc.dev/) site, the [nestarc GitHub organization](https://github.com/nestarc) and [@nestarc releases on npm](https://www.npmjs.com/org/nestarc).
+
+The **nestarc** organization maintains the documentation and package references. We name individual authors and reviewers only when their roles are public. Issues, pull requests, release commits and repository history document the work on each package.
 
 ## Editorial and technical review
 
-Technical articles declare their publication date, most recent review date, and version scope. A review checks examples and claims against the referenced package release, generated API documentation, current compatibility contract, and reproducible benchmark notes where performance figures are used.
+Technical articles list their publication date, latest review date and applicable versions. We check examples and claims against the referenced release, generated API documentation and compatibility information. We also review how to reproduce benchmarks. Results may vary in your application.
 
-Package status is explicit:
+- We actively maintain **Supported** packages and document their compatibility and operating requirements.
+- **Preview** packages are published, but their APIs or operating requirements may change. Test them against your production requirements before adoption.
 
-- **Supported** indicates the documented release is the recommended adoption path.
-- **Preview** indicates a narrower contract or a release that needs additional production validation.
-
-Neither status replaces application-specific testing, security review, legal review, or operational design. Benchmarks describe a recorded environment and are not performance guarantees.
+For every package, plan for application-specific testing, security and legal review, and production operations.
 
 ## Corrections and verification
 
-To report an inaccurate example or stale compatibility claim, open an issue in the relevant [GitHub repository](https://github.com/nestarc). When evaluating a claim, prefer the package documentation and generated API reference for the listed version, then verify it against the linked source and release on npm.
+To report an inaccurate example or stale compatibility claim, open an issue in the relevant [GitHub repository](https://github.com/nestarc). To verify a feature, check the package documentation and [API reference](/api/) for your version, then compare them with the linked source and release on npm.
 
 For general project questions, see the [Community page](/community/) and [FAQ](/faq).

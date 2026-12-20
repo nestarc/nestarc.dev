@@ -40,7 +40,6 @@
 # Legacy Korean URLs discovered by search crawlers before locale routing was fixed.
 # Keep these explicit so translated pages under /ko/ continue to render normally.
 /ko/packages/outbox/handling-events.html /packages/outbox/handling-events 301
-/ko/faq.html /faq 301
 /ko/packages/data-subject/events-hooks.html /packages/data-subject/events-hooks 301
 /ko/packages/pagination/offset-vs-cursor.html /packages/pagination/offset-vs-cursor 301
 /ko/packages/rbac/ /packages/rbac/ 301
