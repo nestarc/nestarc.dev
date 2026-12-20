@@ -60,6 +60,21 @@ test('Actions guides, companion versions and generated modules agree on the publ
   assert.match(approval, /retryIfUnchanged\(tx, eventId, failureToken\)/)
 })
 
+test('both homepages lead with Actions and keep the SaaS package and quickstart links', async () => {
+  const [home, koHome] = await Promise.all([read('index.md'), read('ko/index.md')])
+  for (const [page, prefix] of [[home, ''], [koHome, '/ko']]) {
+    const hero = page.split('hero:')[1].split('features:')[0]
+    const links = [...hero.matchAll(/link: (\S+)/g)].map(match => match[1])
+    assert.match(hero, /@nestarc\/actions/)
+    assert.equal(links[0], prefix + '/packages/actions/')
+    assert.ok(links.includes('/packages/'))
+    assert.ok(links.includes(prefix + '/getting-started'))
+    for (const path of ['/guide/adoption-roadmap', '/guide/multi-tenant-saas', '/guide/prisma-extension-chaining']) {
+      assert.ok(page.includes(path), 'Missing SaaS guide ' + path)
+    }
+  }
+})
+
 test('both Actions home features and runnable examples point to the catalog release', async () => {
   const { version } = packageCatalog.find(pkg => pkg.slug === 'actions')
   const [home, koHome, install, koGuide, article] = await Promise.all([

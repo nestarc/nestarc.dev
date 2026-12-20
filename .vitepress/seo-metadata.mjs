@@ -70,9 +70,9 @@ export function metadataForPage(pageData) {
   let description = pageData.description
 
   if (relativePath === 'index.md') {
-    title = 'Open-Source NestJS SaaS Building Blocks'
+    title = 'Safe Execution for AI Agent Actions in NestJS'
   } else if (relativePath === 'ko/index.md') {
-    title = '오픈소스 NestJS SaaS 빌딩 블록'
+    title = 'NestJS에서 AI 에이전트 작업을 안전하게 실행하기'
   } else if (relativePath === 'api/index.md') {
     title = 'NestJS Package API Reference'
     description = 'Browse package-specific TypeScript API references for the current @nestarc NestJS releases.'

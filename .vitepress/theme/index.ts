@@ -5,6 +5,7 @@ import DefaultTheme from 'vitepress/theme'
 import './style.css'
 import BlogPosts from './components/BlogPosts.vue'
 import ArticleTrust from './components/ArticleTrust.vue'
+import HomeApproval from './components/HomeApproval.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import { trackConsoleSource } from './console-offer.mjs'
 
@@ -12,6 +13,7 @@ export default {
   extends: DefaultTheme,
   Layout: () => {
     return h(DefaultTheme.Layout, null, {
+      'home-hero-image': () => h(HomeApproval),
       'doc-before': () => h(ArticleTrust),
       'layout-bottom': () => h(SiteFooter),
     })
