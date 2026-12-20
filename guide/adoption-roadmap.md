@@ -1,6 +1,8 @@
 ---
-title: "NestJS SaaS Backend Adoption Roadmap"
-description: "Choose an adoption order for nestarc packages, from multi-tenant API foundations through data safety, operations, async delivery, privacy, access control, and knowledge retrieval."
+title: "NestJS Adoption Roadmap for AI Agent Actions and SaaS Packages"
+description: "Test scoped reads, human approval and recovery with @nestarc/actions. Choose independent NestJS packages for tenant isolation, audit logs and event delivery."
+pageClass: actions-guide
+outline: [2, 3]
 ---
 
 <script setup>
@@ -9,26 +11,60 @@ import AdoptionPathTable from '../.vitepress/theme/components/AdoptionPathTable.
 import AdoptionStagePackages from '../.vitepress/theme/components/AdoptionStagePackages.vue'
 </script>
 
-# NestJS SaaS Backend Adoption Roadmap
+# Nestarc adoption roadmap {#nestjs-saas-backend-adoption-roadmap}
 
-nestarc packages are independent — you can install any one without the others. But if you are seeing nestarc for the first time, do not start by trying to use the full SaaS package lineup. Start with the shape of your SaaS API, then add the packages that match the next operational problem you are solving.
+If an AI agent needs to act on a user's behalf, [start with Actions](#agent-actions). For tenant isolation, audit logs or event delivery, [choose a SaaS package](#recommended-adoption-path). You can take either path independently.
 
-If you are still deciding which capabilities belong in your own codebase, use the [build-vs-buy decision guide](/blog/build-vs-buy-saas-backend-modules) before choosing an adoption stage.
+<div id="step-8-delegated-actions"></div>
 
-## Recommended Adoption Path
+## Adopt Actions {#agent-actions}
+
+[`@nestarc/actions`](/packages/actions/) 0.2.0 is in **Preview**. Pick one operation in your NestJS app and verify how it behaves when permissions or data change before you expose more tools to an agent.
+
+### 1. Read one report
+
+[Run the first read](/packages/actions/installation#first-read) without a model key, database or RAG. Expect `ready` for `report-1`. Change only the requested ID to `report-2` and check that the policy returns `FORBIDDEN`. If your agent only needs read access, you can stop here.
+
+For an existing NestJS app, [check compatible versions](/packages/actions/installation) and install Actions on its own.
+
+<AdoptionStagePackages :step="8" />
+
+### 2. Get human approval
+
+In the [role change example](/packages/actions/approval), the server authenticates the user and agent, checks the tenant and delegation, and assigns a stable business key. Your application supplies the policy, handler and PostgreSQL connection pool.
+
+Give the agent tools to propose a change and inspect its status. A separately authenticated reviewer checks the member and the current and proposed roles. **Approving the proposal must leave the member's role unchanged.**
+
+### 3. Recheck permissions
+
+A trusted worker rechecks the delegation, reviewer authority, expiry and member revision. Guard the update against concurrent changes. Use the supplied `tx` so the role change and its receipt commit in one PostgreSQL transaction.
+
+Test a revoked permission. The example should return `FORBIDDEN`. To require fresh approval even after the reviewer regains access, [enable `bindApproval`](/packages/actions/approval#approval-binding) with migration 003. Issue a new `issuanceId` each time you grant permission and compare it at approval and execution. The old approval should fail with `STALE_PLAN` and the member should keep their role.
+
+[Compare the three outcomes](/packages/actions/#approval-example) · [Run the PostgreSQL tests](/packages/actions/approval#verify-the-workflow)
+
+### 4. Recover the result
+
+- If the proposal response was lost, repeat it with the same tenant, actor, action name, business key and input.
+- If the worker's response was lost, [inspect the receipt by `actionId`](/packages/actions/approval#recover-a-lost-response) under the original delegation. For `executed`, use the stored result.
+- Verify external effects with the receiver. To [retry just the failure a person approved](/guide/retry-failed-outbox-events#approved-retry), enable failure tracking in Outbox 0.5.0. The Jobs 0.4.2 bridge uses Outbox 0.4.1.
+
+## Choose a SaaS package {#recommended-adoption-path}
+
+Start a new service with the [multi-tenant API quickstart](/getting-started#saas-api), or pick the stage that solves your current problem. The seven SaaS stages work without Actions. [Compare all packages](/packages/) or use the [build-vs-buy decision guide](/blog/build-vs-buy-saas-backend-modules) to decide what to implement yourself.
 
 <AdoptionPathTable view="roadmap" />
 
-This path is not a dependency graph. It is a product-building order: each step gives your backend a capability that teams usually need before the next layer becomes useful.
+Each command below installs a group of related packages. For individual setup and required peers, follow the package links or browse the [SaaS guides](/guide/#saas-guides).
 
-## Step 1: SaaS API Foundation
+### 1. SaaS API foundation {#step-1-saas-api-foundation}
 
 Start here when you are building the first production-facing API surface.
 
 **Why first:** Tenant boundaries, response consistency, and list endpoints shape almost every controller and service. Adding these early avoids breaking changes later.
 
 **What you get:**
-- PostgreSQL RLS tenant isolation on all queries
+- PostgreSQL row-level security for tenant-scoped tables
 - Standardized `{ success, data, error, meta }` responses
 - Cursor and offset pagination with filters and Swagger docs
 
@@ -36,11 +72,11 @@ Start here when you are building the first production-facing API surface.
 
 <AdoptionStagePackages :step="1" />
 
-[Getting Started →](/getting-started) · [safe-response Quick Start →](/guide/safe-response-quick-start) · [pagination Quick Start →](/guide/pagination-quick-start)
+[Getting Started](/getting-started) · [safe-response quickstart](/guide/safe-response-quick-start) · [Pagination quickstart](/guide/pagination-quick-start)
 
 ---
 
-## Step 2: Data Safety
+### 2. Data safety {#step-2-data-safety}
 
 Add these before user actions can accidentally create duplicate or unrecoverable data changes.
 
@@ -57,7 +93,7 @@ Add these before user actions can accidentally create duplicate or unrecoverable
 
 ---
 
-## Step 3: Operational Traceability and Release Control
+### 3. Auditing and rollouts {#step-3-operational-traceability-and-release-control}
 
 Add these when real users, operators, support workflows, or external clients enter the system.
 
@@ -86,7 +122,7 @@ Standalone audit-log 0.9.1 provides [managed manual transactions and opt-in vali
 
 ---
 
-## Step 4: Async Events
+### 4. Async events {#step-4-async-events}
 
 Add these when work needs to leave the request lifecycle.
 
@@ -110,7 +146,7 @@ Including Inbox 0.2.0 requires **NestJS `^11.2.8` and Prisma `^7.10.1`** across 
 
 ---
 
-## Step 5: Privacy and Compliance
+### 5. Privacy and compliance {#step-5-privacy-and-compliance}
 
 Add this when customers can request exports or erasure, or when your data model needs explicit retention policies.
 
@@ -129,7 +165,7 @@ Add this when customers can request exports or erasure, or when your data model 
 
 ---
 
-## Step 6: Access Control
+### 6. Access control {#step-6-access-control}
 
 Add this when your app has multiple roles, machine clients, service accounts, or resource-scoped permissions.
 
@@ -151,25 +187,13 @@ Add this when your app has multiple roles, machine clients, service accounts, or
 
 ---
 
-## Step 7: Knowledge Retrieval
+### 7. Knowledge retrieval {#step-7-knowledge-retrieval}
 
 Add RAG when customers need to search their own manuals or when an assistant needs passages it can cite. Your application supplies the embedder and identifies the tenant and knowledge bases each caller may read.
 
 <AdoptionStagePackages :step="7" />
 
 Run the two-tenant example to check your first integration. The same refund question should return a different policy for each tenant, with a revision and location you can trace back to that tenant’s manual. [RAG guide](/packages/rag/) · [Runnable example](https://github.com/nestarc/nestjs-rag/blob/v0.1.1/examples/quickstart.mjs)
-
----
-
-## Step 8: Delegated Actions
-
-Start with a [read under a restricted grant](/packages/actions/installation). You can run it without a database, model provider or RAG. For a write, let the agent propose a member's new role, have a person review it and let a trusted worker execute it.
-
-<AdoptionStagePackages :step="8" />
-
-Before enabling writes, [verify approval and recovery](/packages/actions/approval) with a revoked grant, a changed member record and a lost response. Then try [approval binding in Actions 0.2.0](/packages/actions/approval#approval-binding). Revoke and restore the reviewer's permission after approval. The worker should return `STALE_PLAN` and leave the member's role unchanged.
-
-For a delegated delivery retry, use Outbox 0.5.0 with failure tracking enabled. The Jobs 0.4.2 bridge still uses Outbox 0.4.1.
 
 ---
 

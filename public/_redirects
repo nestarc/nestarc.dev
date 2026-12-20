@@ -68,7 +68,6 @@
 /ko/packages/tenancy/microservice.html /packages/tenancy/microservice 301
 /ko/packages/jobs/backends.html /packages/jobs/backends 301
 /ko/blog/nestjs-idempotency-implementation-broken.html /blog/nestjs-idempotency-implementation-broken 301
-/ko/guide/ /guide/ 301
 /ko/blog/nestjs-rbac-breaks-multi-tenant-apps.html /blog/nestjs-rbac-breaks-multi-tenant-apps 301
 /ko/blog/nestjs-audit-log-without-refactoring.html /blog/nestjs-audit-log-without-refactoring 301
 /ko/packages/soft-delete/events.html /packages/soft-delete/events 301
@@ -96,7 +95,6 @@
 /ko/guide/multi-tenant-saas.html /guide/multi-tenant-saas 301
 /ko/changelog.html /changelog 301
 /ko/community/ /community/ 301
-/ko/guide/adoption-roadmap.html /guide/adoption-roadmap 301
 /ko/packages/idempotency/how-it-works.html /packages/idempotency/how-it-works 301
 /ko/packages/audit-log/query-api.html /packages/audit-log/query-api 301
 /ko/packages/webhook/retry-circuit-breaker.html /packages/webhook/retry-circuit-breaker 301

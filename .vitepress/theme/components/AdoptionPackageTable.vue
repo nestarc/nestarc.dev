@@ -1,10 +1,8 @@
 <script setup>
-import { packageCatalog } from '../../../data/package-catalog.mjs'
+import { adoptionPaths } from '../../../data/package-catalog.mjs'
 
-const catalogOrder = new Map(packageCatalog.map((pkg, index) => [pkg.slug, index]))
-const rows = [...packageCatalog]
-  .sort((left, right) => left.adoptionStage - right.adoptionStage
-    || catalogOrder.get(left.slug) - catalogOrder.get(right.slug))
+const rows = adoptionPaths.flatMap(stage =>
+  stage.packages.map(pkg => ({ ...pkg, path: stage.path })))
 </script>
 
 <template>
@@ -12,7 +10,7 @@ const rows = [...packageCatalog]
     <thead>
       <tr>
         <th scope="col">Package</th>
-        <th scope="col">Adoption Step</th>
+        <th scope="col">Path</th>
         <th scope="col">Requires Code Changes?</th>
         <th scope="col">Depends On</th>
       </tr>
@@ -27,7 +25,7 @@ const rows = [...packageCatalog]
         :data-status="row.supportStatus"
       >
         <td><a :href="`/packages/${row.slug}/`">{{ row.slug }}</a></td>
-        <td>Step {{ row.adoptionStage }}</td>
+        <td>{{ row.path }}</td>
         <td>{{ row.requiresCodeChanges }}</td>
         <td>{{ row.dependsOn }}</td>
       </tr>

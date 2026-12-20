@@ -34,11 +34,13 @@ The [plain-text package index for agents](/llms.txt) lists each package by use c
 Many packages, including Inbox, are pre-1.0. `Supported` describes active maintenance and compatibility coverage; it does not promise a frozen API. Review the [package changelog](/changelog) and migration notes before upgrading.
 :::
 
-## Recommended adoption path
+## Adoption paths {#recommended-adoption-path}
+
+Start with [Actions](/packages/actions/) for agent permissions and human approval. The numbered SaaS stages below are independent of Actions.
 
 <AdoptionPathTable />
 
-See the [Adoption Roadmap](/guide/adoption-roadmap) for the detailed sequence.
+See the [Adoption Roadmap](/guide/adoption-roadmap) for the checks to run before enabling writes and the installation steps for each SaaS package group.
 
 ## Package matrix
 

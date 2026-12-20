@@ -555,10 +555,15 @@ async function main() {
     if (route !== '/404.html') {
       const prefix = route.startsWith('/ko/') ? '/ko' : ''
       const menu = extractElementByClass(html, 'nav', 'VPNavBarMenu')
-      const supportLinks = tagsWithAttribute(menu ?? '', 'a', 'href', prefix + '/support/')
-      const supportClasses = extractAttributes(supportLinks[0] ?? '', 'class').join(' ').split(/\s+/)
-      if (supportLinks.length !== 1 || !supportClasses.includes('VPNavBarMenuLink')) {
-        fail(`${route}: expected exactly one localized top-level Support link in main navigation`)
+      if (extractAttributes(menu ?? '', 'href')[0] !== prefix + '/packages/actions/') {
+        fail(`${route}: expected Actions first in main navigation`)
+      }
+      for (const path of ['/packages/actions/', '/getting-started', '/guide/', '/support/']) {
+        const links = tagsWithAttribute(menu ?? '', 'a', 'href', prefix + path)
+        const direct = links.filter(tag => extractAttributes(tag, 'class').join(' ').split(/\s+/).includes('VPNavBarMenuLink'))
+        if (direct.length !== 1 || (path === '/support/' && links.length !== 1)) {
+          fail(`${route}: expected one top-level link to ${prefix + path} in main navigation`)
+        }
       }
 
       const footer = extractElementByClass(html, 'footer', 'site-footer')
@@ -623,6 +628,7 @@ async function main() {
             ['/blog/', 'Blog'],
             ['/community/', 'CollectionPage'],
             ['/guide/', 'CollectionPage'],
+            ['/ko/guide/', 'CollectionPage'],
             ['/packages/', 'CollectionPage'],
             ['/products/', 'CollectionPage'],
             ['/ko/products/', 'CollectionPage'],
@@ -768,8 +774,8 @@ async function main() {
   }
 
   const adoptionOrder = [...packageCatalog].sort((left, right) =>
-    left.adoptionStage - right.adoptionStage
-      || packageCatalog.indexOf(left) - packageCatalog.indexOf(right))
+    Number(right.slug === 'actions') - Number(left.slug === 'actions')
+      || left.adoptionStage - right.adoptionStage)
   const packageGuideHref = ({ slug }) => [`/packages/${slug}/`]
   const packageApiHrefs = ({ slug, repository }) => [
     `/api/${slug}/`,
@@ -980,6 +986,7 @@ async function main() {
   }
 
   const introPages = ['/about', '/faq', '/getting-started']
+  const guidePages = ['/guide/', '/guide/adoption-roadmap']
   for (const prefix of ['', '/ko']) {
     for (const page of introPages) {
       const tutorial = page === '/getting-started' ? '/packages/tenancy/' : '/getting-started#saas-api'
@@ -989,6 +996,18 @@ async function main() {
         })
       }
     }
+    for (const page of guidePages) {
+      const pathname = prefix + page
+      const actions = prefix + '/packages/actions/'
+      const read = prefix ? actions + '#first-read' : actions + 'installation#first-read'
+      const approval = prefix ? actions + '#approved-writes' : actions + 'approval'
+      for (const target of [actions, read, approval, prefix + '/getting-started#saas-api', prefix + '/packages/']) {
+        validateRequiredEntryLink({ routeToPage, pathname, target, scope: 'Actions and SaaS guides' })
+      }
+    }
+    validateRequiredEntryLink({
+      routeToPage, pathname: prefix + '/guide/', target: prefix + '/guide/adoption-roadmap', scope: 'Adoption roadmap',
+    })
   }
 
   for (const contract of [
@@ -1013,7 +1032,7 @@ async function main() {
   }
 
   for (const contract of [
-    ...[...introPages, '/packages/actions/', '/packages/audit-log/', '/products/', '/products/outbox-console/', '/support/', '/support/privacy', '/terms', '/privacy', '/guide/retry-failed-outbox-events']
+    ...[...introPages, ...guidePages, '/packages/actions/', '/packages/audit-log/', '/products/', '/products/outbox-console/', '/support/', '/support/privacy', '/terms', '/privacy', '/guide/retry-failed-outbox-events']
       .flatMap(pathname => [
         { pathname, target: '/ko' + pathname, label: 'Korean locale switch' },
         { pathname: '/ko' + pathname, target: pathname, label: 'English locale switch' },

@@ -54,7 +54,7 @@ Actions는 단독으로 사용할 수 있습니다. 백엔드에 필요한 기�
 <div class="package-actions">
   <a href="/ko/packages/">한국어 핵심 가이드</a>
   <a href="/packages/">모든 패키지 비교 (영문)</a>
-  <a href="/guide/adoption-roadmap">도입 로드맵 (영문)</a>
+  <a href="/ko/guide/adoption-roadmap">도입 로드맵</a>
 </div>
 
 <PackageCards locale="ko" />

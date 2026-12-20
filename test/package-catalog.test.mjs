@@ -5,6 +5,7 @@ import path from 'node:path'
 import test from 'node:test'
 import { buildAdoptionInstallCommand } from '../data/adoption-install.mjs'
 import {
+  adoptionPaths,
   adoptionStages,
   packageCatalog,
   packageCategories,
@@ -102,6 +103,15 @@ test('accepts the checked-in catalog and does not mutate its input', () => {
       .sort(),
     ['actions', 'api-keys', 'audit-log', 'idempotency', 'inbox', 'jobs', 'outbox', 'rag', 'rbac', 'safe-response'],
   )
+})
+
+test('Actions has a standalone path before the seven SaaS install groups', () => {
+  const [actions, ...saas] = adoptionPaths
+  assert.equal(actions.path, 'Standalone')
+  assert.deepEqual(actions.packages.map(pkg => pkg.slug), ['actions'])
+  assert.deepEqual(saas.map(stage => stage.step), [1, 2, 3, 4, 5, 6, 7])
+  assert.deepEqual(adoptionPaths.flatMap(stage => stage.packages.map(pkg => pkg.slug)).sort(),
+    packageCatalog.map(pkg => pkg.slug).sort())
 })
 
 test('adoption commands pin reviewed Jobs and Outbox pairs without changing catalog releases', () => {

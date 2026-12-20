@@ -28,7 +28,7 @@ npm run example
 
 Prisma와 PostgreSQL 행 수준 보안(RLS)을 적용한 NestJS `/users` API를 만듭니다. 두 테넌트에 사용자를 한 명씩 등록한 뒤 각 테넌트에서 자신의 사용자만 조회되는지 확인합니다.
 
-어떤 모듈부터 도입할지 고민된다면 [한국어 핵심 가이드](/ko/packages/), [전체 패키지 비교(영문)](/packages/) 또는 [도입 로드맵(영문)](/guide/adoption-roadmap)을 확인하세요.
+어떤 모듈부터 도입할지 고민된다면 [도입 로드맵](/ko/guide/adoption-roadmap#recommended-adoption-path)과 [한국어 핵심 가이드](/ko/packages/)를 확인하세요. [전체 패키지 비교(영문)](/packages/)와 [단계별 설치 명령(영문)](/guide/adoption-roadmap)도 참고할 수 있습니다.
 
 ### 사전 요구사항
 

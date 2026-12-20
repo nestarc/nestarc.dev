@@ -6,6 +6,7 @@ import path from 'node:path'
 import test from 'node:test'
 import { pathToFileURL } from 'node:url'
 import { contentDependencyDates, prepareContentHistory } from '../.vitepress/content-history.mjs'
+import { buildAdoptionInstallCommand } from '../data/adoption-install.mjs'
 import {
   packageCatalog,
 } from '../data/package-catalog.mjs'
@@ -69,9 +70,28 @@ test('both homepages lead with Actions and keep the SaaS package and quickstart 
     assert.equal(links[0], prefix + '/packages/actions/')
     assert.ok(links.includes('/packages/'))
     assert.ok(links.includes(prefix + '/getting-started#saas-api'))
-    for (const path of ['/guide/adoption-roadmap', '/guide/multi-tenant-saas', '/guide/prisma-extension-chaining']) {
+    for (const path of [prefix + '/guide/adoption-roadmap', '/guide/multi-tenant-saas', '/guide/prisma-extension-chaining']) {
       assert.ok(page.includes(path), 'Missing SaaS guide ' + path)
     }
+  }
+})
+
+test('both roadmaps lead with the standalone Actions release and preserve SaaS entry points', async () => {
+  const actions = packageCatalog.find(pkg => pkg.slug === 'actions')
+  const [english, korean, installation] = await Promise.all([
+    read('guide/adoption-roadmap.md'), read('ko/guide/adoption-roadmap.md'), read('packages/actions/installation.md'),
+  ])
+  const command = buildAdoptionInstallCommand([actions])
+  assert.ok(installation.includes(command))
+  assert.ok(korean.includes(command))
+  assert.ok(english.includes(`<AdoptionStagePackages :step="${actions.adoptionStage}" />`))
+  assert.ok(english.includes('id="step-8-delegated-actions"'))
+  for (const page of [english, korean]) {
+    const start = page.indexOf('{#agent-actions}')
+    const saas = page.indexOf('{#recommended-adoption-path}')
+    assert.ok(start >= 0 && saas > start)
+    assert.ok(page.slice(start, saas).includes(actions.version))
+    assert.ok(page.slice(saas).includes('/getting-started#saas-api'))
   }
 })
 

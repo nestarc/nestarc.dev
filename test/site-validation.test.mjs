@@ -48,6 +48,9 @@ test('uses page-appropriate structured data for home, hubs, articles, docs, and 
   assert.equal(home.name, 'nestarc')
   assert.equal(structuredDataForPage(page('blog/index.md'))['@type'], 'Blog')
   assert.equal(structuredDataForPage(page('guide/index.md'))['@type'], 'CollectionPage')
+  assert.equal(structuredDataForPage(page('ko/guide/index.md'))['@type'], 'CollectionPage')
+  const roadmap = structuredDataForPage(page('ko/guide/adoption-roadmap.md'))
+  assert.equal(roadmap.breadcrumb.itemListElement.at(-2).item, 'https://nestarc.dev/ko/guide/')
   assert.equal(structuredDataForPage(page('tools/mcp-guard/index.md'))['@type'], 'SoftwareApplication')
   assert.equal(structuredDataForPage(page('guide/example.md'))['@type'], 'TechArticle')
   assert.equal(structuredDataForPage(page('api/webhook/index.md'))['@type'], 'APIReference')
@@ -170,7 +173,7 @@ async function redirectRules() {
 
 test('legacy crawler URLs permanently redirect to published canonical pages', async () => {
   const rules = (await redirectRules()).filter(([, target]) => target.startsWith('/'))
-  assert.equal(rules.length, 77)
+  assert.equal(rules.length, 75)
   for (const page of ['operations', 'self-hosting']) {
     const source = `/ko/packages/webhook/${page}.html`
     assert.deepEqual(rules.find(([from]) => from === source), [source, `/packages/webhook/${page}`, '301'])

@@ -9,6 +9,8 @@ for (const route of [
   '/about',
   '/faq',
   '/getting-started',
+  '/guide/',
+  '/guide/adoption-roadmap',
   '/packages/',
   ...koreanPackageSlugs.map(slug => `/packages/${slug}/`),
   '/products/',

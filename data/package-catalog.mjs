@@ -405,6 +405,18 @@ deepFreeze(packageNavGroups)
 deepFreeze(packageCatalog)
 deepFreeze(toolCatalog)
 
+// Keep the existing install groups stable. Actions can be adopted independently
+// of the numbered SaaS stages, including in an existing application.
+const actionsStep = getPackage('actions').adoptionStage
+const actionsStage = adoptionStages.find(stage => stage.step === actionsStep)
+export const adoptionPaths = deepFreeze(
+  [actionsStage, ...adoptionStages.filter(stage => stage !== actionsStage)].map(stage => ({
+    ...stage,
+    path: stage === actionsStage ? 'Standalone' : `SaaS ${stage.step}`,
+    packages: packageCatalog.filter(pkg => pkg.adoptionStage === stage.step),
+  })),
+)
+
 export const generatedApiPackages = Object.freeze(
   packageCatalog.filter(({ apiStatus }) => apiStatus === 'Generated'),
 )

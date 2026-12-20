@@ -77,6 +77,7 @@ const withContentDependencies = contentDependencyDates(process.cwd())
 
 function buildPackagesNav(locale: 'en' | 'ko') {
   return [
+    ...(locale === 'ko' ? [{ text: '한국어 핵심 가이드', link: '/ko/packages/' }] : []),
     { text: locale === 'ko' ? '전체 패키지 비교 (영문)' : 'Overview', link: '/packages/' },
     ...packageNavGroups.map((group) => ({
       text: locale === 'ko' ? group.labelKo : group.label,
@@ -444,11 +445,27 @@ const sidebar: Record<string, SidebarGroup[]> = {
       items: [
         { text: 'Overview', link: '/guide/' },
         { text: 'Adoption Roadmap', link: '/guide/adoption-roadmap' },
-        { text: 'Multi-tenant SaaS from Scratch', link: '/guide/multi-tenant-saas' },
-        { text: 'Adding Audit Trail', link: '/guide/audit-trail' },
-        { text: 'Production Access Control', link: '/guide/rbac-access-control' },
-        { text: 'Feature Flags for Gradual Rollout', link: '/guide/feature-flags-rollout' },
-        { text: 'Async Delivery Reference Workflow', link: '/guide/async-delivery-workflow' },
+      ],
+    },
+    {
+      text: 'AI Agent Actions',
+      items: [
+        { text: 'Start with Actions', link: '/packages/actions/' },
+        { text: 'Run a Scoped Read', link: '/packages/actions/installation#first-read' },
+        { text: 'Approve a Role Change', link: '/packages/actions/approval' },
+        { text: 'Recover a Lost Response', link: '/packages/actions/approval#recover-a-lost-response' },
+        { text: 'Retry an Approved Failure', link: '/guide/retry-failed-outbox-events#approved-retry' },
+      ],
+    },
+    {
+      text: 'SaaS Guides',
+      items: [
+        { text: 'SaaS Quickstart', link: '/getting-started#saas-api' },
+        { text: 'Multi-tenant SaaS API', link: '/guide/multi-tenant-saas' },
+        { text: 'Audit Trail', link: '/guide/audit-trail' },
+        { text: 'Role-Based Access', link: '/guide/rbac-access-control' },
+        { text: 'Feature Flag Rollouts', link: '/guide/feature-flags-rollout' },
+        { text: 'Async Delivery Workflow', link: '/guide/async-delivery-workflow' },
         { text: 'Retry Failed Outbox Events', link: '/guide/retry-failed-outbox-events' },
         { text: 'Prisma 7 Setup', link: '/guide/prisma-7' },
         { text: 'Prisma Extension Chaining', link: '/guide/prisma-extension-chaining' },
@@ -456,6 +473,34 @@ const sidebar: Record<string, SidebarGroup[]> = {
         { text: 'Quick Start: pagination', link: '/guide/pagination-quick-start' },
         { text: 'Example: SaaS API', link: '/guide/example-saas-api' },
         { text: 'Troubleshooting', link: '/guide/troubleshooting' },
+      ],
+    },
+  ],
+  '/ko/guide/': [
+    {
+      text: '가이드',
+      items: [
+        { text: '가이드 개요', link: '/ko/guide/' },
+        { text: '도입 로드맵', link: '/ko/guide/adoption-roadmap' },
+      ],
+    },
+    {
+      text: 'AI 에이전트 작업',
+      items: [
+        { text: 'Actions 시작하기', link: '/ko/packages/actions/' },
+        { text: '조회 권한 확인하기', link: '/ko/packages/actions/#first-read' },
+        { text: '역할 변경 승인하기', link: '/ko/packages/actions/#approved-writes' },
+        { text: '응답이 끊겼을 때', link: '/ko/packages/actions/#recover-a-lost-response' },
+        { text: '승인한 실패 건만 재시도하기', link: '/ko/guide/retry-failed-outbox-events#approved-retry' },
+      ],
+    },
+    {
+      text: 'SaaS 가이드',
+      items: [
+        { text: '멀티테넌트 API 만들기', link: '/ko/getting-started#saas-api' },
+        { text: '한국어 핵심 패키지', link: '/ko/packages/' },
+        { text: '아웃박스 전송 실패 복구', link: '/ko/guide/retry-failed-outbox-events' },
+        { text: '전체 SaaS 가이드 (영문)', link: '/guide/#saas-guides' },
       ],
     },
   ],
@@ -573,6 +618,8 @@ export default defineConfig({
         ['/about', '2026-08-19'],
         ['/ko/about', '2026-12-20'],
         ['/ko/faq', '2026-12-20'],
+        ['/ko/guide/', '2026-12-20'],
+        ['/ko/guide/adoption-roadmap', '2026-12-20'],
         ['/ko/packages/', '2026-08-19'],
         ['/ko/packages/tenancy/', '2026-08-19'],
         ['/ko/packages/idempotency/', '2026-08-19'],
@@ -686,22 +733,23 @@ export default defineConfig({
       themeConfig: {
         outline: { label: '목차' },
         nav: [
+          { text: 'Actions', link: '/ko/packages/actions/', activeMatch: '^/ko/packages/actions/' },
           { text: '시작하기', link: '/ko/getting-started' },
-          { text: '한국어 핵심 가이드', link: '/ko/packages/' },
+          { text: '가이드', link: '/ko/guide/', activeMatch: '^/ko/guide/' },
           { text: '패키지', items: packagesNavKo, activeMatch: '^/(?:ko/)?packages/' },
           { text: '제품', items: productLinks('ko'), activeMatch: '^/ko/products/' },
-          { text: '도구', items: toolingNavKo, activeMatch: '^/tools/' },
-          { text: '가이드', link: '/guide/' },
           { text: '블로그', link: '/blog/' },
           { text: '고객 지원', link: '/ko/support/', activeMatch: '^/ko/support/' },
           {
             text: '더보기',
             items: [
+              { text: '영문 가이드', link: '/guide/' },
               { text: '커뮤니티', link: '/community/' },
               { text: 'API 레퍼런스', link: '/api/' },
               { text: 'FAQ', link: '/ko/faq' },
               { text: '소개', link: '/ko/about' },
               { text: '변경 이력', link: '/changelog' },
+              { text: '도구', items: toolingNavKo },
             ],
           },
         ],
@@ -712,11 +760,11 @@ export default defineConfig({
 
   themeConfig: {
     nav: [
+      { text: 'Actions', link: '/packages/actions/', activeMatch: '^/packages/actions/' },
       { text: 'Getting Started', link: '/getting-started' },
+      { text: 'Guide', link: '/guide/', activeMatch: '^/guide/' },
       { text: 'Packages', items: packagesNav, activeMatch: '^/packages/' },
       { text: 'Products', items: productLinks('en'), activeMatch: '^/products/' },
-      { text: 'Tooling', items: toolingNav, activeMatch: '^/tools/' },
-      { text: 'Guide', link: '/guide/' },
       { text: 'Blog', link: '/blog/' },
       { text: 'Support', link: '/support/', activeMatch: '^/support/' },
       {
@@ -727,6 +775,7 @@ export default defineConfig({
           { text: 'FAQ', link: '/faq' },
           { text: 'About', link: '/about' },
           { text: 'Changelog', link: '/changelog' },
+          { text: 'Tooling', items: toolingNav },
         ],
       },
     ],

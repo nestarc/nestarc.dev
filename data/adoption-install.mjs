@@ -7,6 +7,10 @@ const reviewedOutboxVersions = {
 }
 
 export function buildAdoptionInstallCommand(packages) {
+  if (packages.length === 1 && packages[0].slug === 'actions') {
+    return `npm install --strict-peer-deps --save-exact @nestarc/actions@${packages[0].version}`
+  }
+
   const jobs = packages.find((pkg) => pkg.slug === 'jobs')
   const hasOutbox = packages.some((pkg) => pkg.slug === 'outbox')
 

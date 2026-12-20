@@ -11,6 +11,7 @@ const collectionPageTypes = new Map([
   ['blog/index.md', 'Blog'],
   ['community/index.md', 'CollectionPage'],
   ['guide/index.md', 'CollectionPage'],
+  ['ko/guide/index.md', 'CollectionPage'],
   ['packages/index.md', 'CollectionPage'],
   ['products/index.md', 'CollectionPage'],
   ['ko/products/index.md', 'CollectionPage'],
@@ -263,6 +264,7 @@ function breadcrumbName(path, title) {
     ['/blog/', 'Blog'],
     ['/community/', 'Community'],
     ['/guide/', 'Guides'],
+    ['/ko/guide/', '가이드'],
     ['/ko/', '한국어'],
     ['/ko/packages/', '패키지'],
     ['/packages/', 'Packages'],
@@ -287,6 +289,7 @@ function breadcrumbParentPaths(canonicalPath) {
 
   if (segments[0] === 'ko') {
     parents.push('/ko/')
+    if (segments[1] === 'guide') parents.push('/ko/guide/')
     if (segments[1] === 'packages') parents.push('/ko/packages/')
   } else if (['api', 'blog', 'guide', 'packages', 'tools'].includes(segments[0])) {
     parents.push(`/${segments[0]}/`)

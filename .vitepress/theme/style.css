@@ -142,6 +142,11 @@ html[lang='ko'] .VPHero .tagline {
   --docsearch-primary-color: var(--vp-c-brand-1) !important;
 }
 
+/* Actions also appears in the package list. Highlight its direct link only. */
+.VPNavBarMenu:has(> a.active[href$="/packages/actions/"]) .VPNavBarMenuGroup.active:not(:hover) > .button .text {
+  color: var(--vp-c-text-1);
+}
+
 /* The sidebar and the site title leave different amounts of room for navigation. */
 @media (min-width: 768px) {
   .VPNavBar .content-body {
@@ -159,6 +164,8 @@ html[lang='ko'] .VPHero .tagline {
 }
 
 @container site-nav (width < 740px) {
+  .VPNavBar .VPNavBarSearch { padding-left: 12px; }
+  .VPNavBarMenu .VPNavBarMenuGroup > .button .text { font-size: 13px; }
   .VPNavBarMenu .VPNavBarMenuLink,
   .VPNavBarMenu .VPNavBarMenuGroup > .button {
     padding-inline: 5px;
@@ -250,7 +257,8 @@ html:not(.dark) .actions-guide .vp-doc a {
 
 /* Keep the package pin visible alongside the copy button on narrow screens. */
 @media (max-width: 700px) {
-  .actions-guide .vp-doc .language-sh pre code {
+  .actions-guide .vp-doc .language-sh pre code,
+  .actions-guide .vp-doc [data-catalog-surface="adoption-stage-packages"] pre code {
     width: 100%;
     padding-right: 60px;
     white-space: pre-wrap;

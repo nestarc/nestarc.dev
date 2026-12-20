@@ -1,5 +1,5 @@
 <script setup>
-import { adoptionStages, packageCatalog } from '../../../data/package-catalog.mjs'
+import { adoptionPaths } from '../../../data/package-catalog.mjs'
 
 defineProps({
   view: {
@@ -8,26 +8,21 @@ defineProps({
     validator: (value) => value === 'overview' || value === 'roadmap',
   },
 })
-
-const rows = adoptionStages.map((stage) => ({
-  ...stage,
-  packages: packageCatalog.filter((pkg) => pkg.adoptionStage === stage.step),
-}))
 </script>
 
 <template>
   <table aria-label="Recommended package adoption path" data-catalog-surface="adoption-table" tabindex="0">
     <thead>
       <tr>
-        <th scope="col">Step</th>
+        <th scope="col">Path</th>
         <th scope="col">{{ view === 'roadmap' ? 'Goal' : 'Add this layer' }}</th>
         <th scope="col">Packages</th>
         <th v-if="view === 'overview'" scope="col">Use when</th>
       </tr>
     </thead>
     <tbody>
-      <tr v-for="stage in rows" :key="stage.step">
-        <td>{{ stage.step }}</td>
+      <tr v-for="stage in adoptionPaths" :key="stage.step">
+        <td>{{ stage.path }}</td>
         <td>{{ stage.label }}</td>
         <td>
           <template v-for="(pkg, index) in stage.packages" :key="pkg.slug">
