@@ -13,6 +13,8 @@ Use [`@nestarc/actions`](/packages/actions/) (**Preview**) to control what an AI
 
 ## Run an agent action {#agent-actions}
 
+[Follow one role change from proposal to recovery](/guide/actions-role-change) or jump to a specific step below.
+
 1. [Read one report](/packages/actions/installation#first-read) without a database or model API key. The grant allows `report-1`. Request `report-2` to see `FORBIDDEN`.
 2. [Approve a role change](/packages/actions/approval). The agent proposes promoting a member to admin. A person reviews the change, then a trusted worker rechecks the delegation, reviewer permissions and member record before writing.
 3. [Test what happens when a reviewer loses access](/packages/actions/#approval-example). To invalidate old approvals after access is restored, [bind each approval to the original permission](/packages/actions/approval#approval-binding) with `bindApproval`.

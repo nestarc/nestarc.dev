@@ -348,8 +348,9 @@ const sidebar: Record<string, SidebarGroup[]> = {
       items: [
         { text: 'Introduction', link: '/packages/actions/' },
         { text: 'Install and Run a Read', link: '/packages/actions/installation' },
+        { text: 'Role Change Lab', link: '/guide/actions-role-change' },
         { text: 'Approval and Recovery', link: '/packages/actions/approval' },
-        { text: 'Role Change Walkthrough', link: '/blog/nestjs-ai-agent-human-approval' },
+        { text: 'When Approval Rights Change', link: '/blog/nestjs-ai-agent-human-approval' },
         { text: 'PostgreSQL Adapter', link: '/api/actions/postgres' },
       ],
     },
@@ -360,10 +361,11 @@ const sidebar: Record<string, SidebarGroup[]> = {
       items: [
         { text: '작업 제안과 승인', link: '/ko/packages/actions/' },
         { text: '설치와 첫 조회', link: '/ko/packages/actions/#first-read' },
+        { text: '역할 변경 실습', link: '/ko/guide/actions-role-change' },
         { text: '역할 변경 승인하기', link: '/ko/packages/actions/#approved-writes' },
         { text: '권한 재발급과 기존 승인', link: '/ko/packages/actions/#approval-binding' },
         { text: '응답이 끊겼을 때', link: '/ko/packages/actions/#recover-a-lost-response' },
-        { text: '역할 변경 실습', link: '/ko/blog/nestjs-ai-agent-human-approval' },
+        { text: '승인 권한을 되찾은 사례', link: '/ko/blog/nestjs-ai-agent-human-approval' },
         { text: '승인과 복구 (영문)', link: '/packages/actions/approval' },
         { text: 'API 참조 (영문)', link: '/api/actions/modules' },
       ],
@@ -430,6 +432,7 @@ const sidebar: Record<string, SidebarGroup[]> = {
       items: [
         { text: 'Start with Actions', link: '/packages/actions/' },
         { text: 'Run a Scoped Read', link: '/packages/actions/installation#first-read' },
+        { text: 'Role Change Lab', link: '/guide/actions-role-change' },
         { text: 'Approve a Role Change', link: '/packages/actions/approval' },
         { text: 'Recover a Lost Response', link: '/packages/actions/approval#recover-a-lost-response' },
         { text: 'Retry an Approved Failure', link: '/guide/retry-failed-outbox-events#approved-retry' },
@@ -467,6 +470,7 @@ const sidebar: Record<string, SidebarGroup[]> = {
       items: [
         { text: 'Actions 시작하기', link: '/ko/packages/actions/' },
         { text: '조회 권한 확인하기', link: '/ko/packages/actions/#first-read' },
+        { text: '역할 변경 실습', link: '/ko/guide/actions-role-change' },
         { text: '역할 변경 승인하기', link: '/ko/packages/actions/#approved-writes' },
         { text: '응답이 끊겼을 때', link: '/ko/packages/actions/#recover-a-lost-response' },
         { text: '승인한 실패 건만 재시도하기', link: '/ko/guide/retry-failed-outbox-events#approved-retry' },
@@ -579,6 +583,8 @@ export default defineConfig({
     lastmodDateOnly: true,
     transformItems(items) {
       const initialLastmod = new Map([
+        ['/guide/actions-role-change', '2026-12-20'],
+        ['/ko/guide/actions-role-change', '2026-12-20'],
         ['/products/', '2026-12-12'],
         ['/ko/products/', '2026-12-12'],
         ['/products/outbox-console/', '2026-12-12'],

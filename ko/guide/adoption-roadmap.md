@@ -39,6 +39,8 @@ npm install --strict-peer-deps --save-exact @nestarc/actions@0.2.0
 
 ### 4. 실행 결과 조회하기
 
+[역할 변경 실습](/ko/guide/actions-role-change)에서 커밋 직후 응답이 끊긴 상황을 재현하세요. PostgreSQL에 역할 변경과 실행 기록이 각각 한 건만 남는지 확인합니다.
+
 - 제안 직후 응답을 받지 못했다면 동일한 테넌트, 요청 주체, 작업 이름, 업무 키와 입력으로 다시 제안합니다.
 - 실행 결과가 불확실하면 원래 위임 정보와 `actionId`로 [저장된 결과를 조회](/ko/packages/actions/#recover-a-lost-response)합니다. 상태가 `executed`이면 저장된 결과를 사용하세요.
 - 이메일이나 웹훅이 실제로 전달됐는지는 수신 측 기록으로 별도 확인합니다. 재전송이 필요하다면 [사람이 승인한 실패 건만 재시도](/ko/guide/retry-failed-outbox-events#approved-retry)하는 절차를 따르세요.

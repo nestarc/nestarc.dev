@@ -8,6 +8,8 @@ description: "Require human approval for a NestJS role change, block stale appro
 
 A ticket asks to change `member-1` from `member` to `admin`. The agent can propose the change. The human sees the tenant, member, current role and new role. The worker can apply only the reviewed plan while the grant, approval and member revision are still valid.
 
+[Run the role change exercise](/guide/actions-role-change) to see why approval leaves the role unchanged and how to recover the result if the worker loses its connection after commit.
+
 What if the reviewer loses approval rights and gets them back before the worker runs? Actions 0.2.0 lets your policy [block the old approval](#approval-binding) even when the reviewer and role look identical.
 
 ## Prepare PostgreSQL

@@ -22,7 +22,7 @@ npm run example
 
 `{ reportId: 'report-1', status: 'ready' }`가 출력됩니다. `examples/read.cjs`에서 `service.read`를 호출하는 부분의 ID만 `report-2`로 바꾸고 `npm run example`을 다시 실행하세요. 첫 번째 보고서만 허용했으므로 이번에는 `FORBIDDEN`이 표시됩니다.
 
-데이터를 변경할 때는 에이전트가 제안한 [회원 역할 변경을 사람이 승인](/ko/packages/actions/#approved-writes)하도록 설정하세요. 워커가 위임 권한과 승인자의 권한, 회원의 현재 역할을 다시 확인한 뒤 변경 사항과 실행 기록을 하나의 PostgreSQL 트랜잭션에 저장합니다. 응답이 끊기면 [`actionId`로 결과를 조회](/ko/packages/actions/#recover-a-lost-response)하세요.
+이제 [회원 역할 변경 실습](/ko/guide/actions-role-change)을 진행해 보세요. [담당자가 제안을 승인](/ko/packages/actions/#approved-writes)한 직후에도 역할은 그대로입니다. 워커가 권한을 다시 확인한 뒤 역할 변경과 실행 기록을 PostgreSQL에 함께 저장합니다. 응답이 끊기면 [`actionId`로 결과를 조회](/ko/packages/actions/#recover-a-lost-response)하고 데이터베이스에서 역할이 한 번만 바뀌었는지 확인하세요.
 
 ## 멀티테넌트 SaaS API 만들기 {#saas-api}
 

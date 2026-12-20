@@ -11,6 +11,7 @@ npm: https://www.npmjs.com/org/nestarc
 
 - Control what an agent can read or change on a user's behalf without installing other Nestarc packages. [@nestarc/actions](https://nestarc.dev/packages/actions/)
 - [Run a scoped read](https://nestarc.dev/packages/actions/installation#first-read) without a database, model API key or MCP server. The example returns `ready` for `report-1`. Request `report-2` with the same grant to see `FORBIDDEN`.
+- [Role change lab](https://nestarc.dev/guide/actions-role-change) · [역할 변경 실습](https://nestarc.dev/ko/guide/actions-role-change). Approve a promotion, recover the result after the worker exits and verify one role change in PostgreSQL. With bindApproval enabled, withdrawing or reissuing the reviewer's permission blocks the change.
 - [Require human approval for a role change](https://nestarc.dev/packages/actions/approval). The agent can propose a change and check its status. A person approves it. A trusted worker rechecks the delegation, reviewer authority and member revision before writing.
 - [Test a revoked and reissued permission](https://nestarc.dev/blog/nestjs-ai-agent-human-approval). The optional bindApproval check prevents an old approval from authorizing a write after the reviewer regains access.
 - [Recover a lost response](https://nestarc.dev/packages/actions/approval#recover-a-lost-response). Look up the receipt by actionId under the original delegation. A committed receipt confirms only changes made in the same PostgreSQL transaction. Verify external delivery with the receiver.

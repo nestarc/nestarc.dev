@@ -13,6 +13,8 @@ outline: [2, 3]
 
 ## 에이전트 작업 실행하기 {#agent-actions}
 
+[역할 변경 실습](/ko/guide/actions-role-change)에서 제안부터 응답 유실 후 결과 조회까지 따라 하거나 아래에서 필요한 단계를 선택하세요.
+
 1. DB나 모델 API 키 없이 [보고서 한 건을 조회](/ko/packages/actions/#first-read)하세요. `report-1`만 허용했으므로 `report-2`를 요청하면 `FORBIDDEN`이 표시됩니다.
 2. [회원 역할 변경을 승인](/ko/packages/actions/#approved-writes)하세요. 에이전트가 회원을 관리자로 지정하자고 제안하면 담당자가 검토합니다. 워커는 실행 직전에 위임 권한과 승인자의 권한, 회원 정보를 다시 확인합니다.
 3. [승인자의 권한이 바뀌면 어떻게 되는지 비교](/ko/packages/actions/#approval-example)하세요. 권한을 회수했다가 다시 부여해도 이전 승인을 차단하려면 `bindApproval`로 [승인 당시의 권한 발급 ID를 검사](/ko/packages/actions/#approval-binding)하세요.

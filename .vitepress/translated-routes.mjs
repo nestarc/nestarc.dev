@@ -10,6 +10,7 @@ for (const route of [
   '/blog/',
   '/blog/nestjs-ai-agent-human-approval',
   '/guide/',
+  '/guide/actions-role-change',
   '/guide/adoption-roadmap',
   '/packages/',
   ...koreanPackageSlugs.map(slug => `/packages/${slug}/`),
@@ -32,6 +33,9 @@ const sharedSections = {
   '/getting-started': ['#agent-actions', '#saas-api'],
   '/packages/actions/': ['#approval-example'],
   '/guide/': ['#agent-actions', '#saas-guides'],
+  '/guide/actions-role-change': [
+    '#try-it', '#first-read', '#run-the-test', '#review', '#recover', '#failures', '#next-steps',
+  ],
   '/guide/adoption-roadmap': ['#agent-actions', '#recommended-adoption-path'],
   '/guide/retry-failed-outbox-events': ['#approved-retry'],
   '/blog/': ['#agent-actions', '#saas-articles'],

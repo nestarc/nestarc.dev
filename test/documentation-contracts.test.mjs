@@ -63,6 +63,31 @@ test('Actions guides, companion versions and generated modules agree on the publ
   assert.match(approval, /retryIfUnchanged\(tx, eventId, failureToken\)/)
 })
 
+test('both role change labs use the same release, runnable file and translated checkpoints', async () => {
+  const { version } = packageCatalog.find(pkg => pkg.slug === 'actions')
+  const route = '/guide/actions-role-change'
+  const file = `/examples/actions-role-change-${version}.cjs`
+  const [en, ko, llms] = await Promise.all(['guide/actions-role-change.md', 'ko/guide/actions-role-change.md', 'public/llms.txt'].map(read))
+  execFileSync(process.execPath, ['--check', path.join(rootDir, 'public' + file)])
+  for (const [prefix, page] of [['', en], ['/ko', ko]]) {
+    assert.ok(llms.includes('https://nestarc.dev' + prefix + route))
+    assert.ok(page.includes('--branch v' + version))
+    assert.ok(page.includes('href="' + file + '" download="role-change-lab.test.cjs"'))
+    assert.ok(page.includes('<<< @/public' + file))
+    assert.ok(page.includes('env -u ACTIONS_TEST_DATABASE_URL npm run test:postgres'))
+    for (const term of ['APPROVAL_REQUIRED', 'FORBIDDEN', 'STALE_PLAN', 'service.get(actor, actionId)',
+      'approved role=member changes=0 outbox=0 executions=0', 'executed role=admin changes=1 outbox=1 executions=1']) {
+      assert.ok(page.includes(term), `${prefix}${route} is missing ${term}`)
+    }
+    for (const id of ['try-it', 'first-read', 'run-the-test', 'review', 'recover', 'failures', 'next-steps']) {
+      assert.ok(page.includes('{#' + id + '}'))
+      const other = prefix ? '' : '/ko'
+      assert.equal(localeSwitchLink((prefix + route).slice(1) + '.md', prefix ? 'root' : 'ko', '#' + id),
+        other + route + '#' + id)
+    }
+  }
+})
+
 test('both homepages lead with Actions and keep the SaaS package and quickstart links', async () => {
   const [home, koHome] = await Promise.all([read('index.md'), read('ko/index.md')])
   for (const [page, prefix] of [[home, ''], [koHome, '/ko']]) {

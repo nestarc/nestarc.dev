@@ -80,6 +80,6 @@ npm run test:postgres
 
 **승인 권한을 새로 부여한 경우**에는 마야가 이전에 승인한 요청을 그대로 실행할 수 없습니다. 사용자가 여전히 회원 승격을 원하는지 확인한 뒤 새 업무 키로 다시 제안하고 승인을 받으세요.
 
-**워커가 실행 결과를 보내다가 연결이 끊긴 경우**에는 원래 요청자와 위임 정보로 `actions.get(actor, actionId)`를 호출해 [실행 기록을 조회](/ko/packages/actions/#recover-a-lost-response)하세요. 조회 권한인 `inspect`도 확인해야 합니다. 상태가 `executed`이면 저장된 결과를 반환합니다. 응답이 끊겼다는 이유만으로 다시 승인을 받을 필요는 없습니다.
+**워커가 실행 결과를 보내다가 연결이 끊긴 경우**에는 원래 요청자와 위임 정보로 `actions.get(actor, actionId)`를 호출해 [실행 기록을 조회](/ko/packages/actions/#recover-a-lost-response)하세요. 조회 권한인 `inspect`도 확인해야 합니다. 상태가 `executed`이면 마야에게 다시 승인을 요청할 필요 없이 저장된 결과를 반환합니다. [역할 변경 실습](/ko/guide/actions-role-change)에서 PostgreSQL에 승격 기록이 한 건만 남는지 확인해 보세요.
 
 기존 0.1.0 정책과 원장을 그대로 쓰는 앱에서는 추가 마이그레이션 없이 업그레이드할 수 있습니다. [권한 발급 ID 검사](/ko/packages/actions/#approval-binding)를 도입한다면 001에 이어 `003-approval-bindings.sql`을 적용하고 승인과 실행을 처리하는 모든 코드에 새 정책을 적용하세요. 실행을 기다리는 요청에 발급 ID가 없다면 기존 승인을 철회하고 다시 제안해야 합니다. [전환 절차와 SQL(영문)](/packages/actions/approval#approval-binding)

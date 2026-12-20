@@ -1004,7 +1004,20 @@ async function main() {
   const introPages = ['/about', '/faq', '/getting-started']
   const guidePages = ['/guide/', '/guide/adoption-roadmap']
   const blogPost = '/blog/nestjs-ai-agent-human-approval'
+  const roleChangeLab = '/guide/actions-role-change'
   for (const prefix of ['', '/ko']) {
+    const lab = prefix + roleChangeLab
+    const entries = ['/getting-started', ...guidePages, blogPost, '/packages/actions/']
+    if (!prefix) entries.push('/packages/actions/installation', '/packages/actions/approval')
+    for (const page of entries) {
+      validateRequiredEntryLink({ routeToPage, pathname: prefix + page, target: lab, scope: 'Role change lab' })
+    }
+    for (const page of ['/guide/', '/packages/actions/']) {
+      validateRequiredEntryLink({ routeToPage, pathname: prefix + page, target: lab, scope: 'sidebar' })
+    }
+    for (const target of ['/getting-started#saas-api', '/packages/', '/packages/actions/']) {
+      validateRequiredEntryLink({ routeToPage, pathname: lab, target: prefix + target, scope: 'Role change lab' })
+    }
     for (const page of introPages) {
       const tutorial = page === '/getting-started' ? '/packages/tenancy/' : '/getting-started#saas-api'
       for (const target of ['/packages/actions/', '/packages/', tutorial]) {
@@ -1053,7 +1066,7 @@ async function main() {
   }
 
   for (const contract of [
-    ...[...introPages, ...guidePages, '/blog/', blogPost, '/packages/actions/', '/packages/audit-log/', '/products/', '/products/outbox-console/', '/support/', '/support/privacy', '/terms', '/privacy', '/guide/retry-failed-outbox-events']
+    ...[...introPages, ...guidePages, roleChangeLab, '/blog/', blogPost, '/packages/actions/', '/packages/audit-log/', '/products/', '/products/outbox-console/', '/support/', '/support/privacy', '/terms', '/privacy', '/guide/retry-failed-outbox-events']
       .flatMap(pathname => [
         { pathname, target: '/ko' + pathname, label: 'Korean locale switch' },
         { pathname: '/ko' + pathname, target: pathname, label: 'English locale switch' },

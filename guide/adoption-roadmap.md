@@ -45,6 +45,8 @@ Test a revoked permission. The example should return `FORBIDDEN`. To require fre
 
 ### 4. Recover the result
 
+In the [role change exercise](/guide/actions-role-change), simulate losing the response after commit. Check that PostgreSQL recorded one role change and one execution.
+
 - If the proposal response was lost, repeat it with the same tenant, actor, action name, business key and input.
 - If the worker's response was lost, [inspect the receipt by `actionId`](/packages/actions/approval#recover-a-lost-response) under the original delegation. For `executed`, use the stored result.
 - Verify external effects with the receiver. To [retry just the failure a person approved](/guide/retry-failed-outbox-events#approved-retry), enable failure tracking in Outbox 0.5.0. The Jobs 0.4.2 bridge uses Outbox 0.4.1.

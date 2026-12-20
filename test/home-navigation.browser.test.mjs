@@ -126,6 +126,47 @@ test('local search finds package guides, the first read and ActionsService', asy
   }
 })
 
+test('the first read leads to a role change lab with recovery and two blocked outcomes', async t => {
+  const browser = await chromium.launch()
+  t.after(() => browser.close())
+  for (const prefix of ['', '/ko']) {
+    const page = await newPage(t, browser, prefix ? 390 : 1440)
+    await page.goto(site + prefix + '/getting-started#agent-actions')
+    await page.waitForFunction(() => !!document.getElementById('app')?.__vue_app__)
+    const path = prefix + '/guide/actions-role-change'
+    await page.locator(`main a[href="${path}"]`).click()
+    await page.waitForURL(site + path)
+    const lab = page.locator('.role-change-lab')
+    const advance = () => lab.locator('.advance').click()
+    const check = async (step, id, role, count) => {
+      assert.equal(await lab.getAttribute('data-step'), step)
+      assert.deepEqual(await lab.locator('.facts b').allTextContents(), [id, role, count])
+    }
+    for (const [permission, error] of [['unchanged'], ['withdrawn', 'FORBIDDEN'], ['reissued', 'STALE_PLAN']]) {
+      await check('start', '—', 'member', '0')
+      await advance()
+      await check('pending', 'act-01', 'member', '0')
+      await advance()
+      await check('approved', 'act-01', 'member', '0')
+      await lab.locator(`label:has(input[value="${permission}"])`).click()
+      await advance()
+      if (error) {
+        await check('blocked', 'act-01', 'member', '0')
+        assert.ok((await lab.locator('[role=status]').innerText()).includes(error))
+      } else {
+        await check('unknown', 'act-01', '?', '?')
+        await advance()
+        await check('executed', 'act-01', 'admin', '1')
+      }
+      await lab.locator('.reset').click()
+    }
+    const file = await page.locator('main a[download]').getAttribute('href')
+    const source = await readFile(dist + file, 'utf8')
+    await page.locator('main details summary').click()
+    assert.equal((await page.locator('main details pre code').innerText()).trim(), source.trim())
+  }
+})
+
 test('the language menu keeps the Actions task when switching between guides', async t => {
   const browser = await chromium.launch()
   t.after(() => browser.close())

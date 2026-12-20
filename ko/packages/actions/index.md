@@ -15,7 +15,7 @@ import PackageVersion from '../../../.vitepress/theme/components/PackageVersion.
 
 **Preview** · <PackageVersion slug="actions" /> · [npm](https://www.npmjs.com/package/@nestarc/actions/v/0.2.0) · [GitHub](https://github.com/nestarc/actions/tree/v0.2.0) · [English](/packages/actions/)
 
-**[DB 없이 첫 조회 실행하기](#first-read)** · [승인 설정하기](#approved-writes)
+**[DB 없이 첫 조회 실행하기](#first-read)** · [역할 변경 실습](/ko/guide/actions-role-change) · [승인 설정하기](#approved-writes)
 
 ```sh
 npm install --strict-peer-deps --save-exact @nestarc/actions@0.2.0

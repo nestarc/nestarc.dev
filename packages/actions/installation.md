@@ -19,7 +19,7 @@ npm run example
 
 Expect `{ reportId: 'report-1', status: 'ready' }`. In `examples/read.cjs`, change only the report ID in the `service.read` call to `report-2`. Run `npm run example` again. The grant covers only the first report, so the second request fails with `FORBIDDEN`.
 
-Ready to test a write? [Run the approval test with Docker](/blog/nestjs-ai-agent-human-approval#run-the-test) in the same checkout.
+With Docker running, use the same checkout to [run the role change exercise](/guide/actions-role-change) and see when the member becomes an admin. Then [test what happens if the reviewer loses access](/blog/nestjs-ai-agent-human-approval#run-the-test).
 
 ## Install in an existing NestJS app
 

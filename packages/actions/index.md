@@ -15,7 +15,7 @@ With `@nestarc/actions`, an agent proposes a role change, a person approves it a
 
 **Preview** · <PackageVersion slug="actions" /> · [npm](https://www.npmjs.com/package/@nestarc/actions/v/0.2.0) · [GitHub](https://github.com/nestarc/actions/tree/v0.2.0) · [한국어](/ko/packages/actions/)
 
-**[Try a read without a DB](./installation)** · [Approve a write](./approval)
+**[Try a read without a DB](./installation)** · [Run the role change exercise](/guide/actions-role-change) · [Approve a write](./approval)
 
 ```sh
 npm install --strict-peer-deps --save-exact @nestarc/actions@0.2.0

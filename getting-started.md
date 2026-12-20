@@ -22,7 +22,7 @@ npm run example
 
 Expect `{ reportId: 'report-1', status: 'ready' }`. In `examples/read.cjs`, change only the ID in the `service.read` call to `report-2` and rerun `npm run example`. The grant covers only the first report, so the second request fails with `FORBIDDEN`.
 
-Next, [require human approval for a role change](/packages/actions/approval). The agent proposes the change. After a reviewer approves it, the worker rechecks the delegation, the reviewer’s permissions and the member’s current role. It saves the change and receipt in one PostgreSQL transaction. If the response is lost, [look up the result by `actionId`](/packages/actions/approval#recover-a-lost-response).
+Ready to try a write? [Run the role change exercise](/guide/actions-role-change). The member keeps their original role after [a reviewer approves the proposal](/packages/actions/approval). The worker rechecks permissions and saves the change and receipt together in PostgreSQL. If the response is lost, [look up the result by `actionId`](/packages/actions/approval#recover-a-lost-response) and check the database for a single change.
 
 ## Build a multi-tenant SaaS API {#saas-api}
 

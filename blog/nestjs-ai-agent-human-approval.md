@@ -76,6 +76,6 @@ Look for the test named `rechecks reissued human permission even when all origin
 
 For Maya's stale approval, confirm that the user still wants the promotion. Create a new proposal with a new business key and ask for a fresh review.
 
-If the worker simply lost its connection after execution, first call `actions.get(actor, actionId)` with the original identity. If the receipt says `executed`, return the stored result. A lost response alone is no reason to ask the customer for another decision.
+If the worker lost its connection after execution, first call `actions.get(actor, actionId)` under the original delegation. If the receipt says `executed`, return the stored result without asking Maya to approve again. In the [role change exercise](/guide/actions-role-change), check that PostgreSQL recorded just one promotion.
 
 To adopt this policy, [apply migration 003 and update every writer](/packages/actions/approval#approval-binding). Existing 0.1.0 installations can keep their current policy and ledger. If you enable the check, revoke outstanding approvals that lack an issuance ID and ask for fresh proposals.
