@@ -1,6 +1,6 @@
 ---
-title: "NestJS SaaS Packages"
-description: "Compare all current nestarc SaaS packages by adoption stage, support status, version, and operating use case."
+title: "NestJS Packages for AI Agent Actions and SaaS"
+description: "Start with @nestarc/actions for human approval in NestJS. Compare independent SaaS packages for tenant isolation, audit logs and delivery by version and support status."
 outline: [2, 3]
 ---
 
@@ -10,9 +10,9 @@ import CatalogScopeSummary from '../.vitepress/theme/components/CatalogScopeSumm
 import ToolCatalogTable from '../.vitepress/theme/components/ToolCatalogTable.vue'
 </script>
 
-# NestJS SaaS Packages
+# NestJS packages for AI agent actions and SaaS {#nestjs-saas-packages}
 
-nestarc publishes independent NestJS packages for production SaaS backends. Install only the modules that solve the problem in front of you, then add the next layer when the product needs it.
+Use [`@nestarc/actions`](/packages/actions/) (**Preview**) to check what an AI agent can do on a user's behalf. For a multi-tenant backend, [choose a SaaS package](#recommended-adoption-path) independently of Actions.
 
 Use the [build-vs-buy guide](/blog/build-vs-buy-saas-backend-modules) to decide which backend capabilities should stay custom and which are better adopted as maintained modules.
 

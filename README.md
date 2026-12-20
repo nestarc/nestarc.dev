@@ -1,6 +1,6 @@
 # nestarc.dev
 
-Official website and documentation for @nestarc — open-source NestJS reliability building blocks for multi-tenant SaaS backends
+Official website and documentation for Nestarc. Use `@nestarc/actions` to run AI agent actions safely in NestJS or choose independent open-source packages for a multi-tenant SaaS backend.
 
 ## Public content boundary
 

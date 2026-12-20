@@ -9,6 +9,8 @@ versionScope: "NestJS 10/11, package-specific NestJS 12 support, and @nestarc pa
 
 # Introducing nestarc
 
+> This introduction covers our SaaS packages as of September 2026. For AI agent actions in NestJS, [try `@nestarc/actions`](/packages/actions/) or [walk through a human approval](/blog/nestjs-ai-agent-human-approval). The [package catalog](/packages/) lists current releases.
+
 We're excited to introduce **nestarc** — a collection of maintained NestJS modules for SaaS backends. Each package has an explicit **Supported** or **Preview** status so teams can choose an adoption level that matches their risk tolerance.
 
 ## Why nestarc?

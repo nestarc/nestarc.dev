@@ -80,7 +80,6 @@
 /ko/blog/nestjs-multi-tenancy-pitfalls.html /blog/nestjs-multi-tenancy-pitfalls 301
 /ko/guide/example-saas-api.html /guide/example-saas-api 301
 /ko/packages/rbac/integrations.html /packages/rbac/integrations 301
-/ko/blog/ /blog/ 301
 /ko/packages/data-subject/ /packages/data-subject/ 301
 /ko/packages/rbac/guards-permissions.html /packages/rbac/guards-permissions 301
 /ko/packages/soft-delete/restore-purge.html /packages/soft-delete/restore-purge 301

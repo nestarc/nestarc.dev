@@ -1,14 +1,31 @@
 import { packageCatalog, toolCatalog } from '../data/package-catalog.mjs'
 import { apiPageFor } from './api-page.mjs'
+import { translatedRoutes } from './translated-routes.mjs'
 
 const siteOrigin = 'https://nestarc.dev'
 const organizationId = `${siteOrigin}/#organization`
-const defaultShareImage = `${siteOrigin}/og-default.png`
 const organizationLogo = `${siteOrigin}/organization-logo.svg`
+
+export const siteDescriptions = {
+  en: 'Nestarc builds @nestarc/actions for safe execution of AI agent actions in NestJS and independent open-source packages for multi-tenant SaaS backends.',
+  ko: 'Nestarc는 NestJS에서 AI 에이전트 작업을 안전하게 실행하는 @nestarc/actions와 멀티테넌트 SaaS에 독립적으로 도입할 수 있는 오픈소스 패키지를 만듭니다.',
+}
+
+const shareImages = {
+  en: {
+    url: `${siteOrigin}/og-default.png`,
+    alt: 'Nestarc — Safe execution for AI agent actions in NestJS with @nestarc/actions and open-source SaaS packages.',
+  },
+  ko: {
+    url: `${siteOrigin}/og-default-ko.png`,
+    alt: 'Nestarc — NestJS에서 AI 에이전트 작업을 안전하게 실행하는 @nestarc/actions와 오픈소스 SaaS 패키지',
+  },
+}
 
 const collectionPageTypes = new Map([
   ['api/index.md', 'CollectionPage'],
   ['blog/index.md', 'Blog'],
+  ['ko/blog/index.md', 'Blog'],
   ['community/index.md', 'CollectionPage'],
   ['guide/index.md', 'CollectionPage'],
   ['ko/guide/index.md', 'CollectionPage'],
@@ -75,8 +92,8 @@ export function metadataForPage(pageData) {
   } else if (relativePath === 'ko/index.md') {
     title = 'NestJS에서 AI 에이전트 작업을 안전하게 실행하기'
   } else if (relativePath === 'api/index.md') {
-    title = 'NestJS Package API Reference'
-    description = 'Browse package-specific TypeScript API references for the current @nestarc NestJS releases.'
+    title = 'NestJS API Reference for Agent Actions and SaaS Packages'
+    description = 'Explore the TypeScript API for @nestarc/actions, including approval and PostgreSQL storage, and find references for each NestJS SaaS package.'
   } else if (packageMatch) {
     const [, slug, page] = packageMatch
     if (page === 'index') {
@@ -92,19 +109,19 @@ export function metadataForPage(pageData) {
 
   return {
     title,
-    description: description || `${title} documentation for nestarc NestJS packages and developer tooling.`,
+    description: description || siteDescriptions[relativePath.startsWith('ko/') ? 'ko' : 'en'],
     canonicalPath,
     canonicalUrl: new URL(canonicalPath, siteOrigin).href,
   }
 }
 
-export function organization() {
+export function organization(lang = 'en') {
   return {
     '@type': 'Organization',
     '@id': organizationId,
     name: 'nestarc',
     url: `${siteOrigin}/`,
-    description: 'Open-source NestJS reliability building blocks for multi-tenant SaaS backends.',
+    description: siteDescriptions[lang],
     logo: {
       '@type': 'ImageObject',
       url: organizationLogo,
@@ -126,20 +143,27 @@ function isoDate(value) {
 
 export function editorialLastUpdatedForPage(pageData) {
   const relativePath = pageData.relativePath.replaceAll('\\', '/')
-  if (!relativePath.startsWith('blog/') || relativePath === 'blog/index.md') return undefined
+  if (!isBlogArticle(relativePath)) return undefined
 
   const date = new Date(pageData.frontmatter.reviewed)
   return Number.isNaN(date.getTime()) ? undefined : date.getTime()
+}
+
+function isBlogArticle(relativePath) {
+  return /^(?:ko\/)?blog\/(?!index\.md$)[^/]+\.md$/.test(relativePath)
 }
 
 export function structuredDataForPage(pageData) {
   const relativePath = pageData.relativePath.replaceAll('\\', '/')
   const canonicalPath = canonicalPathForPage(relativePath)
   const url = new URL(canonicalPath, siteOrigin).href
+  const lang = relativePath.startsWith('ko/') ? 'ko' : 'en'
+  const nestarc = organization(lang)
   const common = {
     '@context': 'https://schema.org',
     name: pageData.title,
     description: pageData.description,
+    inLanguage: lang,
     url,
     breadcrumb: breadcrumbForPage(relativePath, pageData.title),
   }
@@ -150,8 +174,7 @@ export function structuredDataForPage(pageData) {
       '@type': 'WebSite',
       name: 'nestarc',
       alternateName: 'nestarc.dev',
-      publisher: organization(),
-      inLanguage: relativePath === 'ko/index.md' ? 'ko' : 'en',
+      publisher: nestarc,
     }
   }
 
@@ -160,24 +183,24 @@ export function structuredDataForPage(pageData) {
     return {
       ...common,
       '@type': collectionType,
-      publisher: organization(),
+      publisher: nestarc,
     }
   }
 
-  if (relativePath.startsWith('blog/') && relativePath !== 'blog/index.md') {
+  if (isBlogArticle(relativePath)) {
     return {
       ...common,
       '@type': 'BlogPosting',
       headline: pageData.title,
       datePublished: isoDate(pageData.frontmatter.date),
       dateModified: isoDate(pageData.frontmatter.reviewed),
-      author: organization(),
-      publisher: organization(),
+      author: nestarc,
+      publisher: nestarc,
       mainEntityOfPage: {
         '@type': 'WebPage',
         '@id': url,
       },
-      image: defaultShareImage,
+      image: shareImages[lang].url,
       ...(pageData.frontmatter.versionScope
         ? { about: pageData.frontmatter.versionScope }
         : {}),
@@ -188,7 +211,7 @@ export function structuredDataForPage(pageData) {
     return {
       ...common,
       '@type': 'APIReference',
-      author: organization(),
+      author: nestarc,
       programmingModel: 'TypeScript',
       targetPlatform: 'Node.js',
     }
@@ -200,7 +223,7 @@ export function structuredDataForPage(pageData) {
     return {
       ...common,
       '@type': 'SoftwareSourceCode',
-      author: organization(),
+      author: nestarc,
       ...(repository ? { codeRepository: `https://github.com/nestarc/${repository}` } : {}),
       programmingLanguage: 'TypeScript',
       runtimePlatform: 'Node.js',
@@ -211,7 +234,7 @@ export function structuredDataForPage(pageData) {
     return {
       ...common,
       '@type': 'SoftwareApplication',
-      author: organization(),
+      author: nestarc,
       applicationCategory: 'DeveloperApplication',
       operatingSystem: 'Cross-platform',
       softwareRequirements: 'NestJS 11, Express, PostgreSQL, @nestarc/outbox 0.4.1',
@@ -224,7 +247,7 @@ export function structuredDataForPage(pageData) {
     return {
       ...common,
       '@type': 'SoftwareApplication',
-      author: organization(),
+      author: nestarc,
       applicationCategory: 'DeveloperApplication',
       operatingSystem: 'Cross-platform',
       softwareRequirements: 'Node.js 20 or later',
@@ -237,8 +260,7 @@ export function structuredDataForPage(pageData) {
     return {
       ...common,
       '@type': 'AboutPage',
-      mainEntity: organization(),
-      inLanguage: relativePath.startsWith('ko/') ? 'ko' : 'en',
+      mainEntity: nestarc,
     }
   }
 
@@ -246,15 +268,14 @@ export function structuredDataForPage(pageData) {
     return {
       ...common,
       '@type': localPath === 'support/index.md' ? 'ContactPage' : 'WebPage',
-      publisher: organization(),
-      inLanguage: relativePath.startsWith('ko/') ? 'ko' : 'en',
+      publisher: nestarc,
     }
   }
 
   return {
     ...common,
     '@type': 'TechArticle',
-    author: organization(),
+    author: nestarc,
   }
 }
 
@@ -262,6 +283,7 @@ function breadcrumbName(path, title) {
   const names = new Map([
     ['/api/', 'API Reference'],
     ['/blog/', 'Blog'],
+    ['/ko/blog/', '블로그'],
     ['/community/', 'Community'],
     ['/guide/', 'Guides'],
     ['/ko/guide/', '가이드'],
@@ -289,6 +311,7 @@ function breadcrumbParentPaths(canonicalPath) {
 
   if (segments[0] === 'ko') {
     parents.push('/ko/')
+    if (segments[1] === 'blog') parents.push('/ko/blog/')
     if (segments[1] === 'guide') parents.push('/ko/guide/')
     if (segments[1] === 'packages') parents.push('/ko/packages/')
   } else if (['api', 'blog', 'guide', 'packages', 'tools'].includes(segments[0])) {
@@ -348,22 +371,30 @@ export function headForPage(pageData) {
   const canonicalPath = canonicalPathForPage(relativePath)
   const canonicalUrl = new URL(canonicalPath, siteOrigin).href
   const structuredData = structuredDataForPage(pageData)
-  const isArticle = relativePath.startsWith('blog/') && relativePath !== 'blog/index.md'
+  const isArticle = structuredData['@type'] === 'BlogPosting'
+  const lang = structuredData.inLanguage
+  const image = shareImages[lang]
+  const pair = translatedRoutes[relativePath]
+  const alternates = pair ? Object.entries({ en: pair.root, ko: pair.ko, 'x-default': pair.root }) : []
 
   return [
     ['link', { rel: 'canonical', href: canonicalUrl }],
+    ...alternates.map(([hreflang, path]) => ['link', { rel: 'alternate', hreflang, href: siteOrigin + path }]),
     ['meta', { property: 'og:type', content: isArticle ? 'article' : 'website' }],
+    ['meta', { property: 'og:locale', content: lang === 'ko' ? 'ko_KR' : 'en_US' }],
     ['meta', { property: 'og:site_name', content: 'nestarc' }],
     ['meta', { property: 'og:title', content: pageData.title }],
     ['meta', { property: 'og:description', content: pageData.description }],
     ['meta', { property: 'og:url', content: canonicalUrl }],
-    ['meta', { property: 'og:image', content: defaultShareImage }],
+    ['meta', { property: 'og:image', content: image.url }],
+    ['meta', { property: 'og:image:alt', content: image.alt }],
     ['meta', { property: 'og:image:width', content: '1200' }],
     ['meta', { property: 'og:image:height', content: '630' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['meta', { name: 'twitter:title', content: pageData.title }],
     ['meta', { name: 'twitter:description', content: pageData.description }],
-    ['meta', { name: 'twitter:image', content: defaultShareImage }],
+    ['meta', { name: 'twitter:image', content: image.url }],
+    ['meta', { name: 'twitter:image:alt', content: image.alt }],
     ['script', { type: 'application/ld+json' }, JSON.stringify(structuredData)],
   ]
 }

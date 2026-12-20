@@ -9,3 +9,6 @@
 
 /og-default.png
   Cache-Control: public, max-age=86400
+
+/og-default-ko.png
+  Cache-Control: public, max-age=86400

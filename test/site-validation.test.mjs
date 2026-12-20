@@ -19,7 +19,9 @@ import {
 import {
   canonicalPathForPage,
   editorialLastUpdatedForPage,
+  headForPage,
   metadataForPage,
+  siteDescriptions,
   structuredDataForPage,
 } from '../.vitepress/seo-metadata.mjs'
 
@@ -67,6 +69,43 @@ test('uses page-appropriate structured data for home, hubs, articles, docs, and 
   assert.equal(editorialLastUpdatedForPage(page('blog/example.md', {
     reviewed: '2026-08-18',
   })), Date.UTC(2026, 7, 18))
+})
+
+test('both locales describe Actions and SaaS without replacing page-specific metadata', () => {
+  for (const lang of ['en', 'ko']) {
+    const prefix = lang === 'ko' ? 'ko/' : ''
+    const relativePath = prefix + 'blog/nestjs-ai-agent-human-approval.md'
+    const page = {
+      relativePath, filePath: relativePath, title: 'A role change', description: 'Check the reviewer.',
+      frontmatter: { date: '2026-12-19', reviewed: '2026-12-20' },
+    }
+    const blog = structuredDataForPage({ ...page, relativePath: prefix + 'blog/index.md' })
+    const article = structuredDataForPage(page)
+    assert.equal(blog['@type'], 'Blog')
+    assert.equal(article['@type'], 'BlogPosting')
+    assert.equal(article.inLanguage, lang)
+    assert.equal(article.breadcrumb.itemListElement.at(-2).item, blog.url)
+    assert.equal(article.description, page.description)
+    assert.equal(article.publisher.description, siteDescriptions[lang])
+    assert.match(article.publisher.description, /@nestarc\/actions.*SaaS/)
+    assert.equal(editorialLastUpdatedForPage(page), Date.UTC(2026, 11, 20))
+
+    const head = headForPage(page).map(([, attributes]) => attributes)
+    const meta = key => head.find(tag => (tag.property || tag.name) === key)?.content
+    assert.equal(meta('og:type'), 'article')
+    assert.equal(meta('og:locale'), lang === 'ko' ? 'ko_KR' : 'en_US')
+    assert.equal(meta('og:image'), article.image)
+    assert.equal(meta('twitter:image'), article.image)
+    assert.match(meta('og:image:alt'), /@nestarc\/actions/)
+    assert.equal(meta('twitter:image:alt'), meta('og:image:alt'))
+    assert.equal(meta('twitter:description'), page.description)
+    const alternates = Object.fromEntries(head.filter(t => t.rel === 'alternate').map(t => [t.hreflang, t.href]))
+    assert.equal(alternates[lang], article.url)
+    assert.equal(alternates['x-default'], alternates.en)
+    assert.deepEqual(Object.keys(alternates).sort(), ['en', 'ko', 'x-default'])
+    const untranslated = headForPage({ ...page, relativePath: 'blog/hello-nestarc.md' })
+    assert.ok(!untranslated.some(([, attrs]) => attrs.hreflang))
+  }
 })
 
 test('breadcrumbs use existing canonical hierarchy and preserve directory slashes', () => {
@@ -173,7 +212,8 @@ async function redirectRules() {
 
 test('legacy crawler URLs permanently redirect to published canonical pages', async () => {
   const rules = (await redirectRules()).filter(([, target]) => target.startsWith('/'))
-  assert.equal(rules.length, 75)
+  assert.equal(rules.length, 74)
+  assert.ok(!rules.some(([source]) => source === '/ko/blog/'))
   for (const page of ['operations', 'self-hosting']) {
     const source = `/ko/packages/webhook/${page}.html`
     assert.deepEqual(rules.find(([from]) => from === source), [source, `/packages/webhook/${page}`, '301'])

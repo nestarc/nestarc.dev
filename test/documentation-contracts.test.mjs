@@ -415,9 +415,17 @@ test('package matrix is static searchable Markdown generated from the catalog', 
   assert.match(generated, /Tenant context, PostgreSQL TEXT\/UUID RLS/)
 })
 
-test('llms.txt links every SaaS package by task before the version-specific guides', async () => {
+test('llms.txt introduces Actions independently and indexes every SaaS package before the version guides', async () => {
   const llms = await read('public/llms.txt')
   const [overview] = llms.split(/^## @nestarc\//m)
+  const [actions, saas] = overview.split('## Find a SaaS package by task')
+  assert.match(actions, /^> .*@nestarc\/actions.*Preview/m)
+  for (const target of [
+    '/packages/actions/installation#first-read', '/packages/actions/approval#recover-a-lost-response',
+    '/blog/nestjs-ai-agent-human-approval', '/ko/blog/nestjs-ai-agent-human-approval', '/api/actions/',
+  ]) assert.ok(actions.includes('https://nestarc.dev' + target))
+  assert.ok(saas.includes('https://nestarc.dev/getting-started#saas-api'))
+  assert.ok(!saas.includes('[@nestarc/actions]'))
   const packageLinks = overview.matchAll(/^- .+ \[@nestarc\/([\w-]+)\]\(https:\/\/nestarc\.dev\/packages\/\1\/\)$/gm)
   const linkedSlugs = Array.from(packageLinks, ([, slug]) => slug).sort()
   assert.deepEqual(linkedSlugs, packageCatalog.map(({ slug }) => slug).sort())

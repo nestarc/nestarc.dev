@@ -27,7 +27,7 @@ npm install --strict-peer-deps --save-exact @nestarc/actions@0.2.0
 
 <ApprovalExample />
 
-[승인 권한 발급 ID를 비교하는 방법](#approval-binding)을 확인하세요. 기존 0.1.0 정책을 유지한다면 추가 마이그레이션 없이 업그레이드할 수 있습니다.
+[다시 승인이 필요한 사례](/ko/blog/nestjs-ai-agent-human-approval)와 [승인 권한 발급 ID를 비교하는 방법](#approval-binding)을 확인하세요. 기존 0.1.0 정책을 유지한다면 추가 마이그레이션 없이 업그레이드할 수 있습니다.
 
 ## DB 없이 첫 조회 실행하기 {#first-read}
 

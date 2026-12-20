@@ -1,9 +1,10 @@
 ---
 title: "When Should a NestJS AI Agent Ask for Approval Again?"
-description: "A reviewer loses and regains access before an AI agent’s role change runs. Reproduce the stale approval in NestJS and PostgreSQL and decide when to ask again."
+description: "A reviewer loses access and gets it back. Use @nestarc/actions in NestJS to block stale approvals and check PostgreSQL receipts after a timeout."
 date: 2026-12-19
 reviewed: 2026-12-19
 author: nestarc
+featured: true
 pageClass: actions-guide
 versionScope: "@nestarc/actions 0.2.0 with NestJS 11.2.8, Node.js 24.23.0, npm 11 and PostgreSQL 16"
 ---

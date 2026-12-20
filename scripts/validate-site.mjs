@@ -130,6 +130,12 @@ function tagsWithAttribute(html, tagName, attribute, expectedValue) {
     extractAttributes(tag, attribute).some((value) => value === expectedValue))
 }
 
+function alternateLanguages(markup) {
+  return tagsWithAttribute(markup, '(?:xhtml:)?link', 'rel', 'alternate')
+    .map(tag => [extractAttributes(tag, 'hreflang')[0], extractAttributes(tag, 'href')[0]].join(' '))
+    .sort().join('\n')
+}
+
 export function extractSrcsetUrls(srcset) {
   return srcset
     .split(',')
@@ -306,8 +312,9 @@ function validateRequiredPageLink({ routeToPage, pathname, target, label }) {
     fail(`${pathname}: missing page required for ${label}`)
     return
   }
-  const hasTarget = extractAttributes(page.html, 'href').some((href) =>
-    canonicalRouteFromHref(href, pathname) === target)
+  // A hreflang tag can point to a translation without providing a clickable link.
+  const hasTarget = extractTagAttributes(page.html, 'a').some(tag =>
+    extractAttributes(tag, 'href').some(href => canonicalRouteFromHref(href, pathname) === target))
   if (!hasTarget) fail(`${pathname}: ${label} must link to ${target}`)
 }
 
@@ -558,7 +565,7 @@ async function main() {
       if (extractAttributes(menu ?? '', 'href')[0] !== prefix + '/packages/actions/') {
         fail(`${route}: expected Actions first in main navigation`)
       }
-      for (const path of ['/packages/actions/', '/getting-started', '/guide/', '/support/']) {
+      for (const path of ['/packages/actions/', '/getting-started', '/guide/', '/blog/', '/support/']) {
         const links = tagsWithAttribute(menu ?? '', 'a', 'href', prefix + path)
         const direct = links.filter(tag => extractAttributes(tag, 'class').join(' ').split(/\s+/).includes('VPNavBarMenuLink'))
         if (direct.length !== 1 || (path === '/support/' && links.length !== 1)) {
@@ -613,6 +620,11 @@ async function main() {
       if (ogImages.length !== 1 || !ogImages[0].startsWith(`${siteOrigin}/`)) {
         fail(`${route}: expected exactly one absolute same-origin og:image`)
       }
+      const twitterImages = tagsWithAttribute(html, 'meta', 'name', 'twitter:image')
+        .flatMap(tag => extractAttributes(tag, 'content'))
+      if (twitterImages.length !== 1 || twitterImages[0] !== ogImages[0]) {
+        fail(`${route}: Twitter and Open Graph must use the same image`)
+      }
 
       if (structuredDataScripts.length !== 1) {
         fail(`${route}: expected exactly one JSON-LD object, found ${structuredDataScripts.length}`)
@@ -626,6 +638,7 @@ async function main() {
             ['/ko/faq', 'WebPage'],
             ['/api/', 'CollectionPage'],
             ['/blog/', 'Blog'],
+            ['/ko/blog/', 'Blog'],
             ['/community/', 'CollectionPage'],
             ['/guide/', 'CollectionPage'],
             ['/ko/guide/', 'CollectionPage'],
@@ -647,7 +660,7 @@ async function main() {
           const expectedType = route === '/' || route === '/ko/'
             ? 'WebSite'
             : routeTypes.get(route)
-              ?? (route.startsWith('/blog/') && route !== '/blog/'
+              ?? (/^\/(?:ko\/)?blog\/[^/]+$/.test(route)
                 ? 'BlogPosting'
                 : route.startsWith('/api/')
                   ? 'APIReference'
@@ -664,6 +677,9 @@ async function main() {
           }
           if (structuredData.url !== expectedCanonical) {
             fail(`${route}: JSON-LD URL must equal the absolute canonical URL`)
+          }
+          if (structuredData.inLanguage !== (prefix ? 'ko' : 'en')) {
+            fail(`${route}: JSON-LD language must match the page locale`)
           }
           const breadcrumbItems = structuredData.breadcrumb?.itemListElement
           if (route !== '/' && !breadcrumbItems?.length) {
@@ -710,10 +726,10 @@ async function main() {
               : null
             const hasReviewedTime = trust
               && tagsWithAttribute(trust, 'time', 'datetime', structuredData.dateModified).length === 1
-            if (!trust || !/By nestarc/.test(normalizeVisibleText(trust))
+            if (!trust || !normalizeVisibleText(trust).includes(prefix ? '글쓴이 nestarc' : 'By nestarc')
               || !hasReviewedTime
               || !compatibility
-              || !/^Compatibility\b/.test(normalizeVisibleText(compatibility))
+              || !normalizeVisibleText(compatibility).startsWith(prefix ? '적용 버전' : 'Compatibility')
               || !normalizeVisibleText(compatibility).includes(structuredData.about)) {
               fail(`${route}: technical article must render author, semantic reviewed date, and compatibility scope`)
             }
@@ -722,7 +738,7 @@ async function main() {
             ?? structuredData.author
             ?? structuredData.mainEntity
           if (organization?.['@type'] === 'Organization') {
-            for (const field of ['@id', 'url', 'logo', 'sameAs']) {
+            for (const field of ['@id', 'url', 'description', 'logo', 'sameAs']) {
               if (!organization[field]) fail(`${route}: Organization JSON-LD is missing ${field}`)
             }
           }
@@ -987,6 +1003,7 @@ async function main() {
 
   const introPages = ['/about', '/faq', '/getting-started']
   const guidePages = ['/guide/', '/guide/adoption-roadmap']
+  const blogPost = '/blog/nestjs-ai-agent-human-approval'
   for (const prefix of ['', '/ko']) {
     for (const page of introPages) {
       const tutorial = page === '/getting-started' ? '/packages/tenancy/' : '/getting-started#saas-api'
@@ -996,7 +1013,7 @@ async function main() {
         })
       }
     }
-    for (const page of guidePages) {
+    for (const page of [...guidePages, '/blog/']) {
       const pathname = prefix + page
       const actions = prefix + '/packages/actions/'
       const read = prefix ? actions + '#first-read' : actions + 'installation#first-read'
@@ -1008,6 +1025,11 @@ async function main() {
     validateRequiredEntryLink({
       routeToPage, pathname: prefix + '/guide/', target: prefix + '/guide/adoption-roadmap', scope: 'Adoption roadmap',
     })
+    for (const page of ['/blog/', '/packages/actions/']) {
+      validateRequiredEntryLink({
+        routeToPage, pathname: prefix + page, target: prefix + blogPost, scope: 'Actions walkthrough',
+      })
+    }
   }
 
   for (const contract of [
@@ -1019,7 +1041,6 @@ async function main() {
           scope: 'Outbox Console support',
         }))),
     { pathname: '/guide/', target: '/guide/async-delivery-workflow', scope: 'landing' },
-    { pathname: '/packages/actions/', target: '/blog/nestjs-ai-agent-human-approval', scope: 'Actions walkthrough' },
     { pathname: '/blog/nestjs-ai-agent-human-approval', target: '/packages/actions/installation', scope: 'Actions first read' },
     { pathname: '/blog/nestjs-ai-agent-human-approval', target: '/packages/actions/approval', scope: 'Actions approval setup' },
     ...['/guide/async-delivery-workflow', '/packages/outbox/installation', '/packages/outbox/retry-backoff', '/blog/http-202-is-not-delivery-nestjs']
@@ -1032,7 +1053,7 @@ async function main() {
   }
 
   for (const contract of [
-    ...[...introPages, ...guidePages, '/packages/actions/', '/packages/audit-log/', '/products/', '/products/outbox-console/', '/support/', '/support/privacy', '/terms', '/privacy', '/guide/retry-failed-outbox-events']
+    ...[...introPages, ...guidePages, '/blog/', blogPost, '/packages/actions/', '/packages/audit-log/', '/products/', '/products/outbox-console/', '/support/', '/support/privacy', '/terms', '/privacy', '/guide/retry-failed-outbox-events']
       .flatMap(pathname => [
         { pathname, target: '/ko' + pathname, label: 'Korean locale switch' },
         { pathname: '/ko' + pathname, target: pathname, label: 'English locale switch' },
@@ -1078,6 +1099,19 @@ async function main() {
     { pathname: '/blog/nestjs-multi-tenancy-pitfalls', target: '/guide/multi-tenant-saas', label: 'multi-tenancy implementation guide' },
   ]) {
     validateRequiredPageLink({ routeToPage, ...contract })
+  }
+
+  const llms = await readFile(path.join(distDir, 'llms.txt'), 'utf8')
+  for (const href of new Set(llms.match(/https:\/\/nestarc\.dev\/[^\s()<>`]+/g))) {
+    const { pathname, hash } = new URL(href)
+    const target = routeToPage.get(pathname)
+    if (!target && !hash) {
+      const asset = outputPathForUrl(distDir, pathname)
+      if (asset && await fileExists(asset)) continue
+    }
+    if (!target || (hash && !target.ids.has(safeDecode(hash.slice(1))))) {
+      fail(`/llms.txt: missing document or anchor ${href}`)
+    }
   }
 
   for (const [sourceRoute, page] of routeToPage) {
@@ -1133,6 +1167,7 @@ async function main() {
     }
 
     const assetReferences = [
+      ...tagsWithAttribute(page.html, 'meta', 'property', 'og:image').flatMap(tag => extractAttributes(tag, 'content')),
       ...extractAttributes(page.html, 'src'),
       ...extractAttributes(page.html, 'poster'),
       ...extractAttributes(page.html, 'srcset').flatMap(extractSrcsetUrls),
@@ -1202,6 +1237,9 @@ async function main() {
 
       const page = routeToPage.get(route)
       if (page && lastmod) {
+        if (alternateLanguages(entry) !== alternateLanguages(page.html)) {
+          fail(`${route}: hreflang translations in the sitemap and page head must agree`)
+        }
         const [structuredDataScript] = extractStructuredData(page.html)
         try {
           const structuredData = JSON.parse(structuredDataScript)

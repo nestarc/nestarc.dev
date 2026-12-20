@@ -1,5 +1,5 @@
 ---
-description: "Run AI agent actions in NestJS with @nestarc/actions. Check delegated permissions, require human approval and save execution receipts in PostgreSQL."
+description: "Run AI agent actions safely in NestJS with @nestarc/actions. Check permissions, require human approval and recover results. Explore independent SaaS packages."
 layout: home
 pageClass: actions-home
 

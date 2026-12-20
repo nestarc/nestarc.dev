@@ -15,6 +15,7 @@ import {
   editorialLastUpdatedForPage,
   headForPage,
   metadataForPage,
+  siteDescriptions,
 } from './seo-metadata.mjs'
 
 function decodeSearchText(value: string) {
@@ -46,14 +47,15 @@ function splitGeneratedApiForSearch(file: string, html: string) {
 }
 
 function blogEditorialLastmods() {
-  const blogDir = path.resolve('blog')
   const lastmods = new Map<string, string>()
 
-  for (const entry of readdirSync(blogDir, { withFileTypes: true })) {
-    if (!entry.isFile() || entry.name === 'index.md' || !entry.name.endsWith('.md')) continue
-    const source = readFileSync(path.join(blogDir, entry.name), 'utf8')
-    const reviewed = source.match(/^reviewed:\s*["']?(\d{4}-\d{2}-\d{2})["']?\s*$/m)?.[1]
-    if (reviewed) lastmods.set(`/blog/${entry.name.slice(0, -3)}`, reviewed)
+  for (const blogDir of ['blog', 'ko/blog']) {
+    for (const entry of readdirSync(blogDir, { withFileTypes: true })) {
+      if (!entry.isFile() || entry.name === 'index.md' || !entry.name.endsWith('.md')) continue
+      const source = readFileSync(path.join(blogDir, entry.name), 'utf8')
+      const reviewed = source.match(/^reviewed:\s*["']?(\d{4}-\d{2}-\d{2})["']?\s*$/m)?.[1]
+      if (reviewed) lastmods.set(`/${blogDir}/${entry.name.slice(0, -3)}`, reviewed)
+    }
   }
 
   return lastmods
@@ -570,7 +572,7 @@ export default defineConfig({
     },
   },
   title: 'nestarc',
-  description: 'Open-source NestJS reliability building blocks for multi-tenant SaaS backends',
+  description: siteDescriptions.en,
   cleanUrls: true,
   lastUpdated: true,
   srcExclude: [
@@ -619,6 +621,7 @@ export default defineConfig({
         ['/ko/about', '2026-12-20'],
         ['/ko/faq', '2026-12-20'],
         ['/ko/guide/', '2026-12-20'],
+        ['/ko/blog/', '2026-12-20'],
         ['/ko/guide/adoption-roadmap', '2026-12-20'],
         ['/ko/packages/', '2026-08-19'],
         ['/ko/packages/tenancy/', '2026-08-19'],
@@ -729,7 +732,7 @@ export default defineConfig({
       label: '한국어',
       lang: 'ko',
       title: 'nestarc',
-      description: '멀티테넌트 SaaS를 위한 오픈소스 NestJS reliability 빌딩 블록',
+      description: siteDescriptions.ko,
       themeConfig: {
         outline: { label: '목차' },
         nav: [
@@ -738,12 +741,13 @@ export default defineConfig({
           { text: '가이드', link: '/ko/guide/', activeMatch: '^/ko/guide/' },
           { text: '패키지', items: packagesNavKo, activeMatch: '^/(?:ko/)?packages/' },
           { text: '제품', items: productLinks('ko'), activeMatch: '^/ko/products/' },
-          { text: '블로그', link: '/blog/' },
+          { text: '블로그', link: '/ko/blog/', activeMatch: '^/ko/blog/' },
           { text: '고객 지원', link: '/ko/support/', activeMatch: '^/ko/support/' },
           {
             text: '더보기',
             items: [
               { text: '영문 가이드', link: '/guide/' },
+              { text: '영문 블로그', link: '/blog/' },
               { text: '커뮤니티', link: '/community/' },
               { text: 'API 레퍼런스', link: '/api/' },
               { text: 'FAQ', link: '/ko/faq' },
@@ -765,7 +769,7 @@ export default defineConfig({
       { text: 'Guide', link: '/guide/', activeMatch: '^/guide/' },
       { text: 'Packages', items: packagesNav, activeMatch: '^/packages/' },
       { text: 'Products', items: productLinks('en'), activeMatch: '^/products/' },
-      { text: 'Blog', link: '/blog/' },
+      { text: 'Blog', link: '/blog/', activeMatch: '^/blog/' },
       { text: 'Support', link: '/support/', activeMatch: '^/support/' },
       {
         text: 'More',

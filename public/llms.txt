@@ -1,15 +1,27 @@
 # nestarc
 
-> Open-source NestJS packages for multi-tenant SaaS backends and delegated actions.
+> Nestarc provides safe execution for AI agent actions in NestJS with @nestarc/actions (Preview). Its open-source SaaS packages work independently.
 
 Canonical site: https://nestarc.dev/
 Organization: https://nestarc.dev/about
 GitHub: https://github.com/nestarc
 npm: https://www.npmjs.com/org/nestarc
 
+## Start with an AI agent action
+
+- Control what an agent can read or change on a user's behalf without installing other Nestarc packages. [@nestarc/actions](https://nestarc.dev/packages/actions/)
+- [Run a scoped read](https://nestarc.dev/packages/actions/installation#first-read) without a database, model API key or MCP server. The example returns `ready` for `report-1`. Request `report-2` with the same grant to see `FORBIDDEN`.
+- [Require human approval for a role change](https://nestarc.dev/packages/actions/approval). The agent can propose a change and check its status. A person approves it. A trusted worker rechecks the delegation, reviewer authority and member revision before writing.
+- [Test a revoked and reissued permission](https://nestarc.dev/blog/nestjs-ai-agent-human-approval). The optional bindApproval check prevents an old approval from authorizing a write after the reviewer regains access.
+- [Recover a lost response](https://nestarc.dev/packages/actions/approval#recover-a-lost-response). Look up the receipt by actionId under the original delegation. A committed receipt confirms only changes made in the same PostgreSQL transaction. Verify external delivery with the receiver.
+- [Adoption roadmap](https://nestarc.dev/guide/adoption-roadmap#agent-actions) · [Public entry points](https://nestarc.dev/api/actions/modules) · [Core API](https://nestarc.dev/api/actions/) · [PostgreSQL adapter](https://nestarc.dev/api/actions/postgres)
+- [한국어 실습](https://nestarc.dev/ko/getting-started#agent-actions) · [Actions 문서](https://nestarc.dev/ko/packages/actions/) · [가이드](https://nestarc.dev/ko/guide/) · [도입 로드맵](https://nestarc.dev/ko/guide/adoption-roadmap)
+- [한국어 블로그](https://nestarc.dev/ko/blog/)에서 [승인 권한을 회수했다가 다시 부여한 경우](https://nestarc.dev/ko/blog/nestjs-ai-agent-human-approval)에 이전 승인이 차단되는지 확인하세요.
+
 ## Find a SaaS package by task
 
-- Require human approval for AI agent actions in NestJS and block old approvals when reviewer permissions are reissued. [@nestarc/actions](https://nestarc.dev/packages/actions/)
+[Build a multi-tenant API](https://nestarc.dev/getting-started#saas-api), [compare packages](https://nestarc.dev/packages/) or [browse the SaaS guides](https://nestarc.dev/guide/#saas-guides). Each path works without Actions. [한국어 SaaS 실습](https://nestarc.dev/ko/getting-started#saas-api) · [한국어 핵심 패키지](https://nestarc.dev/ko/packages/)
+
 - Isolate each tenant's data with PostgreSQL row-level security and tenant-scoped Prisma transactions. [@nestarc/tenancy](https://nestarc.dev/packages/tenancy/)
 - Give API clients consistent response and error formats across controllers. [@nestarc/safe-response](https://nestarc.dev/packages/safe-response/)
 - Add cursor, keyset, or offset pagination to filtered and sorted Prisma queries. [@nestarc/pagination](https://nestarc.dev/packages/pagination/)
@@ -26,42 +38,32 @@ npm: https://www.npmjs.com/org/nestarc
 - Export a person's allowlisted data and verify erasure within the tenant's scope. [@nestarc/data-subject](https://nestarc.dev/packages/data-subject/)
 - Search authorized documents with pgvector and cite each passage by source revision and offsets. [@nestarc/rag](https://nestarc.dev/packages/rag/)
 
-## Start here
+## Documentation
 
-- https://nestarc.dev/getting-started
-- https://nestarc.dev/packages/
-- https://nestarc.dev/guide/
-- https://nestarc.dev/api/
-- https://nestarc.dev/blog/
-- https://nestarc.dev/faq
+- [Getting started](https://nestarc.dev/getting-started)
+- [Guides](https://nestarc.dev/guide/)
+- [API reference](https://nestarc.dev/api/)
+- [Engineering blog](https://nestarc.dev/blog/)
+- [FAQ](https://nestarc.dev/faq)
 
 ## @nestarc/actions 0.2.0
 
-Preview. Install with `npm install --strict-peer-deps --save-exact @nestarc/actions@0.2.0`. Use Node.js ^22.23.4 || ^24.22.1, matching NestJS common/core ^11.2.8 || ^12.0.1, reflect-metadata ^0.2.2 and rxjs ^7.8.2. The core can authorize reads without a database, model provider or MCP server. Durable writes use PostgresActionStore from @nestarc/actions/postgres, a host-supplied pg.Pool and the packaged @nestarc/actions/sql/001-actions.sql migration.
+Preview. [Install in an existing app](https://nestarc.dev/packages/actions/installation) with `npm install --strict-peer-deps --save-exact @nestarc/actions@0.2.0`. Use Node.js ^22.23.4 || ^24.22.1, matching NestJS common/core ^11.2.8 || ^12.0.1, reflect-metadata ^0.2.2 and rxjs ^7.8.2.
 
-- [Delegated actions](https://nestarc.dev/packages/actions/)
-- [Installation and first read](https://nestarc.dev/packages/actions/installation)
-- [PostgreSQL setup, approval and recovery](https://nestarc.dev/packages/actions/approval)
-- [Approval bindings and upgrading from 0.1.0](https://nestarc.dev/packages/actions/approval#approval-binding)
-- [Test a role change after revoking and reissuing reviewer permission](https://nestarc.dev/blog/nestjs-ai-agent-human-approval)
-- [Korean introduction](https://nestarc.dev/ko/packages/actions/)
-- [Public entry points](https://nestarc.dev/api/actions/modules)
-- [Core API](https://nestarc.dev/api/actions/)
-- [PostgreSQL adapter](https://nestarc.dev/api/actions/postgres)
-- [Versioned examples and compatibility checks](https://github.com/nestarc/actions/blob/v0.2.0/test/consumers/README.md)
+For durable writes, use PostgresActionStore from @nestarc/actions/postgres, a host-supplied pg.Pool and the packaged @nestarc/actions/sql/001-actions.sql migration.
 
 Register explicit @Action handlers and an authorize policy with ActionsModule.register(). Deny by default. Expose only allowlisted tools. The host verifies tenant, principal, agent and grant, then issues a stable businessKey per intent. Keep identity, authorization and approval out of model input. Authorize receipt access separately with inspect.
 
-1. For a write, propose(actor, name, businessKey, input) stores a preview. If the response is lost, repeat the same proposal with the same key and input.
-2. A separately authenticated human uses review(reviewer, actionId) and decide(reviewer, actionId, decision). Keep these endpoints separate from agent tools.
-3. A trusted worker calls execute(actor, actionId). Recheck the grant, approver, policy version and preview. Write business, audit and Outbox rows through the supplied transaction. A rollback leaves no committed change.
-4. After an uncertain execution, use get(actor, actionId) before retrying. A committed receipt covers local transaction effects only. Verify downstream delivery independently. Stop on rejection or revocation. An expired or stale plan requires fresh intent, a new host-issued key and fresh approval.
+1. Store a preview with actions.propose(actor, name, businessKey, input). If the response is lost, repeat the proposal with the same tenant, actor, name, key and input.
+2. A separately authenticated human uses actions.review(reviewer, actionId) and actions.decide(reviewer, actionId, decision). Approval alone leaves the member's role unchanged.
+3. Only the trusted worker calls actions.execute(actor, actionId). Recheck the grant, approver, deadline, policy version and preview. Use the supplied tx for the role change and any audit or Outbox rows so they commit or roll back with the receipt.
+4. After an uncertain execution, call actions.get(actor, actionId) before retrying. If the state is `executed`, use the stored result. Stop on rejection or revocation. An expired or stale plan requires fresh intent, a new host-issued key and fresh approval.
 
-Actions 0.2.0 preserves the v1 ledger and existing 0.1.0 policies with migration 001 alone. The role-change and Prisma examples opt into bindApproval from @nestarc/actions/postgres. Apply 003-approval-bindings.sql after 001 and grant runtime SELECT, INSERT on nestarc_approval_bindings. Drain old workers before switching every writer. Revoke unbound approvals and obtain fresh intent. Keep executed receipts and binding history.
+Existing 0.1.0 policies can keep the v1 ledger with migration 001 alone. The role-change and Prisma examples opt into [approval bindings](https://nestarc.dev/packages/actions/approval#approval-binding) from @nestarc/actions/postgres. Apply 003-approval-bindings.sql after 001 and grant runtime SELECT, INSERT on nestarc_approval_bindings. Drain old workers before switching every writer. Revoke unbound approvals and obtain fresh intent. Keep executed receipts and binding history.
 
 Inside authorize(check, tx), verify current permission and lock the relevant rows through commit. On approve and execute, call bindApproval(check, tx, { issuanceId }) using a trusted reviewer permission ID that changes on every regrant. Missing authority must be denied. Missing or changed bindings raise STALE_PLAN. For reusable target IDs, include generationId in the delegation and preview revision from proposal time and in the binding at approval and execution.
 
-The strict NodeNext consumers pair tenancy 0.16.7, audit-log 0.9.1, idempotency 1.1.0 and Outbox 0.5.0 on NestJS 11.2.8 and 12.7.2. Inbox 0.2.0 is included only on NestJS 11. The Prisma example uses a managed manual audit transaction for the role change. The report retry example requires a tracked failure and verified receiver evidence. A missing acknowledgement alone cannot authorize redelivery.
+The [strict NodeNext consumer tests](https://github.com/nestarc/actions/blob/v0.2.0/test/consumers/README.md) pair tenancy 0.16.7, audit-log 0.9.1, idempotency 1.1.0 and Outbox 0.5.0 on NestJS 11.2.8 and 12.7.2. Inbox 0.2.0 is included only on NestJS 11. The Prisma example uses a managed manual audit transaction for the role change. To [retry one approved delivery failure](https://nestarc.dev/guide/retry-failed-outbox-events#approved-retry), enable failure tracking in Outbox 0.5.0, verify receiver rollback and confirm downstream deduplication. A missing acknowledgement alone cannot authorize redelivery.
 
 ## @nestarc/rag 0.1.1
 
