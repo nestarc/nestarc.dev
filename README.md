@@ -37,6 +37,8 @@ npm run docs:check
 
 `catalog:releases` compares the pinned catalog versions with npm's `latest` dist-tags without changing generation inputs. `docs:check` validates the catalog schema and repository routes, verifies generated API provenance and local links, builds the site, and checks the rendered output.
 
+After building, run `npm exec -- playwright install chromium` once and `npm run test:browser` to check both homepages' SaaS links before and after Vue mounts, along with the Console offer tests. These tests serve the local build and intercept network requests.
+
 [Actions 0.2.0](./packages/actions/index.md) publishes npm SLSA provenance.
 Run `npm run api:generate -- actions` to verify the registry signature, package digest
 and tagged commit before generating the [core and PostgreSQL API](./api/actions/modules.md).

@@ -22,6 +22,18 @@ export default {
     app.component('BlogPosts', BlogPosts)
     if (!import.meta.env.SSR) {
       app.provide('consoleVisitSource', trackConsoleSource(router, window))
+
+      // VitePress intercepts clicks before its initial router.go() has loaded
+      // the component. A second go() would hydrate the original HTML with
+      // the wrong page. Let the browser load the destination in that gap.
+      let initialLoadStarted = false
+      router.onBeforeRouteChange = to => {
+        if (initialLoadStarted && !router.route.component) {
+          window.location.assign(window.location.origin + to)
+          return false
+        }
+        initialLoadStarted = true
+      }
     }
   }
 } satisfies Theme

@@ -14,6 +14,7 @@
     "docs:validate:live": "node scripts/validate-live-sitemap.mjs",
     "docs:check": "npm run support:test && npm run public:validate && npm run catalog:validate && npm run api:validate && npm run docs:build && npm run docs:validate",
     "docs:preview": "vitepress preview",
+    "test:browser": "node --test test/*.browser.test.mjs",
     "test:offer": "node --test test/console-offer.browser.test.mjs",
     "support:test": "node --test test/support-*.test.mjs",
     "support:check:staging": "node scripts/verify-support-staging.mjs",
