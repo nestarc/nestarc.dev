@@ -146,7 +146,7 @@ it('should not leak data between tenants', async () => {
 
 ## Next Steps
 
-- [Getting Started](/getting-started) — set up your first multi-tenant API in 5 minutes
+- [SaaS Quickstart](/getting-started#saas-api) — set up your first multi-tenant API in 5 minutes
 - [Tenant Extractors](/packages/tenancy/extractors) — header, subdomain, JWT, and custom strategies
 - [Testing Utilities](/packages/tenancy/testing) — mock tenant context in unit tests
 - [PostgreSQL Row Security Policies](https://www.postgresql.org/docs/current/ddl-rowsecurity.html) — owner bypass, `FORCE ROW LEVEL SECURITY`, and policy behavior

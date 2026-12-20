@@ -26,7 +26,7 @@ AI 에이전트가 제안한 변경을 사람이 검토하고 승인해야 할 �
 
 ### Preview 버전을 운영 환경에 도입해도 되나요?
 
-Actions 0.2.0은 **Preview**로 배포됐으며 API와 운영 조건이 바뀔 수 있습니다. 도입 전에 실제 앱의 정책과 데이터베이스 설정으로 권한 회수, 승인 후 대상 변경, 동시 실행, 응답 유실을 [테스트하세요(영문)](/packages/actions/approval#verify-the-workflow).
+Actions 0.2.0은 **Preview**로 배포됐으며 API와 운영 조건이 바뀔 수 있습니다. 먼저 [PostgreSQL 테스트](/ko/blog/nestjs-ai-agent-human-approval#run-the-test)로 권한을 다시 부여했을 때 선택 기능인 `bindApproval`이 이전 승인을 차단하는지 확인하세요. 도입 전에는 [검증 절차(영문)](/packages/actions/approval#verify-the-workflow)를 참고해 실제 앱의 정책과 데이터베이스 설정으로 권한 회수, 승인 후 대상 변경, 동시 실행, 응답 유실을 테스트하세요.
 
 ## 승인과 실행 결과 확인 {#nestarc-actions}
 

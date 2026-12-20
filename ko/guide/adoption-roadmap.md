@@ -35,7 +35,7 @@ npm install --strict-peer-deps --save-exact @nestarc/actions@0.2.0
 
 승인 후 담당자의 권한을 회수하면 예제에서는 `FORBIDDEN`으로 실행이 중단됩니다. 권한을 되찾은 뒤에도 새 승인을 요구하려면 [선택 기능인 `bindApproval`](/ko/packages/actions/#approval-binding)을 사용하세요. 마이그레이션 003을 적용하고 승인과 실행 시점의 권한 발급 ID를 대조합니다. 권한을 다시 부여할 때 새 `issuanceId`를 발급하세요. 이전 승인으로 실행하면 `STALE_PLAN`이 발생하고 역할이 바뀌지 않아야 합니다.
 
-[브라우저에서 세 가지 결과 비교하기](/ko/packages/actions/#approval-example) · [PostgreSQL 테스트 실행하기(영문)](/packages/actions/approval#verify-the-workflow)
+[브라우저에서 세 가지 결과 비교하기](/ko/packages/actions/#approval-example) · [PostgreSQL 테스트 실행하기](/ko/blog/nestjs-ai-agent-human-approval#run-the-test) · [추가 검증 항목(영문)](/packages/actions/approval#verify-the-workflow)
 
 ### 4. 실행 결과 조회하기
 

@@ -10,7 +10,7 @@ hero:
   actions:
     - theme: brand
       text: Try Actions
-      link: /packages/actions/
+      link: /getting-started#agent-actions
     - theme: alt
       text: Browse Packages
       link: /packages/

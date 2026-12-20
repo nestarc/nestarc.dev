@@ -1,6 +1,6 @@
 ---
 title: "NestJS에서 AI 에이전트 작업과 멀티테넌트 API 시작하기"
-description: "DB 없이 @nestarc/actions로 AI 에이전트의 조회 권한을 확인하고 역할 변경을 승인해 보세요. Prisma와 PostgreSQL 행 수준 보안으로 멀티테넌트 API를 만드는 예제도 제공합니다."
+description: "@nestarc/actions로 DB 없이 AI 에이전트의 조회 권한을 확인하세요. 사람이 승인한 역할 변경과 실행 기록은 PostgreSQL에 함께 저장합니다. Prisma와 행 수준 보안으로 멀티테넌트 API도 만들어 보세요."
 pageClass: actions-guide
 outline: [2, 3]
 ---

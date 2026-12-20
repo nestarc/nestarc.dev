@@ -111,7 +111,7 @@ Choose **RLS** (with `@nestarc/tenancy`) if:
 
 ## Further Reading
 
-- [Getting Started](/getting-started) — set up RLS-based tenancy in 5 minutes
+- [SaaS Quickstart](/getting-started#saas-api) — set up RLS-based tenancy in 5 minutes
 - [Tenant Extractors](/packages/tenancy/extractors) — header, subdomain, JWT, and custom strategies
 - [5 Common Multi-Tenancy Pitfalls](/blog/nestjs-multi-tenancy-pitfalls) — mistakes to avoid with RLS
 - [Multi-Tenant NestJS Guide](/guide/multi-tenant-saas#start-with-a-working-example) — pinned authenticated example, runtime roles, and isolation tests

@@ -3,6 +3,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import path from 'node:path'
 import { checkConsolePolicyPage, checkConsolePolicySources, configureConsolePolicyMarkdown } from './console-policy-guard.mjs'
 import { configureApiMarkdown } from './api-page.mjs'
+import { renderForSearch, splitGeneratedApiForSearch } from './local-search.mjs'
 import { packageLink } from './package-locales.mjs'
 import { protectPackageVersions } from './package-version-html.mjs'
 import { contentDependencyDates, prepareContentHistory } from './content-history.mjs'
@@ -17,34 +18,6 @@ import {
   metadataForPage,
   siteDescriptions,
 } from './seo-metadata.mjs'
-
-function decodeSearchText(value: string) {
-  return value
-    .replace(/<[^>]+>/g, '')
-    .replaceAll('&lt;', '<')
-    .replaceAll('&gt;', '>')
-    .replaceAll('&amp;', '&')
-    .replaceAll('&quot;', '"')
-    .replaceAll('&#39;', "'")
-    .trim()
-}
-
-function splitGeneratedApiForSearch(file: string, html: string) {
-  const normalizedFile = file.replaceAll('\\', '/')
-  if (!normalizedFile.includes('/api/')) return undefined
-
-  const sections = []
-  for (const match of html.matchAll(/<h[1-2][^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/h[1-2]>/gi)) {
-    const title = decodeSearchText(match[2])
-    if (!title) continue
-    sections.push({
-      anchor: match[1],
-      text: title,
-      titles: [title],
-    })
-  }
-  return sections
-}
 
 function blogEditorialLastmods() {
   const lastmods = new Map<string, string>()
@@ -387,7 +360,10 @@ const sidebar: Record<string, SidebarGroup[]> = {
       items: [
         { text: '작업 제안과 승인', link: '/ko/packages/actions/' },
         { text: '설치와 첫 조회', link: '/ko/packages/actions/#first-read' },
+        { text: '역할 변경 승인하기', link: '/ko/packages/actions/#approved-writes' },
         { text: '권한 재발급과 기존 승인', link: '/ko/packages/actions/#approval-binding' },
+        { text: '응답이 끊겼을 때', link: '/ko/packages/actions/#recover-a-lost-response' },
+        { text: '역할 변경 실습', link: '/ko/blog/nestjs-ai-agent-human-approval' },
         { text: '승인과 복구 (영문)', link: '/packages/actions/approval' },
         { text: 'API 참조 (영문)', link: '/api/actions/modules' },
       ],
@@ -735,6 +711,11 @@ export default defineConfig({
       description: siteDescriptions.ko,
       themeConfig: {
         outline: { label: '목차' },
+        langMenuLabel: '언어 변경',
+        sidebarMenuLabel: '메뉴',
+        returnToTopLabel: '맨 위로',
+        docFooter: { prev: '이전 페이지', next: '다음 페이지' },
+        lastUpdated: { text: '최종 수정일', formatOptions: { forceLocale: true, dateStyle: 'short', timeStyle: 'short' } },
         nav: [
           { text: 'Actions', link: '/ko/packages/actions/', activeMatch: '^/ko/packages/actions/' },
           { text: '시작하기', link: '/ko/getting-started' },
@@ -794,8 +775,29 @@ export default defineConfig({
     search: {
       provider: 'local',
       options: {
+        locales: {
+          ko: {
+            translations: {
+              button: { buttonText: '검색', buttonAriaLabel: '문서 검색' },
+              modal: {
+                displayDetails: '상세 결과 보기',
+                resetButtonTitle: '검색어 지우기',
+                backButtonTitle: '검색 닫기',
+                noResultsText: '검색 결과 없음',
+                footer: {
+                  selectText: '선택', selectKeyAriaLabel: '엔터',
+                  navigateText: '이동', navigateUpKeyAriaLabel: '위쪽 화살표',
+                  navigateDownKeyAriaLabel: '아래쪽 화살표',
+                  closeText: '닫기', closeKeyAriaLabel: '이스케이프',
+                },
+              },
+            },
+          },
+        },
+        _render: renderForSearch,
         miniSearch: {
           _splitIntoSections: splitGeneratedApiForSearch,
+          searchOptions: { boost: { title: 6, text: 2, titles: 1 } },
         },
       },
     },

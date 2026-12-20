@@ -246,6 +246,11 @@ html:not(.dark) .site-policy .vp-doc a {
   text-wrap: balance;
 }
 
+/* Native fragment navigation can bypass the router's offset for sticky menus. */
+.actions-guide .vp-doc :is(h2, h3)[id] {
+  scroll-margin-top: calc(var(--vp-nav-height) + 48px);
+}
+
 :lang(ko).actions-guide .vp-doc :is(h1, h2, h3, p, li) {
   word-break: keep-all;
   overflow-wrap: anywhere;

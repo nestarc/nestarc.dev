@@ -1,9 +1,12 @@
-import { computed } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useData } from 'vitepress'
-import { translatedRoutes } from '../../translated-routes.mjs'
+import { localeSwitchLink } from '../../translated-routes.mjs'
 
 export function useLangs() {
-  const { site, localeIndex, page } = useData()
+  const { site, localeIndex, page, hash } = useData()
+  // URL fragments are absent from the server-rendered menu.
+  const mounted = ref(false)
+  onMounted(() => { mounted.value = true })
   const currentLang = computed(() => ({
     label: site.value.locales[localeIndex.value]?.label,
     link: site.value.locales[localeIndex.value]?.link
@@ -11,13 +14,13 @@ export function useLangs() {
   }))
 
   const localeLinks = computed(() => {
-    const translated = translatedRoutes[page.value.relativePath]
     return Object.entries(site.value.locales).flatMap(([key, value]) =>
       currentLang.value.label === value.label
         ? []
         : {
             text: value.label,
-            link: translated?.[key] || value.link || (key === 'root' ? '/' : `/${key}/`),
+            link: localeSwitchLink(page.value.relativePath, key, mounted.value ? hash.value : '')
+              || value.link || (key === 'root' ? '/' : `/${key}/`),
           })
   })
 

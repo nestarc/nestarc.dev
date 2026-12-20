@@ -72,7 +72,7 @@ Start here when you are building the first production-facing API surface.
 
 <AdoptionStagePackages :step="1" />
 
-[Getting Started](/getting-started) · [safe-response quickstart](/guide/safe-response-quick-start) · [Pagination quickstart](/guide/pagination-quick-start)
+[SaaS Quickstart](/getting-started#saas-api) · [safe-response quickstart](/guide/safe-response-quick-start) · [Pagination quickstart](/guide/pagination-quick-start)
 
 ---
 

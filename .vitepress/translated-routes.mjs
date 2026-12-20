@@ -25,3 +25,43 @@ for (const route of [
   const locales = { root: route, ko: '/ko' + route }
   translatedRoutes[file] = translatedRoutes['ko/' + file] = locales
 }
+
+// Only carry fragments with a matching section in both languages. Keep these
+// menu destinations separate from the page pairs used for hreflang.
+const sharedSections = {
+  '/getting-started': ['#agent-actions', '#saas-api'],
+  '/packages/actions/': ['#approval-example'],
+  '/guide/': ['#agent-actions', '#saas-guides'],
+  '/guide/adoption-roadmap': ['#agent-actions', '#recommended-adoption-path'],
+  '/guide/retry-failed-outbox-events': ['#approved-retry'],
+  '/blog/': ['#agent-actions', '#saas-articles'],
+  '/blog/nestjs-ai-agent-human-approval': ['#run-the-test'],
+  '/faq': ['#choosing-actions', '#nestarc-actions', '#general'],
+}
+
+const approvalDetails = ['#approval-binding', '#recover-a-lost-response']
+
+export function localeSwitchLink(relativePath, locale, hash = '') {
+  // The Korean overview combines the English installation and approval guides.
+  if (locale === 'ko' && relativePath === 'packages/actions/installation.md') {
+    return '/ko/packages/actions/#first-read'
+  }
+  if (locale === 'ko' && relativePath === 'packages/actions/approval.md') {
+    if (hash === '#verify-the-workflow') return '/ko/blog/nestjs-ai-agent-human-approval#run-the-test'
+    if (hash === '#retry-one-failed-delivery') return '/ko/guide/retry-failed-outbox-events#approved-retry'
+    return '/ko/packages/actions/' + (approvalDetails.includes(hash) ? hash : '#approved-writes')
+  }
+  if (locale === 'ko' && /^api\/actions\/(?:index|modules|postgres)\.md$/.test(relativePath)) {
+    return '/ko/packages/actions/#api-reference'
+  }
+  if (locale === 'root' && relativePath === 'ko/packages/actions/index.md') {
+    if (hash === '#first-read') return '/packages/actions/installation#first-read'
+    if (hash === '#approved-writes') return '/packages/actions/approval'
+    if (hash === '#api-reference') return '/api/actions/modules'
+    if (approvalDetails.includes(hash)) return '/packages/actions/approval' + hash
+  }
+
+  const pair = translatedRoutes[relativePath]
+  if (!pair?.[locale]) return
+  return pair[locale] + (sharedSections[pair.root]?.includes(hash) ? hash : '')
+}

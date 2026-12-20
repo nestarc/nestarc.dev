@@ -27,7 +27,7 @@ The versions below come from the package catalog. “In this snapshot” describ
 | [`@nestarc/idempotency`](/packages/idempotency/) | <PackageVersion slug="idempotency" /> | Draft-07 `Idempotency-Key`, stable fingerprints, response/header replay, and Redis/Postgres storage | Uses `MemoryStorage` and protects write routes with the interceptor |
 
 ::: warning Snapshot versus current releases
-The repository's verified [`main` snapshot at `6af390e`](https://github.com/nestarc/example-saas-api/tree/6af390e657072384d5c2a32465915102a64f62d1) pins Prisma `6.19.3`, the legacy `prisma-client-js` generator, and earlier nestarc package releases. The snippets below explain that snapshot. For a new application, check peer compatibility before combining the catalog versions above and follow [Getting Started](/getting-started), [Prisma 7 Setup](/guide/prisma-7), and each package's installation page instead of upgrading the snapshot piecemeal.
+The repository's verified [`main` snapshot at `6af390e`](https://github.com/nestarc/example-saas-api/tree/6af390e657072384d5c2a32465915102a64f62d1) pins Prisma `6.19.3`, the legacy `prisma-client-js` generator, and earlier nestarc package releases. The snippets below explain that snapshot. For a new application, check peer compatibility before combining the catalog versions above and follow the [SaaS Quickstart](/getting-started#saas-api), [Prisma 7 Setup](/guide/prisma-7), and each package's installation page instead of upgrading the snapshot piecemeal.
 :::
 
 ## Prerequisites

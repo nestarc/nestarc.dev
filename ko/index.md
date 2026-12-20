@@ -10,7 +10,7 @@ hero:
   actions:
     - theme: brand
       text: Actions 체험하기
-      link: /ko/packages/actions/
+      link: /ko/getting-started#agent-actions
     - theme: alt
       text: 패키지 비교 (영문)
       link: /packages/

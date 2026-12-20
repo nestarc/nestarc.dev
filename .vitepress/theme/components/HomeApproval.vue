@@ -19,8 +19,8 @@ const ko = computed(() => lang.value === 'ko')
       The optional <code>bindApproval</code> check ties that approval to the reviewer’s original permission ID <code>p1</code>.
     </p>
     <ApprovalExample />
-    <a :href="ko ? '/ko/packages/actions/#approval-binding' : '/blog/nestjs-ai-agent-human-approval'">
-      {{ ko ? '이전 승인을 차단하는 방법' : 'Walk through the role change' }}
+    <a :href="ko ? '/ko/blog/nestjs-ai-agent-human-approval' : '/blog/nestjs-ai-agent-human-approval'">
+      {{ ko ? '역할 변경 예제 따라 하기' : 'Walk through the role change' }}
       <span class="vpi-arrow-right" aria-hidden="true" />
     </a>
   </section>

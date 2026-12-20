@@ -62,7 +62,7 @@ Packages such as `@nestarc/safe-response` do not require Prisma or PostgreSQL.
 
 ## Get Started
 
-- [Getting Started](/getting-started) — set up your first multi-tenant API in 5 minutes
+- [SaaS Quickstart](/getting-started#saas-api) — set up your first multi-tenant API in 5 minutes
 - [Example: SaaS API](/guide/example-saas-api) — 7 core packages in one project
 - [Adoption Roadmap](/guide/adoption-roadmap) — recommended adoption path for first-time users
 - [GitHub](https://github.com/nestarc) — all packages are open source (MIT)

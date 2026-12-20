@@ -6,6 +6,8 @@ import path from 'node:path'
 import test from 'node:test'
 import { pathToFileURL } from 'node:url'
 import { contentDependencyDates, prepareContentHistory } from '../.vitepress/content-history.mjs'
+import { renderForSearch, splitGeneratedApiForSearch } from '../.vitepress/local-search.mjs'
+import { localeSwitchLink, translatedRoutes } from '../.vitepress/translated-routes.mjs'
 import { buildAdoptionInstallCommand } from '../data/adoption-install.mjs'
 import {
   packageCatalog,
@@ -67,12 +69,32 @@ test('both homepages lead with Actions and keep the SaaS package and quickstart 
     const hero = page.split('hero:')[1].split('features:')[0]
     const links = [...hero.matchAll(/link: (\S+)/g)].map(match => match[1])
     assert.match(hero, /@nestarc\/actions/)
-    assert.equal(links[0], prefix + '/packages/actions/')
+    assert.equal(links[0], prefix + '/getting-started#agent-actions')
     assert.ok(links.includes('/packages/'))
     assert.ok(links.includes(prefix + '/getting-started#saas-api'))
     for (const path of [prefix + '/guide/adoption-roadmap', '/guide/multi-tenant-saas', '/guide/prisma-extension-chaining']) {
       assert.ok(page.includes(path), 'Missing SaaS guide ' + path)
     }
+  }
+})
+
+test('SaaS tutorials open the multi-tenant API section of Getting Started', async () => {
+  const paths = [
+    'blog/hello-nestarc.md', 'blog/nestjs-multi-tenancy-pitfalls.md', 'blog/rls-vs-application-level-tenancy.md',
+    'guide/adoption-roadmap.md', 'guide/example-saas-api.md',
+  ]
+  const pages = await Promise.all(paths.map(read))
+  for (const [i, page] of pages.entries()) {
+    assert.ok(page.includes('](/getting-started#saas-api)'), paths[i])
+    assert.ok(!page.includes('](/getting-started)'), paths[i])
+  }
+})
+
+test('Korean adoption guidance links to the local PostgreSQL exercise and English verification details', async () => {
+  const pages = await Promise.all([read('ko/faq.md'), read('ko/guide/adoption-roadmap.md')])
+  for (const page of pages) {
+    assert.ok(page.includes('](/ko/blog/nestjs-ai-agent-human-approval#run-the-test)'))
+    assert.ok(page.includes('](/packages/actions/approval#verify-the-workflow)'))
   }
 })
 
@@ -431,7 +453,7 @@ test('llms.txt introduces Actions independently and indexes every SaaS package b
   assert.deepEqual(linkedSlugs, packageCatalog.map(({ slug }) => slug).sort())
 })
 
-test('catalog tables are keyboard focusable and locale switches drop stale anchors', async () => {
+test('catalog tables are keyboard focusable', async () => {
   const tableComponents = [
     'AdoptionPathTable.vue',
     'PackageMatrixTable.vue',
@@ -449,10 +471,41 @@ test('catalog tables are keyboard focusable and locale switches drop stale ancho
       `${component} should expose its horizontal scroll region to keyboard users`,
     )
   }
+})
 
-  const langs = await read('.vitepress/theme/composables/langs.ts')
-  assert.doesNotMatch(langs, /hash\.value/)
-  assert.doesNotMatch(langs, /page, hash/)
+test('language menu links the combined Korean Actions guide without changing hreflang pairs', () => {
+  const install = 'packages/actions/installation.md'
+  const approval = 'packages/actions/approval.md'
+  const ko = 'ko/packages/actions/index.md'
+  assert.equal(translatedRoutes[install], undefined)
+  assert.equal(translatedRoutes[approval], undefined)
+  assert.equal(translatedRoutes[ko].root, '/packages/actions/')
+  assert.equal(localeSwitchLink(install, 'ko'), '/ko/packages/actions/#first-read')
+  assert.equal(localeSwitchLink(install, 'ko', '#allow-one-report'), '/ko/packages/actions/#first-read')
+  assert.equal(localeSwitchLink(ko, 'root', '#first-read'), '/packages/actions/installation#first-read')
+  assert.equal(localeSwitchLink(approval, 'ko'), '/ko/packages/actions/#approved-writes')
+  assert.equal(localeSwitchLink(approval, 'ko', '#prepare-postgresql'), '/ko/packages/actions/#approved-writes')
+  assert.equal(localeSwitchLink(ko, 'root', '#approved-writes'), '/packages/actions/approval')
+  for (const hash of ['#approval-binding', '#recover-a-lost-response']) {
+    assert.equal(localeSwitchLink(approval, 'ko', hash), '/ko/packages/actions/' + hash)
+    assert.equal(localeSwitchLink(ko, 'root', hash), '/packages/actions/approval' + hash)
+  }
+  assert.equal(localeSwitchLink(approval, 'ko', '#verify-the-workflow'), '/ko/blog/nestjs-ai-agent-human-approval#run-the-test')
+  assert.equal(localeSwitchLink(approval, 'ko', '#retry-one-failed-delivery'), '/ko/guide/retry-failed-outbox-events#approved-retry')
+  assert.equal(localeSwitchLink('api/actions/index.md', 'ko', '#actionsservice'), '/ko/packages/actions/#api-reference')
+  assert.equal(localeSwitchLink(ko, 'root', '#api-reference'), '/api/actions/modules')
+})
+
+test('language menu preserves shared tasks and drops stale or unrelated fragments', () => {
+  for (const hash of ['#agent-actions', '#saas-api']) {
+    assert.equal(localeSwitchLink('getting-started.md', 'ko', hash), '/ko/getting-started' + hash)
+    assert.equal(localeSwitchLink('ko/getting-started.md', 'root', hash), '/getting-started' + hash)
+  }
+  assert.equal(localeSwitchLink('packages/actions/index.md', 'ko', '#approval-example'), '/ko/packages/actions/#approval-example')
+  assert.equal(localeSwitchLink('ko/packages/actions/index.md', 'root', '#saas-api'), '/packages/actions/')
+  assert.equal(localeSwitchLink('packages/tenancy/index.md', 'ko', '#stale'), '/ko/packages/tenancy/')
+  assert.equal(localeSwitchLink('support/index.md', 'ko', '#private'), '/ko/support/')
+  assert.equal(localeSwitchLink('blog/hello-nestarc.md', 'ko', '#agent-actions'), undefined)
 })
 
 test('generated catalog surfaces preserve copy and API subpath navigation', async () => {
@@ -704,10 +757,31 @@ test('SEO metadata remains route-reactive and excludes generated changelogs', as
   assert.match(metadata, /mainEntityOfPage/)
   assert.match(metadata, /og:image/)
   assert.match(metadata, /sameAs/)
-  assert.match(config, /<h\[1-2\]/)
-  assert.doesNotMatch(config, /<h\[1-6\]/)
   assert.match(config, /editorialLastUpdatedForPage/)
   assert.match(config, /editorialLastmod\.get\(itemPath\) \?\? withContentDependencies\(itemPath, item\.lastmod\)/)
+})
+
+test('local search keeps descriptive headings searchable and honors frontmatter exclusions', () => {
+  const html = '<h1 id="original">Human approval <a class="header-anchor" href="#original"></a></h1>'
+  const md = { render: () => html }
+  const page = { relativePath: 'packages/actions/index.md' }
+  const indexed = renderForSearch('', page, md)
+  assert.match(indexed, /@nestarc\/actions <a class="header-anchor" href="#original"/)
+  assert.match(indexed, /Human approval/)
+  assert.equal(renderForSearch('', { ...page, frontmatter: { search: false } }, md), '')
+  assert.equal(renderForSearch('', { relativePath: 'about.md' }, md), html)
+})
+
+test('API search includes Actions symbols without indexing methods and parameter headings', () => {
+  const html = '<h1 id="pkg">Package</h1><h2 id="classes">Classes</h2>' +
+    '<h3 id="actionsservice">ActionsService <a href="#actionsservice">&ZeroWidthSpace;</a></h3>' +
+    '<h4 id="methods">Methods</h4><h5 id="execute">execute()</h5><h6 id="params">Parameters</h6>'
+  const sections = splitGeneratedApiForSearch('/site/api/actions/index.md', html)
+  assert.deepEqual(sections.map(s => s.anchor), ['pkg', 'classes', 'actionsservice'])
+  assert.deepEqual(sections[2].titles, ['Actions API', 'ActionsService'])
+  const other = splitGeneratedApiForSearch('/site/api/tenancy/index.md', html)
+  assert.deepEqual(other.map(s => s.anchor), ['pkg', 'classes'])
+  assert.equal(splitGeneratedApiForSearch('/site/packages/actions/index.md', html), undefined)
 })
 
 test('new API pages use their initial date before their first commit', () => {

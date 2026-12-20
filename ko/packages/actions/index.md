@@ -116,4 +116,15 @@ Docker가 있다면 첫 조회를 실행한 디렉터리에서 `npm run test:pos
 - [Audit Log 0.9.1](/ko/packages/audit-log/)로 실제 변경과 책임 주체를 같은 트랜잭션에서 기록합니다.
 - [Outbox 0.5.0](/ko/packages/outbox/)에서 실패 추적 SQL을 적용하면 검토한 실패 건에 한해 조건부 재시도가 가능합니다. 수신 측 롤백과 중복 방지 여부를 확인하고, 실패가 바뀌었거나 확인할 수 없으면 중단합니다.
 
+## ActionsService와 주요 API {#api-reference}
+
+아래 링크에서 각 API의 타입과 메서드를 영문으로 확인할 수 있습니다.
+
+| 목적 | API |
+|---|---|
+| 핸들러와 권한 검사 함수 등록 | [`ActionsModule`](/api/actions/#api-actionsmodule) |
+| 조회, 변경 제안, 승인, 실행과 결과 확인 | [`ActionsService`](/api/actions/#api-actionsservice) |
+| 변경 내용과 실행 기록을 같은 트랜잭션에 저장 | [`PostgresActionStore`](/api/actions/postgres#api-postgresactionstore) |
+| 승인자의 권한 발급 ID 대조 | [`bindApproval`](/api/actions/postgres#api-bindapproval) |
+
 [승인과 복구 예제](/packages/actions/approval) · [전체 API](/api/actions/modules) · [PostgreSQL 어댑터](/api/actions/postgres)
