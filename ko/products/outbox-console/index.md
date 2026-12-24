@@ -61,7 +61,9 @@ import OutboxOverview from '../../../.vitepress/theme/components/OutboxOverview.
 
 ## NestJS 앱에 설치하기 {#설치-환경-확인}
 
-Outbox Console 1.1.1은 NestJS 11과 Express, PostgreSQL, [@nestarc/outbox](/ko/packages/outbox/) 0.4.1을 지원합니다. 기존 로그인과 고객사별 권한, Outbox 워커를 그대로 사용합니다.
+Outbox Console 1.1.2부터 [@nestarc/outbox](/ko/packages/outbox/) 0.4.2와 0.5.0도 지원합니다. 0.4.1을 사용 중이라면 기존 워커를 유지하고 콘솔만 먼저 업데이트할 수 있습니다.
+
+콘솔은 NestJS 11, Express, PostgreSQL, `pg` 8 환경에서 기존 로그인과 고객사별 권한을 사용합니다. 마이그레이션 001을 이미 적용했다면 추가 작업 없이 기존 재처리 이력 테이블과 접근 권한을 그대로 사용하세요.
 
 </template>
 </OutboxOverview>

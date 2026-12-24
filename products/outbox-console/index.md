@@ -61,7 +61,9 @@ Your app controls which tenants operators can view and which event types they ca
 
 ## Install in your NestJS app {#check-compatibility}
 
-Outbox Console 1.1.1 supports NestJS 11 with Express, PostgreSQL and [@nestarc/outbox](/packages/outbox/) 0.4.1. It uses your existing login, tenant permissions and Outbox worker.
+Outbox Console 1.1.2 adds support for [@nestarc/outbox](/packages/outbox/) 0.4.2 and 0.5.0. If you use 0.4.1, you can upgrade the console first and keep your existing worker.
+
+The console runs on NestJS 11 with Express, PostgreSQL and `pg` 8. It uses your existing login and tenant permissions. If you already applied migration 001, keep the retry history table and its grants. No new migration is required.
 
 </template>
 </OutboxOverview>
