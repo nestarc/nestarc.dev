@@ -24,11 +24,11 @@ The configuration snippets below isolate one concern at a time. Combine their `s
 ## 1. Resolve the current compatibility boundary
 
 ::: info Supported single-process boundary
-The shared peer ranges for Tenancy 0.16.7, API Keys 0.4.0, RBAC 0.2.2 and Audit Log 0.9.1 cover NestJS 10, 11 and 12.0.1+ within 12.x, with Prisma 6/7. Use Node `^22.23.4 || ^24.22.1` and TypeScript 5.3+ or the higher minimum required by your Prisma version. For NestJS 12, use `NodeNext` for both TypeScript `module` and `moduleResolution`.
+The shared peer ranges for Tenancy 0.17.0, API Keys 0.4.0, RBAC 0.2.2 and Audit Log 0.9.1 cover NestJS 10, 11 and 12.0.1+ within 12.x, with Prisma 6/7. Use Node `^22.23.4 || ^24.22.1` and TypeScript 5.3+ or the higher minimum required by your Prisma version. For NestJS 12, use `NodeNext` for both TypeScript `module` and `moduleResolution`.
 :::
 
 ```bash
-npm install --save-exact --strict-peer-deps @nestarc/tenancy@0.16.7 @nestarc/api-keys@0.4.0 @nestarc/rbac@0.2.2 @nestarc/audit-log@0.9.1
+npm install --save-exact --strict-peer-deps @nestarc/tenancy@0.17.0 @nestarc/api-keys@0.4.0 @nestarc/rbac@0.2.2 @nestarc/audit-log@0.9.1
 ```
 
 For Prisma 6, retain the client construction used below and install matching CLI/client versions. Prisma 7 is also supported: follow [Prisma 7 Setup](/guide/prisma-7) for explicit generated output, a matching PostgreSQL adapter, and audit-log's `prismaModule` option.
@@ -160,7 +160,7 @@ The adapter records role, permission, and binding changes as successes and denie
 
 The adapter calls `AuditService.log()`. Using the [manual transaction helper](/packages/audit-log/manual-logging) elsewhere does not automatically put RBAC mutations and adapter logging in one transaction.
 
-For automatic audited deletes and restores, use the separate [tenant-scoped lifecycle recipe](/guide/prisma-extension-chaining) with Tenancy 0.16.4, Audit Log 0.8.0 and soft-delete 0.7.6. Soft-delete 0.7.6 excludes Audit Log 0.9.x. On that recipe's dedicated client, pass `tenancyTransactionCallback()` to `withAuditTransaction()` so the mutation and its audit record share the same RLS tenant and transaction.
+For automatic audited deletes and restores, use the separate [tenant-scoped lifecycle recipe](/guide/prisma-extension-chaining) with Tenancy 0.16.4, Audit Log 0.8.0 and soft-delete 0.7.6. Soft-delete 0.7.6 excludes both Tenancy 0.17.0 and Audit Log 0.9.x. On that recipe's dedicated client, pass `tenancyTransactionCallback()` to `withAuditTransaction()` so the mutation and its audit record share the same RLS tenant and transaction.
 
 ## 7. Seed roles and verify boundaries
 

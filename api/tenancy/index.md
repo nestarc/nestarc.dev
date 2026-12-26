@@ -6,7 +6,7 @@
 
 ### BullTenantPropagator
 
-Defined in: [src/propagation/bull-tenant-propagator.ts:35](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/propagation/bull-tenant-propagator.ts#L35)
+Defined in: [src/propagation/bull-tenant-propagator.ts:35](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/propagation/bull-tenant-propagator.ts#L35)
 
 Bull/BullMQ tenant propagator.
 
@@ -42,7 +42,7 @@ const tenantId = propagator.extract(job.data);
 new BullTenantPropagator(context, options?): BullTenantPropagator;
 ```
 
-Defined in: [src/propagation/bull-tenant-propagator.ts:42](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/propagation/bull-tenant-propagator.ts#L42)
+Defined in: [src/propagation/bull-tenant-propagator.ts:42](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/propagation/bull-tenant-propagator.ts#L42)
 
 ###### Parameters
 
@@ -65,7 +65,7 @@ Defined in: [src/propagation/bull-tenant-propagator.ts:42](https://github.com/ne
 extract(jobData): string | null;
 ```
 
-Defined in: [src/propagation/bull-tenant-propagator.ts:69](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/propagation/bull-tenant-propagator.ts#L69)
+Defined in: [src/propagation/bull-tenant-propagator.ts:69](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/propagation/bull-tenant-propagator.ts#L69)
 
 Extracts the tenant ID from an incoming carrier.
 Returns the tenant ID string, or `null` if not present.
@@ -92,7 +92,7 @@ Returns the tenant ID string, or `null` if not present.
 inject(jobData): Record<string, unknown>;
 ```
 
-Defined in: [src/propagation/bull-tenant-propagator.ts:51](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/propagation/bull-tenant-propagator.ts#L51)
+Defined in: [src/propagation/bull-tenant-propagator.ts:51](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/propagation/bull-tenant-propagator.ts#L51)
 
 Attaches the current tenant ID to the carrier for outbound propagation.
 Returns the carrier with tenant context included.
@@ -118,7 +118,7 @@ If no tenant context is available, returns the carrier unchanged.
 
 ### CompositeTenantExtractor
 
-Defined in: [src/extractors/composite.extractor.ts:4](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/extractors/composite.extractor.ts#L4)
+Defined in: [src/extractors/composite.extractor.ts:4](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/extractors/composite.extractor.ts#L4)
 
 Contract for extracting a tenant ID from an inbound HTTP request.
 
@@ -145,7 +145,7 @@ reject the request immediately.
 new CompositeTenantExtractor(extractors): CompositeTenantExtractor;
 ```
 
-Defined in: [src/extractors/composite.extractor.ts:7](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/extractors/composite.extractor.ts#L7)
+Defined in: [src/extractors/composite.extractor.ts:7](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/extractors/composite.extractor.ts#L7)
 
 ###### Parameters
 
@@ -167,7 +167,7 @@ Defined in: [src/extractors/composite.extractor.ts:7](https://github.com/nestarc
 extract(request): string | Promise<string | null> | null;
 ```
 
-Defined in: [src/extractors/composite.extractor.ts:11](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/extractors/composite.extractor.ts#L11)
+Defined in: [src/extractors/composite.extractor.ts:11](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/extractors/composite.extractor.ts#L11)
 
 ###### Parameters
 
@@ -189,7 +189,7 @@ Defined in: [src/extractors/composite.extractor.ts:11](https://github.com/nestar
 
 ### GrpcTenantPropagator
 
-Defined in: [src/propagation/grpc-tenant-propagator.ts:48](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/propagation/grpc-tenant-propagator.ts#L48)
+Defined in: [src/propagation/grpc-tenant-propagator.ts:48](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/propagation/grpc-tenant-propagator.ts#L48)
 
 gRPC tenant propagator.
 
@@ -228,7 +228,7 @@ const tenantId = propagator.extract(call.metadata);
 new GrpcTenantPropagator(context, options?): GrpcTenantPropagator;
 ```
 
-Defined in: [src/propagation/grpc-tenant-propagator.ts:55](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/propagation/grpc-tenant-propagator.ts#L55)
+Defined in: [src/propagation/grpc-tenant-propagator.ts:55](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/propagation/grpc-tenant-propagator.ts#L55)
 
 ###### Parameters
 
@@ -251,7 +251,7 @@ Defined in: [src/propagation/grpc-tenant-propagator.ts:55](https://github.com/ne
 extract(metadata): string | null;
 ```
 
-Defined in: [src/propagation/grpc-tenant-propagator.ts:74](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/propagation/grpc-tenant-propagator.ts#L74)
+Defined in: [src/propagation/grpc-tenant-propagator.ts:74](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/propagation/grpc-tenant-propagator.ts#L74)
 
 Extracts the tenant ID from an incoming carrier.
 Returns the tenant ID string, or `null` if not present.
@@ -278,7 +278,7 @@ Returns the tenant ID string, or `null` if not present.
 inject(metadata): GrpcMetadataLike;
 ```
 
-Defined in: [src/propagation/grpc-tenant-propagator.ts:64](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/propagation/grpc-tenant-propagator.ts#L64)
+Defined in: [src/propagation/grpc-tenant-propagator.ts:64](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/propagation/grpc-tenant-propagator.ts#L64)
 
 Attaches the current tenant ID to the carrier for outbound propagation.
 Returns the carrier with tenant context included.
@@ -304,7 +304,7 @@ If no tenant context is available, returns the carrier unchanged.
 
 ### HeaderTenantExtractor
 
-Defined in: [src/extractors/header.extractor.ts:4](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/extractors/header.extractor.ts#L4)
+Defined in: [src/extractors/header.extractor.ts:4](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/extractors/header.extractor.ts#L4)
 
 Contract for extracting a tenant ID from an inbound HTTP request.
 
@@ -331,7 +331,7 @@ reject the request immediately.
 new HeaderTenantExtractor(headerName): HeaderTenantExtractor;
 ```
 
-Defined in: [src/extractors/header.extractor.ts:7](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/extractors/header.extractor.ts#L7)
+Defined in: [src/extractors/header.extractor.ts:7](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/extractors/header.extractor.ts#L7)
 
 ###### Parameters
 
@@ -353,7 +353,7 @@ Defined in: [src/extractors/header.extractor.ts:7](https://github.com/nestarc/ne
 extract(request): string | null;
 ```
 
-Defined in: [src/extractors/header.extractor.ts:11](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/extractors/header.extractor.ts#L11)
+Defined in: [src/extractors/header.extractor.ts:11](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/extractors/header.extractor.ts#L11)
 
 ###### Parameters
 
@@ -375,7 +375,7 @@ Defined in: [src/extractors/header.extractor.ts:11](https://github.com/nestarc/n
 
 ### HttpTenantPropagator
 
-Defined in: [src/propagation/http-tenant-propagator.ts:23](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/propagation/http-tenant-propagator.ts#L23)
+Defined in: [src/propagation/http-tenant-propagator.ts:23](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/propagation/http-tenant-propagator.ts#L23)
 
 HTTP-specific tenant propagator.
 
@@ -404,7 +404,7 @@ const headers = propagator.getHeaders();
 new HttpTenantPropagator(context, options?): HttpTenantPropagator;
 ```
 
-Defined in: [src/propagation/http-tenant-propagator.ts:26](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/propagation/http-tenant-propagator.ts#L26)
+Defined in: [src/propagation/http-tenant-propagator.ts:26](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/propagation/http-tenant-propagator.ts#L26)
 
 ###### Parameters
 
@@ -427,7 +427,7 @@ Defined in: [src/propagation/http-tenant-propagator.ts:26](https://github.com/ne
 getHeaders(): Record<string, string>;
 ```
 
-Defined in: [src/propagation/http-tenant-propagator.ts:33](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/propagation/http-tenant-propagator.ts#L33)
+Defined in: [src/propagation/http-tenant-propagator.ts:33](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/propagation/http-tenant-propagator.ts#L33)
 
 Returns headers to propagate tenant context.
 Returns an empty object if no tenant context is available.
@@ -446,7 +446,7 @@ Returns an empty object if no tenant context is available.
 
 ### JwtClaimTenantExtractor
 
-Defined in: [src/extractors/jwt-claim.extractor.ts:38](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/extractors/jwt-claim.extractor.ts#L38)
+Defined in: [src/extractors/jwt-claim.extractor.ts:38](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/extractors/jwt-claim.extractor.ts#L38)
 
 Reads the tenant ID from a claim in a bearer token.
 
@@ -472,7 +472,7 @@ for the selected tenant before permitting tenant-scoped work.
 new JwtClaimTenantExtractor(options): JwtClaimTenantExtractor;
 ```
 
-Defined in: [src/extractors/jwt-claim.extractor.ts:42](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/extractors/jwt-claim.extractor.ts#L42)
+Defined in: [src/extractors/jwt-claim.extractor.ts:42](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/extractors/jwt-claim.extractor.ts#L42)
 
 ###### Parameters
 
@@ -494,7 +494,7 @@ Defined in: [src/extractors/jwt-claim.extractor.ts:42](https://github.com/nestar
 extract(request): string | null;
 ```
 
-Defined in: [src/extractors/jwt-claim.extractor.ts:47](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/extractors/jwt-claim.extractor.ts#L47)
+Defined in: [src/extractors/jwt-claim.extractor.ts:47](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/extractors/jwt-claim.extractor.ts#L47)
 
 ###### Parameters
 
@@ -516,7 +516,7 @@ Defined in: [src/extractors/jwt-claim.extractor.ts:47](https://github.com/nestar
 
 ### KafkaTenantPropagator
 
-Defined in: [src/propagation/kafka-tenant-propagator.ts:45](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/propagation/kafka-tenant-propagator.ts#L45)
+Defined in: [src/propagation/kafka-tenant-propagator.ts:45](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/propagation/kafka-tenant-propagator.ts#L45)
 
 Kafka tenant propagator.
 
@@ -556,7 +556,7 @@ const tenantId = propagator.extract(message);
 new KafkaTenantPropagator(context, options?): KafkaTenantPropagator;
 ```
 
-Defined in: [src/propagation/kafka-tenant-propagator.ts:52](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/propagation/kafka-tenant-propagator.ts#L52)
+Defined in: [src/propagation/kafka-tenant-propagator.ts:52](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/propagation/kafka-tenant-propagator.ts#L52)
 
 ###### Parameters
 
@@ -579,7 +579,7 @@ Defined in: [src/propagation/kafka-tenant-propagator.ts:52](https://github.com/n
 extract(message): string | null;
 ```
 
-Defined in: [src/propagation/kafka-tenant-propagator.ts:73](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/propagation/kafka-tenant-propagator.ts#L73)
+Defined in: [src/propagation/kafka-tenant-propagator.ts:73](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/propagation/kafka-tenant-propagator.ts#L73)
 
 Extracts the tenant ID from an incoming carrier.
 Returns the tenant ID string, or `null` if not present.
@@ -606,7 +606,7 @@ Returns the tenant ID string, or `null` if not present.
 getHeaders(): Record<string, string>;
 ```
 
-Defined in: [src/propagation/kafka-tenant-propagator.ts:84](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/propagation/kafka-tenant-propagator.ts#L84)
+Defined in: [src/propagation/kafka-tenant-propagator.ts:84](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/propagation/kafka-tenant-propagator.ts#L84)
 
 Returns headers to propagate tenant context.
 Returns an empty object if no tenant context is available.
@@ -627,7 +627,7 @@ Returns an empty object if no tenant context is available.
 inject(message): KafkaMessageLike;
 ```
 
-Defined in: [src/propagation/kafka-tenant-propagator.ts:61](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/propagation/kafka-tenant-propagator.ts#L61)
+Defined in: [src/propagation/kafka-tenant-propagator.ts:61](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/propagation/kafka-tenant-propagator.ts#L61)
 
 Attaches the current tenant ID to the carrier for outbound propagation.
 Returns the carrier with tenant context included.
@@ -653,7 +653,7 @@ If no tenant context is available, returns the carrier unchanged.
 
 ### PathTenantExtractor
 
-Defined in: [src/extractors/path.extractor.ts:13](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/extractors/path.extractor.ts#L13)
+Defined in: [src/extractors/path.extractor.ts:13](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/extractors/path.extractor.ts#L13)
 
 Contract for extracting a tenant ID from an inbound HTTP request.
 
@@ -680,7 +680,7 @@ reject the request immediately.
 new PathTenantExtractor(options): PathTenantExtractor;
 ```
 
-Defined in: [src/extractors/path.extractor.ts:17](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/extractors/path.extractor.ts#L17)
+Defined in: [src/extractors/path.extractor.ts:17](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/extractors/path.extractor.ts#L17)
 
 ###### Parameters
 
@@ -702,7 +702,7 @@ Defined in: [src/extractors/path.extractor.ts:17](https://github.com/nestarc/nes
 extract(request): string | null;
 ```
 
-Defined in: [src/extractors/path.extractor.ts:29](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/extractors/path.extractor.ts#L29)
+Defined in: [src/extractors/path.extractor.ts:29](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/extractors/path.extractor.ts#L29)
 
 ###### Parameters
 
@@ -724,7 +724,7 @@ Defined in: [src/extractors/path.extractor.ts:29](https://github.com/nestarc/nes
 
 ### SubdomainTenantExtractor
 
-Defined in: [src/extractors/subdomain.extractor.ts:30](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/extractors/subdomain.extractor.ts#L30)
+Defined in: [src/extractors/subdomain.extractor.ts:30](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/extractors/subdomain.extractor.ts#L30)
 
 Contract for extracting a tenant ID from an inbound HTTP request.
 
@@ -751,7 +751,7 @@ reject the request immediately.
 new SubdomainTenantExtractor(options?): SubdomainTenantExtractor;
 ```
 
-Defined in: [src/extractors/subdomain.extractor.ts:34](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/extractors/subdomain.extractor.ts#L34)
+Defined in: [src/extractors/subdomain.extractor.ts:34](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/extractors/subdomain.extractor.ts#L34)
 
 ###### Parameters
 
@@ -773,7 +773,7 @@ Defined in: [src/extractors/subdomain.extractor.ts:34](https://github.com/nestar
 extract(request): string | null;
 ```
 
-Defined in: [src/extractors/subdomain.extractor.ts:41](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/extractors/subdomain.extractor.ts#L41)
+Defined in: [src/extractors/subdomain.extractor.ts:41](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/extractors/subdomain.extractor.ts#L41)
 
 ###### Parameters
 
@@ -795,7 +795,10 @@ Defined in: [src/extractors/subdomain.extractor.ts:41](https://github.com/nestar
 
 ### TenancyContext
 
-Defined in: [src/services/tenancy-context.ts:23](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/services/tenancy-context.ts#L23)
+Defined in: [src/services/tenancy-context.ts:27](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/services/tenancy-context.ts#L27)
+
+Inject in a worker after registering TenancyModule.forRoot() or forRootAsync().
+Authorize the tenant in the host application before calling run() on each attempt.
 
 #### Constructors
 
@@ -821,7 +824,7 @@ new TenancyContext(): TenancyContext;
 static getCurrentTenantId(): string | null;
 ```
 
-Defined in: [src/services/tenancy-context.ts:24](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/services/tenancy-context.ts#L24)
+Defined in: [src/services/tenancy-context.ts:28](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/services/tenancy-context.ts#L28)
 
 ###### Returns
 
@@ -835,7 +838,7 @@ Defined in: [src/services/tenancy-context.ts:24](https://github.com/nestarc/nest
 getTenantId(): string | null;
 ```
 
-Defined in: [src/services/tenancy-context.ts:34](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/services/tenancy-context.ts#L34)
+Defined in: [src/services/tenancy-context.ts:38](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/services/tenancy-context.ts#L38)
 
 ###### Returns
 
@@ -849,7 +852,7 @@ Defined in: [src/services/tenancy-context.ts:34](https://github.com/nestarc/nest
 isBypassed(): boolean;
 ```
 
-Defined in: [src/services/tenancy-context.ts:38](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/services/tenancy-context.ts#L38)
+Defined in: [src/services/tenancy-context.ts:42](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/services/tenancy-context.ts#L42)
 
 ###### Returns
 
@@ -865,7 +868,7 @@ Defined in: [src/services/tenancy-context.ts:38](https://github.com/nestarc/nest
 run<T>(tenantId, callback): Promise<T>;
 ```
 
-Defined in: [src/services/tenancy-context.ts:28](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/services/tenancy-context.ts#L28)
+Defined in: [src/services/tenancy-context.ts:32](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/services/tenancy-context.ts#L32)
 
 ###### Type Parameters
 
@@ -890,7 +893,7 @@ Defined in: [src/services/tenancy-context.ts:28](https://github.com/nestarc/nest
 run<T>(tenantId, callback): T;
 ```
 
-Defined in: [src/services/tenancy-context.ts:29](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/services/tenancy-context.ts#L29)
+Defined in: [src/services/tenancy-context.ts:33](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/services/tenancy-context.ts#L33)
 
 ###### Type Parameters
 
@@ -919,7 +922,7 @@ Defined in: [src/services/tenancy-context.ts:29](https://github.com/nestarc/nest
 runWithoutTenant<T>(callback): Promise<T>;
 ```
 
-Defined in: [src/services/tenancy-context.ts:42](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/services/tenancy-context.ts#L42)
+Defined in: [src/services/tenancy-context.ts:46](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/services/tenancy-context.ts#L46)
 
 ###### Type Parameters
 
@@ -943,7 +946,7 @@ Defined in: [src/services/tenancy-context.ts:42](https://github.com/nestarc/nest
 runWithoutTenant<T>(callback): T;
 ```
 
-Defined in: [src/services/tenancy-context.ts:43](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/services/tenancy-context.ts#L43)
+Defined in: [src/services/tenancy-context.ts:47](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/services/tenancy-context.ts#L47)
 
 ###### Type Parameters
 
@@ -967,7 +970,7 @@ Defined in: [src/services/tenancy-context.ts:43](https://github.com/nestarc/nest
 
 ### TenancyContextRequiredError
 
-Defined in: [src/errors/tenancy-context-required.error.ts:3](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/errors/tenancy-context-required.error.ts#L3)
+Defined in: [src/errors/tenancy-context-required.error.ts:3](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/errors/tenancy-context-required.error.ts#L3)
 
 #### Extends
 
@@ -983,7 +986,7 @@ Defined in: [src/errors/tenancy-context-required.error.ts:3](https://github.com/
 new TenancyContextRequiredError(model, operation): TenancyContextRequiredError;
 ```
 
-Defined in: [src/errors/tenancy-context-required.error.ts:6](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/errors/tenancy-context-required.error.ts#L6)
+Defined in: [src/errors/tenancy-context-required.error.ts:6](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/errors/tenancy-context-required.error.ts#L6)
 
 ###### Parameters
 
@@ -1024,7 +1027,7 @@ Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
 readonly model: string;
 ```
 
-Defined in: [src/errors/tenancy-context-required.error.ts:7](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/errors/tenancy-context-required.error.ts#L7)
+Defined in: [src/errors/tenancy-context-required.error.ts:7](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/errors/tenancy-context-required.error.ts#L7)
 
 <a id="api-name"></a>
 
@@ -1034,7 +1037,7 @@ Defined in: [src/errors/tenancy-context-required.error.ts:7](https://github.com/
 name: string = 'TenancyContextRequiredError';
 ```
 
-Defined in: [src/errors/tenancy-context-required.error.ts:4](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/errors/tenancy-context-required.error.ts#L4)
+Defined in: [src/errors/tenancy-context-required.error.ts:4](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/errors/tenancy-context-required.error.ts#L4)
 
 ###### Overrides
 
@@ -1048,7 +1051,7 @@ Defined in: [src/errors/tenancy-context-required.error.ts:4](https://github.com/
 readonly operation: string;
 ```
 
-Defined in: [src/errors/tenancy-context-required.error.ts:8](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/errors/tenancy-context-required.error.ts#L8)
+Defined in: [src/errors/tenancy-context-required.error.ts:8](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/errors/tenancy-context-required.error.ts#L8)
 
 <a id="api-stack"></a>
 
@@ -1201,7 +1204,7 @@ toJSON(): {
 };
 ```
 
-Defined in: [src/errors/tenancy-context-required.error.ts:17](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/errors/tenancy-context-required.error.ts#L17)
+Defined in: [src/errors/tenancy-context-required.error.ts:17](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/errors/tenancy-context-required.error.ts#L17)
 
 ###### Returns
 
@@ -1216,10 +1219,10 @@ Defined in: [src/errors/tenancy-context-required.error.ts:17](https://github.com
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| `message` | `string` | [src/errors/tenancy-context-required.error.ts:20](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/errors/tenancy-context-required.error.ts#L20) |
-| `model` | `string` | [src/errors/tenancy-context-required.error.ts:21](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/errors/tenancy-context-required.error.ts#L21) |
-| `name` | `string` | [src/errors/tenancy-context-required.error.ts:19](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/errors/tenancy-context-required.error.ts#L19) |
-| `operation` | `string` | [src/errors/tenancy-context-required.error.ts:22](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/errors/tenancy-context-required.error.ts#L22) |
+| `message` | `string` | [src/errors/tenancy-context-required.error.ts:20](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/errors/tenancy-context-required.error.ts#L20) |
+| `model` | `string` | [src/errors/tenancy-context-required.error.ts:21](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/errors/tenancy-context-required.error.ts#L21) |
+| `name` | `string` | [src/errors/tenancy-context-required.error.ts:19](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/errors/tenancy-context-required.error.ts#L19) |
+| `operation` | `string` | [src/errors/tenancy-context-required.error.ts:22](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/errors/tenancy-context-required.error.ts#L22) |
 
 ***
 
@@ -1227,7 +1230,7 @@ Defined in: [src/errors/tenancy-context-required.error.ts:17](https://github.com
 
 ### TenancyEventService
 
-Defined in: [src/events/tenancy-event.service.ts:16](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-event.service.ts#L16)
+Defined in: [src/events/tenancy-event.service.ts:16](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-event.service.ts#L16)
 
 Optional event emission service that integrates with @nestjs/event-emitter.
 
@@ -1251,7 +1254,7 @@ the caller. Synchronous throws and Promise rejections are logged.
 new TenancyEventService(moduleRef): TenancyEventService;
 ```
 
-Defined in: [src/events/tenancy-event.service.ts:23](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-event.service.ts#L23)
+Defined in: [src/events/tenancy-event.service.ts:23](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-event.service.ts#L23)
 
 ###### Parameters
 
@@ -1273,7 +1276,7 @@ Defined in: [src/events/tenancy-event.service.ts:23](https://github.com/nestarc/
 emit<K>(event, payload): void;
 ```
 
-Defined in: [src/events/tenancy-event.service.ts:36](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-event.service.ts#L36)
+Defined in: [src/events/tenancy-event.service.ts:36](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-event.service.ts#L36)
 
 ###### Type Parameters
 
@@ -1300,7 +1303,7 @@ Defined in: [src/events/tenancy-event.service.ts:36](https://github.com/nestarc/
 onModuleInit(): Promise<void>;
 ```
 
-Defined in: [src/events/tenancy-event.service.ts:25](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-event.service.ts#L25)
+Defined in: [src/events/tenancy-event.service.ts:25](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-event.service.ts#L25)
 
 ###### Returns
 
@@ -1318,7 +1321,7 @@ OnModuleInit.onModuleInit
 
 ### TenancyModule
 
-Defined in: [src/tenancy.module.ts:54](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/tenancy.module.ts#L54)
+Defined in: [src/tenancy.module.ts:54](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/tenancy.module.ts#L54)
 
 #### Implements
 
@@ -1348,7 +1351,7 @@ new TenancyModule(): TenancyModule;
 configure(consumer): void;
 ```
 
-Defined in: [src/tenancy.module.ts:55](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/tenancy.module.ts#L55)
+Defined in: [src/tenancy.module.ts:55](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/tenancy.module.ts#L55)
 
 ###### Parameters
 
@@ -1374,7 +1377,7 @@ NestModule.configure
 static forRoot(options): DynamicModule;
 ```
 
-Defined in: [src/tenancy.module.ts:64](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/tenancy.module.ts#L64)
+Defined in: [src/tenancy.module.ts:64](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/tenancy.module.ts#L64)
 
 ###### Parameters
 
@@ -1394,7 +1397,7 @@ Defined in: [src/tenancy.module.ts:64](https://github.com/nestarc/nestjs-tenancy
 static forRootAsync(options): DynamicModule;
 ```
 
-Defined in: [src/tenancy.module.ts:73](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/tenancy.module.ts#L73)
+Defined in: [src/tenancy.module.ts:73](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/tenancy.module.ts#L73)
 
 ###### Parameters
 
@@ -1412,7 +1415,7 @@ Defined in: [src/tenancy.module.ts:73](https://github.com/nestarc/nestjs-tenancy
 
 ### TenancyService
 
-Defined in: [src/services/tenancy.service.ts:14](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/services/tenancy.service.ts#L14)
+Defined in: [src/services/tenancy.service.ts:14](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/services/tenancy.service.ts#L14)
 
 #### Constructors
 
@@ -1424,7 +1427,7 @@ Defined in: [src/services/tenancy.service.ts:14](https://github.com/nestarc/nest
 new TenancyService(context, eventService?): TenancyService;
 ```
 
-Defined in: [src/services/tenancy.service.ts:17](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/services/tenancy.service.ts#L17)
+Defined in: [src/services/tenancy.service.ts:17](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/services/tenancy.service.ts#L17)
 
 ###### Parameters
 
@@ -1447,7 +1450,7 @@ Defined in: [src/services/tenancy.service.ts:17](https://github.com/nestarc/nest
 getCurrentTenant(): string | null;
 ```
 
-Defined in: [src/services/tenancy.service.ts:40](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/services/tenancy.service.ts#L40)
+Defined in: [src/services/tenancy.service.ts:40](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/services/tenancy.service.ts#L40)
 
 ###### Returns
 
@@ -1461,7 +1464,7 @@ Defined in: [src/services/tenancy.service.ts:40](https://github.com/nestarc/nest
 getCurrentTenantOrThrow(): string;
 ```
 
-Defined in: [src/services/tenancy.service.ts:44](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/services/tenancy.service.ts#L44)
+Defined in: [src/services/tenancy.service.ts:44](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/services/tenancy.service.ts#L44)
 
 ###### Returns
 
@@ -1475,7 +1478,7 @@ Defined in: [src/services/tenancy.service.ts:44](https://github.com/nestarc/nest
 getDbSettingKey(): string;
 ```
 
-Defined in: [src/services/tenancy.service.ts:28](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/services/tenancy.service.ts#L28)
+Defined in: [src/services/tenancy.service.ts:28](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/services/tenancy.service.ts#L28)
 
 ###### Returns
 
@@ -1489,7 +1492,7 @@ Defined in: [src/services/tenancy.service.ts:28](https://github.com/nestarc/nest
 isTenantBypassed(): boolean;
 ```
 
-Defined in: [src/services/tenancy.service.ts:52](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/services/tenancy.service.ts#L52)
+Defined in: [src/services/tenancy.service.ts:52](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/services/tenancy.service.ts#L52)
 
 ###### Returns
 
@@ -1503,7 +1506,7 @@ Defined in: [src/services/tenancy.service.ts:52](https://github.com/nestarc/nest
 withoutTenant<T>(callback): Promise<T>;
 ```
 
-Defined in: [src/services/tenancy.service.ts:56](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/services/tenancy.service.ts#L56)
+Defined in: [src/services/tenancy.service.ts:56](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/services/tenancy.service.ts#L56)
 
 ###### Type Parameters
 
@@ -1527,7 +1530,7 @@ Defined in: [src/services/tenancy.service.ts:56](https://github.com/nestarc/nest
 
 ### TenancyTelemetryService
 
-Defined in: [src/telemetry/tenancy-telemetry.service.ts:28](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/telemetry/tenancy-telemetry.service.ts#L28)
+Defined in: [src/telemetry/tenancy-telemetry.service.ts:28](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/telemetry/tenancy-telemetry.service.ts#L28)
 
 Optional OpenTelemetry integration service.
 
@@ -1535,8 +1538,9 @@ If `@opentelemetry/api` is installed, automatically adds the tenant ID
 as a span attribute to the current active span. Optionally creates
 custom spans for tenant lifecycle events.
 
-If `@opentelemetry/api` is not installed, all methods are silently no-ops.
-Follows the same graceful degradation pattern as `TenancyEventService`.
+Without `@opentelemetry/api`, span creation returns null and telemetry
+recording is skipped. Callback helpers still run the application callback
+with a null span and preserve its result or error.
 
 #### Implements
 
@@ -1552,7 +1556,7 @@ Follows the same graceful degradation pattern as `TenancyEventService`.
 new TenancyTelemetryService(options): TenancyTelemetryService;
 ```
 
-Defined in: [src/telemetry/tenancy-telemetry.service.ts:37](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/telemetry/tenancy-telemetry.service.ts#L37)
+Defined in: [src/telemetry/tenancy-telemetry.service.ts:37](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/telemetry/tenancy-telemetry.service.ts#L37)
 
 ###### Parameters
 
@@ -1574,7 +1578,7 @@ Defined in: [src/telemetry/tenancy-telemetry.service.ts:37](https://github.com/n
 endSpan(span): void;
 ```
 
-Defined in: [src/telemetry/tenancy-telemetry.service.ts:152](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/telemetry/tenancy-telemetry.service.ts#L152)
+Defined in: [src/telemetry/tenancy-telemetry.service.ts:152](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/telemetry/tenancy-telemetry.service.ts#L152)
 
 Safely end a span (null-safe).
 
@@ -1582,7 +1586,7 @@ Safely end a span (null-safe).
 
 | Parameter | Type |
 | ------ | ------ |
-| `span` | `Pick`\<`Span`, `"end"`\> \| `null` |
+| `span` | `Pick`\<[`TenancySpan`](#api-tenancyspan), `"end"`\> \| `null` |
 
 ###### Returns
 
@@ -1596,7 +1600,7 @@ Safely end a span (null-safe).
 onModuleInit(): Promise<void>;
 ```
 
-Defined in: [src/telemetry/tenancy-telemetry.service.ts:45](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/telemetry/tenancy-telemetry.service.ts#L45)
+Defined in: [src/telemetry/tenancy-telemetry.service.ts:45](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/telemetry/tenancy-telemetry.service.ts#L45)
 
 ###### Returns
 
@@ -1616,7 +1620,7 @@ OnModuleInit.onModuleInit
 recordInvalidContext(diagnostic): void;
 ```
 
-Defined in: [src/telemetry/tenancy-telemetry.service.ts:91](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/telemetry/tenancy-telemetry.service.ts#L91)
+Defined in: [src/telemetry/tenancy-telemetry.service.ts:91](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/telemetry/tenancy-telemetry.service.ts#L91)
 
 Record an RPC validation rejection without the rejected tenant value.
 
@@ -1638,7 +1642,7 @@ Record an RPC validation rejection without the rejected tenant value.
 recordMissingContext(diagnostic): void;
 ```
 
-Defined in: [src/telemetry/tenancy-telemetry.service.ts:74](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/telemetry/tenancy-telemetry.service.ts#L74)
+Defined in: [src/telemetry/tenancy-telemetry.service.ts:74](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/telemetry/tenancy-telemetry.service.ts#L74)
 
 Record a non-HTTP missing-context span event and metric counter.
 
@@ -1660,7 +1664,7 @@ Record a non-HTTP missing-context span event and metric counter.
 setTenantAttribute(tenantId): void;
 ```
 
-Defined in: [src/telemetry/tenancy-telemetry.service.ts:67](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/telemetry/tenancy-telemetry.service.ts#L67)
+Defined in: [src/telemetry/tenancy-telemetry.service.ts:67](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/telemetry/tenancy-telemetry.service.ts#L67)
 
 Add tenant.id attribute to the current active span.
 
@@ -1679,10 +1683,10 @@ Add tenant.id attribute to the current active span.
 ##### startSpan()
 
 ```ts
-startSpan(name, attributes?): Span | null;
+startSpan(name, attributes?): TenancySpan | null;
 ```
 
-Defined in: [src/telemetry/tenancy-telemetry.service.ts:108](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/telemetry/tenancy-telemetry.service.ts#L108)
+Defined in: [src/telemetry/tenancy-telemetry.service.ts:108](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/telemetry/tenancy-telemetry.service.ts#L108)
 
 Start a custom span (only when createSpans is true). Returns null if disabled or OTel unavailable.
 
@@ -1691,21 +1695,21 @@ Start a custom span (only when createSpans is true). Returns null if disabled or
 | Parameter | Type |
 | ------ | ------ |
 | `name` | `string` |
-| `attributes?` | `Attributes` |
+| `attributes?` | [`TenancySpanAttributes`](#api-tenancyspanattributes) |
 
 ###### Returns
 
-`Span` \| `null`
+[`TenancySpan`](#api-tenancyspan) \| `null`
 
 <a id="api-starttenantspan"></a>
 
 ##### startTenantSpan()
 
 ```ts
-startTenantSpan(name, tenantId): Span | null;
+startTenantSpan(name, tenantId): TenancySpan | null;
 ```
 
-Defined in: [src/telemetry/tenancy-telemetry.service.ts:114](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/telemetry/tenancy-telemetry.service.ts#L114)
+Defined in: [src/telemetry/tenancy-telemetry.service.ts:114](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/telemetry/tenancy-telemetry.service.ts#L114)
 
 Start a custom span with the configured tenant ID attribute attached.
 
@@ -1718,7 +1722,7 @@ Start a custom span with the configured tenant ID attribute attached.
 
 ###### Returns
 
-`Span` \| `null`
+[`TenancySpan`](#api-tenancyspan) \| `null`
 
 <a id="api-withspan"></a>
 
@@ -1731,7 +1735,7 @@ withSpan<T>(
    callback): T;
 ```
 
-Defined in: [src/telemetry/tenancy-telemetry.service.ts:119](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/telemetry/tenancy-telemetry.service.ts#L119)
+Defined in: [src/telemetry/tenancy-telemetry.service.ts:119](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/telemetry/tenancy-telemetry.service.ts#L119)
 
 Run a callback with a custom span set as the active OpenTelemetry span.
 
@@ -1746,7 +1750,7 @@ Run a callback with a custom span set as the active OpenTelemetry span.
 | Parameter | Type |
 | ------ | ------ |
 | `name` | `string` |
-| `attributes` | `Attributes` \| `undefined` |
+| `attributes` | [`TenancySpanAttributes`](#api-tenancyspanattributes) \| `undefined` |
 | `callback` | (`span`) => `T` |
 
 ###### Returns
@@ -1764,7 +1768,7 @@ withTenantSpan<T>(
    callback): T;
 ```
 
-Defined in: [src/telemetry/tenancy-telemetry.service.ts:143](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/telemetry/tenancy-telemetry.service.ts#L143)
+Defined in: [src/telemetry/tenancy-telemetry.service.ts:143](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/telemetry/tenancy-telemetry.service.ts#L143)
 
 Run a callback with a tenant lifecycle span set as active.
 
@@ -1792,7 +1796,7 @@ Run a callback with a tenant lifecycle span set as active.
 
 ### TenantContextDiagnostics
 
-Defined in: [src/diagnostics/tenant-context-diagnostics.ts:59](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/diagnostics/tenant-context-diagnostics.ts#L59)
+Defined in: [src/diagnostics/tenant-context-diagnostics.ts:59](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/diagnostics/tenant-context-diagnostics.ts#L59)
 
 Reports missing or invalid tenant context across non-HTTP transports and resources.
 
@@ -1814,7 +1818,7 @@ new TenantContextDiagnostics(
    telemetryService?): TenantContextDiagnostics;
 ```
 
-Defined in: [src/diagnostics/tenant-context-diagnostics.ts:63](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/diagnostics/tenant-context-diagnostics.ts#L63)
+Defined in: [src/diagnostics/tenant-context-diagnostics.ts:63](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/diagnostics/tenant-context-diagnostics.ts#L63)
 
 ###### Parameters
 
@@ -1838,7 +1842,7 @@ Defined in: [src/diagnostics/tenant-context-diagnostics.ts:63](https://github.co
 readonly policy: MissingTenantContextPolicy;
 ```
 
-Defined in: [src/diagnostics/tenant-context-diagnostics.ts:61](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/diagnostics/tenant-context-diagnostics.ts#L61)
+Defined in: [src/diagnostics/tenant-context-diagnostics.ts:61](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/diagnostics/tenant-context-diagnostics.ts#L61)
 
 #### Methods
 
@@ -1850,7 +1854,7 @@ Defined in: [src/diagnostics/tenant-context-diagnostics.ts:61](https://github.co
 report(diagnostic): void;
 ```
 
-Defined in: [src/diagnostics/tenant-context-diagnostics.ts:74](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/diagnostics/tenant-context-diagnostics.ts#L74)
+Defined in: [src/diagnostics/tenant-context-diagnostics.ts:74](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/diagnostics/tenant-context-diagnostics.ts#L74)
 
 ###### Parameters
 
@@ -1870,7 +1874,7 @@ Defined in: [src/diagnostics/tenant-context-diagnostics.ts:74](https://github.co
 reportInvalid(diagnostic): void;
 ```
 
-Defined in: [src/diagnostics/tenant-context-diagnostics.ts:101](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/diagnostics/tenant-context-diagnostics.ts#L101)
+Defined in: [src/diagnostics/tenant-context-diagnostics.ts:101](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/diagnostics/tenant-context-diagnostics.ts#L101)
 
 Records a rejected inbound tenant ID without exposing the rejected value.
 Validation rejection is independent of the missing-context policy; the
@@ -1892,7 +1896,7 @@ interceptor remains responsible for failing the message.
 
 ### TenantContextInterceptor
 
-Defined in: [src/propagation/tenant-context.interceptor.ts:75](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/propagation/tenant-context.interceptor.ts#L75)
+Defined in: [src/propagation/tenant-context.interceptor.ts:75](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/propagation/tenant-context.interceptor.ts#L75)
 
 NestJS interceptor that restores tenant context from incoming microservice messages.
 
@@ -1941,7 +1945,7 @@ export class OrderProcessor { ... }
 new TenantContextInterceptor(context, options?): TenantContextInterceptor;
 ```
 
-Defined in: [src/propagation/tenant-context.interceptor.ts:84](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/propagation/tenant-context.interceptor.ts#L84)
+Defined in: [src/propagation/tenant-context.interceptor.ts:84](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/propagation/tenant-context.interceptor.ts#L84)
 
 ###### Parameters
 
@@ -1964,7 +1968,7 @@ Defined in: [src/propagation/tenant-context.interceptor.ts:84](https://github.co
 intercept(executionContext, next): Observable<unknown>;
 ```
 
-Defined in: [src/propagation/tenant-context.interceptor.ts:105](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/propagation/tenant-context.interceptor.ts#L105)
+Defined in: [src/propagation/tenant-context.interceptor.ts:105](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/propagation/tenant-context.interceptor.ts#L105)
 
 Method to implement a custom interceptor.
 
@@ -1991,7 +1995,7 @@ NestInterceptor.intercept
 
 ### TenantContextMissingError
 
-Defined in: [src/errors/tenant-context-missing.error.ts:22](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/errors/tenant-context-missing.error.ts#L22)
+Defined in: [src/errors/tenant-context-missing.error.ts:22](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/errors/tenant-context-missing.error.ts#L22)
 
 #### Extends
 
@@ -2011,7 +2015,7 @@ Defined in: [src/errors/tenant-context-missing.error.ts:22](https://github.com/n
 new TenantContextMissingError(message?): TenantContextMissingError;
 ```
 
-Defined in: [src/errors/tenant-context-missing.error.ts:25](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/errors/tenant-context-missing.error.ts#L25)
+Defined in: [src/errors/tenant-context-missing.error.ts:25](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/errors/tenant-context-missing.error.ts#L25)
 
 ###### Parameters
 
@@ -2055,7 +2059,7 @@ Error.message
 name: string = 'TenantContextMissingError';
 ```
 
-Defined in: [src/errors/tenant-context-missing.error.ts:23](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/errors/tenant-context-missing.error.ts#L23)
+Defined in: [src/errors/tenant-context-missing.error.ts:23](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/errors/tenant-context-missing.error.ts#L23)
 
 ###### Overrides
 
@@ -2215,7 +2219,7 @@ Error.prepareStackTrace
 
 ### TenantResourceKey
 
-Defined in: [src/resources/tenant-resource-key.ts:22](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/resources/tenant-resource-key.ts#L22)
+Defined in: [src/resources/tenant-resource-key.ts:22](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/resources/tenant-resource-key.ts#L22)
 
 Creates collision-safe tenant-scoped identifiers for Redis and search resources.
 
@@ -2229,7 +2233,7 @@ Creates collision-safe tenant-scoped identifiers for Redis and search resources.
 new TenantResourceKey(context, options): TenantResourceKey;
 ```
 
-Defined in: [src/resources/tenant-resource-key.ts:26](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/resources/tenant-resource-key.ts#L26)
+Defined in: [src/resources/tenant-resource-key.ts:26](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/resources/tenant-resource-key.ts#L26)
 
 ###### Parameters
 
@@ -2252,7 +2256,7 @@ Defined in: [src/resources/tenant-resource-key.ts:26](https://github.com/nestarc
 create(key): string | null;
 ```
 
-Defined in: [src/resources/tenant-resource-key.ts:39](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/resources/tenant-resource-key.ts#L39)
+Defined in: [src/resources/tenant-resource-key.ts:39](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/resources/tenant-resource-key.ts#L39)
 
 ###### Parameters
 
@@ -2270,7 +2274,7 @@ Defined in: [src/resources/tenant-resource-key.ts:39](https://github.com/nestarc
 
 ### TenantSearch
 
-Defined in: [src/resources/tenant-search.ts:26](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/resources/tenant-search.ts#L26)
+Defined in: [src/resources/tenant-search.ts:26](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/resources/tenant-search.ts#L26)
 
 Resolves tenant scope before invoking a vendor-specific search adapter.
 The adapter is never called without a tenant. `ignore` and `warn` return
@@ -2296,7 +2300,7 @@ new TenantSearch<TQuery, TResult>(
 options): TenantSearch<TQuery, TResult>;
 ```
 
-Defined in: [src/resources/tenant-search.ts:27](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/resources/tenant-search.ts#L27)
+Defined in: [src/resources/tenant-search.ts:27](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/resources/tenant-search.ts#L27)
 
 ###### Parameters
 
@@ -2320,7 +2324,7 @@ Defined in: [src/resources/tenant-search.ts:27](https://github.com/nestarc/nestj
 search(query): Promise<TResult | null>;
 ```
 
-Defined in: [src/resources/tenant-search.ts:33](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/resources/tenant-search.ts#L33)
+Defined in: [src/resources/tenant-search.ts:33](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/resources/tenant-search.ts#L33)
 
 ###### Parameters
 
@@ -2338,7 +2342,7 @@ Defined in: [src/resources/tenant-search.ts:33](https://github.com/nestarc/nestj
 
 ### BullPropagationOptions
 
-Defined in: [src/propagation/bull-tenant-propagator.ts:6](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/propagation/bull-tenant-propagator.ts#L6)
+Defined in: [src/propagation/bull-tenant-propagator.ts:6](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/propagation/bull-tenant-propagator.ts#L6)
 
 #### Properties
 
@@ -2350,7 +2354,7 @@ Defined in: [src/propagation/bull-tenant-propagator.ts:6](https://github.com/nes
 optional dataKey?: string;
 ```
 
-Defined in: [src/propagation/bull-tenant-propagator.ts:8](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/propagation/bull-tenant-propagator.ts#L8)
+Defined in: [src/propagation/bull-tenant-propagator.ts:8](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/propagation/bull-tenant-propagator.ts#L8)
 
 Key name used to store tenant ID in job data. Defaults to '__tenantId'.
 
@@ -2362,7 +2366,7 @@ Key name used to store tenant ID in job data. Defaults to '__tenantId'.
 optional diagnostics?: TenantContextDiagnostics;
 ```
 
-Defined in: [src/propagation/bull-tenant-propagator.ts:10](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/propagation/bull-tenant-propagator.ts#L10)
+Defined in: [src/propagation/bull-tenant-propagator.ts:10](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/propagation/bull-tenant-propagator.ts#L10)
 
 Opt-in missing-context diagnostics.
 
@@ -2374,7 +2378,7 @@ Opt-in missing-context diagnostics.
 optional resource?: string;
 ```
 
-Defined in: [src/propagation/bull-tenant-propagator.ts:12](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/propagation/bull-tenant-propagator.ts#L12)
+Defined in: [src/propagation/bull-tenant-propagator.ts:12](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/propagation/bull-tenant-propagator.ts#L12)
 
 Stable queue or job-family name included in diagnostics.
 
@@ -2384,7 +2388,7 @@ Stable queue or job-family name included in diagnostics.
 
 ### GrpcMetadataLike
 
-Defined in: [src/propagation/grpc-tenant-propagator.ts:20](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/propagation/grpc-tenant-propagator.ts#L20)
+Defined in: [src/propagation/grpc-tenant-propagator.ts:20](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/propagation/grpc-tenant-propagator.ts#L20)
 
 Structural type for gRPC Metadata — no dependency on @grpc/grpc-js.
 
@@ -2400,7 +2404,7 @@ Matches the subset of `@grpc/grpc-js` `Metadata` used for tenant propagation.
 get(key): (string | Buffer<ArrayBufferLike>)[];
 ```
 
-Defined in: [src/propagation/grpc-tenant-propagator.ts:22](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/propagation/grpc-tenant-propagator.ts#L22)
+Defined in: [src/propagation/grpc-tenant-propagator.ts:22](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/propagation/grpc-tenant-propagator.ts#L22)
 
 ###### Parameters
 
@@ -2420,7 +2424,7 @@ Defined in: [src/propagation/grpc-tenant-propagator.ts:22](https://github.com/ne
 set(key, value): void;
 ```
 
-Defined in: [src/propagation/grpc-tenant-propagator.ts:21](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/propagation/grpc-tenant-propagator.ts#L21)
+Defined in: [src/propagation/grpc-tenant-propagator.ts:21](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/propagation/grpc-tenant-propagator.ts#L21)
 
 ###### Parameters
 
@@ -2439,7 +2443,7 @@ Defined in: [src/propagation/grpc-tenant-propagator.ts:21](https://github.com/ne
 
 ### GrpcPropagationOptions
 
-Defined in: [src/propagation/grpc-tenant-propagator.ts:6](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/propagation/grpc-tenant-propagator.ts#L6)
+Defined in: [src/propagation/grpc-tenant-propagator.ts:6](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/propagation/grpc-tenant-propagator.ts#L6)
 
 #### Properties
 
@@ -2451,7 +2455,7 @@ Defined in: [src/propagation/grpc-tenant-propagator.ts:6](https://github.com/nes
 optional diagnostics?: TenantContextDiagnostics;
 ```
 
-Defined in: [src/propagation/grpc-tenant-propagator.ts:10](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/propagation/grpc-tenant-propagator.ts#L10)
+Defined in: [src/propagation/grpc-tenant-propagator.ts:10](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/propagation/grpc-tenant-propagator.ts#L10)
 
 Opt-in missing-context diagnostics.
 
@@ -2463,7 +2467,7 @@ Opt-in missing-context diagnostics.
 optional metadataKey?: string;
 ```
 
-Defined in: [src/propagation/grpc-tenant-propagator.ts:8](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/propagation/grpc-tenant-propagator.ts#L8)
+Defined in: [src/propagation/grpc-tenant-propagator.ts:8](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/propagation/grpc-tenant-propagator.ts#L8)
 
 Metadata key for tenant ID. Defaults to 'x-tenant-id' (lowercase per gRPC convention).
 
@@ -2475,7 +2479,7 @@ Metadata key for tenant ID. Defaults to 'x-tenant-id' (lowercase per gRPC conven
 optional resource?: string;
 ```
 
-Defined in: [src/propagation/grpc-tenant-propagator.ts:12](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/propagation/grpc-tenant-propagator.ts#L12)
+Defined in: [src/propagation/grpc-tenant-propagator.ts:12](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/propagation/grpc-tenant-propagator.ts#L12)
 
 Stable service or method name included in diagnostics.
 
@@ -2485,7 +2489,7 @@ Stable service or method name included in diagnostics.
 
 ### HttpPropagationOptions
 
-Defined in: [src/propagation/http-tenant-propagator.ts:5](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/propagation/http-tenant-propagator.ts#L5)
+Defined in: [src/propagation/http-tenant-propagator.ts:5](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/propagation/http-tenant-propagator.ts#L5)
 
 #### Properties
 
@@ -2497,7 +2501,7 @@ Defined in: [src/propagation/http-tenant-propagator.ts:5](https://github.com/nes
 optional headerName?: string;
 ```
 
-Defined in: [src/propagation/http-tenant-propagator.ts:7](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/propagation/http-tenant-propagator.ts#L7)
+Defined in: [src/propagation/http-tenant-propagator.ts:7](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/propagation/http-tenant-propagator.ts#L7)
 
 Header name for tenant ID propagation. Defaults to 'X-Tenant-Id'.
 
@@ -2507,7 +2511,7 @@ Header name for tenant ID propagation. Defaults to 'X-Tenant-Id'.
 
 ### InvalidTenantContextDiagnostic
 
-Defined in: [src/diagnostics/tenant-context-diagnostics.ts:28](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/diagnostics/tenant-context-diagnostics.ts#L28)
+Defined in: [src/diagnostics/tenant-context-diagnostics.ts:28](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/diagnostics/tenant-context-diagnostics.ts#L28)
 
 Low-cardinality metadata for an inbound tenant ID rejected by an explicit
 RPC validator. The interceptor does not copy the rejected value here;
@@ -2523,7 +2527,7 @@ callers must keep `resource` stable and non-sensitive.
 operation: "consume";
 ```
 
-Defined in: [src/diagnostics/tenant-context-diagnostics.ts:30](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/diagnostics/tenant-context-diagnostics.ts#L30)
+Defined in: [src/diagnostics/tenant-context-diagnostics.ts:30](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/diagnostics/tenant-context-diagnostics.ts#L30)
 
 <a id="api-resource-2"></a>
 
@@ -2533,7 +2537,7 @@ Defined in: [src/diagnostics/tenant-context-diagnostics.ts:30](https://github.co
 optional resource?: string;
 ```
 
-Defined in: [src/diagnostics/tenant-context-diagnostics.ts:31](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/diagnostics/tenant-context-diagnostics.ts#L31)
+Defined in: [src/diagnostics/tenant-context-diagnostics.ts:31](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/diagnostics/tenant-context-diagnostics.ts#L31)
 
 <a id="api-transport"></a>
 
@@ -2543,7 +2547,7 @@ Defined in: [src/diagnostics/tenant-context-diagnostics.ts:31](https://github.co
 transport: "bull" | "kafka" | "grpc";
 ```
 
-Defined in: [src/diagnostics/tenant-context-diagnostics.ts:29](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/diagnostics/tenant-context-diagnostics.ts#L29)
+Defined in: [src/diagnostics/tenant-context-diagnostics.ts:29](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/diagnostics/tenant-context-diagnostics.ts#L29)
 
 ***
 
@@ -2551,7 +2555,7 @@ Defined in: [src/diagnostics/tenant-context-diagnostics.ts:29](https://github.co
 
 ### JwtClaimExtractorOptions
 
-Defined in: [src/extractors/jwt-claim.extractor.ts:4](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/extractors/jwt-claim.extractor.ts#L4)
+Defined in: [src/extractors/jwt-claim.extractor.ts:4](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/extractors/jwt-claim.extractor.ts#L4)
 
 #### Properties
 
@@ -2563,7 +2567,7 @@ Defined in: [src/extractors/jwt-claim.extractor.ts:4](https://github.com/nestarc
 claimKey: string;
 ```
 
-Defined in: [src/extractors/jwt-claim.extractor.ts:5](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/extractors/jwt-claim.extractor.ts#L5)
+Defined in: [src/extractors/jwt-claim.extractor.ts:5](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/extractors/jwt-claim.extractor.ts#L5)
 
 <a id="api-headername-1"></a>
 
@@ -2573,7 +2577,7 @@ Defined in: [src/extractors/jwt-claim.extractor.ts:5](https://github.com/nestarc
 optional headerName?: string;
 ```
 
-Defined in: [src/extractors/jwt-claim.extractor.ts:6](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/extractors/jwt-claim.extractor.ts#L6)
+Defined in: [src/extractors/jwt-claim.extractor.ts:6](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/extractors/jwt-claim.extractor.ts#L6)
 
 ***
 
@@ -2581,7 +2585,7 @@ Defined in: [src/extractors/jwt-claim.extractor.ts:6](https://github.com/nestarc
 
 ### KafkaMessageLike
 
-Defined in: [src/propagation/kafka-tenant-propagator.ts:17](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/propagation/kafka-tenant-propagator.ts#L17)
+Defined in: [src/propagation/kafka-tenant-propagator.ts:17](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/propagation/kafka-tenant-propagator.ts#L17)
 
 Structural type for Kafka message — no dependency on kafkajs.
 
@@ -2601,7 +2605,7 @@ Structural type for Kafka message — no dependency on kafkajs.
 optional headers?: Record<string, string | Buffer<ArrayBufferLike> | undefined>;
 ```
 
-Defined in: [src/propagation/kafka-tenant-propagator.ts:18](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/propagation/kafka-tenant-propagator.ts#L18)
+Defined in: [src/propagation/kafka-tenant-propagator.ts:18](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/propagation/kafka-tenant-propagator.ts#L18)
 
 ***
 
@@ -2609,7 +2613,7 @@ Defined in: [src/propagation/kafka-tenant-propagator.ts:18](https://github.com/n
 
 ### KafkaPropagationOptions
 
-Defined in: [src/propagation/kafka-tenant-propagator.ts:7](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/propagation/kafka-tenant-propagator.ts#L7)
+Defined in: [src/propagation/kafka-tenant-propagator.ts:7](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/propagation/kafka-tenant-propagator.ts#L7)
 
 #### Properties
 
@@ -2621,7 +2625,7 @@ Defined in: [src/propagation/kafka-tenant-propagator.ts:7](https://github.com/ne
 optional diagnostics?: TenantContextDiagnostics;
 ```
 
-Defined in: [src/propagation/kafka-tenant-propagator.ts:11](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/propagation/kafka-tenant-propagator.ts#L11)
+Defined in: [src/propagation/kafka-tenant-propagator.ts:11](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/propagation/kafka-tenant-propagator.ts#L11)
 
 Opt-in missing-context diagnostics.
 
@@ -2633,7 +2637,7 @@ Opt-in missing-context diagnostics.
 optional headerName?: string;
 ```
 
-Defined in: [src/propagation/kafka-tenant-propagator.ts:9](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/propagation/kafka-tenant-propagator.ts#L9)
+Defined in: [src/propagation/kafka-tenant-propagator.ts:9](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/propagation/kafka-tenant-propagator.ts#L9)
 
 Header name for tenant ID in Kafka message headers. Defaults to 'X-Tenant-Id'.
 
@@ -2645,7 +2649,7 @@ Header name for tenant ID in Kafka message headers. Defaults to 'X-Tenant-Id'.
 optional resource?: string;
 ```
 
-Defined in: [src/propagation/kafka-tenant-propagator.ts:13](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/propagation/kafka-tenant-propagator.ts#L13)
+Defined in: [src/propagation/kafka-tenant-propagator.ts:13](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/propagation/kafka-tenant-propagator.ts#L13)
 
 Stable topic name included in diagnostics.
 
@@ -2655,7 +2659,7 @@ Stable topic name included in diagnostics.
 
 ### MissingTenantContextDiagnostic
 
-Defined in: [src/diagnostics/tenant-context-diagnostics.ts:17](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/diagnostics/tenant-context-diagnostics.ts#L17)
+Defined in: [src/diagnostics/tenant-context-diagnostics.ts:17](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/diagnostics/tenant-context-diagnostics.ts#L17)
 
 #### Properties
 
@@ -2667,7 +2671,7 @@ Defined in: [src/diagnostics/tenant-context-diagnostics.ts:17](https://github.co
 operation: TenantContextDiagnosticOperation;
 ```
 
-Defined in: [src/diagnostics/tenant-context-diagnostics.ts:19](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/diagnostics/tenant-context-diagnostics.ts#L19)
+Defined in: [src/diagnostics/tenant-context-diagnostics.ts:19](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/diagnostics/tenant-context-diagnostics.ts#L19)
 
 <a id="api-resource-4"></a>
 
@@ -2677,7 +2681,7 @@ Defined in: [src/diagnostics/tenant-context-diagnostics.ts:19](https://github.co
 optional resource?: string;
 ```
 
-Defined in: [src/diagnostics/tenant-context-diagnostics.ts:20](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/diagnostics/tenant-context-diagnostics.ts#L20)
+Defined in: [src/diagnostics/tenant-context-diagnostics.ts:20](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/diagnostics/tenant-context-diagnostics.ts#L20)
 
 <a id="api-transport-1"></a>
 
@@ -2687,7 +2691,7 @@ Defined in: [src/diagnostics/tenant-context-diagnostics.ts:20](https://github.co
 transport: "bull" | "kafka" | "grpc" | "cache" | "redis" | "search";
 ```
 
-Defined in: [src/diagnostics/tenant-context-diagnostics.ts:18](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/diagnostics/tenant-context-diagnostics.ts#L18)
+Defined in: [src/diagnostics/tenant-context-diagnostics.ts:18](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/diagnostics/tenant-context-diagnostics.ts#L18)
 
 ***
 
@@ -2695,7 +2699,7 @@ Defined in: [src/diagnostics/tenant-context-diagnostics.ts:18](https://github.co
 
 ### PathExtractorOptions
 
-Defined in: [src/extractors/path.extractor.ts:4](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/extractors/path.extractor.ts#L4)
+Defined in: [src/extractors/path.extractor.ts:4](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/extractors/path.extractor.ts#L4)
 
 #### Properties
 
@@ -2707,7 +2711,7 @@ Defined in: [src/extractors/path.extractor.ts:4](https://github.com/nestarc/nest
 paramName: string;
 ```
 
-Defined in: [src/extractors/path.extractor.ts:6](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/extractors/path.extractor.ts#L6)
+Defined in: [src/extractors/path.extractor.ts:6](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/extractors/path.extractor.ts#L6)
 
 <a id="api-pattern"></a>
 
@@ -2717,7 +2721,7 @@ Defined in: [src/extractors/path.extractor.ts:6](https://github.com/nestarc/nest
 pattern: string;
 ```
 
-Defined in: [src/extractors/path.extractor.ts:5](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/extractors/path.extractor.ts#L5)
+Defined in: [src/extractors/path.extractor.ts:5](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/extractors/path.extractor.ts#L5)
 
 ***
 
@@ -2725,7 +2729,7 @@ Defined in: [src/extractors/path.extractor.ts:5](https://github.com/nestarc/nest
 
 ### PrismaTenancyExtensionOptions
 
-Defined in: [src/prisma/prisma-tenancy.extension.ts:30](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/prisma/prisma-tenancy.extension.ts#L30)
+Defined in: [src/prisma/prisma-tenancy.extension.ts:23](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/prisma/prisma-tenancy.extension.ts#L23)
 
 #### Properties
 
@@ -2737,7 +2741,7 @@ Defined in: [src/prisma/prisma-tenancy.extension.ts:30](https://github.com/nesta
 optional autoInjectTenantId?: boolean;
 ```
 
-Defined in: [src/prisma/prisma-tenancy.extension.ts:43](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/prisma/prisma-tenancy.extension.ts#L43)
+Defined in: [src/prisma/prisma-tenancy.extension.ts:36](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/prisma/prisma-tenancy.extension.ts#L36)
 
 Inject the current tenant into top-level create/createMany/createManyAndReturn
 data and upsert.create, replacing any supplied value. Removes the tenant
@@ -2757,7 +2761,7 @@ false
 optional dbSettingKey?: string;
 ```
 
-Defined in: [src/prisma/prisma-tenancy.extension.ts:36](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/prisma/prisma-tenancy.extension.ts#L36)
+Defined in: [src/prisma/prisma-tenancy.extension.ts:29](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/prisma/prisma-tenancy.extension.ts#L29)
 
 Optional compatibility assertion for the canonical setting configured on
 `TenancyService`. Omit this when using `TenancyModule`; a different value
@@ -2771,7 +2775,7 @@ fails before the extension is created.
 optional failClosed?: boolean;
 ```
 
-Defined in: [src/prisma/prisma-tenancy.extension.ts:60](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/prisma/prisma-tenancy.extension.ts#L60)
+Defined in: [src/prisma/prisma-tenancy.extension.ts:53](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/prisma/prisma-tenancy.extension.ts#L53)
 
 When true, throws `TenancyContextRequiredError` if a query is executed
 without a tenant context (unless the model is in `sharedModels` or
@@ -2786,41 +2790,6 @@ correctly configured database RLS policies or alter database privileges.
 true
 ```
 
-<a id="api-interactivetransactionsupport"></a>
-
-##### ~~interactiveTransactionSupport?~~
-
-```ts
-optional interactiveTransactionSupport?: boolean;
-```
-
-Defined in: [src/prisma/prisma-tenancy.extension.ts:80](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/prisma/prisma-tenancy.extension.ts#L80)
-
-Enable transparent interactive transaction support.
-
-When enabled, the extension detects interactive transactions
-(`$transaction(async (tx) => ...)`) and sets the RLS context
-on the transaction's connection directly.
-
-Relies on Prisma internal APIs (`__internalParams`, `_createItxClient`).
-Extension creation verifies `_createItxClient`, but Prisma does not expose a
-public way to validate the full `__internalParams.transaction` shape.
-A Prisma internal change can therefore bypass transparent detection.
-
-For an alternative that uses only public Prisma APIs, see `tenancyTransaction()`.
-
-###### Deprecated
-
-Use `tenancyTransaction()` for interactive transactions. This
-compatibility-sensitive mode is supported through v0.16.x and scheduled
-for removal in v0.17.0.
-
-###### Default
-
-```ts
-false
-```
-
 <a id="api-sharedmodels"></a>
 
 ##### sharedModels?
@@ -2829,7 +2798,7 @@ false
 optional sharedModels?: string[];
 ```
 
-Defined in: [src/prisma/prisma-tenancy.extension.ts:50](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/prisma/prisma-tenancy.extension.ts#L50)
+Defined in: [src/prisma/prisma-tenancy.extension.ts:43](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/prisma/prisma-tenancy.extension.ts#L43)
 
 Prisma model names that skip this extension's context setup, automatic
 injection, and fail-closed check. Database RLS policies still apply.
@@ -2842,7 +2811,7 @@ injection, and fail-closed check. Database RLS policies still apply.
 optional tenantIdField?: string;
 ```
 
-Defined in: [src/prisma/prisma-tenancy.extension.ts:45](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/prisma/prisma-tenancy.extension.ts#L45)
+Defined in: [src/prisma/prisma-tenancy.extension.ts:38](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/prisma/prisma-tenancy.extension.ts#L38)
 
 Tenant field used by automatic injection.
 
@@ -2858,7 +2827,7 @@ tenant_id
 
 ### PrismaTransactionClient
 
-Defined in: [src/prisma/tenancy-transaction.ts:17](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/prisma/tenancy-transaction.ts#L17)
+Defined in: [src/prisma/tenancy-transaction.ts:17](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/prisma/tenancy-transaction.ts#L17)
 
 Structural type representing a Prisma-like client that supports
 interactive transactions. `PrismaClient` satisfies this automatically.
@@ -2879,7 +2848,7 @@ interactive transactions. `PrismaClient` satisfies this automatically.
 $transaction<T>(fn, options?): Promise<T>;
 ```
 
-Defined in: [src/prisma/tenancy-transaction.ts:18](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/prisma/tenancy-transaction.ts#L18)
+Defined in: [src/prisma/tenancy-transaction.ts:18](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/prisma/tenancy-transaction.ts#L18)
 
 ###### Type Parameters
 
@@ -2904,7 +2873,7 @@ Defined in: [src/prisma/tenancy-transaction.ts:18](https://github.com/nestarc/ne
 
 ### PrismaTransactionContext
 
-Defined in: [src/prisma/tenancy-transaction.ts:6](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/prisma/tenancy-transaction.ts#L6)
+Defined in: [src/prisma/tenancy-transaction.ts:6](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/prisma/tenancy-transaction.ts#L6)
 
 Minimal transaction client shape for the tenancy transaction helpers.
 
@@ -2918,7 +2887,7 @@ Minimal transaction client shape for the tenancy transaction helpers.
 $executeRaw(strings, ...values): Promise<unknown>;
 ```
 
-Defined in: [src/prisma/tenancy-transaction.ts:7](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/prisma/tenancy-transaction.ts#L7)
+Defined in: [src/prisma/tenancy-transaction.ts:7](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/prisma/tenancy-transaction.ts#L7)
 
 ###### Parameters
 
@@ -2937,7 +2906,7 @@ Defined in: [src/prisma/tenancy-transaction.ts:7](https://github.com/nestarc/nes
 
 ### SubdomainExtractorOptions
 
-Defined in: [src/extractors/subdomain.extractor.ts:4](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/extractors/subdomain.extractor.ts#L4)
+Defined in: [src/extractors/subdomain.extractor.ts:4](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/extractors/subdomain.extractor.ts#L4)
 
 #### Properties
 
@@ -2949,7 +2918,7 @@ Defined in: [src/extractors/subdomain.extractor.ts:4](https://github.com/nestarc
 optional excludeSubdomains?: string[];
 ```
 
-Defined in: [src/extractors/subdomain.extractor.ts:5](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/extractors/subdomain.extractor.ts#L5)
+Defined in: [src/extractors/subdomain.extractor.ts:5](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/extractors/subdomain.extractor.ts#L5)
 
 ***
 
@@ -2957,7 +2926,7 @@ Defined in: [src/extractors/subdomain.extractor.ts:5](https://github.com/nestarc
 
 ### TelemetryOptions
 
-Defined in: [src/interfaces/tenancy-module-options.interface.ts:7](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/interfaces/tenancy-module-options.interface.ts#L7)
+Defined in: [src/interfaces/tenancy-module-options.interface.ts:7](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/interfaces/tenancy-module-options.interface.ts#L7)
 
 #### Properties
 
@@ -2969,7 +2938,7 @@ Defined in: [src/interfaces/tenancy-module-options.interface.ts:7](https://githu
 optional createSpans?: boolean;
 ```
 
-Defined in: [src/interfaces/tenancy-module-options.interface.ts:11](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/interfaces/tenancy-module-options.interface.ts#L11)
+Defined in: [src/interfaces/tenancy-module-options.interface.ts:11](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/interfaces/tenancy-module-options.interface.ts#L11)
 
 Create custom spans for tenant lifecycle events (resolved, not_found, etc.).
 
@@ -2987,7 +2956,7 @@ false
 optional spanAttributeKey?: string;
 ```
 
-Defined in: [src/interfaces/tenancy-module-options.interface.ts:9](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/interfaces/tenancy-module-options.interface.ts#L9)
+Defined in: [src/interfaces/tenancy-module-options.interface.ts:9](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/interfaces/tenancy-module-options.interface.ts#L9)
 
 Span attribute key for tenant ID.
 
@@ -3003,7 +2972,7 @@ Span attribute key for tenant ID.
 
 ### TenancyEventMap
 
-Defined in: [src/events/tenancy-events.ts:90](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L90)
+Defined in: [src/events/tenancy-events.ts:90](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L90)
 
 Type-safe mapping from event name to payload type.
 Used by `TenancyEventService.emit()` to enforce correct payloads at compile time.
@@ -3018,7 +2987,7 @@ Used by `TenancyEventService.emit()` to enforce correct payloads at compile time
 tenant.context_bypassed: TenantContextBypassedEvent;
 ```
 
-Defined in: [src/events/tenancy-events.ts:95](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L95)
+Defined in: [src/events/tenancy-events.ts:95](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L95)
 
 <a id="api-tenantcontext_invalid"></a>
 
@@ -3028,7 +2997,7 @@ Defined in: [src/events/tenancy-events.ts:95](https://github.com/nestarc/nestjs-
 tenant.context_invalid: InvalidTenantContextDiagnostic;
 ```
 
-Defined in: [src/events/tenancy-events.ts:98](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L98)
+Defined in: [src/events/tenancy-events.ts:98](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L98)
 
 <a id="api-tenantcontext_missing"></a>
 
@@ -3038,7 +3007,7 @@ Defined in: [src/events/tenancy-events.ts:98](https://github.com/nestarc/nestjs-
 tenant.context_missing: MissingTenantContextDiagnostic;
 ```
 
-Defined in: [src/events/tenancy-events.ts:97](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L97)
+Defined in: [src/events/tenancy-events.ts:97](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L97)
 
 <a id="api-tenantcross_check_failed"></a>
 
@@ -3048,7 +3017,7 @@ Defined in: [src/events/tenancy-events.ts:97](https://github.com/nestarc/nestjs-
 tenant.cross_check_failed: TenantCrossCheckFailedEvent;
 ```
 
-Defined in: [src/events/tenancy-events.ts:96](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L96)
+Defined in: [src/events/tenancy-events.ts:96](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L96)
 
 <a id="api-tenantextraction_failed"></a>
 
@@ -3058,7 +3027,7 @@ Defined in: [src/events/tenancy-events.ts:96](https://github.com/nestarc/nestjs-
 tenant.extraction_failed: TenantExtractionFailedEvent;
 ```
 
-Defined in: [src/events/tenancy-events.ts:93](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L93)
+Defined in: [src/events/tenancy-events.ts:93](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L93)
 
 <a id="api-tenantnot_found"></a>
 
@@ -3068,7 +3037,7 @@ Defined in: [src/events/tenancy-events.ts:93](https://github.com/nestarc/nestjs-
 tenant.not_found: TenancyEventRequestPayload;
 ```
 
-Defined in: [src/events/tenancy-events.ts:92](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L92)
+Defined in: [src/events/tenancy-events.ts:92](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L92)
 
 <a id="api-tenantresolved"></a>
 
@@ -3078,7 +3047,7 @@ Defined in: [src/events/tenancy-events.ts:92](https://github.com/nestarc/nestjs-
 tenant.resolved: TenantResolvedEvent;
 ```
 
-Defined in: [src/events/tenancy-events.ts:91](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L91)
+Defined in: [src/events/tenancy-events.ts:91](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L91)
 
 <a id="api-tenantvalidation_failed"></a>
 
@@ -3088,7 +3057,7 @@ Defined in: [src/events/tenancy-events.ts:91](https://github.com/nestarc/nestjs-
 tenant.validation_failed: TenantValidationFailedEvent;
 ```
 
-Defined in: [src/events/tenancy-events.ts:94](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L94)
+Defined in: [src/events/tenancy-events.ts:94](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L94)
 
 ***
 
@@ -3096,7 +3065,7 @@ Defined in: [src/events/tenancy-events.ts:94](https://github.com/nestarc/nestjs-
 
 ### TenancyEventRequestSummary
 
-Defined in: [src/events/tenancy-events.ts:7](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L7)
+Defined in: [src/events/tenancy-events.ts:7](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L7)
 
 #### Properties
 
@@ -3108,7 +3077,7 @@ Defined in: [src/events/tenancy-events.ts:7](https://github.com/nestarc/nestjs-t
 optional host?: string;
 ```
 
-Defined in: [src/events/tenancy-events.ts:12](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L12)
+Defined in: [src/events/tenancy-events.ts:12](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L12)
 
 <a id="api-ip"></a>
 
@@ -3118,7 +3087,7 @@ Defined in: [src/events/tenancy-events.ts:12](https://github.com/nestarc/nestjs-
 optional ip?: string;
 ```
 
-Defined in: [src/events/tenancy-events.ts:10](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L10)
+Defined in: [src/events/tenancy-events.ts:10](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L10)
 
 <a id="api-method"></a>
 
@@ -3128,7 +3097,7 @@ Defined in: [src/events/tenancy-events.ts:10](https://github.com/nestarc/nestjs-
 optional method?: string;
 ```
 
-Defined in: [src/events/tenancy-events.ts:8](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L8)
+Defined in: [src/events/tenancy-events.ts:8](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L8)
 
 <a id="api-path"></a>
 
@@ -3138,7 +3107,7 @@ Defined in: [src/events/tenancy-events.ts:8](https://github.com/nestarc/nestjs-t
 optional path?: string;
 ```
 
-Defined in: [src/events/tenancy-events.ts:9](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L9)
+Defined in: [src/events/tenancy-events.ts:9](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L9)
 
 <a id="api-useragent"></a>
 
@@ -3148,7 +3117,7 @@ Defined in: [src/events/tenancy-events.ts:9](https://github.com/nestarc/nestjs-t
 optional userAgent?: string;
 ```
 
-Defined in: [src/events/tenancy-events.ts:11](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L11)
+Defined in: [src/events/tenancy-events.ts:11](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L11)
 
 ***
 
@@ -3156,7 +3125,7 @@ Defined in: [src/events/tenancy-events.ts:11](https://github.com/nestarc/nestjs-
 
 ### TenancyModuleAsyncOptions
 
-Defined in: [src/interfaces/tenancy-module-options.interface.ts:114](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/interfaces/tenancy-module-options.interface.ts#L114)
+Defined in: [src/interfaces/tenancy-module-options.interface.ts:114](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/interfaces/tenancy-module-options.interface.ts#L114)
 
 #### Extends
 
@@ -3195,7 +3164,7 @@ Pick.imports
 optional inject?: (InjectionToken | OptionalFactoryDependency)[];
 ```
 
-Defined in: [src/interfaces/tenancy-module-options.interface.ts:116](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/interfaces/tenancy-module-options.interface.ts#L116)
+Defined in: [src/interfaces/tenancy-module-options.interface.ts:116](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/interfaces/tenancy-module-options.interface.ts#L116)
 
 <a id="api-useclass"></a>
 
@@ -3205,7 +3174,7 @@ Defined in: [src/interfaces/tenancy-module-options.interface.ts:116](https://git
 optional useClass?: Type<TenancyModuleOptionsFactory>;
 ```
 
-Defined in: [src/interfaces/tenancy-module-options.interface.ts:120](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/interfaces/tenancy-module-options.interface.ts#L120)
+Defined in: [src/interfaces/tenancy-module-options.interface.ts:120](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/interfaces/tenancy-module-options.interface.ts#L120)
 
 <a id="api-useexisting"></a>
 
@@ -3215,7 +3184,7 @@ Defined in: [src/interfaces/tenancy-module-options.interface.ts:120](https://git
 optional useExisting?: Type<TenancyModuleOptionsFactory>;
 ```
 
-Defined in: [src/interfaces/tenancy-module-options.interface.ts:121](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/interfaces/tenancy-module-options.interface.ts#L121)
+Defined in: [src/interfaces/tenancy-module-options.interface.ts:121](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/interfaces/tenancy-module-options.interface.ts#L121)
 
 <a id="api-usefactory"></a>
 
@@ -3227,7 +3196,7 @@ optional useFactory?: (...args) =>
 | Promise<TenancyModuleOptions>;
 ```
 
-Defined in: [src/interfaces/tenancy-module-options.interface.ts:117](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/interfaces/tenancy-module-options.interface.ts#L117)
+Defined in: [src/interfaces/tenancy-module-options.interface.ts:117](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/interfaces/tenancy-module-options.interface.ts#L117)
 
 ###### Parameters
 
@@ -3246,7 +3215,7 @@ Defined in: [src/interfaces/tenancy-module-options.interface.ts:117](https://git
 
 ### TenancyModuleOptions
 
-Defined in: [src/interfaces/tenancy-module-options.interface.ts:14](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/interfaces/tenancy-module-options.interface.ts#L14)
+Defined in: [src/interfaces/tenancy-module-options.interface.ts:14](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/interfaces/tenancy-module-options.interface.ts#L14)
 
 #### Properties
 
@@ -3262,7 +3231,7 @@ optional crossCheck?: {
 };
 ```
 
-Defined in: [src/interfaces/tenancy-module-options.interface.ts:77](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/interfaces/tenancy-module-options.interface.ts#L77)
+Defined in: [src/interfaces/tenancy-module-options.interface.ts:77](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/interfaces/tenancy-module-options.interface.ts#L77)
 
 Cross-check configuration for tenant ID forgery prevention.
 
@@ -3316,7 +3285,7 @@ false
 optional dbSettingKey?: string;
 ```
 
-Defined in: [src/interfaces/tenancy-module-options.interface.ts:35](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/interfaces/tenancy-module-options.interface.ts#L35)
+Defined in: [src/interfaces/tenancy-module-options.interface.ts:35](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/interfaces/tenancy-module-options.interface.ts#L35)
 
 Canonical PostgreSQL custom setting used by Prisma RLS integration.
 The extension and `tenancyTransaction()` inherit this value through
@@ -3336,7 +3305,7 @@ The extension and `tenancyTransaction()` inherit this value through
 optional missingContext?: TenantContextDiagnosticsOptions;
 ```
 
-Defined in: [src/interfaces/tenancy-module-options.interface.ts:105](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/interfaces/tenancy-module-options.interface.ts#L105)
+Defined in: [src/interfaces/tenancy-module-options.interface.ts:105](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/interfaces/tenancy-module-options.interface.ts#L105)
 
 Opt-in diagnostics for missing tenant context outside HTTP requests.
 The default `ignore` policy preserves existing pass-through behavior.
@@ -3349,7 +3318,7 @@ The default `ignore` policy preserves existing pass-through behavior.
 optional onTenantNotFound?: (request, response) => void | "skip" | Promise<void | "skip">;
 ```
 
-Defined in: [src/interfaces/tenancy-module-options.interface.ts:64](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/interfaces/tenancy-module-options.interface.ts#L64)
+Defined in: [src/interfaces/tenancy-module-options.interface.ts:64](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/interfaces/tenancy-module-options.interface.ts#L64)
 
 Called when no tenant ID could be extracted from the request.
 
@@ -3382,7 +3351,7 @@ the request regardless of return value.
 optional onTenantResolved?: (tenantId, request) => void | Promise<void>;
 ```
 
-Defined in: [src/interfaces/tenancy-module-options.interface.ts:49](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/interfaces/tenancy-module-options.interface.ts#L49)
+Defined in: [src/interfaces/tenancy-module-options.interface.ts:49](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/interfaces/tenancy-module-options.interface.ts#L49)
 
 Called after a tenant ID is successfully extracted and validated.
 Runs inside `TenancyContext.run()`, so `getCurrentTenant()` is available.
@@ -3410,7 +3379,7 @@ always closed via `finally`, so throwing is safe for audit/authorization checks.
 optional telemetry?: TelemetryOptions;
 ```
 
-Defined in: [src/interfaces/tenancy-module-options.interface.ts:99](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/interfaces/tenancy-module-options.interface.ts#L99)
+Defined in: [src/interfaces/tenancy-module-options.interface.ts:99](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/interfaces/tenancy-module-options.interface.ts#L99)
 
 OpenTelemetry integration. Automatically adds tenant.id to active spans.
 Silently ignored if `@opentelemetry/api` is not installed.
@@ -3423,7 +3392,7 @@ Silently ignored if `@opentelemetry/api` is not installed.
 tenantExtractor: string | TenantExtractor;
 ```
 
-Defined in: [src/interfaces/tenancy-module-options.interface.ts:28](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/interfaces/tenancy-module-options.interface.ts#L28)
+Defined in: [src/interfaces/tenancy-module-options.interface.ts:28](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/interfaces/tenancy-module-options.interface.ts#L28)
 
 Tenant extraction strategy.
 
@@ -3446,7 +3415,7 @@ tenantExtractor: new SubdomainTenantExtractor()
 optional validateTenantId?: TenantIdValidator;
 ```
 
-Defined in: [src/interfaces/tenancy-module-options.interface.ts:40](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/interfaces/tenancy-module-options.interface.ts#L40)
+Defined in: [src/interfaces/tenancy-module-options.interface.ts:40](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/interfaces/tenancy-module-options.interface.ts#L40)
 
 Validates an extracted HTTP tenant ID before context is established.
 Defaults to the built-in dashed UUID-like validator when omitted.
@@ -3457,7 +3426,7 @@ Defaults to the built-in dashed UUID-like validator when omitted.
 
 ### TenancyModuleOptionsFactory
 
-Defined in: [src/interfaces/tenancy-module-options.interface.ts:108](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/interfaces/tenancy-module-options.interface.ts#L108)
+Defined in: [src/interfaces/tenancy-module-options.interface.ts:108](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/interfaces/tenancy-module-options.interface.ts#L108)
 
 #### Methods
 
@@ -3471,7 +3440,7 @@ createTenancyOptions():
 | Promise<TenancyModuleOptions>;
 ```
 
-Defined in: [src/interfaces/tenancy-module-options.interface.ts:109](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/interfaces/tenancy-module-options.interface.ts#L109)
+Defined in: [src/interfaces/tenancy-module-options.interface.ts:109](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/interfaces/tenancy-module-options.interface.ts#L109)
 
 ###### Returns
 
@@ -3484,7 +3453,7 @@ Defined in: [src/interfaces/tenancy-module-options.interface.ts:109](https://git
 
 ### TenancyRequest
 
-Defined in: [src/interfaces/tenancy-request.interface.ts:11](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/interfaces/tenancy-request.interface.ts#L11)
+Defined in: [src/interfaces/tenancy-request.interface.ts:11](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/interfaces/tenancy-request.interface.ts#L11)
 
 Minimal HTTP request interface for @nestarc/tenancy public API.
 
@@ -3513,7 +3482,7 @@ Index signature for platform-specific properties. Use type assertion to access.
 headers: Record<string, string | string[] | undefined>;
 ```
 
-Defined in: [src/interfaces/tenancy-request.interface.ts:13](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/interfaces/tenancy-request.interface.ts#L13)
+Defined in: [src/interfaces/tenancy-request.interface.ts:13](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/interfaces/tenancy-request.interface.ts#L13)
 
 HTTP request headers. Keys are lowercase in Node.js.
 
@@ -3525,7 +3494,7 @@ HTTP request headers. Keys are lowercase in Node.js.
 optional hostname?: string;
 ```
 
-Defined in: [src/interfaces/tenancy-request.interface.ts:15](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/interfaces/tenancy-request.interface.ts#L15)
+Defined in: [src/interfaces/tenancy-request.interface.ts:15](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/interfaces/tenancy-request.interface.ts#L15)
 
 Hostname derived from the `Host` header.
 
@@ -3537,7 +3506,7 @@ Hostname derived from the `Host` header.
 optional path?: string;
 ```
 
-Defined in: [src/interfaces/tenancy-request.interface.ts:17](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/interfaces/tenancy-request.interface.ts#L17)
+Defined in: [src/interfaces/tenancy-request.interface.ts:17](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/interfaces/tenancy-request.interface.ts#L17)
 
 Adapter-provided request path, preferred by PathTenantExtractor.
 
@@ -3549,7 +3518,7 @@ Adapter-provided request path, preferred by PathTenantExtractor.
 optional url?: string;
 ```
 
-Defined in: [src/interfaces/tenancy-request.interface.ts:19](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/interfaces/tenancy-request.interface.ts#L19)
+Defined in: [src/interfaces/tenancy-request.interface.ts:19](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/interfaces/tenancy-request.interface.ts#L19)
 
 Request target such as `/api/users?page=1`; used when `path` is absent or empty.
 
@@ -3559,7 +3528,7 @@ Request target such as `/api/users?page=1`; used when `path` is absent or empty.
 
 ### TenancyResponse
 
-Defined in: [src/interfaces/tenancy-request.interface.ts:37](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/interfaces/tenancy-request.interface.ts#L37)
+Defined in: [src/interfaces/tenancy-request.interface.ts:37](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/interfaces/tenancy-request.interface.ts#L37)
 
 Minimal HTTP response interface for @nestarc/tenancy public API.
 
@@ -3591,7 +3560,7 @@ Index signature for platform-specific properties. Use type assertion to access.
 optional end(): void;
 ```
 
-Defined in: [src/interfaces/tenancy-request.interface.ts:43](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/interfaces/tenancy-request.interface.ts#L43)
+Defined in: [src/interfaces/tenancy-request.interface.ts:43](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/interfaces/tenancy-request.interface.ts#L43)
 
 End the response without a body.
 
@@ -3607,7 +3576,7 @@ End the response without a body.
 optional json(body): void;
 ```
 
-Defined in: [src/interfaces/tenancy-request.interface.ts:41](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/interfaces/tenancy-request.interface.ts#L41)
+Defined in: [src/interfaces/tenancy-request.interface.ts:41](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/interfaces/tenancy-request.interface.ts#L41)
 
 Send JSON response body.
 
@@ -3629,7 +3598,7 @@ Send JSON response body.
 optional status(code): this;
 ```
 
-Defined in: [src/interfaces/tenancy-request.interface.ts:39](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/interfaces/tenancy-request.interface.ts#L39)
+Defined in: [src/interfaces/tenancy-request.interface.ts:39](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/interfaces/tenancy-request.interface.ts#L39)
 
 Set HTTP status code. Returns `this` for chaining (Express/Fastify convention).
 
@@ -3645,11 +3614,399 @@ Set HTTP status code. Returns `this` for chaining (Express/Fastify convention).
 
 ***
 
+<a id="api-tenancyspan"></a>
+
+### TenancySpan
+
+Defined in: [src/telemetry/span.ts:51](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/telemetry/span.ts#L51)
+
+Structural type for the OpenTelemetry span returned by the installed tracer.
+
+#### Methods
+
+<a id="api-addevent"></a>
+
+##### addEvent()
+
+```ts
+addEvent(
+   name,
+   attributesOrTime?,
+   time?): this;
+```
+
+Defined in: [src/telemetry/span.ts:55](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/telemetry/span.ts#L55)
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `name` | `string` |
+| `attributesOrTime?` | [`TenancySpanAttributes`](#api-tenancyspanattributes) \| `TimeInput` |
+| `time?` | `TimeInput` |
+
+###### Returns
+
+`this`
+
+<a id="api-addlink"></a>
+
+##### addLink()
+
+```ts
+addLink(link): this;
+```
+
+Defined in: [src/telemetry/span.ts:56](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/telemetry/span.ts#L56)
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `link` | `Link` |
+
+###### Returns
+
+`this`
+
+<a id="api-addlinks"></a>
+
+##### addLinks()
+
+```ts
+addLinks(links): this;
+```
+
+Defined in: [src/telemetry/span.ts:57](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/telemetry/span.ts#L57)
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `links` | `Link`[] |
+
+###### Returns
+
+`this`
+
+<a id="api-end-1"></a>
+
+##### end()
+
+```ts
+end(time?): void;
+```
+
+Defined in: [src/telemetry/span.ts:62](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/telemetry/span.ts#L62)
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `time?` | `TimeInput` |
+
+###### Returns
+
+`void`
+
+<a id="api-isrecording"></a>
+
+##### isRecording()
+
+```ts
+isRecording(): boolean;
+```
+
+Defined in: [src/telemetry/span.ts:60](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/telemetry/span.ts#L60)
+
+###### Returns
+
+`boolean`
+
+<a id="api-recordexception"></a>
+
+##### recordException()
+
+```ts
+recordException(exception, time?): void;
+```
+
+Defined in: [src/telemetry/span.ts:61](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/telemetry/span.ts#L61)
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `exception` | `Exception` |
+| `time?` | `TimeInput` |
+
+###### Returns
+
+`void`
+
+<a id="api-setattribute"></a>
+
+##### setAttribute()
+
+```ts
+setAttribute(key, value): this;
+```
+
+Defined in: [src/telemetry/span.ts:53](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/telemetry/span.ts#L53)
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+| `value` | `AttributeValue` |
+
+###### Returns
+
+`this`
+
+<a id="api-setattributes"></a>
+
+##### setAttributes()
+
+```ts
+setAttributes(attributes): this;
+```
+
+Defined in: [src/telemetry/span.ts:54](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/telemetry/span.ts#L54)
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `attributes` | [`TenancySpanAttributes`](#api-tenancyspanattributes) |
+
+###### Returns
+
+`this`
+
+<a id="api-setstatus"></a>
+
+##### setStatus()
+
+```ts
+setStatus(status): this;
+```
+
+Defined in: [src/telemetry/span.ts:58](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/telemetry/span.ts#L58)
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `status` | \{ `code`: `SpanStatusCode`; `message?`: `string`; \} |
+| `status.code` | `SpanStatusCode` |
+| `status.message?` | `string` |
+
+###### Returns
+
+`this`
+
+<a id="api-spancontext"></a>
+
+##### spanContext()
+
+```ts
+spanContext(): TenancySpanContext;
+```
+
+Defined in: [src/telemetry/span.ts:52](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/telemetry/span.ts#L52)
+
+###### Returns
+
+[`TenancySpanContext`](#api-tenancyspancontext)
+
+<a id="api-updatename"></a>
+
+##### updateName()
+
+```ts
+updateName(name): this;
+```
+
+Defined in: [src/telemetry/span.ts:59](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/telemetry/span.ts#L59)
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `name` | `string` |
+
+###### Returns
+
+`this`
+
+***
+
+<a id="api-tenancyspanattributes"></a>
+
+### TenancySpanAttributes
+
+Defined in: [src/telemetry/span.ts:9](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/telemetry/span.ts#L9)
+
+#### Indexable
+
+```ts
+[key: string]: AttributeValue | undefined
+```
+
+***
+
+<a id="api-tenancyspancontext"></a>
+
+### TenancySpanContext
+
+Defined in: [src/telemetry/span.ts:22](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/telemetry/span.ts#L22)
+
+#### Properties
+
+<a id="api-isremote"></a>
+
+##### isRemote?
+
+```ts
+optional isRemote?: boolean;
+```
+
+Defined in: [src/telemetry/span.ts:26](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/telemetry/span.ts#L26)
+
+<a id="api-spanid"></a>
+
+##### spanId
+
+```ts
+spanId: string;
+```
+
+Defined in: [src/telemetry/span.ts:24](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/telemetry/span.ts#L24)
+
+<a id="api-traceflags"></a>
+
+##### traceFlags
+
+```ts
+traceFlags: number;
+```
+
+Defined in: [src/telemetry/span.ts:25](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/telemetry/span.ts#L25)
+
+<a id="api-traceid"></a>
+
+##### traceId
+
+```ts
+traceId: string;
+```
+
+Defined in: [src/telemetry/span.ts:23](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/telemetry/span.ts#L23)
+
+<a id="api-tracestate"></a>
+
+##### traceState?
+
+```ts
+optional traceState?: TenancyTraceState;
+```
+
+Defined in: [src/telemetry/span.ts:27](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/telemetry/span.ts#L27)
+
+***
+
+<a id="api-tenancytracestate"></a>
+
+### TenancyTraceState
+
+Defined in: [src/telemetry/span.ts:15](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/telemetry/span.ts#L15)
+
+#### Methods
+
+<a id="api-get-1"></a>
+
+##### get()
+
+```ts
+get(key): string | undefined;
+```
+
+Defined in: [src/telemetry/span.ts:18](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/telemetry/span.ts#L18)
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+
+###### Returns
+
+`string` \| `undefined`
+
+<a id="api-serialize"></a>
+
+##### serialize()
+
+```ts
+serialize(): string;
+```
+
+Defined in: [src/telemetry/span.ts:19](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/telemetry/span.ts#L19)
+
+###### Returns
+
+`string`
+
+<a id="api-set-1"></a>
+
+##### set()
+
+```ts
+set(key, value): TenancyTraceState;
+```
+
+Defined in: [src/telemetry/span.ts:16](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/telemetry/span.ts#L16)
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+| `value` | `string` |
+
+###### Returns
+
+[`TenancyTraceState`](#api-tenancytracestate)
+
+<a id="api-unset"></a>
+
+##### unset()
+
+```ts
+unset(key): TenancyTraceState;
+```
+
+Defined in: [src/telemetry/span.ts:17](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/telemetry/span.ts#L17)
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `key` | `string` |
+
+###### Returns
+
+[`TenancyTraceState`](#api-tenancytracestate)
+
+***
+
 <a id="api-tenancytransactionoptions"></a>
 
 ### TenancyTransactionOptions
 
-Defined in: [src/prisma/tenancy-transaction.ts:24](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/prisma/tenancy-transaction.ts#L24)
+Defined in: [src/prisma/tenancy-transaction.ts:24](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/prisma/tenancy-transaction.ts#L24)
 
 #### Properties
 
@@ -3661,7 +4018,7 @@ Defined in: [src/prisma/tenancy-transaction.ts:24](https://github.com/nestarc/ne
 optional dbSettingKey?: string;
 ```
 
-Defined in: [src/prisma/tenancy-transaction.ts:38](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/prisma/tenancy-transaction.ts#L38)
+Defined in: [src/prisma/tenancy-transaction.ts:38](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/prisma/tenancy-transaction.ts#L38)
 
 Optional compatibility assertion for the canonical setting configured on
 `TenancyService`. Omit it when using `TenancyModule`.
@@ -3674,7 +4031,7 @@ Optional compatibility assertion for the canonical setting configured on
 optional isolationLevel?: "ReadUncommitted" | "ReadCommitted" | "RepeatableRead" | "Serializable";
 ```
 
-Defined in: [src/prisma/tenancy-transaction.ts:33](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/prisma/tenancy-transaction.ts#L33)
+Defined in: [src/prisma/tenancy-transaction.ts:33](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/prisma/tenancy-transaction.ts#L33)
 
 PostgreSQL transaction isolation level.
 
@@ -3686,7 +4043,7 @@ PostgreSQL transaction isolation level.
 optional maxWait?: number;
 ```
 
-Defined in: [src/prisma/tenancy-transaction.ts:29](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/prisma/tenancy-transaction.ts#L29)
+Defined in: [src/prisma/tenancy-transaction.ts:29](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/prisma/tenancy-transaction.ts#L29)
 
 Maximum time in milliseconds to wait for Prisma to start the transaction.
 Forwarded to Prisma; enforcement depends on the selected Prisma runtime.
@@ -3699,7 +4056,7 @@ Forwarded to Prisma; enforcement depends on the selected Prisma runtime.
 optional timeout?: number;
 ```
 
-Defined in: [src/prisma/tenancy-transaction.ts:31](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/prisma/tenancy-transaction.ts#L31)
+Defined in: [src/prisma/tenancy-transaction.ts:31](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/prisma/tenancy-transaction.ts#L31)
 
 Maximum time in milliseconds the interactive transaction may run.
 
@@ -3709,7 +4066,7 @@ Maximum time in milliseconds the interactive transaction may run.
 
 ### TenantContextBypassedEvent
 
-Defined in: [src/events/tenancy-events.ts:45](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L45)
+Defined in: [src/events/tenancy-events.ts:45](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L45)
 
 #### Properties
 
@@ -3721,7 +4078,7 @@ Defined in: [src/events/tenancy-events.ts:45](https://github.com/nestarc/nestjs-
 optional previousTenantId?: string | null;
 ```
 
-Defined in: [src/events/tenancy-events.ts:47](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L47)
+Defined in: [src/events/tenancy-events.ts:47](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L47)
 
 <a id="api-reason"></a>
 
@@ -3731,7 +4088,7 @@ Defined in: [src/events/tenancy-events.ts:47](https://github.com/nestarc/nestjs-
 reason: "decorator" | "withoutTenant";
 ```
 
-Defined in: [src/events/tenancy-events.ts:46](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L46)
+Defined in: [src/events/tenancy-events.ts:46](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L46)
 
 <a id="api-requestsummary"></a>
 
@@ -3741,7 +4098,7 @@ Defined in: [src/events/tenancy-events.ts:46](https://github.com/nestarc/nestjs-
 optional requestSummary?: TenancyEventRequestSummary;
 ```
 
-Defined in: [src/events/tenancy-events.ts:48](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L48)
+Defined in: [src/events/tenancy-events.ts:48](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L48)
 
 ***
 
@@ -3749,7 +4106,7 @@ Defined in: [src/events/tenancy-events.ts:48](https://github.com/nestarc/nestjs-
 
 ### TenantContextCarrier
 
-Defined in: [src/interfaces/tenant-context-carrier.interface.ts:14](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/interfaces/tenant-context-carrier.interface.ts#L14)
+Defined in: [src/interfaces/tenant-context-carrier.interface.ts:14](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/interfaces/tenant-context-carrier.interface.ts#L14)
 
 Transport-agnostic contract for propagating tenant context across service boundaries.
 
@@ -3777,7 +4134,7 @@ Follows the OpenTelemetry inject/extract pattern:
 extract(carrier): string | null;
 ```
 
-Defined in: [src/interfaces/tenant-context-carrier.interface.ts:26](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/interfaces/tenant-context-carrier.interface.ts#L26)
+Defined in: [src/interfaces/tenant-context-carrier.interface.ts:26](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/interfaces/tenant-context-carrier.interface.ts#L26)
 
 Extracts the tenant ID from an incoming carrier.
 Returns the tenant ID string, or `null` if not present.
@@ -3800,7 +4157,7 @@ Returns the tenant ID string, or `null` if not present.
 inject(carrier): TCarrier;
 ```
 
-Defined in: [src/interfaces/tenant-context-carrier.interface.ts:20](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/interfaces/tenant-context-carrier.interface.ts#L20)
+Defined in: [src/interfaces/tenant-context-carrier.interface.ts:20](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/interfaces/tenant-context-carrier.interface.ts#L20)
 
 Attaches the current tenant ID to the carrier for outbound propagation.
 Returns the carrier with tenant context included.
@@ -3822,7 +4179,7 @@ If no tenant context is available, returns the carrier unchanged.
 
 ### TenantContextDiagnosticsOptions
 
-Defined in: [src/diagnostics/tenant-context-diagnostics.ts:38](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/diagnostics/tenant-context-diagnostics.ts#L38)
+Defined in: [src/diagnostics/tenant-context-diagnostics.ts:38](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/diagnostics/tenant-context-diagnostics.ts#L38)
 
 #### Properties
 
@@ -3834,7 +4191,7 @@ Defined in: [src/diagnostics/tenant-context-diagnostics.ts:38](https://github.co
 optional onMissing?: ((diagnostic) => void) | ((diagnostic) => Promise<void>);
 ```
 
-Defined in: [src/diagnostics/tenant-context-diagnostics.ts:46](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/diagnostics/tenant-context-diagnostics.ts#L46)
+Defined in: [src/diagnostics/tenant-context-diagnostics.ts:46](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/diagnostics/tenant-context-diagnostics.ts#L46)
 
 Optional hook for structured logging or application metrics.
 Returned promises are observed for failures without delaying the policy.
@@ -3848,7 +4205,7 @@ Synchronous throws and promise rejections are logged and contained.
 optional policy?: MissingTenantContextPolicy;
 ```
 
-Defined in: [src/diagnostics/tenant-context-diagnostics.ts:40](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/diagnostics/tenant-context-diagnostics.ts#L40)
+Defined in: [src/diagnostics/tenant-context-diagnostics.ts:40](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/diagnostics/tenant-context-diagnostics.ts#L40)
 
 Existing silent/pass-through behavior remains the default.
 
@@ -3858,7 +4215,7 @@ Existing silent/pass-through behavior remains the default.
 
 ### TenantCrossCheckFailedEvent
 
-Defined in: [src/events/tenancy-events.ts:51](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L51)
+Defined in: [src/events/tenancy-events.ts:51](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L51)
 
 #### Extends
 
@@ -3874,7 +4231,7 @@ Defined in: [src/events/tenancy-events.ts:51](https://github.com/nestarc/nestjs-
 crossCheckTenantId: string;
 ```
 
-Defined in: [src/events/tenancy-events.ts:53](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L53)
+Defined in: [src/events/tenancy-events.ts:53](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L53)
 
 <a id="api-extractedtenantid"></a>
 
@@ -3884,7 +4241,7 @@ Defined in: [src/events/tenancy-events.ts:53](https://github.com/nestarc/nestjs-
 extractedTenantId: string;
 ```
 
-Defined in: [src/events/tenancy-events.ts:52](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L52)
+Defined in: [src/events/tenancy-events.ts:52](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L52)
 
 <a id="api-requestsummary-1"></a>
 
@@ -3894,7 +4251,7 @@ Defined in: [src/events/tenancy-events.ts:52](https://github.com/nestarc/nestjs-
 optional requestSummary?: TenancyEventRequestSummary;
 ```
 
-Defined in: [src/events/tenancy-events.ts:27](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L27)
+Defined in: [src/events/tenancy-events.ts:27](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L27)
 
 ###### Inherited from
 
@@ -3908,7 +4265,7 @@ TenancyEventRequestPayload.requestSummary
 
 ### TenantExtractionFailedEvent
 
-Defined in: [src/events/tenancy-events.ts:36](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L36)
+Defined in: [src/events/tenancy-events.ts:36](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L36)
 
 #### Extends
 
@@ -3924,7 +4281,7 @@ Defined in: [src/events/tenancy-events.ts:36](https://github.com/nestarc/nestjs-
 errorMessage: string;
 ```
 
-Defined in: [src/events/tenancy-events.ts:38](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L38)
+Defined in: [src/events/tenancy-events.ts:38](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L38)
 
 <a id="api-errorname"></a>
 
@@ -3934,7 +4291,7 @@ Defined in: [src/events/tenancy-events.ts:38](https://github.com/nestarc/nestjs-
 errorName: string;
 ```
 
-Defined in: [src/events/tenancy-events.ts:37](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L37)
+Defined in: [src/events/tenancy-events.ts:37](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L37)
 
 <a id="api-requestsummary-2"></a>
 
@@ -3944,7 +4301,7 @@ Defined in: [src/events/tenancy-events.ts:37](https://github.com/nestarc/nestjs-
 optional requestSummary?: TenancyEventRequestSummary;
 ```
 
-Defined in: [src/events/tenancy-events.ts:27](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L27)
+Defined in: [src/events/tenancy-events.ts:27](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L27)
 
 ###### Inherited from
 
@@ -3958,7 +4315,7 @@ TenancyEventRequestPayload.requestSummary
 
 ### TenantExtractor
 
-Defined in: [src/interfaces/tenant-extractor.interface.ts:15](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/interfaces/tenant-extractor.interface.ts#L15)
+Defined in: [src/interfaces/tenant-extractor.interface.ts:15](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/interfaces/tenant-extractor.interface.ts#L15)
 
 Contract for extracting a tenant ID from an inbound HTTP request.
 
@@ -3981,7 +4338,7 @@ reject the request immediately.
 extract(request): string | Promise<string | null> | null;
 ```
 
-Defined in: [src/interfaces/tenant-extractor.interface.ts:16](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/interfaces/tenant-extractor.interface.ts#L16)
+Defined in: [src/interfaces/tenant-extractor.interface.ts:16](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/interfaces/tenant-extractor.interface.ts#L16)
 
 ###### Parameters
 
@@ -3999,7 +4356,7 @@ Defined in: [src/interfaces/tenant-extractor.interface.ts:16](https://github.com
 
 ### TenantPropagator
 
-Defined in: [src/interfaces/tenant-propagator.interface.ts:8](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/interfaces/tenant-propagator.interface.ts#L8)
+Defined in: [src/interfaces/tenant-propagator.interface.ts:8](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/interfaces/tenant-propagator.interface.ts#L8)
 
 Contract for propagating tenant context to outgoing requests.
 
@@ -4017,7 +4374,7 @@ headers or metadata. Used by `HttpTenantPropagator` for HTTP and
 getHeaders(): Record<string, string>;
 ```
 
-Defined in: [src/interfaces/tenant-propagator.interface.ts:13](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/interfaces/tenant-propagator.interface.ts#L13)
+Defined in: [src/interfaces/tenant-propagator.interface.ts:13](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/interfaces/tenant-propagator.interface.ts#L13)
 
 Returns headers to propagate tenant context.
 Returns an empty object if no tenant context is available.
@@ -4032,7 +4389,7 @@ Returns an empty object if no tenant context is available.
 
 ### TenantResolvedEvent
 
-Defined in: [src/events/tenancy-events.ts:30](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L30)
+Defined in: [src/events/tenancy-events.ts:30](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L30)
 
 #### Extends
 
@@ -4048,7 +4405,7 @@ Defined in: [src/events/tenancy-events.ts:30](https://github.com/nestarc/nestjs-
 optional requestSummary?: TenancyEventRequestSummary;
 ```
 
-Defined in: [src/events/tenancy-events.ts:27](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L27)
+Defined in: [src/events/tenancy-events.ts:27](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L27)
 
 ###### Inherited from
 
@@ -4064,7 +4421,7 @@ TenancyEventRequestPayload.requestSummary
 tenantId: string;
 ```
 
-Defined in: [src/events/tenancy-events.ts:31](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L31)
+Defined in: [src/events/tenancy-events.ts:31](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L31)
 
 ***
 
@@ -4072,7 +4429,7 @@ Defined in: [src/events/tenancy-events.ts:31](https://github.com/nestarc/nestjs-
 
 ### TenantResourceKeyOptions
 
-Defined in: [src/resources/tenant-resource-key.ts:4](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/resources/tenant-resource-key.ts#L4)
+Defined in: [src/resources/tenant-resource-key.ts:4](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/resources/tenant-resource-key.ts#L4)
 
 #### Properties
 
@@ -4084,7 +4441,7 @@ Defined in: [src/resources/tenant-resource-key.ts:4](https://github.com/nestarc/
 optional diagnostics?: TenantContextDiagnostics;
 ```
 
-Defined in: [src/resources/tenant-resource-key.ts:18](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/resources/tenant-resource-key.ts#L18)
+Defined in: [src/resources/tenant-resource-key.ts:18](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/resources/tenant-resource-key.ts#L18)
 
 Opt-in missing-context diagnostics.
 
@@ -4096,7 +4453,7 @@ Opt-in missing-context diagnostics.
 optional prefix?: string;
 ```
 
-Defined in: [src/resources/tenant-resource-key.ts:10](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/resources/tenant-resource-key.ts#L10)
+Defined in: [src/resources/tenant-resource-key.ts:10](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/resources/tenant-resource-key.ts#L10)
 
 Prefix for generated keys.
 
@@ -4114,7 +4471,7 @@ Prefix for generated keys.
 optional resource?: string;
 ```
 
-Defined in: [src/resources/tenant-resource-key.ts:8](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/resources/tenant-resource-key.ts#L8)
+Defined in: [src/resources/tenant-resource-key.ts:8](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/resources/tenant-resource-key.ts#L8)
 
 Stable cache, index, or resource name included in diagnostics.
 
@@ -4126,7 +4483,7 @@ Stable cache, index, or resource name included in diagnostics.
 optional separator?: string;
 ```
 
-Defined in: [src/resources/tenant-resource-key.ts:16](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/resources/tenant-resource-key.ts#L16)
+Defined in: [src/resources/tenant-resource-key.ts:16](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/resources/tenant-resource-key.ts#L16)
 
 Separator between encoded key parts. Must contain a character other than
 an ASCII digit (0-9) so the tenant length prefix remains unambiguous.
@@ -4145,7 +4502,7 @@ an ASCII digit (0-9) so the tenant length prefix remains unambiguous.
 transport: "redis" | "search";
 ```
 
-Defined in: [src/resources/tenant-resource-key.ts:6](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/resources/tenant-resource-key.ts#L6)
+Defined in: [src/resources/tenant-resource-key.ts:6](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/resources/tenant-resource-key.ts#L6)
 
 Resource kind used in diagnostics.
 
@@ -4155,7 +4512,7 @@ Resource kind used in diagnostics.
 
 ### TenantSearchAdapter
 
-Defined in: [src/resources/tenant-search.ts:10](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/resources/tenant-search.ts#L10)
+Defined in: [src/resources/tenant-search.ts:10](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/resources/tenant-search.ts#L10)
 
 Vendor-neutral search contract. Adapters must apply both scope fields.
 
@@ -4176,7 +4533,7 @@ Vendor-neutral search contract. Adapters must apply both scope fields.
 search(scope, query): Promise<TResult>;
 ```
 
-Defined in: [src/resources/tenant-search.ts:11](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/resources/tenant-search.ts#L11)
+Defined in: [src/resources/tenant-search.ts:11](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/resources/tenant-search.ts#L11)
 
 ###### Parameters
 
@@ -4195,7 +4552,7 @@ Defined in: [src/resources/tenant-search.ts:11](https://github.com/nestarc/nestj
 
 ### TenantSearchOptions
 
-Defined in: [src/resources/tenant-search.ts:14](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/resources/tenant-search.ts#L14)
+Defined in: [src/resources/tenant-search.ts:14](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/resources/tenant-search.ts#L14)
 
 #### Properties
 
@@ -4207,7 +4564,7 @@ Defined in: [src/resources/tenant-search.ts:14](https://github.com/nestarc/nestj
 optional diagnostics?: TenantContextDiagnostics;
 ```
 
-Defined in: [src/resources/tenant-search.ts:18](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/resources/tenant-search.ts#L18)
+Defined in: [src/resources/tenant-search.ts:18](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/resources/tenant-search.ts#L18)
 
 Opt-in missing-context diagnostics.
 
@@ -4219,7 +4576,7 @@ Opt-in missing-context diagnostics.
 index: string;
 ```
 
-Defined in: [src/resources/tenant-search.ts:16](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/resources/tenant-search.ts#L16)
+Defined in: [src/resources/tenant-search.ts:16](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/resources/tenant-search.ts#L16)
 
 Logical or physical index name.
 
@@ -4229,7 +4586,7 @@ Logical or physical index name.
 
 ### TenantSearchScope
 
-Defined in: [src/resources/tenant-search.ts:4](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/resources/tenant-search.ts#L4)
+Defined in: [src/resources/tenant-search.ts:4](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/resources/tenant-search.ts#L4)
 
 #### Properties
 
@@ -4241,7 +4598,7 @@ Defined in: [src/resources/tenant-search.ts:4](https://github.com/nestarc/nestjs
 index: string;
 ```
 
-Defined in: [src/resources/tenant-search.ts:6](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/resources/tenant-search.ts#L6)
+Defined in: [src/resources/tenant-search.ts:6](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/resources/tenant-search.ts#L6)
 
 <a id="api-tenantid-1"></a>
 
@@ -4251,7 +4608,7 @@ Defined in: [src/resources/tenant-search.ts:6](https://github.com/nestarc/nestjs
 tenantId: string;
 ```
 
-Defined in: [src/resources/tenant-search.ts:5](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/resources/tenant-search.ts#L5)
+Defined in: [src/resources/tenant-search.ts:5](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/resources/tenant-search.ts#L5)
 
 ***
 
@@ -4259,7 +4616,7 @@ Defined in: [src/resources/tenant-search.ts:5](https://github.com/nestarc/nestjs
 
 ### TenantValidationFailedEvent
 
-Defined in: [src/events/tenancy-events.ts:41](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L41)
+Defined in: [src/events/tenancy-events.ts:41](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L41)
 
 #### Extends
 
@@ -4275,7 +4632,7 @@ Defined in: [src/events/tenancy-events.ts:41](https://github.com/nestarc/nestjs-
 optional requestSummary?: TenancyEventRequestSummary;
 ```
 
-Defined in: [src/events/tenancy-events.ts:27](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L27)
+Defined in: [src/events/tenancy-events.ts:27](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L27)
 
 ###### Inherited from
 
@@ -4291,7 +4648,7 @@ TenancyEventRequestPayload.requestSummary
 tenantId: string;
 ```
 
-Defined in: [src/events/tenancy-events.ts:42](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L42)
+Defined in: [src/events/tenancy-events.ts:42](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L42)
 
 ## Type Aliases
 
@@ -4303,7 +4660,7 @@ Defined in: [src/events/tenancy-events.ts:42](https://github.com/nestarc/nestjs-
 type MissingTenantContextPolicy = "ignore" | "warn" | "throw";
 ```
 
-Defined in: [src/diagnostics/tenant-context-diagnostics.ts:7](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/diagnostics/tenant-context-diagnostics.ts#L7)
+Defined in: [src/diagnostics/tenant-context-diagnostics.ts:7](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/diagnostics/tenant-context-diagnostics.ts#L7)
 
 ***
 
@@ -4315,7 +4672,7 @@ Defined in: [src/diagnostics/tenant-context-diagnostics.ts:7](https://github.com
 type TenantContextDiagnosticOperation = "inject" | "extract" | "consume" | "cache" | "key" | "search";
 ```
 
-Defined in: [src/diagnostics/tenant-context-diagnostics.ts:9](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/diagnostics/tenant-context-diagnostics.ts#L9)
+Defined in: [src/diagnostics/tenant-context-diagnostics.ts:9](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/diagnostics/tenant-context-diagnostics.ts#L9)
 
 ***
 
@@ -4345,7 +4702,7 @@ type TenantContextInterceptorOptions = TenantContextInterceptorDiagnosticOptions
 };
 ```
 
-Defined in: [src/propagation/tenant-context.interceptor.ts:33](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/propagation/tenant-context.interceptor.ts#L33)
+Defined in: [src/propagation/tenant-context.interceptor.ts:33](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/propagation/tenant-context.interceptor.ts#L33)
 
 Options for `TenantContextInterceptor`.
 
@@ -4362,7 +4719,7 @@ When `transport` is omitted, all keys are available for duck-typing fallback.
 type TenantIdValidator = (tenantId) => boolean | Promise<boolean>;
 ```
 
-Defined in: [src/interfaces/tenant-id-validator.interface.ts:7](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/interfaces/tenant-id-validator.interface.ts#L7)
+Defined in: [src/interfaces/tenant-id-validator.interface.ts:7](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/interfaces/tenant-id-validator.interface.ts#L7)
 
 Validates an extracted tenant identifier before it enters tenant context.
 
@@ -4389,7 +4746,7 @@ returning a rejected promise propagates the original error.
 type TenantNotFoundEvent = TenancyEventRequestPayload;
 ```
 
-Defined in: [src/events/tenancy-events.ts:34](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L34)
+Defined in: [src/events/tenancy-events.ts:34](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L34)
 
 ## Variables
 
@@ -4401,7 +4758,7 @@ Defined in: [src/events/tenancy-events.ts:34](https://github.com/nestarc/nestjs-
 const CurrentTenant: (...dataOrPipes) => ParameterDecorator;
 ```
 
-Defined in: [src/decorators/current-tenant.decorator.ts:4](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/decorators/current-tenant.decorator.ts#L4)
+Defined in: [src/decorators/current-tenant.decorator.ts:4](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/decorators/current-tenant.decorator.ts#L4)
 
 #### Parameters
 
@@ -4423,7 +4780,7 @@ Defined in: [src/decorators/current-tenant.decorator.ts:4](https://github.com/ne
 const TENANCY_MODULE_OPTIONS: typeof TENANCY_MODULE_OPTIONS;
 ```
 
-Defined in: [src/tenancy.constants.ts:2](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/tenancy.constants.ts#L2)
+Defined in: [src/tenancy.constants.ts:2](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/tenancy.constants.ts#L2)
 
 ***
 
@@ -4444,20 +4801,20 @@ const TenancyEvents: {
 };
 ```
 
-Defined in: [src/events/tenancy-events.ts:15](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L15)
+Defined in: [src/events/tenancy-events.ts:15](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L15)
 
 #### Type Declaration
 
 | Name | Type | Default value | Defined in |
 | ------ | ------ | ------ | ------ |
-| <a id="api-property-context_bypassed"></a> `CONTEXT_BYPASSED` | `"tenant.context_bypassed"` | `'tenant.context_bypassed'` | [src/events/tenancy-events.ts:20](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L20) |
-| <a id="api-property-context_invalid"></a> `CONTEXT_INVALID` | `"tenant.context_invalid"` | `'tenant.context_invalid'` | [src/events/tenancy-events.ts:23](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L23) |
-| <a id="api-property-context_missing"></a> `CONTEXT_MISSING` | `"tenant.context_missing"` | `'tenant.context_missing'` | [src/events/tenancy-events.ts:22](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L22) |
-| <a id="api-property-cross_check_failed"></a> `CROSS_CHECK_FAILED` | `"tenant.cross_check_failed"` | `'tenant.cross_check_failed'` | [src/events/tenancy-events.ts:21](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L21) |
-| <a id="api-property-extraction_failed"></a> `EXTRACTION_FAILED` | `"tenant.extraction_failed"` | `'tenant.extraction_failed'` | [src/events/tenancy-events.ts:18](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L18) |
-| <a id="api-property-not_found"></a> `NOT_FOUND` | `"tenant.not_found"` | `'tenant.not_found'` | [src/events/tenancy-events.ts:17](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L17) |
-| <a id="api-property-resolved"></a> `RESOLVED` | `"tenant.resolved"` | `'tenant.resolved'` | [src/events/tenancy-events.ts:16](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L16) |
-| <a id="api-property-validation_failed"></a> `VALIDATION_FAILED` | `"tenant.validation_failed"` | `'tenant.validation_failed'` | [src/events/tenancy-events.ts:19](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/events/tenancy-events.ts#L19) |
+| <a id="api-property-context_bypassed"></a> `CONTEXT_BYPASSED` | `"tenant.context_bypassed"` | `'tenant.context_bypassed'` | [src/events/tenancy-events.ts:20](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L20) |
+| <a id="api-property-context_invalid"></a> `CONTEXT_INVALID` | `"tenant.context_invalid"` | `'tenant.context_invalid'` | [src/events/tenancy-events.ts:23](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L23) |
+| <a id="api-property-context_missing"></a> `CONTEXT_MISSING` | `"tenant.context_missing"` | `'tenant.context_missing'` | [src/events/tenancy-events.ts:22](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L22) |
+| <a id="api-property-cross_check_failed"></a> `CROSS_CHECK_FAILED` | `"tenant.cross_check_failed"` | `'tenant.cross_check_failed'` | [src/events/tenancy-events.ts:21](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L21) |
+| <a id="api-property-extraction_failed"></a> `EXTRACTION_FAILED` | `"tenant.extraction_failed"` | `'tenant.extraction_failed'` | [src/events/tenancy-events.ts:18](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L18) |
+| <a id="api-property-not_found"></a> `NOT_FOUND` | `"tenant.not_found"` | `'tenant.not_found'` | [src/events/tenancy-events.ts:17](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L17) |
+| <a id="api-property-resolved"></a> `RESOLVED` | `"tenant.resolved"` | `'tenant.resolved'` | [src/events/tenancy-events.ts:16](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L16) |
+| <a id="api-property-validation_failed"></a> `VALIDATION_FAILED` | `"tenant.validation_failed"` | `'tenant.validation_failed'` | [src/events/tenancy-events.ts:19](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/events/tenancy-events.ts#L19) |
 
 ## Functions
 
@@ -4469,7 +4826,7 @@ Defined in: [src/events/tenancy-events.ts:15](https://github.com/nestarc/nestjs-
 function BypassTenancy(): CustomDecorator<typeof BYPASS_TENANCY_KEY>;
 ```
 
-Defined in: [src/decorators/bypass-tenancy.decorator.ts:14](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/decorators/bypass-tenancy.decorator.ts#L14)
+Defined in: [src/decorators/bypass-tenancy.decorator.ts:14](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/decorators/bypass-tenancy.decorator.ts#L14)
 
 Marks a route or controller to skip `TenancyGuard`'s tenant-required check.
 
@@ -4498,7 +4855,7 @@ function createPrismaTenancyExtension(tenancyService, options?): (client) => Pri
 }>>;
 ```
 
-Defined in: [src/prisma/prisma-tenancy.extension.ts:118](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/prisma/prisma-tenancy.extension.ts#L118)
+Defined in: [src/prisma/prisma-tenancy.extension.ts:91](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/prisma/prisma-tenancy.extension.ts#L91)
 
 Creates a Prisma Client Extension that sets the PostgreSQL RLS context
 before model queries when a tenant context exists, except for `sharedModels`.
@@ -4522,10 +4879,10 @@ Options:
 - `failClosed`: Throw when model queries run without tenant context (default: true)
 
 **Interactive transactions:**
-By default, the batch `$transaction([set_config, query])` does not propagate into
-interactive transactions (`$transaction(async (tx) => ...)`). Use the standalone
-`tenancyTransaction()` helper (public APIs only). The deprecated
-`interactiveTransactionSupport: true` mode remains for existing consumers.
+Open interactive transactions on a client without this extension. Use
+`tenancyTransaction()` on the raw root client to start a transaction, or pass
+`tenancyTransactionCallback()` to an existing transaction owner. Use the
+supplied transaction client for all queries and set tenant fields explicitly.
 
 Usage:
 ```typescript
@@ -4559,7 +4916,7 @@ const prisma = basePrisma.$extends(
 function propagateTenantHeaders(headerName?): Record<string, string>;
 ```
 
-Defined in: [src/propagation/propagate-tenant-headers.ts:34](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/propagation/propagate-tenant-headers.ts#L34)
+Defined in: [src/propagation/propagate-tenant-headers.ts:34](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/propagation/propagate-tenant-headers.ts#L34)
 
 Returns HTTP headers containing the current tenant ID for service-to-service propagation.
 
@@ -4614,7 +4971,7 @@ function tenancyTransaction<T, TTx>(
 options?): Promise<T>;
 ```
 
-Defined in: [src/prisma/tenancy-transaction.ts:99](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/prisma/tenancy-transaction.ts#L99)
+Defined in: [src/prisma/tenancy-transaction.ts:103](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/prisma/tenancy-transaction.ts#L103)
 
 Opens a Prisma interactive transaction on the raw root client and binds the
 current tenant. When another component opens the transaction, pass
@@ -4623,6 +4980,10 @@ current tenant. When another component opens the transaction, pass
 Runs `set_config()` as the first statement inside the interactive
 transaction, ensuring the PostgreSQL session variable is set on the
 same connection that executes the callback queries.
+
+A missing tenant rejects before opening the transaction. Use only the
+supplied `tx` for the work, including raw SQL. The per-query extension
+does not inject tenant fields on this path. Supply them explicitly.
 
 #### Type Parameters
 
@@ -4635,7 +4996,7 @@ same connection that executes the callback queries.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `prisma` | [`PrismaTransactionClient`](#api-prismatransactionclient)\<`TTx`\> | Raw root Prisma client |
+| `prisma` | [`PrismaTransactionClient`](#api-prismatransactionclient)\<`TTx`\> | Raw root Prisma client without the tenancy extension |
 | `tenancyService` | [`TenancyService`](#api-tenancyservice) | TenancyService to read current tenant |
 | `callback` | (`tx`) => `Promise`\<`T`\> | Function receiving the transaction client |
 | `options?` | [`TenancyTransactionOptions`](#api-tenancytransactionoptions) | Transaction wait/timeout, isolation level, and DB setting key |
@@ -4657,10 +5018,10 @@ function tenancyTransactionCallback<TTx, TResult>(
 options?): (tx) => Promise<TResult>;
 ```
 
-Defined in: [src/prisma/tenancy-transaction.ts:54](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/src/prisma/tenancy-transaction.ts#L54)
+Defined in: [src/prisma/tenancy-transaction.ts:54](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/src/prisma/tenancy-transaction.ts#L54)
 
-Wrap the callback of an existing interactive transaction (for example,
-audit-log's withAuditTransaction). Pass it directly to the transaction owner.
+Wrap the callback of an existing interactive transaction. Pass it directly
+to the transaction owner, such as the raw Prisma client's `$transaction`.
 Each invocation binds the current tenant before running work on that same tx.
 A different tenant already bound to the configured setting is rejected.
 If the owner wraps the transaction client, forward the row count returned by

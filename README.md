@@ -124,7 +124,7 @@ only for that crawler.
 
 Keep `packages/tenancy/`, its agent guide, `public/llms.txt`, and the package repository's README/JSDoc aligned. Source examples linked from `main` can be newer than the published release; publish their source before deploying links to new paths, and state the applicable package version.
 
-Generate the tenancy 0.16.7 API from the catalog's immutable published tag to include the transaction helper's binding results. Run generation on Node.js `^22.23.4 || ^24.22.1` to satisfy the release's engine requirement. The `.generated.json` file records the exact package version, tag, and commit used by TypeDoc.
+Generate the Tenancy 0.17.0 API from the catalog's immutable published tag. Check that the [migration guide](./packages/tenancy/migration.md#upgrade-to-0-17-0) covers the removed Prisma option and that the reference includes the public telemetry types. Keep older versions in examples whose optional peers exclude 0.17.0. Run generation on Node.js `^22.23.4 || ^24.22.1`. The `.generated.json` file records the exact package version, tag, and commit used by TypeDoc.
 
 ```bash
 # Regenerate tenancy only after its npm version and immutable tag are public:

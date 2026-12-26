@@ -32,7 +32,7 @@ imports within each module format, plus the configured cascade provider in
 [testing setup and the 0.7.4 migration boundary](./events#testing).
 
 No soft-delete schema or lifecycle protocol migration is required from 0.7.5. NestJS 10/11,
-Prisma 5/6/7, and tenancy `^0.15.0 || ^0.16.0` remain supported. See the
+Prisma 5/6/7, and tenancy `^0.15.0 || ^0.16.0` remain supported. This peer range excludes Tenancy 0.17.0. See the
 [0.7.6 release source](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.6/CHANGELOG.md)
 and [compatibility guide](./installation#compatibility) before upgrading a composed client.
 :::

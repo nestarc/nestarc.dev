@@ -81,13 +81,19 @@ Poll getDocumentStatus for the document and compare the returned jobId with the 
 - Public API: https://nestarc.dev/api/rag/
 - Runnable two-tenant example: https://github.com/nestarc/nestjs-rag/blob/v0.1.1/examples/quickstart.mjs
 
-## @nestarc/tenancy 0.16.7
+## @nestarc/tenancy 0.17.0
 
-This guide covers tenancy 0.16.7 with Node.js ^22.23.4 || ^24.22.1, NestJS 10, 11 or ^12.0.1, and Prisma 6/7. In an existing NestJS app using PostgreSQL, run `npm ls @nestarc/tenancy @nestjs/core @prisma/client prisma` and use the quickstart tag matching the installed version.
+This guide covers tenancy 0.17.0 with Node.js ^22.23.4 || ^24.22.1, NestJS 10, 11 or ^12.0.1, and Prisma 6/7. In an existing NestJS app using PostgreSQL, run `npm ls @nestarc/tenancy @nestjs/core @prisma/client prisma` and use the quickstart tag matching the installed version.
+
+Tenancy 0.17.0 removes automatic detection of Prisma interactive transactions. If interactiveTransactionSupport was true, migrate every call on 0.16.7 before removing the option. TypeScript rejects both values in option literals. At runtime true throws during extension creation and false is ignored. Ordinary model queries keep the extension and failClosed: true. Upgrading from 0.16.7 requires no schema or RLS policy changes. RPC tenant ID validation remains opt-in.
+
+Before installing, check optional peer dependencies. Soft-delete 0.7.6 requires Tenancy ^0.15.0 || ^0.16.0 and Inbox 0.2.0 requires ^0.16.2 when Tenancy is present. Keep those integrations on a compatible 0.16.x version. The standalone root and /testing imports support skipLibCheck: false without optional cache, event or OpenTelemetry packages. TenancySpan, TenancySpanAttributes, TenancySpanContext and TenancyTraceState are type-only exports.
 
 Run `npx @nestarc/tenancy init` in an interactive terminal and review tenancy-setup.sql and tenancy.module-setup.ts. Both init and init --dry-run exit with code 1 when stdin is not a terminal. In CI, run `npx @nestarc/tenancy check` from the project directory containing the reviewed SQL and Prisma schema. After applying the SQL, use doctor --active with the runtime role and two tenant IDs that each have rows to verify live row visibility.
 
 - Agent usage guide: https://nestarc.dev/packages/tenancy/agent-guide
+- Upgrade from 0.16.7: https://nestarc.dev/packages/tenancy/migration#upgrade-to-0-17-0
+- Korean upgrade guide: https://nestarc.dev/ko/packages/tenancy/#upgrade-to-0-17-0
 - Installation and role/RLS prerequisites: https://nestarc.dev/packages/tenancy/installation
 - Authentication and identifier extraction: https://nestarc.dev/packages/tenancy/extractors
 - Caching personalized responses: https://nestarc.dev/packages/tenancy/caching#responses-that-vary-by-user
@@ -100,16 +106,18 @@ Run `npx @nestarc/tenancy init` in an interactive terminal and review tenancy-se
 - Resource-key migration: https://nestarc.dev/packages/tenancy/non-http-resources#migrating-tenant-resource-key-separators
 - CLI check and JSON doctor: https://nestarc.dev/packages/tenancy/cli
 - Benchmark results and methodology: https://nestarc.dev/packages/tenancy/benchmark
-- Runnable source example: https://github.com/nestarc/nestjs-tenancy/tree/v0.16.7/examples/quickstart
-- Release source: https://github.com/nestarc/nestjs-tenancy/releases/tag/v0.16.7
+- Runnable source example: https://github.com/nestarc/nestjs-tenancy/tree/v0.17.0/examples/quickstart
+- Release source: https://github.com/nestarc/nestjs-tenancy/releases/tag/v0.17.0
 
 Upgrade the actual Node binary used by services, containers, CI, and workers. Installing tenancy or updating a lockfile does not patch Node's embedded Brotli decoder. Update every application-owned body-parser copy to at least 1.20.9 in the 1.x line or 2.4.0 in the 2.x line; repository overrides do not propagate to consumers. Apply runtime/parser updates even to recipes pinned to tenancy 0.16.1.
 
 Since 0.16.2, TenantResourceKey rejects empty or ASCII-digit-only separators at construction, regardless of the missing-context policy. Default ':' and other valid separators keep their exact key format; TenantCacheInterceptor is unaffected. Before upgrading affected configurations, stop old readers/writers, invalidate affected disposable caches or migrate durable resources using independently verified tenant ownership, and prohibit fallback reads of ambiguous keys. Never infer ownership by splitting an old key. No database schema or RLS policy migration is required from 0.16.1.
 
-Use TypeScript NodeNext on NestJS 12. The optional NestJS 12 peers are @nestjs/cache-manager ^12.0.5 and @nestjs/event-emitter ^12.0.3. For a background task, restore a verified tenant context and reject a missing, bypassed or mismatched tenant before binding the transaction. Never derive the authorized tenant from a tool argument.
+Use TypeScript NodeNext on NestJS 12. The optional NestJS 12 peers are @nestjs/cache-manager ^12.0.5 and @nestjs/event-emitter ^12.0.3. Register TenancyModule.forRoot() or TenancyModule.forRootAsync() once and inject TenancyContext and TenancyService into workers in other modules. For a background task, restore a verified tenant context and reject a missing, bypassed or mismatched tenant before binding the transaction. Never derive the authorized tenant from a tool argument.
 
-Use tenancyTransaction() on the base client when tenancy opens the transaction. When audit-log owns the transaction, pass tenancyTransactionCallback(tenancyService, work) directly to withAuditTransaction(). If the owner wraps the transaction client, forward the numeric row count from $executeRaw. Numeric 1 runs the callback, numeric 0 signals a conflicting tenant, and any other value raises Invalid tenant binding row count. Database errors propagate to the owner. The helper also rejects a missing tenant or a root client.
+Use tenancyTransaction(base, service, work) on the raw client to start a transaction. If your app opens it, use base.$transaction(tenancyTransactionCallback(service, work)). If an owner already supplied tx, call await tenancyTransactionCallback(service, work)(tx). Use only the supplied tx for queries and parameterized SQL. Set required tenant fields explicitly on writes.
+
+When audit-log owns the transaction, pass tenancyTransactionCallback(tenancyService, work) directly to withAuditTransaction(). If the owner wraps the transaction client, forward the numeric row count from $executeRaw. Numeric 1 runs the callback, numeric 0 signals a conflicting tenant, and any other value raises Invalid tenant binding row count. Database errors propagate to the owner. The helper also rejects a missing tenant or a root client.
 
 Register authentication middleware with app.use() before app.init() or app.listen(). The generated HTTP setup checks the selected tenant against request.user.allowedTenantIds in onTenantResolved. Populate memberships from the verified principal. For JWT extraction, authenticate the same token and verify its signature, issuer, audience, and lifetime. The extractor checks numeric exp and nbf.
 

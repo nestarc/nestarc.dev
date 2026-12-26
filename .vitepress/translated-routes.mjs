@@ -46,6 +46,11 @@ const sharedSections = {
 const approvalDetails = ['#approval-binding', '#recover-a-lost-response']
 
 export function localeSwitchLink(relativePath, locale, hash = '') {
+  // The Korean package page includes the 0.17.0 migration guide.
+  if (hash === '#upgrade-to-0-17-0') {
+    if (locale === 'ko' && relativePath === 'packages/tenancy/migration.md') return '/ko/packages/tenancy/' + hash
+    if (locale === 'root' && relativePath === 'ko/packages/tenancy/index.md') return '/packages/tenancy/migration' + hash
+  }
   // The Korean overview combines the English installation and approval guides.
   if (locale === 'ko' && relativePath === 'packages/actions/installation.md') {
     return '/ko/packages/actions/#first-read'

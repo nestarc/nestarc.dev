@@ -50,6 +50,8 @@ The core can run independently. The [published-package checks](https://github.co
 | [Audit Log 0.9.1](/packages/audit-log/) | Record the domain change and accountable identities in the same transaction as the write. |
 | [Outbox 0.5.0](/packages/outbox/) | Stage external delivery at commit. A conditional retry can target the specific failed attempt a person reviewed. |
 
+For a new integration with [Tenancy 0.17.0](/packages/tenancy/), bind the authorized tenant to the worker’s existing Prisma transaction with `tenancyTransactionCallback()`. Keep every business query on the supplied `tx`. The [transaction migration guide](/packages/tenancy/migration#upgrade-to-0-17-0) explains how to replace automatic detection.
+
 The [NestJS 11 Prisma example](https://github.com/nestarc/actions/blob/v0.2.0/examples/prisma/README.md) binds the ledger, business update, audit and Outbox to one transaction. A receipt confirms that transaction. Check the receiver separately for effects outside PostgreSQL.
 
 [API overview](/api/actions/modules) · [Core API](/api/actions/) · [PostgreSQL adapter](/api/actions/postgres)

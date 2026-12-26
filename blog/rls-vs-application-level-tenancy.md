@@ -3,8 +3,8 @@ title: "RLS vs Application-Level Tenancy: Which One Should You Choose?"
 date: 2026-04-06
 description: "Compare PostgreSQL Row Level Security with application-level WHERE clauses for multi-tenant NestJS apps — security, performance, and complexity trade-offs."
 author: nestarc
-reviewed: 2026-12-18
-versionScope: "@nestarc/tenancy 0.16.7, NestJS 10/11/12.0.1+, Prisma 6/7, and PostgreSQL"
+reviewed: 2026-12-26
+versionScope: "@nestarc/tenancy 0.17.0, NestJS 10/11/12.0.1+, Prisma 6/7, and PostgreSQL"
 ---
 
 # RLS vs Application-Level Tenancy: Which One Should You Choose?
@@ -76,6 +76,7 @@ The downside: **setup complexity**. This tenant-context design needs policies on
 `@nestarc/tenancy` reduces the RLS setup complexity while keeping enforcement in PostgreSQL:
 
 - **Ordinary queries** — the Prisma extension sets the tenant in the transaction that runs the model query
+- **Interactive transactions and raw SQL** — `tenancyTransaction()` opens a transaction on the raw Prisma client and binds the tenant before your first query
 - **Caller-owned transactions** — `tenancyTransactionCallback()` binds the tenant on the transaction client supplied by the owner, including audit-log’s `withAuditTransaction()`
 - **CLI scaffolding** — generates RLS policies from your Prisma schema
 - **Explicit missing-context behavior** — `failClosed: true` rejects model access without context; restrictive SQL policies provide an independent database boundary
@@ -95,6 +96,8 @@ await tenancyPrisma.task.findMany();
 ```
 
 The extension sets the transaction-local tenant context, while the database applies the RLS policy. You still need to deploy and test policies, use the extended client consistently, separate privileged cross-tenant paths, and verify table-owner behavior.
+
+[Tenancy 0.17.0 removes automatic interactive transaction detection](/packages/tenancy/migration#upgrade-to-0-17-0). If you enabled `interactiveTransactionSupport`, move those calls to the helpers on 0.16.7 before upgrading. Run every statement on the supplied `tx` and set required tenant fields on writes. Upgrading from 0.16.7 leaves the schema and RLS policies unchanged.
 
 ## Decision Checklist
 
@@ -117,4 +120,4 @@ Choose **RLS** (with `@nestarc/tenancy`) if:
 - [Multi-Tenant NestJS Guide](/guide/multi-tenant-saas#start-with-a-working-example) — pinned authenticated example, runtime roles, and isolation tests
 - [PostgreSQL Row Security Policies](https://www.postgresql.org/docs/current/ddl-rowsecurity.html) — authoritative policy and owner-bypass behavior
 
-For NestJS 12, use [Tenancy 0.16.7 with NodeNext](/packages/tenancy/migration#upgrade-to-0-16-7) and check that each worker binds its own tenant before querying. Tenancy **0.16.7** requires Node.js `^22.23.4 || ^24.22.1` and rejects empty or ASCII-digit-only resource-key separators. Review the [0.16.2 upgrade](/packages/tenancy/migration#upgrade-to-0-16-2), including application-owned HTTP parser updates. Applications upgrading from 0.15 or earlier must also apply the [0.16 RLS and lifecycle changes](/packages/tenancy/migration#upgrade-to-0-16).
+For NestJS 12, use [NodeNext](/packages/tenancy/migration#upgrade-to-0-16-7) and check that each worker binds its own tenant before querying. Tenancy **0.17.0** requires Node.js `^22.23.4 || ^24.22.1` and rejects empty or ASCII-digit-only resource-key separators. Review the [0.16.2 upgrade](/packages/tenancy/migration#upgrade-to-0-16-2), including application-owned HTTP parser updates. Applications upgrading from 0.15 or earlier must also apply the [0.16 RLS and lifecycle changes](/packages/tenancy/migration#upgrade-to-0-16).

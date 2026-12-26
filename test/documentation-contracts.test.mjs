@@ -391,7 +391,7 @@ test('current releases retain tenancy safeguards and share Prisma 6/7 auth suppo
   const rbacGuide = await read('guide/rbac-access-control.md')
   const changelog = await read('changelog.md')
 
-  assert.equal(packageCatalog.find(({ slug }) => slug === 'tenancy')?.version, '0.16.7')
+  assert.equal(packageCatalog.find(({ slug }) => slug === 'tenancy')?.version, '0.17.0')
   assert.equal(packageCatalog.find(({ slug }) => slug === 'jobs')?.version, '0.4.2')
   assert.equal(packageCatalog.find(({ slug }) => slug === 'api-keys')?.version, '0.4.0')
 
@@ -400,7 +400,7 @@ test('current releases retain tenancy safeguards and share Prisma 6/7 auth suppo
   assert.match(tenancyDocs, /TenantResourceKey/)
   assert.match(tenancyDocs, /TenantSearch/)
   assert.match(tenancyDocs, /maxWait: 2_000/)
-  assert.match(tenancyDocs, /`interactiveTransactionSupport: true` is deprecated/)
+  assert.match(tenancyDocs, /0\.17\.0 removed `interactiveTransactionSupport`/)
   assert.match(tenancyDocs, /PgBouncer 1\.25\.2 transaction mode/)
 
   assert.match(apiKeysIndex, /Prisma 5\/6\/7/)
@@ -917,6 +917,35 @@ test('tenancy guides preserve authentication, RLS, and identifier boundaries', a
   assert.match(agent, /doctor --json/)
   assert.match(llms, /https:\/\/nestarc\.dev\/packages\/tenancy\/agent-guide/)
   assert.match(llms, /not a ranking or citation signal/)
+})
+
+test('Tenancy migration guidance matches the published API and both quickstarts', async () => {
+  const { version } = packageCatalog.find(pkg => pkg.slug === 'tenancy')
+  const [api, migration, korean, agents, englishStart, koreanStart, history] = await Promise.all([
+    'api/tenancy/index.md', 'packages/tenancy/migration.md', 'ko/packages/tenancy/index.md',
+    'public/llms.txt', 'getting-started.md', 'ko/getting-started.md', 'changelog.md',
+  ].map(read))
+  assert.doesNotMatch(api, /interactiveTransactionSupport/)
+  for (const name of ['TenancySpan', 'TenancySpanAttributes', 'TenancySpanContext', 'TenancyTraceState']) {
+    assert.ok(api.includes('id="api-' + name.toLowerCase() + '"'), 'Missing public type ' + name)
+  }
+  const upgrade = migration.split('## Upgrade to 0.17.0\n')[1]
+  const agentGuide = agents.split('## @nestarc/tenancy ')[1]?.split('\n## ')[0]
+  for (const page of [upgrade, korean, agentGuide]) {
+    for (const term of ['interactiveTransactionSupport', 'tenancyTransaction(', 'tenancyTransactionCallback(',
+      'TenancyContext', 'skipLibCheck: false', '^0.16.0', '^0.16.2']) {
+      assert.ok(page?.includes(term), 'Missing Tenancy migration detail ' + term)
+    }
+  }
+  for (const page of [englishStart, koreanStart]) {
+    assert.ok(page.includes('npm install --save-exact @nestarc/tenancy@' + version))
+    assert.ok(page.includes('nestjs-tenancy/tree/v' + version + '/examples/quickstart'))
+    assert.ok(page.includes('#upgrade-to-0-17-0'))
+  }
+  assert.ok(history.includes('[tenancy](#nestarc-tenancy) | [' + version + ']'))
+  const hash = '#upgrade-to-0-17-0'
+  assert.equal(localeSwitchLink('packages/tenancy/migration.md', 'ko', hash), '/ko/packages/tenancy/' + hash)
+  assert.equal(localeSwitchLink('ko/packages/tenancy/index.md', 'root', hash), '/packages/tenancy/migration' + hash)
 })
 
 test('tenancy installation checks the generated policy file before applying it', async () => {

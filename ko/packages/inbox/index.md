@@ -47,7 +47,7 @@ description: "@nestarc/inbox 0.2.0으로 NestJS·Prisma·PostgreSQL에서 웹훅
 | Prisma client | `^7.10.1` |
 | PostgreSQL | 통합·프로세스 종료 복구 테스트는 16과 18에서 수행 |
 | Node.js | 패키지 engine은 `>=22.12.0`; 전체 검증과 선택적 tenancy 예제는 22.23.4+ 또는 24.22.1+ 기준 |
-| 선택적 tenancy | `@nestarc/tenancy ^0.16.2`; core 실행에는 불필요 |
+| 선택적 Tenancy | `@nestarc/tenancy ^0.16.2` (0.17.0 제외). Inbox는 Tenancy 없이도 실행할 수 있습니다. |
 
 Nest core, `reflect-metadata`, `rxjs`도 peer로 선언되어 있습니다. 실제 의존성 범위는 [배포 버전의 package.json](https://github.com/nestarc/inbox/blob/v0.2.0/package.json)에서 확인하세요.
 

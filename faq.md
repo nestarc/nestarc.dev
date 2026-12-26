@@ -70,13 +70,14 @@ Each package works on its own. When combining them, check the optional peer rang
 
 - The [Jobs 0.4.2 bridge](/packages/jobs/outbox-bridge) accepts Outbox `^0.2.1 || ^0.3.0 || ^0.4.0`. Its shutdown example uses **0.4.1**. Keep that pairing separate from the **0.5.0** conditional retry example.
 - The [soft-delete lifecycle recipe](/guide/prisma-extension-chaining) pins tenancy **0.16.4**, audit-log **0.8.0** and soft-delete **0.7.6**.
+- Soft-delete 0.7.6 and Inbox 0.2.0 both exclude Tenancy 0.17.0. If you install either alongside Tenancy, [choose a compatible 0.16.x release](/packages/tenancy/migration#check-optional-integrations).
 
 ### Which NestJS versions are supported?
 
 | Package | NestJS versions |
 | --- | --- |
 | [Actions](/packages/actions/) 0.2.0 | `^11.2.8` or `^12.0.1` |
-| [Tenancy](/packages/tenancy/) 0.16.7 and [Audit Log](/packages/audit-log/) 0.9.1 | 10, 11 or `^12.0.1` |
+| [Tenancy](/packages/tenancy/) 0.17.0 and [Audit Log](/packages/audit-log/) 0.9.1 | 10, 11 or `^12.0.1` |
 | [Idempotency](/packages/idempotency/) 1.1.0 | 10, 11 or `^12.7.2` |
 | [Outbox](/packages/outbox/) 0.5.0 | 10, 11 or 12 |
 | [Inbox](/packages/inbox/) 0.2.0 | `^11.2.8` |
@@ -119,11 +120,12 @@ Run `npx @nestarc/tenancy check` to compare your Prisma schema with the reviewed
 
 ### set_config does not work inside interactive transactions
 
-By default, the Prisma extension uses batch transactions internally. `set_config` does not propagate into interactive transactions (`$transaction(async (tx) => ...)`).
+The Prisma extension sets the tenant for each ordinary model query in its own batch transaction. An interactive transaction needs the tenant set on its own connection. Tenancy 0.17.0 removed automatic detection. If you enabled `interactiveTransactionSupport`, [migrate the calls on 0.16.7](/packages/tenancy/migration#upgrade-to-0-17-0) before deleting the option. Passing `true` now throws when creating the extension.
 
 Choose the helper that matches the transaction owner:
 
-- For an application-owned transaction, call `tenancyTransaction(basePrisma, tenancyService, callback)`.
+- To start a new transaction, call `tenancyTransaction(basePrisma, tenancyService, callback)` on the raw client.
+- If your application opens the transaction, use `basePrisma.$transaction(tenancyTransactionCallback(tenancyService, callback))`.
 - For an audit-owned transaction, pass `tenancyTransactionCallback(tenancyService, callback)` directly to `withAuditTransaction()`. Build the audited client from the base client and keep the per-query tenancy extension on a separate client. Use the supplied transaction client for model operations.
 
 If the owner wraps the transaction client, return Prisma’s numeric row count from `$executeRaw`. A count of `1` runs the callback. A count of `0` means the transaction is already bound to another tenant. Since 0.16.6, any other value, including `undefined` or the string `"1"`, raises `Invalid tenant binding row count`. A database error propagates to the owner.

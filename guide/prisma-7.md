@@ -14,7 +14,7 @@ Check your package and Prisma versions in the [compatibility matrix](#compatibil
 
 <PrismaCompatibilityTable />
 
-Prisma 7 requires Node.js `^20.19.0`, `^22.12.0`, or `>=24.0.0`. Choose a runtime supported by every package you install. Tenancy 0.16.7 and Audit Log 0.9.1 require Node.js `^22.23.4 || ^24.22.1`. API Keys 0.4 declares Node.js 22.13+ within the 22.x line or Node.js 24.x. Outbox 0.5.0 requires Node 22+, while Jobs 0.4 and Idempotency 1.1.0 support Node 22/24.
+Prisma 7 requires Node.js `^20.19.0`, `^22.12.0`, or `>=24.0.0`. Choose a runtime supported by every package you install. Tenancy 0.17.0 and Audit Log 0.9.1 require Node.js `^22.23.4 || ^24.22.1`. API Keys 0.4 declares Node.js 22.13+ within the 22.x line or Node.js 24.x. Outbox 0.5.0 requires Node 22+, while Jobs 0.4 and Idempotency 1.1.0 support Node 22/24.
 
 For [Actions 0.2.0 with Tenancy, Idempotency, Audit Log and Outbox](/packages/actions/#how-the-packages-fit-together), the [published-package checks](https://github.com/nestarc/actions/blob/v0.2.0/test/consumers/README.md#verify-published-packages) cover NestJS 11.2.8 and 12.7.2 with Prisma 7.10.1. Use TypeScript `NodeNext` on NestJS 12. Idempotency 1.1.0 sets the shared NestJS 12 minimum at 12.7.2. The PostgreSQL recovery example with Inbox runs on NestJS 11.
 
@@ -84,7 +84,11 @@ Pass this client or one of its model delegates to nestarc exactly as you did wit
 
 ### tenancy
 
-Apply `createPrismaTenancyExtension()` to the generated base client. Tenancy 0.16.7 supports Prisma 6/7 and NestJS 10, 11 and `^12.0.1`. Prisma 6 applications can keep their current client construction. In a [delegated worker transaction](/packages/tenancy/installation#delegated-worker-transactions), verify the task's tenant and bind it on the connection performing the write.
+Apply `createPrismaTenancyExtension()` to the generated base client for ordinary model queries. Tenancy 0.17.0 supports Prisma 6/7 and NestJS 10, 11 and `^12.0.1`. Prisma 6 applications can keep their current client construction.
+
+Tenancy 0.17.0 removes `interactiveTransactionSupport`. For interactive transactions or raw SQL, use `tenancyTransaction()` on the raw base client or pass `tenancyTransactionCallback()` to the transaction owner. Use the supplied `tx` for every statement and set required tenant fields on writes. [Migrate existing transactions on 0.16.7](/packages/tenancy/migration#upgrade-to-0-17-0) before upgrading.
+
+In a [delegated worker transaction](/packages/tenancy/installation#delegated-worker-transactions), verify the task's tenant and bind it on the connection performing the write.
 
 ### soft-delete
 
@@ -125,7 +129,7 @@ For manual events on SQL Server, follow its separate [provider setup](/packages/
 ::: info Atomic soft-delete lifecycle tuple
 Use tenancy 0.16.4, audit-log 0.8.0, and soft-delete 0.7.6 with NestJS 10/11 and Node.js `^22.23.4 || ^24.22.1`. Upgrade soft-delete 0.7.5 or earlier to 0.7.6 before installing this combination. The release checks cover Prisma 6.19.3 and 7.10.1 consumers on Node.js 22.23.4 and 24.22.1.
 
-Soft-delete 0.7.6 excludes Audit Log 0.9.x from its optional peer range. Keep this lifecycle recipe on Audit Log 0.8.0.
+Soft-delete 0.7.6 excludes Tenancy 0.17.0 and Audit Log 0.9.x from its optional peer ranges. Keep the lifecycle versions pinned.
 
 Configure ordinary per-query tenancy on a separate client derived from the same `basePrisma`. For audited lifecycle writes, build the client below from the base, using the generated `Prisma` namespace and deployed table mappings:
 

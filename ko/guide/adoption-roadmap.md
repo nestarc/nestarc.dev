@@ -59,6 +59,7 @@ Actions 없이도 각 패키지를 사용할 수 있습니다. 새 서비스라�
 
 ## 함께 설치할 때 확인할 버전
 
+- **테넌트 격리** — [Tenancy 0.17.0](/ko/packages/tenancy/#upgrade-to-0-17-0)에서는 Prisma 대화형 트랜잭션에 테넌트를 명시적으로 설정하세요. Soft Delete 0.7.6이나 Inbox 0.2.0을 함께 설치한다면 [호환되는 0.16.x 조합(영문)](/packages/tenancy/migration#check-optional-integrations)을 유지하세요.
 - **삭제와 감사 기록** — [Prisma 확장 적용 순서(영문)](/guide/adoption-roadmap#prisma-extension-order) 예제는 Tenancy 0.16.4, Audit Log 0.8.0, Soft Delete 0.7.6 조합을 사용합니다. Soft Delete 0.7.6은 Audit Log 0.9.x를 지원하지 않습니다.
 - **이벤트 전달** — [Jobs 0.4.2 연동 예제(영문)](/packages/jobs/outbox-bridge)는 Outbox 0.4.1을 사용합니다. Actions로 특정 실패 건의 재시도를 승인하려면 Outbox 0.5.0에서 실패 추적을 켜세요. Inbox 0.2.0을 함께 설치한다면 NestJS `^11.2.8`과 Prisma `^7.10.1`이 필요합니다.
 

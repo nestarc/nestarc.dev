@@ -46,6 +46,6 @@ docker compose down
 기본 패키지는 NestJS 10·11·12.0.1 이상인 12.x와 Prisma 5·6·7을 지원합니다. SQL Server에서는 수동 기록과 관리형 트랜잭션, 고객사별 이력 조회를 사용할 수 있습니다. 자동 추적과 Outbox 전송은 PostgreSQL에서 지원합니다.
 
 - [감사 기록을 Outbox로 전송하기](/packages/audit-log/atomic-outbox) 예제는 audit-log 0.9.1과 Outbox 0.4.1로 실행합니다. 소비자는 고객사와 감사 ID를 기준으로 중복 전달을 처리합니다.
-- [삭제와 복구 이력 남기기](/guide/prisma-extension-chaining)에는 **tenancy 0.16.4, audit-log 0.8.0, soft-delete 0.7.6** 조합을 유지하세요. soft-delete 0.7.6의 선택적 peer 의존성은 audit-log 0.9.x를 허용하지 않습니다.
+- [삭제와 복구 이력 남기기](/guide/prisma-extension-chaining)에는 **tenancy 0.16.4, audit-log 0.8.0, soft-delete 0.7.6** 조합을 유지하세요. soft-delete 0.7.6의 선택적 peer 의존성은 tenancy 0.17.0과 audit-log 0.9.x를 허용하지 않습니다.
 
 [설치](/packages/audit-log/installation) · [업그레이드](/packages/audit-log/migration) · [조회](/packages/audit-log/query-api) · [0.9.1 변경 이력](https://github.com/nestarc/nestjs-audit-log/blob/v0.9.1/CHANGELOG.md)

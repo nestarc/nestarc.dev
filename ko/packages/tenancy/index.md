@@ -1,28 +1,47 @@
 ---
 title: NestJS 멀티테넌시와 PostgreSQL RLS
-description: "@nestarc/tenancy 0.16.7의 NestJS 12 지원 범위와 위임 작업의 테넌트 권한 확인, Prisma 트랜잭션과 PostgreSQL RLS 격리 검증을 설명합니다."
+description: "@nestarc/tenancy 0.17.0에서 Prisma 트랜잭션 자동 감지를 대체하는 방법과 독립 설치, 워커의 TenancyContext 주입, PostgreSQL RLS 격리 검증을 설명합니다."
 ---
 
 # NestJS 멀티테넌시와 PostgreSQL RLS
 
-`@nestarc/tenancy` **0.16.7**은 권한을 확인한 테넌트의 ID를 Prisma 트랜잭션에 전달합니다. PostgreSQL은 해당 ID와 RLS 정책에 따라 애플리케이션 역할이 읽거나 변경할 수 있는 행을 결정합니다.
+`@nestarc/tenancy` **0.17.0**은 앱이 접근 권한을 확인한 테넌트의 ID를 Prisma 트랜잭션에 전달합니다. PostgreSQL은 해당 ID와 행 수준 보안(RLS) 정책에 따라 애플리케이션 역할이 읽거나 변경할 수 있는 행을 결정합니다.
 
 코딩 에이전트로 기존 NestJS 앱에 적용할 때는 설치 버전 확인부터 두 테넌트의 격리 검증까지 순서대로 따라갈 수 있습니다. [AI 에이전트 사용 가이드(영문)](/packages/tenancy/agent-guide)
 
-## 0.16.7과 NestJS 12
+## 0.17.0으로 업그레이드하기 {#upgrade-to-0-17-0}
 
-0.16.6이 지원하던 NestJS 10·11에 **NestJS `^12.0.1`**을 추가했습니다. Node.js `^22.23.4 || ^24.22.1`과 Prisma 6·7 요구사항은 그대로입니다. 0.16.6에서 올릴 때 데이터베이스 스키마와 RLS 정책을 바꿀 필요가 없습니다.
+**0.17.0부터 Prisma 확장은 대화형 트랜잭션을 자동으로 감지하지 않습니다.** 앱이나 공통 설정에서 `interactiveTransactionSupport: true`를 사용했다면 **0.16.7에서 먼저** `$transaction` 호출을 아래와 같이 바꾸세요. 옵션만 삭제하면 기존 트랜잭션에 테넌트가 설정되지 않습니다.
+
+- **일반 모델 쿼리**만 실행한다면 기존 Prisma 확장을 유지하세요. 기본값은 계속 `failClosed: true`입니다.
+- **Tenancy가 트랜잭션을 열면** `tenancyTransaction(base, service, work, options)`를 호출하세요.
+- **앱이 직접 트랜잭션을 열면** `tenancyTransactionCallback(service, work)`의 반환값을 `base.$transaction()`의 첫 번째 인자로 전달하세요.
+- **이미 `tx`를 받았다면** 같은 트랜잭션에서 `await tenancyTransactionCallback(service, work)(tx)`를 호출하세요.
+
+`base`는 Tenancy 확장을 적용하기 전의 Prisma 클라이언트입니다. 두 헬퍼 모두 권한을 확인한 테넌트가 필요합니다. 트랜잭션이 끝날 때까지 테넌트를 바꾸지 마세요. 모델 쿼리와 매개변수화한 SQL은 모두 `work`가 받은 `tx`로 실행하고, 쓰기 작업에는 필수 테넌트 필드를 직접 지정하세요. 기존 `tx`에 다른 테넌트가 설정돼 있으면 콜백 헬퍼가 `work` 실행 전에 거부합니다.
+
+전환을 마친 뒤 모든 설정에서 `interactiveTransactionSupport`를 삭제하세요. 0.17.0에서는 TypeScript가 옵션 객체 리터럴의 `true`와 `false`를 모두 거부합니다. 런타임에 `true`를 전달하면 확장 생성 시 오류가 발생하고 `false`는 무시됩니다. 0.16.7에서 올릴 때 DB 스키마와 RLS 정책은 그대로 사용할 수 있습니다. [0.17.0 마이그레이션(영문)](/packages/tenancy/migration#upgrade-to-0-17-0)
+
+::: warning 함께 설치한 패키지의 지원 범위를 확인하세요
+`@nestarc/soft-delete` 0.7.5와 0.7.6은 Tenancy `^0.15.0 || ^0.16.0`을, [Inbox 0.2.0](/ko/packages/inbox/)은 선택적 연동에 `^0.16.2`를 요구합니다. 두 패키지 중 하나라도 함께 쓴다면 [호환되는 0.16.x 조합(영문)](/packages/tenancy/migration#check-optional-integrations)을 당분간 유지하세요. [보안 수정 지원 대상](https://github.com/nestarc/nestjs-tenancy/blob/v0.17.0/SECURITY.md#supported-versions)은 0.17.x로 바뀌었으므로 호환 버전이 나오면 함께 업그레이드하세요.
+:::
+
+## 0.17.0 설치
+
+Node.js `^22.23.4 || ^24.22.1`, NestJS 10·11 또는 `^12.0.1`, Prisma 6·7을 지원합니다. 다른 Nestarc 패키지는 필요 없습니다.
 
 ```bash
-npm install --save-exact @nestarc/tenancy@0.16.7
+npm install --save-exact @nestarc/tenancy@0.17.0
 npm ls @nestarc/tenancy @nestjs/common @nestjs/core @prisma/client
 ```
 
-NestJS 12에서는 `@nestjs/common`과 `@nestjs/core` 버전을 맞추고 TypeScript의 `module`과 `moduleResolution`을 모두 `NodeNext`로 설정하세요. 캐시와 이벤트를 사용한다면 `@nestjs/cache-manager`는 `^12.0.5`, `@nestjs/event-emitter`는 `^12.0.3`을 지원합니다. [여섯 가지 검증 조합](/packages/tenancy/migration#upgrade-to-0-16-7)
+`@nestarc/tenancy`와 `@nestarc/tenancy/testing`은 OpenTelemetry, 캐시, 이벤트 패키지 없이도 `skipLibCheck: false`로 타입 검사를 통과합니다. 라이브러리의 타입 선언에는 `TenancySpan`, `TenancySpanAttributes`, `TenancySpanContext`, `TenancyTraceState`를 사용할 수 있습니다. `@nestarc/tenancy/cache`를 쓸 때는 `@nestjs/cache-manager`와 `cache-manager`를 설치하세요.
 
 ## 에이전트가 위임받은 작업을 실행할 때
 
-예를 들어 [Actions](/ko/packages/actions/)로 승인한 역할 변경을 워커가 실행한다면, 시도할 때마다 서버가 사용자의 소속과 에이전트의 위임 권한을 다시 확인합니다. 검증한 테넌트로 `context.run()`을 호출한 뒤 저장된 작업의 테넌트와 대조하세요. 도구 입력이나 큐 메시지의 테넌트 값만으로 실행 권한을 부여하면 안 됩니다.
+0.17.0에서는 `TenancyModule.forRoot()` 또는 `TenancyModule.forRootAsync()`를 한 번 등록하면 다른 모듈의 워커에서도 `TenancyContext`와 `TenancyService`를 함께 주입받을 수 있습니다. 워커에 별도 프로바이더를 등록할 필요가 없습니다.
+
+예를 들어 [Actions](/ko/packages/actions/)로 승인한 역할 변경을 워커가 실행한다면, 시도할 때마다 서버가 사용자의 소속과 에이전트의 위임 권한을 다시 확인합니다. 주입받은 `TenancyContext`에서 `context.run(tenantId, callback)`을 호출하고, 권한을 확인한 테넌트와 저장된 작업의 테넌트를 대조하세요. 도구 입력이나 큐 메시지에서 가져온 값으로 컨텍스트를 설정하지 마세요.
 
 아래 코드는 트랜잭션 소유자가 전달한 Prisma 클라이언트 `tx`를 사용합니다. 업무 쿼리는 모두 `work`에 전달되는 클라이언트로 실행합니다.
 
@@ -46,7 +65,11 @@ export async function runTask<T>(
 
 [Actions 0.2.0의 Prisma 예제](https://github.com/nestarc/actions/blob/v0.2.0/examples/prisma/src/store.ts)는 감사 로그와 업무 변경, 액션 상태, 발송할 이벤트를 한 트랜잭션에 기록합니다. 예제의 액션 원장과 [승인 권한 발급 ID를 저장하는 테이블](/ko/packages/actions/#approval-binding)은 RLS 정책에서 `nestarc.tenant_id`를 사용합니다. Tenancy의 기본값은 `app.current_tenant`이므로 예제를 적용할 때 `dbSettingKey`를 `nestarc.tenant_id`로 맞추세요.
 
-[0.16.7의 PostgreSQL 검증 코드](https://github.com/nestarc/nestjs-tenancy/blob/v0.16.7/test/compat/fixture/templates/background.ts)는 NestJS 12.7.2와 Prisma 7.10.1에서 RLS를 강제하고 제한된 DB 역할로 두 테넌트의 작업을 동시에 실행합니다. 문맥이 없거나 일치하지 않거나 우회가 활성화되면 업무 쓰기가 시작되지 않습니다. 롤백과 연결 풀 재사용 후에도 다른 테넌트의 행이 보이지 않는지 검사합니다. [실행 방법](/packages/tenancy/installation#delegated-worker-transactions)
+[0.17.0의 PostgreSQL 검증 코드](https://github.com/nestarc/nestjs-tenancy/blob/v0.17.0/test/compat/fixture/templates/background.ts)는 NestJS 12.7.2와 Prisma 7.10.1에서 RLS를 강제하고 제한된 DB 역할로 두 테넌트의 작업을 동시에 실행합니다. 컨텍스트가 없거나 테넌트가 일치하지 않거나 우회가 활성화되면 쓰기가 시작되지 않습니다. 롤백과 연결 풀 재사용 후에도 다른 테넌트의 행이 보이지 않는지 검사합니다. [실행 방법](/packages/tenancy/installation#delegated-worker-transactions)
+
+## 0.16.7과 NestJS 12
+
+0.16.7부터 NestJS `^12.0.1`을 지원합니다. NestJS 12에서는 `@nestjs/common`과 `@nestjs/core` 버전을 맞추고 TypeScript의 `module`과 `moduleResolution`을 모두 `NodeNext`로 설정하세요. 캐시와 이벤트를 사용한다면 `@nestjs/cache-manager`는 `^12.0.5`, `@nestjs/event-emitter`는 `^12.0.3`을 지원합니다. [여섯 가지 검증 조합](/packages/tenancy/migration#verified-package-combinations)
 
 ## 0.16.6 업그레이드
 
@@ -84,8 +107,8 @@ audit-log 0.8.0을 추가하기 전에 soft-delete를 0.7.6으로 올리세요. 
 
 ## 반드시 확인할 점
 
-- 기본 테넌트 ID 검증은 UUID 형식입니다. 다른 형식이나 존재 확인이 필요하면 `validateTenantId`를 설정합니다.
-- `TenancyModule.forRoot()` 등록만으로 Prisma 쿼리가 격리되지는 않습니다. `createPrismaTenancyExtension()`으로 만든 확장 클라이언트를 사용해야 합니다.
+- HTTP에서는 기본으로 테넌트 ID의 UUID 형식을 검사합니다. 다른 형식이나 존재 확인이 필요하면 `validateTenantId`를 설정합니다. RPC의 테넌트 ID 검증은 선택 사항입니다.
+- `TenancyModule.forRoot()` 등록만으로 Prisma 쿼리가 격리되지는 않습니다. 일반 모델 쿼리에는 `createPrismaTenancyExtension()`으로 만든 확장 클라이언트를 사용하고, 대화형 트랜잭션과 직접 작성한 SQL은 [트랜잭션 헬퍼](#upgrade-to-0-17-0)로 처리하세요.
 - 테이블 소유자 우회를 막아야 한다면 `FORCE ROW LEVEL SECURITY`와 운영 DB 역할을 함께 검토합니다.
 - 배치와 큐 작업은 HTTP 요청 밖에서 실행되므로 `TenancyContext.run()`으로 컨텍스트를 명시하고, `missingContext: { policy: 'warn' | 'throw' }`로 누락을 관찰하거나 차단합니다.
 - 배포 전에 `npx @nestarc/tenancy check`로 생성 SQL과 스키마를 대조합니다. 적용 후에는 실제 애플리케이션 DB 역할로 `doctor`를 실행합니다. `doctor --active`를 실행할 때는 검사할 테이블에 데이터가 있는 서로 다른 두 테넌트의 ID를 `--tenant-a`와 `--tenant-b`로 지정하세요. 행 격리와 커밋·롤백 후 컨텍스트 해제까지 검사합니다. [실행 예제](/packages/tenancy/cli#audit-the-live-database)
@@ -97,4 +120,4 @@ audit-log 0.8.0을 추가하기 전에 soft-delete를 0.7.6으로 올리세요. 
 
 0.15 이하에서 업그레이드한다면 0.16.0의 변경사항도 적용해야 합니다. 현재 배포에는 0.16.2에서 상향한 Node.js 요구사항을 적용하세요. lifecycle event의 raw `request` 필드는 제거되었으므로 `requestSummary`를 사용합니다. TEXT/UUID tenant 컬럼에 맞춘 정책과 비어 있지 않은 컨텍스트를 요구하는 restrictive RLS guard가 생성됩니다. 기존 배포도 SQL diff와 정책 이름을 검토한 뒤 재적용하고 `check`와 `doctor`로 확인해야 합니다.
 
-RPC에는 명시적인 `TenantIdValidator`를 연결하고 producer 인증과 테넌트 권한도 확인합니다. 0.16.3부터 누락된 컨텍스트의 진단 훅과 tenancy 이벤트 리스너는 비동기 작업의 Promise를 반환하면 거부 사유가 로그에 기록됩니다. `interactiveTransactionSupport`는 0.17에서 제거될 예정입니다. 이 옵션으로 삭제·감사 연동을 구성했다면 0.16.4의 콜백으로 바꿀 수 있습니다. [버전별 마이그레이션](/packages/tenancy/migration#upgrade-to-0-16-4)
+RPC에는 명시적인 `TenantIdValidator`를 연결하고 producer 인증과 테넌트 권한도 확인합니다. 0.16.3부터 누락된 컨텍스트의 진단 훅과 tenancy 이벤트 리스너는 비동기 작업의 Promise를 반환하면 거부 사유가 로그에 기록됩니다. [버전별 마이그레이션](/packages/tenancy/migration#upgrade-to-0-16-4)

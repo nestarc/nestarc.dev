@@ -66,7 +66,9 @@ Payload and context roots must be plain objects. Root primitives, arrays, functi
 
 Payloads must not contain `__nestarcCtx` or `__nestarcJob`. Both are reserved for the internal context and BullMQ persistence envelopes; the library throws `jobs_reserved_payload_key` at enqueue time. Keep contextual data in `opts.context` (or your extractor), not inside the payload.
 
-## Why this matters for `@nestarc/tenancy`
+## Bind a worker's Prisma transaction to a tenant {#why-this-matters-for-nestarc-tenancy}
+
+In Tenancy 0.17.0, a NestJS worker can inject `TenancyContext` alongside `TenancyService` after registering `TenancyModule.forRoot()` or `forRootAsync()`. The static Jobs configuration above constructs the context directly. Both approaches use the same async-local storage.
 
 `TenancyContext.run()` restores the tenant in AsyncLocalStorage. For database work, use the tenancy Prisma extension for ordinary model queries or `tenancyTransaction()` to open a tenant-scoped transaction. If the handler calls an audit transaction owner, pass `tenancyTransactionCallback()` from tenancy 0.16.4 or later to that owner. PostgreSQL evaluates the deployed RLS policies on the restricted runtime connection after the tenant setting is applied. See [Tenancy installation](/packages/tenancy/installation#interactive-transactions).
 

@@ -1,8 +1,10 @@
 ---
-description: "Upgrade @nestarc/tenancy through 0.16.7, including interactive CLI setup, CI drift checks, Prisma transaction wrappers, and PostgreSQL RLS."
+description: "Upgrade @nestarc/tenancy to 0.17.0. Replace automatic Prisma transaction detection, check optional package compatibility and verify tenant isolation under PostgreSQL RLS."
 ---
 
 # Migration Guide
+
+**Upgrading from 0.16.7?** [Review Prisma transactions](#upgrade-to-0-17-0) before installing 0.17.0. If your application uses only ordinary model queries and omits `interactiveTransactionSupport`, the extension needs no changes.
 
 From 0.16.6, follow the [0.16.7 upgrade](#upgrade-to-0-16-7) for NestJS 12 support. If you run 0.16.5, start with the [0.16.6 upgrade](#upgrade-to-0-16-6). For earlier releases back to 0.11.x, follow the intervening changes, including the [0.16.2 runtime and resource-key requirements](#upgrade-to-0-16-2) and [0.16.4 audit transaction setup](#upgrade-to-0-16-4).
 
@@ -23,14 +25,15 @@ The 0.12–0.15 release notes do not declare a tenancy-owned database migration.
 | 0.16.5 | `^22.23.4 \|\| ^24.22.1` | `^6.0.0 \|\| ^7.0.0` | 10 or 11 | Package update only from 0.16.4. |
 | 0.16.6 | `^22.23.4 \|\| ^24.22.1` | `^6.0.0 \|\| ^7.0.0` | 10 or 11 | Replace unattended CLI generation with `check`. Forward the numeric tenant-binding row count from Prisma transaction wrappers. |
 | 0.16.7 | `^22.23.4 \|\| ^24.22.1` | `^6.0.0 \|\| ^7.0.0` | 10, 11 or `^12.0.1` | On NestJS 12 use TypeScript NodeNext and compatible optional integrations. |
+| 0.17.0 | `^22.23.4 \|\| ^24.22.1` | `^6.0.0 \|\| ^7.0.0` | 10, 11 or `^12.0.1` | Remove `interactiveTransactionSupport` after migrating interactive transactions to explicit helpers. |
 
-The earlier rows record historical engine declarations. Patch the actual runtime and HTTP parser graph even if the application temporarily retains an older tenancy artifact. The 0.16.7 engine range covers Node 22 and 24.
+The earlier rows record historical engine declarations. Patch the actual runtime and HTTP parser graph even if the application temporarily retains an older tenancy artifact. The 0.17.0 engine range covers Node 22 and 24.
 
-Prisma 6 remains supported through 0.16. If you are upgrading both tenancy and Prisma, the lowest-risk sequence is:
+Tenancy 0.17.0 supports Prisma 6. If you are also moving to Prisma 7, use separate deployments for the two upgrades.
 
-1. Upgrade the runtime to Node `^22.23.4 || ^24.22.1` for the 0.16.7 target, and update the application's HTTP parser graph.
+1. Upgrade the runtime to Node `^22.23.4 || ^24.22.1` for the 0.17.0 target, and update the application's HTTP parser graph.
 2. Upgrade `@nestarc/tenancy` through 0.16.7 while staying on Prisma 6, reviewing the 0.16 RLS upgrade and any 0.16.2 resource-key migration separately.
-3. Verify tenant isolation.
+3. Migrate interactive transactions on 0.16.7 and verify tenant isolation. Upgrade to 0.17.0 and repeat the checks.
 4. Migrate Prisma 6 to Prisma 7 as a separate deployment.
 
 This separates tenancy behavior from generated-client and driver-adapter changes and gives each transition its own rollback point.
@@ -71,7 +74,7 @@ Before changing dependencies:
 - Run the application build, unit tests, and PostgreSQL-backed tenant-isolation tests.
 - Verify tenant A cannot read or mutate tenant B rows.
 - Verify a request with a missing, invalid, or mismatched tenant identity follows your intended status and logging policy.
-- Exercise each interactive transaction path. Use `tenancyTransaction()` when tenancy opens the transaction and `tenancyTransactionCallback()` when audit-log opens it.
+- Exercise each interactive transaction path. Use `tenancyTransaction()` when tenancy opens the transaction and `tenancyTransactionCallback()` when your application or another component opens it.
 - Check RLS policy drift:
 
 ```bash
@@ -351,7 +354,7 @@ const extension = createPrismaTenancyExtension(tenancyService, {
 
 If `autoInjectTenantId` is enabled, `tenantIdField` is the Prisma data field name. For a schema field declared as `tenantId String @map("tenant_id")`, configure `tenantIdField: 'tenantId'`; the `@map` attribute handles the PostgreSQL column name.
 
-If interactive transactions are used, pass the same key to `tenancyTransaction()`. Prefer that helper for new code because it uses public Prisma APIs; `interactiveTransactionSupport: true` relies on Prisma internals and should be covered by E2E tests for the exact Prisma version.
+In 0.14, pass the same key to `tenancyTransaction()` for interactive transactions. The old `interactiveTransactionSupport` option relied on Prisma internals and was [removed in 0.17.0](#upgrade-to-0-17-0).
 
 ### Verify 0.14
 
@@ -385,7 +388,7 @@ Do not promote a generated-client change based only on TypeScript compilation; s
 npm install @nestarc/tenancy@0.15.0
 ```
 
-Version 0.15 keeps the 0.14 Node, NestJS, Prisma, and database-schema requirements. Its changes are additive except that transparent `interactiveTransactionSupport` is now deprecated.
+Version 0.15 kept the 0.14 Node, NestJS, Prisma and database requirements. It deprecated the `interactiveTransactionSupport` option.
 
 ### Move interactive transactions to the public helper
 
@@ -401,7 +404,7 @@ await tenancyTransaction(basePrisma, tenancyService, async (tx) => {
 });
 ```
 
-The deprecated transparent mode remains for compatibility but depends on Prisma internals. Prisma 6.19.3 with `PrismaPg` accepts `maxWait` without enforcing it under adapter-pool contention; use Prisma 6's native engine or enforce admission outside the helper if that bound is operationally required.
+Versions 0.15 and 0.16 retained the deprecated mode for compatibility. Prisma 6.19.3 with `PrismaPg` accepts `maxWait` without enforcing it under adapter-pool contention; use Prisma 6's native engine or enforce admission outside the helper if that bound is operationally required.
 
 ### Choose a non-HTTP missing-context policy
 
@@ -482,7 +485,7 @@ After rollback, rerun the same package-version, build, drift, and tenant-isolati
 7. Keep the module's `dbSettingKey` canonical. Remove conflicting extension/transaction overrides and use the same key in the CLI.
 8. Add an explicit sync/async `TenantIdValidator` to each `TenantContextInterceptor`. Invalid IDs always reject before the handler, independently of missing-context policy. RPC format validation does not authenticate the producer or authorize its tenant claim.
 
-Transparent `interactiveTransactionSupport` remains deprecated in 0.16.x and is scheduled for removal in 0.17. Use `tenancyTransaction()` for standalone transactions. For the audit-log and soft-delete integration, follow the [0.16.4 migration](#upgrade-to-0-16-4).
+0.16.x was the last line to accept `interactiveTransactionSupport`. [Migrate before upgrading to 0.17.0](#upgrade-to-0-17-0). Use `tenancyTransaction()` for standalone transactions. For the audit-log and soft-delete integration, follow the [0.16.4 migration](#upgrade-to-0-16-4).
 
 For rollback, restore the prior application and lockfile together. Review any explicit policy replacement separately; do not remove the non-empty-context protection merely to downgrade the runtime. Older code must not import the new RPC validator contract or consume removed event fields.
 
@@ -550,13 +553,13 @@ npm install --save-exact @nestarc/tenancy@0.16.4
 
 Applications using `tenancyTransaction()` continue to open tenant-scoped transactions on the base Prisma client. If `audit-log` opens the transaction for your soft-delete integration, migrate that path as follows:
 
-1. Pin `audit-log@0.8.0` and `soft-delete@0.7.6` for the current verified combination. Upgrade soft-delete from 0.7.5 or earlier before adding audit-log 0.8.0. Build the lifecycle client by applying the audit extension and then soft-delete to the **base** Prisma client. Keep the per-query tenancy extension on a separate client for ordinary model operations.
+1. Pin `audit-log@0.8.0` and `soft-delete@0.7.6` for the verified Tenancy 0.16.4 combination. Upgrade soft-delete from 0.7.5 or earlier before adding audit-log 0.8.0. Build the lifecycle client by applying the audit extension and then soft-delete to the **base** Prisma client. Keep the per-query tenancy extension on a separate client for ordinary model operations.
 2. Inside the authorized tenant context, pass `tenancyTransactionCallback(tenancyService, work)` directly to `lifecycle.withAuditTransaction()`. The callback initializes RLS on the owner's transaction before running `work`. Configure the same tenant resolver on audit-log and use the transaction client for business writes.
 3. With your restricted application role, verify concurrent tenant A/B deletes, a rejected cross-tenant restore, a successful same-tenant restore, and rollback of both the business write and the audit record when an audit insert fails. The new path uses public Prisma APIs and needs no transparent transaction detection.
 
-0.16.4 adds no tenancy schema or RLS policy migration from 0.16.3. If rolling back after adopting the callback, restore the previous application and package versions together. [Client setup and typed example](./installation#use-a-transaction-opened-by-audit-log) · [Current composition test](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.6/test/consumer-audit-lifecycle/verify.mjs)
+0.16.4 adds no tenancy schema or RLS policy migration from 0.16.3. If rolling back after adopting the callback, restore the previous application and package versions together. [Client setup and typed example](./installation#use-a-transaction-opened-by-audit-log) · [0.16.4 composition test](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.6/test/consumer-audit-lifecycle/verify.mjs)
 
-The original [tenancy 0.16.4 release fixture](https://github.com/nestarc/nestjs-tenancy/blob/v0.16.4/test/ecosystem/audit-lifecycle/verify.mjs) used audit-log 0.7.0 and soft-delete 0.7.5. Soft-delete 0.7.6 subsequently added the audit-log 0.8.0 peer range and verified the current composition on Node.js 22.23.4/24.22.1 with Prisma 6.19.3/7.10.1. Existing supported combinations remain available.
+The original [tenancy 0.16.4 release fixture](https://github.com/nestarc/nestjs-tenancy/blob/v0.16.4/test/ecosystem/audit-lifecycle/verify.mjs) used audit-log 0.7.0 and soft-delete 0.7.5. Soft-delete 0.7.6 subsequently added the audit-log 0.8.0 peer range and verified the 0.16.4 composition on Node.js 22.23.4/24.22.1 with Prisma 6.19.3/7.10.1. Check [optional peer ranges](#check-optional-integrations) before changing the Tenancy minor version.
 
 ## Upgrade to 0.16.5
 
@@ -591,7 +594,69 @@ npm ls @nestarc/tenancy @nestjs/common @nestjs/core @prisma/client
 
 From 0.16.6, the database schema, RLS policies and transaction APIs stay the same. NestJS 10 and 11 applications can keep their existing Nest major. Version 0.16.7 imports `ModuleMetadata` from the public NestJS entry point and accepts `^12.0.1` for both NestJS common and core. For NestJS 12 use `NodeNext` for both `module` and `moduleResolution` so TypeScript can resolve Nest's ESM declarations from CommonJS.
 
-The [strict consumer tests](https://github.com/nestarc/nestjs-tenancy/blob/v0.16.7/scripts/test-peer-compat.js) install the tarball, compile with TypeScript 5.9.3 and `skipLibCheck: false`, boot Nest and check the CLI and testing exports.
+The [0.16.7 consumer tests](https://github.com/nestarc/nestjs-tenancy/blob/v0.16.7/scripts/test-peer-compat.js) used the same six NestJS and Prisma pairs as [0.17.0](#verified-package-combinations). The 0.16.7 root declarations still require `@opentelemetry/api` when checking library types. [0.16.7 release notes](https://github.com/nestarc/nestjs-tenancy/blob/v0.16.7/CHANGELOG.md#0167---2026-12-18)
+
+## Upgrade to 0.17.0
+
+**Breaking change.** The Prisma extension no longer detects interactive transactions automatically. From 0.16.7, the database schema, RLS policies and runtime requirements stay the same. [RPC tenant ID validation](./microservice#inbound-context-restoration) remains opt-in.
+
+The tagged README still describes a release candidate. [npm published 0.17.0](https://www.npmjs.com/package/@nestarc/tenancy/v/0.17.0) on December 26, 2026. The [API reference](/api/tenancy/modules) uses that release.
+
+### Check optional integrations
+
+Tenancy runs independently. If your application installs other Nestarc packages, check their declared peer ranges and your lockfile before upgrading.
+
+```bash
+npm ls @nestarc/tenancy @nestarc/soft-delete @nestarc/inbox
+```
+
+| Installed package | Accepted Tenancy versions | Accepts 0.17.0? |
+| --- | --- | --- |
+| [Soft-delete 0.7.5](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.5/package.json) or [0.7.6](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.6/package.json) | `^0.15.0 \|\| ^0.16.0` | No |
+| [Inbox 0.2.0](https://github.com/nestarc/inbox/blob/v0.2.0/package.json) | `^0.16.2` | No |
+
+If either range applies, keep your tested combination temporarily and leave strict peer checks enabled. The [audit and soft-delete example](./installation#use-a-transaction-opened-by-audit-log) is scoped to Tenancy 0.16.x. Plan the move to a compatible release because the [Tenancy security policy](https://github.com/nestarc/nestjs-tenancy/blob/v0.17.0/SECURITY.md#supported-versions) covers only the latest published minor line, now 0.17.x.
+
+### Migrate interactive transactions on 0.16.7
+
+Both helpers are available in 0.16.7. Search for `interactiveTransactionSupport` in application code and shared configuration, then review each `$transaction` call.
+
+| Current configuration | What to change |
+| --- | --- |
+| Option omitted, ordinary model queries only | Keep `createPrismaTenancyExtension(service)`. The default remains `failClosed: true`. |
+| `interactiveTransactionSupport: false` | Delete the option. Ordinary queries behave as before. |
+| `interactiveTransactionSupport: true` | Move each transaction to one of the paths below, then delete the option. Deleting it alone leaves those transactions without automatic tenant setup. |
+
+Here `base` is the private Prisma client before applying the tenancy extension. Choose the path that matches the transaction owner.
+
+| Who opens the transaction? | Replacement for `scoped.$transaction(work)` |
+| --- | --- |
+| Tenancy | `tenancyTransaction(base, service, work, options)` |
+| Your application | `base.$transaction(tenancyTransactionCallback(service, work), options)` |
+| A component that already supplied `tx` | `await tenancyTransactionCallback(service, work)(tx)` |
+
+Authorize the tenant before starting and keep it fixed throughout the transaction. Use only the supplied `tx` for queries and parameterized SQL. Set required tenant fields on writes because the raw transaction client does not apply `autoInjectTenantId`. An existing owner controls commit, rollback and transaction options. The callback rejects a conflicting tenant binding before business work begins. [Prisma examples](./installation#interactive-transactions)
+
+### Install, verify and roll back
+
+After migrating the calls, run your isolation tests on 0.16.7. Save this working build and lockfile before installing the new version.
+
+```bash
+npm install --save-exact --strict-peer-deps @nestarc/tenancy@0.17.0
+npm ls @nestarc/tenancy @nestjs/common @nestjs/core @prisma/client
+```
+
+TypeScript now rejects either value of the removed option in object literals. At runtime, `true` throws when creating the extension and `false` is ignored. Rebuild the application and repeat the [baseline checks](#establish-a-security-baseline). With the restricted PostgreSQL role, verify that concurrent tenants see only their own rows, failed writes roll back and pooled connections retain no tenant context. If you need to revert, redeploy the saved 0.16.7 build and lockfile together. The explicit transaction helpers work on both releases.
+
+### Standalone types and workers
+
+The root and `@nestarc/tenancy/testing` entry points support `skipLibCheck: false` without the optional OpenTelemetry, cache and event packages. Libraries can import [`TenancySpan`](/api/tenancy/#api-tenancyspan), `TenancySpanAttributes`, `TenancySpanContext` and `TenancyTraceState` as types from `@nestarc/tenancy`. The [cache subpath](./caching) still needs compatible cache peers.
+
+Both `TenancyModule.forRoot()` and `TenancyModule.forRootAsync()` now export the existing `TenancyContext` provider. After registering the module once, [workers in other modules](./installation#delegated-worker-transactions) can inject it alongside `TenancyService`.
+
+### Verified package combinations
+
+The [0.17.0 consumer tests](https://github.com/nestarc/nestjs-tenancy/blob/v0.17.0/scripts/test-peer-compat.js) install the packed release with strict peer checks and compile with TypeScript 5.9.3 and `skipLibCheck: false`. Use `NodeNext` for both `module` and `moduleResolution` on NestJS 12. Rows marked “Omitted” also omit OpenTelemetry. Other rows include `@opentelemetry/api@1.9.1`.
 
 | NestJS | Prisma client | Optional cache and event integrations |
 | --- | --- | --- |
@@ -602,4 +667,4 @@ The [strict consumer tests](https://github.com/nestarc/nestjs-tenancy/blob/v0.16
 | 12.0.1 | 6.19.3 | Omitted |
 | 12.7.2 | 7.10.1 | @nestjs/cache-manager 12.0.5, @nestjs/event-emitter 12.0.3, cache-manager 7.2.8 |
 
-The optional NestJS 12 peers start at `^12.0.5` for cache-manager and `^12.0.3` for event-emitter. The six checks simulate transactions. A separate [concurrent worker test](./installation#delegated-worker-transactions) uses the last combination with PostgreSQL and a generated Prisma client. [0.16.7 release notes](https://github.com/nestarc/nestjs-tenancy/blob/v0.16.7/CHANGELOG.md#0167---2026-12-18)
+The optional NestJS 12 peers start at `^12.0.5` for cache-manager and `^12.0.3` for event-emitter. The six checks simulate transactions. A separate [concurrent worker test](./installation#delegated-worker-transactions) uses the last combination with PostgreSQL and a generated Prisma client.

@@ -67,11 +67,15 @@ Actions 0.2.0은 **Preview**로 배포됐으며 API와 운영 조건이 바뀔 �
 | 패키지 | NestJS | Prisma |
 | --- | --- | --- |
 | [Actions](/ko/packages/actions/) 0.2.0 | `^11.2.8` 또는 `^12.0.1` | 선택 사항 |
-| [Tenancy](/ko/packages/tenancy/) 0.16.7 | 10, 11 또는 `^12.0.1` | 6, 7 |
+| [Tenancy](/ko/packages/tenancy/) 0.17.0 | 10, 11 또는 `^12.0.1` | 6, 7 |
 | [Audit Log](/ko/packages/audit-log/) 0.9.1 | 10, 11 또는 `^12.0.1` | 5, 6, 7 |
 | [Inbox](/ko/packages/inbox/) 0.2.0 | `^11.2.8` | `^7.10.1` |
 
 NestJS 12에서 Idempotency 1.1.0을 쓴다면 `^12.7.2`가 필요합니다. 다른 조합은 [패키지별 지원 버전(영문)](/faq#which-nestjs-versions-are-supported)과 [Prisma 호환성 표(영문)](/guide/prisma-7#compatibility-matrix)에서 확인하세요.
+
+### Tenancy 0.17.0으로 올리면 Prisma 코드를 바꿔야 하나요?
+
+일반 모델 쿼리에는 기존 Prisma 확장을 그대로 사용하세요. `interactiveTransactionSupport: true`를 사용했다면 0.16.7에서 먼저 [트랜잭션을 여는 주체에 맞게 호출을 변경](/ko/packages/tenancy/#upgrade-to-0-17-0)한 뒤 옵션을 삭제하세요. Tenancy가 새 트랜잭션을 열면 `tenancyTransaction()`을, 앱이 직접 열면 `tenancyTransactionCallback()`을 사용합니다. `false`로 지정한 경우에는 옵션만 삭제하면 됩니다.
 
 ### 다른 테넌트의 데이터가 보이면 무엇을 확인해야 하나요?
 

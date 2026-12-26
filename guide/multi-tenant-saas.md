@@ -15,29 +15,31 @@ Authenticate callers before tenant extraction and verify tenant membership befor
 
 Use this guide when one PostgreSQL database serves multiple tenants and you want to enforce row access with a restricted runtime role. If you are still choosing an isolation model, read [RLS vs application-level tenancy](/blog/rls-vs-application-level-tenancy) first.
 
-For a smaller runnable starting point, use the [authenticated HTTP example pinned to tenancy 0.16.7](https://github.com/nestarc/nestjs-tenancy/tree/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/examples/quickstart). It demonstrates authentication and RLS on projects. The walkthrough below adds the Users/Tasks model and safe-response integration.
+For a smaller runnable starting point, use the [authenticated HTTP example pinned to tenancy 0.17.0](https://github.com/nestarc/nestjs-tenancy/tree/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/examples/quickstart). It demonstrates authentication and RLS on projects. The walkthrough below adds the Users/Tasks model and safe-response integration.
 
 | Scope | Versions and result |
 |---|---|
-| Pinned runnable example | Tenancy 0.16.7, Nest Express 11, Prisma 7 with the PostgreSQL adapter, PostgreSQL 16 with dependencies locked at the linked commit |
-| This walkthrough | Tenancy 0.16.7 and safe-response 0.16.0 on NestJS 10/11 and Prisma 7 with a restricted PostgreSQL runtime role |
+| Pinned runnable example | Tenancy 0.17.0, Nest Express 11, Prisma 7 with the PostgreSQL adapter, PostgreSQL 16 with dependencies locked at the linked commit |
+| This walkthrough | Tenancy 0.17.0 and safe-response 0.16.0 on NestJS 10/11 and Prisma 7 with a restricted PostgreSQL runtime role |
 | Runtime | Node.js 22.23.4+ in the 22.x line, or 24.22.1+ in the 24.x line |
 
-If you already use tenancy, run `npm ls @nestarc/tenancy` in your application to identify the matching example tag. For 0.16.7, use the following checkout with Node, npm, and Docker Compose.
+If you already use tenancy, run `npm ls @nestarc/tenancy` in your application to identify the matching example tag. For 0.17.0, use the following checkout with Node, npm, and Docker Compose.
 
 ```bash
 git clone https://github.com/nestarc/nestjs-tenancy.git
 cd nestjs-tenancy
-git checkout --detach 566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b
+git checkout --detach b5d72b44695f73fa86f77bcec8a2f93a94b9b447
 node --version # Must satisfy ^22.23.4 || ^24.22.1 before npm ci.
 npm ci
 npm run example:quickstart:setup
 npm run example:quickstart:start
 ```
 
-Setup builds the package, checks the example's TypeScript, and provisions its disposable PostgreSQL fixture on `127.0.0.1:5434`. The server runs on `127.0.0.1:3000`. Follow the [pinned README's requests and verification commands](https://github.com/nestarc/nestjs-tenancy/blob/566b6fa3aca1ebeff16e45ef3adc212ac2a2ff6b/examples/quickstart/README.md). Alice can read her project, missing credentials return 401, and Alice selecting Bob's tenant returns 403. Replace the local demo credentials with your authentication provider.
+Setup builds the package, checks the example's TypeScript, and provisions its disposable PostgreSQL fixture on `127.0.0.1:5434`. The server runs on `127.0.0.1:3000`. Follow the [pinned README's requests and verification commands](https://github.com/nestarc/nestjs-tenancy/blob/b5d72b44695f73fa86f77bcec8a2f93a94b9b447/examples/quickstart/README.md). Alice can read her project, missing credentials return 401, and Alice selecting Bob's tenant returns 403. Replace the local demo credentials with your authentication provider.
 
-The source checkout enforces its Node engine range; nvm users can run `nvm install` and `nvm use` before `npm ci`. For an existing application, follow the [0.16.2 upgrade sequence](/packages/tenancy/migration#upgrade-to-0-16-2) to update its own Node runtime and HTTP parser dependencies and review any custom resource-key separators.
+The source checkout enforces its Node engine range. With nvm, run `nvm install` and `nvm use` before `npm ci`. For an existing application, follow the [0.16.2 upgrade sequence](/packages/tenancy/migration#upgrade-to-0-16-2) to update its Node runtime and HTTP parser dependencies and review any custom resource-key separators.
+
+If you previously enabled automatic transaction detection, [migrate interactive transactions on 0.16.7](/packages/tenancy/migration#upgrade-to-0-17-0) before upgrading. This walkthrough uses the extension for ordinary model queries.
 
 To build the full API below, proceed through dependencies and schema, deploy the RLS policies, register authentication before tenant extraction, then run the tenant-isolation tests. The complete sequence includes safe responses and CRUD operations; the quickstart alone is not the full application.
 
@@ -69,7 +71,7 @@ Response -> SafeResponseInterceptor (wrap response)
 
 | Tool | Version |
 |------|---------|
-| Node.js | `^22.23.4 \|\| ^24.22.1` (tenancy 0.16.7) |
+| Node.js | `^22.23.4 \|\| ^24.22.1` (tenancy 0.17.0) |
 | NestJS | 10 or 11 |
 | Prisma | 7 |
 | PostgreSQL | 14+ (with RLS support) |
@@ -79,13 +81,13 @@ Response -> SafeResponseInterceptor (wrap response)
 These commands target an existing NestJS 11 application. For NestJS 10, use `@nestjs/swagger@^8` instead of Swagger 11.
 
 ```bash
-npm install @nestarc/tenancy@0.16.7 @nestarc/safe-response@0.16.0
+npm install @nestarc/tenancy@0.17.0 @nestarc/safe-response@0.16.0
 npm install @prisma/client@^7 @prisma/adapter-pg@^7 pg dotenv
 npm install @nestjs/config @nestjs/swagger@^11 class-transformer class-validator
 npm install --save-dev prisma@^7 supertest @types/supertest
 ```
 
-Tenancy 0.16.7 also supports NestJS `^12.0.1`. The safe-response 0.16.0 peer range keeps this walkthrough on NestJS 10 or 11. Keep `@nestjs/testing` on the same major version as the rest of your NestJS dependencies.
+Tenancy 0.17.0 also supports NestJS `^12.0.1`. The safe-response 0.16.0 peer range keeps this walkthrough on NestJS 10 or 11. Keep `@nestjs/testing` on the same major version as the rest of your NestJS dependencies.
 
 ## Step 2 -- Prisma Schema
 
@@ -366,7 +368,7 @@ SafeResponseModule.register({
 })
 ```
 
-This local bootstrap enables validation and publishes the OpenAPI document. For authenticated requests, register your authentication middleware with `app.use(authenticate)` immediately after `NestFactory.create()`, and authorize the selected tenant before the handler runs. [Runnable authentication and membership checks](https://github.com/nestarc/nestjs-tenancy/tree/v0.16.7/examples/quickstart)
+This local bootstrap enables validation and publishes the OpenAPI document. For authenticated requests, register your authentication middleware with `app.use(authenticate)` immediately after `NestFactory.create()`, and authorize the selected tenant before the handler runs. [Runnable authentication and membership checks](https://github.com/nestarc/nestjs-tenancy/tree/v0.17.0/examples/quickstart)
 
 ```typescript
 // src/main.ts
@@ -965,7 +967,7 @@ This guide covered the core loop: schema, RLS, tenancy module, Prisma extension,
 - **[Delegated worker transactions](/packages/tenancy/installation#delegated-worker-transactions)** — verify the task tenant against the current grant and bind it on the connection performing the write
 - **[Adding Audit Trail](/guide/audit-trail)** -- track who created, updated, and deleted records with `@nestarc/audit-log`
 - **[Feature Flags for Gradual Rollout](/guide/feature-flags-rollout)** -- gate new features per tenant with `@nestarc/feature-flag`
-- **[Prisma Extension Chaining](/guide/prisma-extension-chaining)** -- use tenancy 0.16.4 inside the transaction shared by audit-log and soft-delete
+- **[Prisma Extension Chaining](/guide/prisma-extension-chaining)** — the separate lifecycle example pins Tenancy 0.16.4 because soft-delete 0.7.6 excludes 0.17.0
 - **Soft Delete** -- replace hard deletes with `@nestarc/soft-delete` for recoverable data
 - **Pagination** -- add cursor-based pagination with `@nestarc/pagination` for large datasets
 

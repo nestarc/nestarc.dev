@@ -35,30 +35,32 @@ Prisma와 PostgreSQL 행 수준 보안(RLS)을 적용한 NestJS `/users` API를 
 | 도구 | 버전 |
 |------|------|
 | Node.js | `^22.23.4` 또는 `^24.22.1` |
-| NestJS | Tenancy 0.16.7 기준 10, 11 또는 `^12.0.1` |
+| NestJS | Tenancy 0.17.0 기준 10, 11 또는 `^12.0.1` |
 | Prisma | 이 예제는 7.10.1 사용 (tenancy는 6과 7 지원) |
-| PostgreSQL | RLS를 지원하고 유지보수 중인 버전. [배포 태그의 예제](https://github.com/nestarc/nestjs-tenancy/blob/v0.16.7/examples/quickstart/compose.yaml)는 16.14 사용 |
+| PostgreSQL | RLS를 지원하고 유지보수 중인 버전. [배포 태그의 예제](https://github.com/nestarc/nestjs-tenancy/blob/v0.17.0/examples/quickstart/compose.yaml)는 16.14 사용 |
 
-이 예제는 [@nestarc/tenancy 0.16.7](/ko/packages/tenancy/) 기준입니다. NestJS 12에서는 `@nestjs/common`과 `@nestjs/core` 버전을 맞추고 TypeScript의 `module`과 `moduleResolution`을 모두 `NodeNext`로 설정하세요. [호환성 검증](/packages/tenancy/migration#upgrade-to-0-16-7)에는 NestJS 12.7.2, Prisma 7.10.1, TypeScript 5.9.3 조합이 포함됩니다. 배포 전 실제 Node 실행 파일과 애플리케이션의 HTTP 파서 의존성을 확인하세요. [0.16.2 보안 업그레이드](/packages/tenancy/migration#upgrade-to-0-16-2)
+이 예제는 [@nestarc/tenancy 0.17.0](/ko/packages/tenancy/) 기준입니다. NestJS 12에서는 `@nestjs/common`과 `@nestjs/core` 버전을 맞추고 TypeScript의 `module`과 `moduleResolution`을 모두 `NodeNext`로 설정하세요. [호환성 검증(영문)](/packages/tenancy/migration#verified-package-combinations)에는 NestJS 12.7.2, Prisma 7.10.1, TypeScript 5.9.3 조합이 포함됩니다. 배포 전 실제 Node 실행 파일과 애플리케이션의 HTTP 파서 의존성을 확인하세요. [0.16.2 보안 업그레이드](/packages/tenancy/migration#upgrade-to-0-16-2)
 
 ### 1단계: 설치
 
-NestJS 앱에서 PostgreSQL과 Prisma 6 또는 7을 이미 사용한다면 tenancy만 설치하고 실제 의존성 버전을 확인하세요.
+기존 앱에서 `interactiveTransactionSupport: true`를 사용한다면 0.16.7에서 먼저 [Prisma 트랜잭션 호출을 변경](/ko/packages/tenancy/#upgrade-to-0-17-0)하세요. Soft Delete나 Inbox를 함께 쓴다면 [지원 버전(영문)](/packages/tenancy/migration#check-optional-integrations)도 확인하세요.
+
+NestJS 앱에서 PostgreSQL과 Prisma 6 또는 7을 이미 사용한다면 Tenancy만 설치하고 실제 의존성 버전을 확인하세요.
 
 ```bash
-npm install --save-exact @nestarc/tenancy@0.16.7
+npm install --save-exact @nestarc/tenancy@0.17.0
 npm ls @nestarc/tenancy @nestjs/common @nestjs/core @prisma/client prisma
 ```
 
 Prisma를 처음 도입한다면 이 예제와 같은 버전의 클라이언트, PostgreSQL 어댑터, CLI를 설치하세요.
 
 ```bash
-npm install --save-exact @nestarc/tenancy@0.16.7 @prisma/client@7.10.1 @prisma/adapter-pg@7.10.1
+npm install --save-exact @nestarc/tenancy@0.17.0 @prisma/client@7.10.1 @prisma/adapter-pg@7.10.1
 npm install --save-dev --save-exact prisma@7.10.1
 npm install pg dotenv
 ```
 
-아래 코드는 Prisma 7의 생성 클라이언트와 `prisma.config.ts`를 사용합니다. 인증 미들웨어와 두 테넌트의 샘플 데이터까지 포함한 앱을 실행하려면 설치한 버전과 같은 태그를 사용하세요. [Prisma 7 설정](/guide/prisma-7) · [v0.16.7 실행 예제](https://github.com/nestarc/nestjs-tenancy/tree/v0.16.7/examples/quickstart)
+아래 코드는 Prisma 7의 생성 클라이언트와 `prisma.config.ts`를 사용합니다. 인증 미들웨어와 두 테넌트의 샘플 데이터까지 포함한 앱을 실행하려면 설치한 버전과 같은 태그를 사용하세요. [Prisma 7 설정](/guide/prisma-7) · [v0.17.0 실행 예제](https://github.com/nestarc/nestjs-tenancy/tree/v0.17.0/examples/quickstart)
 
 ### 2단계: 테이블에 RLS 활성화 {#enable-rls}
 
@@ -265,16 +267,16 @@ RLS 정책과 애플리케이션 역할을 위와 같이 구성하면 PostgreSQL
 
 Tenancy와 [Actions 0.2.0](/ko/packages/actions/)을 함께 쓴다면 승인 권한을 회수한 뒤 다시 부여해도 [기존 승인으로 실행하지 못하게 설정](/ko/packages/actions/#approval-binding)할 수 있습니다. 같은 요청을 재시도할 때는 업무 키를 유지하고, 응답을 받지 못했다면 `actionId`로 결과를 조회하세요.
 
-- [Tenancy 0.16.7](/ko/packages/tenancy/)을 사용하는 워커는 권한을 확인한 테넌트와 저장된 작업의 테넌트를 대조하고 기존 Prisma 트랜잭션에 연결합니다.
+- [Tenancy](/ko/packages/tenancy/)를 사용하는 워커는 권한을 확인한 테넌트와 저장된 작업의 테넌트를 대조하고 기존 Prisma 트랜잭션에 연결합니다.
 - 위의 `/users` 예제는 `app.current_tenant`를 사용합니다. Actions의 Prisma 예제를 적용할 때는 Tenancy의 `dbSettingKey`와 업무 테이블의 RLS 정책에서 모두 액션 원장과 같은 `nestarc.tenant_id`를 사용하세요.
 - [Idempotency 1.1.0](/ko/packages/idempotency/)은 같은 HTTP 요청에 접수 번호를 다시 돌려줄 수 있습니다. HTTP 키가 바뀌어도 업무가 중복되지 않도록 명령 기록을 데이터베이스에 보관하세요.
 - [Audit Log 0.9.1](/ko/packages/audit-log/)으로 실행 주체와 변경 내용을 기록하고, [Outbox 0.5.0](/ko/packages/outbox/)으로 커밋 후 전달할 이벤트를 같은 트랜잭션에 저장합니다.
 
-Actions의 NestJS 요구사항은 `^11.2.8` 또는 `^12.0.1`입니다. Idempotency 1.1.0도 함께 쓴다면 NestJS 12의 하한은 **12.7.2**입니다. [패키지 통합 검사](https://github.com/nestarc/actions/blob/v0.2.0/test/consumers/README.md)는 위 네 패키지를 NestJS 11.2.8과 12.7.2에 함께 설치해 검증합니다. Inbox 0.2.0을 포함한 데이터베이스 복구 예제는 NestJS 11에서 실행합니다.
+Actions의 NestJS 요구사항은 `^11.2.8` 또는 `^12.0.1`입니다. Idempotency 1.1.0도 함께 쓴다면 NestJS 12의 하한은 **12.7.2**입니다. [Actions 0.2.0의 패키지 통합 검사](https://github.com/nestarc/actions/blob/v0.2.0/test/consumers/README.md)는 Tenancy **0.16.7**과 위 세 패키지를 NestJS 11.2.8과 12.7.2에 함께 설치해 검증합니다. Inbox 0.2.0을 포함한 데이터베이스 복구 예제는 NestJS 11에서 실행합니다. Inbox 0.2.0의 선택적 Tenancy 의존성 범위는 `^0.16.2`입니다.
 
 ### 다른 도입 예제
 
-- [삭제·복구와 감사 기록을 같은 트랜잭션에 저장하기](/guide/prisma-extension-chaining) — tenancy 0.16.4, audit-log 0.8.0, soft-delete 0.7.6으로 검증한 NestJS 10·11 예제입니다. soft-delete 0.7.6의 지원 범위에서 audit-log 0.9.x는 제외됩니다.
+- [삭제·복구와 감사 기록을 같은 트랜잭션에 저장하기](/guide/prisma-extension-chaining) — tenancy 0.16.4, audit-log 0.8.0, soft-delete 0.7.6으로 검증한 NestJS 10·11 예제입니다. soft-delete 0.7.6은 tenancy 0.17.0과 audit-log 0.9.x를 지원하지 않습니다.
 - [테넌트 추출기](/packages/tenancy/extractors) — 헤더, 서브도메인, JWT, 커스텀 전략
 - [라이프사이클 훅](/packages/tenancy/lifecycle-hooks) — 테넌트 해석 이벤트 처리
 - [RBAC](/packages/rbac/) — 테넌트 인식 역할, 권한, 리소스 범위 guard

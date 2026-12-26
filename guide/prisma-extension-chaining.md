@@ -10,7 +10,7 @@ When an invoice is deleted, the tenant's row and its audit record should change 
 ::: info Version scope
 Use `@nestarc/tenancy` 0.16.4, `@nestarc/audit-log` 0.8.0, and `@nestarc/soft-delete` 0.7.6 for this recipe. Upgrade soft-delete 0.7.5 or earlier before adding audit-log 0.8.0. The combined packages support NestJS 10/11 and require Node.js `^22.23.4 || ^24.22.1`. Soft-delete keeps its standalone Node.js and existing peer ranges.
 
-Audit Log 0.9.1 is available for standalone audit use and [atomic Outbox delivery](/packages/audit-log/atomic-outbox). Soft-delete 0.7.6 excludes Audit Log 0.9.x from its peer range. Keep this recipe pinned to 0.8.0 without peer overrides.
+Audit Log 0.9.1 is available for standalone audit use and [atomic Outbox delivery](/packages/audit-log/atomic-outbox). Soft-delete 0.7.6 excludes both Tenancy 0.17.0 and Audit Log 0.9.x from its peer ranges. Keep this recipe on Tenancy 0.16.4 and Audit Log 0.8.0 with strict peer validation.
 
 The [soft-delete release fixture](https://github.com/nestarc/nestjs-soft-delete/tree/v0.7.6/test/consumer-audit-lifecycle) runs against packed consumers with Prisma 6.19.3 and 7.10.1 on PostgreSQL 15, using a restricted runtime role and forced RLS. The [release matrix](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.6/.github/workflows/tenancy-candidate.yml) covers Node.js 22.23.4 and 24.22.1. The fixture verifies concurrent tenant isolation, delete and restore, permanent deletion, and rollback after user or audit failures, including caught audit failures. Test your own model mappings, cascades and purge policy on your deployed stack.
 :::
@@ -258,7 +258,7 @@ const page = await prisma.withTenantAuditTransaction((tx) =>
 
 ### Interactive transactions with tenancy
 
-For an existing three-extension setup, keep `createPrismaTenancyExtension()` on the ordinary query client. Build the audit/soft-delete client directly from the same base, update the `SoftDeleteModule` provider token to point to it, and wrap each audit callback with `tenancyTransactionCallback()`. Once all callers have migrated, remove the deprecated `interactiveTransactionSupport` option. The 0.16.4 recipe uses public Prisma APIs. See the [release migration example](https://github.com/nestarc/nestjs-tenancy/blob/v0.16.4/README.md#tenant-scoping-an-audit-transaction).
+For an existing three-extension setup, keep `createPrismaTenancyExtension()` on the ordinary query client. Build the audit/soft-delete client directly from the same base, update the `SoftDeleteModule` provider token to point to it, and wrap each audit callback with `tenancyTransactionCallback()`. Once all callers have migrated, remove `interactiveTransactionSupport`. This recipe uses public Prisma APIs on 0.16.4 and prepares the application for [the option’s removal in 0.17.0](/packages/tenancy/migration#upgrade-to-0-17-0). See the [release migration example](https://github.com/nestarc/nestjs-tenancy/blob/v0.16.4/README.md#tenant-scoping-an-audit-transaction).
 
 When tenancy should open the transaction and your application writes manual audit events, continue to use `tenancyTransaction()` on the base client. Pass its `tx` to both the business update and `auditService.log()`, await both operations, and propagate failures:
 

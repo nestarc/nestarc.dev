@@ -3,8 +3,8 @@ title: 5 Common Multi-Tenancy Pitfalls in NestJS (and How to Avoid Them)
 date: 2026-04-06
 description: Avoid data leaks, broken RLS policies, and race conditions when building multi-tenant NestJS APIs with PostgreSQL and Prisma.
 author: nestarc
-reviewed: 2026-12-18
-versionScope: "@nestarc/tenancy 0.16.7, NestJS 10/11/12.0.1+, Prisma 6/7, and PostgreSQL"
+reviewed: 2026-12-26
+versionScope: "@nestarc/tenancy 0.17.0, NestJS 10/11/12.0.1+, Prisma 6/7, and PostgreSQL"
 ---
 
 # 5 Common Multi-Tenancy Pitfalls in NestJS (and How to Avoid Them)
@@ -60,7 +60,9 @@ const tenancyPrisma = basePrisma.$extends(
 await tenancyPrisma.task.findMany();
 ```
 
-When another component opens the transaction, set the tenant on its callback client before issuing the first business query. Pass `tenancyTransactionCallback(tenancyService, work)` directly to that component's transaction method. The [audit and soft-delete example](/guide/prisma-extension-chaining) uses this path so a failed audit insert also rolls back the deletion.
+[Tenancy 0.17.0 removes automatic interactive transaction detection](/packages/tenancy/migration#upgrade-to-0-17-0). To group several operations, use `tenancyTransaction(basePrisma, tenancyService, work)` on the raw client. When another component opens the transaction, pass it `tenancyTransactionCallback(tenancyService, work)`. In both cases, run every query on the supplied `tx` and set required tenant fields on writes.
+
+The [audit and soft-delete example](/guide/prisma-extension-chaining) uses the callback so a failed audit insert also rolls back the deletion. That example stays on Tenancy 0.16.4 because soft-delete 0.7.6 excludes 0.17.0.
 
 ## 3. Not Validating the Tenant ID
 
@@ -98,7 +100,7 @@ async cleanupExpiredTasks() {
 }
 ```
 
-**Fix:** Explicitly set tenant context for background operations:
+Tenancy 0.17.0 exports `TenancyContext` from both `TenancyModule.forRoot()` and `forRootAsync()`. Inject it into the worker and authorize each tenant before calling `run()`. In this example, the directory returns only tenants the job may process.
 
 ```typescript
 @Cron('0 * * * *')
@@ -151,4 +153,4 @@ it('should not leak data between tenants', async () => {
 - [Testing Utilities](/packages/tenancy/testing) — mock tenant context in unit tests
 - [PostgreSQL Row Security Policies](https://www.postgresql.org/docs/current/ddl-rowsecurity.html) — owner bypass, `FORCE ROW LEVEL SECURITY`, and policy behavior
 
-For NestJS 12, use [Tenancy 0.16.7 with NodeNext](/packages/tenancy/migration#upgrade-to-0-16-7) and check that each worker binds its own tenant before querying. Tenancy **0.16.7** requires Node.js `^22.23.4 || ^24.22.1` and rejects empty or ASCII-digit-only resource-key separators. Review the [0.16.2 upgrade](/packages/tenancy/migration#upgrade-to-0-16-2), including application-owned HTTP parser updates. Applications upgrading from 0.15 or earlier must also apply the [0.16 RLS and lifecycle changes](/packages/tenancy/migration#upgrade-to-0-16).
+For NestJS 12, use [NodeNext](/packages/tenancy/migration#upgrade-to-0-16-7) and check that each worker binds its own tenant before querying. Tenancy **0.17.0** requires Node.js `^22.23.4 || ^24.22.1` and rejects empty or ASCII-digit-only resource-key separators. Review the [0.16.2 upgrade](/packages/tenancy/migration#upgrade-to-0-16-2), including application-owned HTTP parser updates. Applications upgrading from 0.15 or earlier must also apply the [0.16 RLS and lifecycle changes](/packages/tenancy/migration#upgrade-to-0-16).

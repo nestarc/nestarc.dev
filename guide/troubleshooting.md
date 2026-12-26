@@ -8,6 +8,16 @@ Step-by-step debugging guides for common issues. Each section starts with the **
 
 ## Tenant Isolation
 
+### npm reports `ERESOLVE` when adding Tenancy 0.17.0
+
+Run `npm ls @nestarc/tenancy @nestarc/soft-delete @nestarc/inbox` to identify the installed versions. Soft-delete 0.7.6 and Inbox 0.2.0 both exclude Tenancy 0.17.0 from their optional peer ranges. If you use either in the same app, keep a compatible 0.16.x version and [check the full combination](/packages/tenancy/migration#check-optional-integrations) before upgrading.
+
+### Prisma rejects `interactiveTransactionSupport` after upgrading
+
+Tenancy 0.17.0 removed automatic detection of interactive transactions. TypeScript rejects either value in an options literal. Passing `true` at runtime fails when you create the extension.
+
+If the option was `false`, remove it. If it was `true`, [migrate the transaction calls on 0.16.7](/packages/tenancy/migration#upgrade-to-0-17-0) before removing the flag. Deleting it alone leaves those transactions without automatic tenant binding. Use `tenancyTransaction()` on the raw client or pass `tenancyTransactionCallback()` to the transaction owner. Run all statements on the supplied `tx` and provide required tenant fields on writes.
+
 ### Queries return all rows (RLS not filtering)
 
 **Symptom:** `findMany()` returns data from all tenants instead of the current one.
@@ -218,7 +228,7 @@ await auditedClient.withAuditTransaction(tenancyTransactionCallback(
 ));
 ```
 
-If the transaction owner wraps `tx`, return the numeric result of Prisma’s `$executeRaw`. In Tenancy 0.16.7, `1` runs the business callback and `0` signals that a different tenant is already bound. Any other result, including `undefined` or the string `"1"`, raises `Invalid tenant binding row count`. Database errors propagate to the transaction owner.
+If the transaction owner wraps `tx`, return the numeric result of Prisma’s `$executeRaw`. In Tenancy 0.17.0, `1` runs the business callback and `0` signals that a different tenant is already bound. Any other result, including `undefined` or the string `"1"`, raises `Invalid tenant binding row count`. Database errors propagate to the transaction owner.
 
 Inside the callback, use `tx` for every model operation. The `queryClient` is for work outside the audit transaction. Verify that the RLS setting configured for tenancy matches the PostgreSQL policies and that the runtime role is subject to those policies.
 

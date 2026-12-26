@@ -104,7 +104,9 @@ handlerContext: createInboxTenancyContext({
 }),
 ```
 
-The shown property belongs in the options returned by the `forRootAsync` factory; import the configured tenancy module and the application's Prisma provider module, then inject their exported services. With tenancy 0.16.6, inject the exported `TenancyService` and construct `new TenancyContext()` to access the same async-local storage.
+Return this property from the `forRootAsync` factory. Import the configured tenancy module and the application’s Prisma provider module, then inject their exported services. With Tenancy 0.16.6, inject `TenancyService` and construct `new TenancyContext()` to access the same async-local storage.
+
+Tenancy 0.17.0 adds direct injection of `TenancyContext` but falls outside the optional peer range of Inbox 0.2.0. Keep a compatible 0.16.x version when installing both packages together.
 
 Pass the application's **raw Prisma client**, not the tenancy extension that starts transactions of its own. The adapter sets the service's canonical PostgreSQL tenant setting with transaction-local `set_config` and invokes the handler on the same `context.tx`. The setting clears on commit or rollback.
 

@@ -16,7 +16,7 @@ npm install @prisma/adapter-pg@7.10.1
 
 The required peers are `@nestjs/common ^11.2.8`, `@nestjs/core ^11.2.8`, `@prisma/client ^7.10.1`, `reflect-metadata ^0.2.2`, and `rxjs ^7.8.2`. Keep the Prisma CLI, client, and driver adapter on matching versions; this example uses 7.10.1. Follow [Prisma 7 setup](/guide/prisma-7) for the generated client and PostgreSQL adapter.
 
-Inbox declares Node.js `>=22.12.0`. Use Node **22.23.4+ on the 22 branch or 24.22.1+ on the 24 branch** to match the full validation and optional [tenancy integration](./operations#tenant-context-and-postgresql-rls). `@nestarc/tenancy` is optional and is not required by this quickstart.
+Inbox declares Node.js `>=22.12.0`. Use Node **22.23.4+ on the 22 branch or 24.22.1+ on the 24 branch** to match the full validation and optional [tenancy integration](./operations#tenant-context-and-postgresql-rls). This quickstart works without Tenancy. If your app already uses it, check the optional peer range `@nestarc/tenancy ^0.16.2` before installing Inbox. That range excludes Tenancy 0.17.0.
 
 ## 2. Apply PostgreSQL schema v2
 

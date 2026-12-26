@@ -99,7 +99,7 @@ const tenantId = propagator.extract(call.metadata);
 
 ## Inbound Context Restoration
 
-`TenantContextInterceptor` automatically restores tenant context from incoming microservice messages. It wraps handler execution in `TenancyContext.run()`.
+`TenantContextInterceptor` automatically restores tenant context from incoming microservice messages. It wraps handler execution in `TenancyContext.run()`. In 0.17.0, RPC tenant ID validation remains opt-in. Configure [`validateTenantId`](#validate-inbound-tenant-ids-in-0-16) on each inbound interceptor and separately authorize the authenticated producer for that tenant.
 
 ```typescript
 import { TenantContextInterceptor, TenancyContext } from '@nestarc/tenancy';
@@ -120,6 +120,7 @@ Supported transports: `'kafka'` | `'bull'` | `'grpc'`.
 | `kafkaHeaderName` | `string` | `'X-Tenant-Id'` | Kafka message header name |
 | `bullDataKey` | `string` | `'__tenantId'` | Bull job data key |
 | `grpcMetadataKey` | `string` | `'x-tenant-id'` | gRPC metadata key |
+| `validateTenantId` | `TenantIdValidator` | Omitted | Check a non-empty tenant ID before restoring context. |
 
 ## Missing-context policy
 
@@ -156,7 +157,7 @@ Both `warn` and `throw` emit `tenant.context_missing`, add the same event to the
 
 HTTP extraction is intentionally outside this policy because `TenantMiddleware` and `TenancyGuard` already define its fail-closed contract. See [Non-HTTP Resources](./non-http-resources) for Redis keys and vendor-neutral search adapters using the same diagnostics boundary.
 
-## Validate inbound tenant IDs in 0.16
+## Validate inbound tenant IDs {#validate-inbound-tenant-ids-in-0-16}
 
 ```typescript
 import {

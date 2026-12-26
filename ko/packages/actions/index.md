@@ -109,6 +109,8 @@ Docker가 있다면 첫 조회를 실행한 디렉터리에서 `npm run test:pos
 
 ## 다른 패키지와 함께 사용하기
 
+새로 [Tenancy 0.17.0](/ko/packages/tenancy/)을 도입하면 워커에 `TenancyContext`와 `TenancyService`를 함께 주입할 수 있습니다. 워커가 이미 Prisma 트랜잭션을 열었다면 [`tenancyTransactionCallback()`으로 테넌트를 설정](/ko/packages/tenancy/#upgrade-to-0-17-0)하고 전달받은 `tx`로 업무 쿼리를 실행하세요.
+
 [공개 배포판 조합 테스트](https://github.com/nestarc/actions/blob/v0.2.0/test/consumers/README.md#verify-published-packages)는 NestJS 11과 12에서 다음 네 버전을 확인합니다. 필요한 기능만 골라서 연동할 수 있습니다.
 
 - [Tenancy 0.16.7](/ko/packages/tenancy/)로 요청과 워커에서 테넌트를 확인하고 업무 테이블에도 격리를 적용합니다.

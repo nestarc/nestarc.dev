@@ -35,30 +35,32 @@ Not sure which module to adopt first? Start with the [package comparison](/packa
 | Tool | Version |
 |------|---------|
 | Node.js | `^22.23.4` or `^24.22.1` |
-| NestJS | 10, 11 or `^12.0.1` for Tenancy 0.16.7 |
+| NestJS | 10, 11 or `^12.0.1` for Tenancy 0.17.0 |
 | Prisma | 7.10.1 in this example. Tenancy supports Prisma 6 and 7. |
-| PostgreSQL | A supported version with RLS. The [tagged demo](https://github.com/nestarc/nestjs-tenancy/blob/v0.16.7/examples/quickstart/compose.yaml) uses 16.14. |
+| PostgreSQL | A supported version with RLS. The [tagged demo](https://github.com/nestarc/nestjs-tenancy/blob/v0.17.0/examples/quickstart/compose.yaml) uses 16.14. |
 
-This walkthrough uses [Tenancy 0.16.7](/packages/tenancy/). For NestJS 12, match `@nestjs/common` and `@nestjs/core` and set both TypeScript `module` and `moduleResolution` to `NodeNext`. The [compatibility checks](/packages/tenancy/migration#upgrade-to-0-16-7) include NestJS 12.7.2 with Prisma 7.10.1 and TypeScript 5.9.3. Verify the deployed Node binary and application HTTP parser dependencies before rollout. [0.16.2 security upgrade](/packages/tenancy/migration#upgrade-to-0-16-2)
+This walkthrough uses [Tenancy 0.17.0](/packages/tenancy/). For NestJS 12, match `@nestjs/common` and `@nestjs/core` and set both TypeScript `module` and `moduleResolution` to `NodeNext`. Verify the deployed Node binary and application HTTP parser dependencies before rollout. [Runtime requirements](/packages/tenancy/migration#upgrade-to-0-16-2)
+
+Already using Tenancy? If you enabled `interactiveTransactionSupport`, [migrate your Prisma transactions on 0.16.7](/packages/tenancy/migration#upgrade-to-0-17-0) before installing 0.17.0. Check [package compatibility](/packages/tenancy/migration#check-optional-integrations) first if you use Inbox or Soft-delete.
 
 ### Step 1: Install
 
 If your NestJS app already uses PostgreSQL and a supported Prisma client, add tenancy and check the installed versions.
 
 ```bash
-npm install --save-exact @nestarc/tenancy@0.16.7
+npm install --save-exact @nestarc/tenancy@0.17.0
 npm ls @nestarc/tenancy @nestjs/common @nestjs/core @prisma/client prisma
 ```
 
 If you are adding Prisma to the app, install the client, PostgreSQL adapter, and CLI versions used below.
 
 ```bash
-npm install --save-exact @nestarc/tenancy@0.16.7 @prisma/client@7.10.1 @prisma/adapter-pg@7.10.1
+npm install --save-exact @nestarc/tenancy@0.17.0 @prisma/client@7.10.1 @prisma/adapter-pg@7.10.1
 npm install --save-dev --save-exact prisma@7.10.1
 npm install pg dotenv
 ```
 
-The following steps use the Prisma 7 generated client and `prisma.config.ts`. To run the complete example with authentication and two seeded tenants, use the matching release tag. [Prisma 7 setup](/guide/prisma-7) · [v0.16.7 runnable example](https://github.com/nestarc/nestjs-tenancy/tree/v0.16.7/examples/quickstart)
+The following steps use the Prisma 7 generated client and `prisma.config.ts`. The [v0.17.0 runnable example](https://github.com/nestarc/nestjs-tenancy/tree/v0.17.0/examples/quickstart) demonstrates the same isolation pattern on `/projects` with authentication and two seeded tenants. [Prisma 7 setup](/guide/prisma-7)
 
 ### Step 2: Enable RLS
 
@@ -265,12 +267,12 @@ With the RLS policy and application role configured as above, PostgreSQL filters
 
 If you combine Tenancy with [Actions 0.2.0](/packages/actions/), [test what happens when the reviewer loses and regains access](/blog/nestjs-ai-agent-human-approval). Keep the same business key across retries and use the returned `actionId` to look up a committed result after a lost response.
 
-- Have the worker compare its authorized tenant with the stored task, then use [Tenancy 0.16.7](/packages/tenancy/installation#delegated-worker-transactions) to bind that tenant to the existing Prisma transaction.
+- In Tenancy 0.17.0, inject `TenancyContext` and `TenancyService` into the worker. Compare the authorized tenant with the stored task, then [bind the existing Prisma transaction](/packages/tenancy/installation#delegated-worker-transactions) with `tenancyTransactionCallback()`.
 - The `/users` example uses `app.current_tenant`. The Actions Prisma example uses `nestarc.tenant_id`. When adapting that example, set Tenancy’s `dbSettingKey` and the RLS policies on your business tables to use `nestarc.tenant_id` too.
 - [Idempotency 1.1.0](/packages/idempotency/how-it-works#delegated-seat-reservation) can replay an HTTP receipt. Keep a durable command record so a new HTTP key cannot repeat the change.
 - [Audit Log 0.9.1](/packages/audit-log/) records who acted. [Outbox 0.5.0](/packages/outbox/) stores an event in the same transaction for delivery after commit.
 
-Actions requires NestJS `^11.2.8` or `^12.0.1`. With Idempotency 1.1.0 the NestJS 12 minimum rises to **12.7.2**. The [strict consumer checks](https://github.com/nestarc/actions/blob/v0.2.0/test/consumers/README.md) cover those four releases together on NestJS 11.2.8 and 12.7.2. The database recovery example includes Inbox 0.2.0 and runs on NestJS 11.
+Actions requires NestJS `^11.2.8` or `^12.0.1`. With Idempotency 1.1.0 the NestJS 12 minimum rises to **12.7.2**. The [Actions 0.2.0 consumer checks](https://github.com/nestarc/actions/blob/v0.2.0/test/consumers/README.md) use Tenancy 0.16.7 on NestJS 11.2.8 and 12.7.2. Keep that pin for the NestJS 11 recovery example because Inbox 0.2.0 requires `^0.16.2` when Tenancy is present.
 
 ### Other starting points
 
@@ -333,7 +335,7 @@ For inbound webhooks or broker consumers, start with [Inbox installation](/packa
 
 ### Prisma Extension Chaining
 
-Use tenancy **0.16.4**, audit-log **0.8.0**, and soft-delete **0.7.6** for tenant-scoped, audited deletes and restores. This recipe remains on 0.8.0 because soft-delete 0.7.6 excludes audit-log 0.9.x, including 0.9.1, from its peer range. Upgrade soft-delete 0.7.5 or earlier to 0.7.6 before installing audit-log 0.8.0. This combination supports NestJS 10/11 and requires Node.js `^22.23.4 || ^24.22.1`.
+Use tenancy **0.16.4**, audit-log **0.8.0**, and soft-delete **0.7.6** for tenant-scoped, audited deletes and restores. This recipe uses a separate set of versions because soft-delete 0.7.6 excludes both Tenancy 0.17.0 and audit-log 0.9.x from its peer ranges. Upgrade soft-delete 0.7.5 or earlier to 0.7.6 before installing audit-log 0.8.0. This combination supports NestJS 10/11 and requires Node.js `^22.23.4 || ^24.22.1`.
 
 Keep the queries in the quick start on the tenancy-extended client. Build a second client from the same base for lifecycle writes, applying audit-log first and soft-delete second. Configure audit-log with `consistency: 'atomic-required'`, `tenantRequired: true`, and a tenant resolver reading the authorized context. Configure soft-delete with `auditLifecycle: 'atomic-required'`. The [extension chaining guide](/guide/prisma-extension-chaining) shows the complete client setup and Nest provider registration.
 

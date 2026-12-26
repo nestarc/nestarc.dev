@@ -11,11 +11,11 @@ Version history for all nestarc packages. Each package follows [Semantic Version
 
 These are releases of **nestarc's NestJS libraries**. For the NestJS framework itself, use the [NestJS release history](https://github.com/nestjs/nest/releases).
 
-The catalog versions of all **17 published packages** (16 SaaS libraries and one Labs tool) matched npm's `latest` tags on **2026-12-19**. Publication dates below use UTC. **Documented version** identifies this site's API scope. Review each package's migration guidance before upgrading, especially idempotency 1.0's coordinated storage cutover.
+The catalog covers **17 published packages** (16 SaaS libraries and one Labs tool). Publication dates below use UTC. **Documented version** identifies this site's API scope. Review each package's migration guidance before upgrading, especially [Tenancy's Prisma transaction changes](#nestarc-tenancy) and idempotency 1.0's coordinated storage cutover.
 
-| Package and history | npm latest · published | Documented version | Covered changes and next step |
+| Package and history | npm release · published | Documented version | Covered changes and next step |
 |---|---|---|---|
-| [tenancy](#nestarc-tenancy) | [0.16.7](https://www.npmjs.com/package/@nestarc/tenancy/v/0.16.7) · 2026-12-18 | 0.16.7 | NestJS 12 peers, strict NodeNext consumers and PostgreSQL worker isolation. [Upgrade from 0.16.6](/packages/tenancy/migration#upgrade-to-0-16-7) |
+| [tenancy](#nestarc-tenancy) | [0.17.0](https://www.npmjs.com/package/@nestarc/tenancy/v/0.17.0) · 2026-12-26 | 0.17.0 | Automatic Prisma transaction detection removed. [Migrate on 0.16.7 before upgrading](/packages/tenancy/migration#upgrade-to-0-17-0). |
 | [safe-response](#nestarc-safe-response) | [0.16.0](https://www.npmjs.com/package/@nestarc/safe-response/v/0.16.0) · 2026-10-02 | 0.16.0 | Corrected payload, OpenAPI, status, and deprecation contracts; [setup](./packages/safe-response/installation) |
 | [pagination](#nestarc-pagination) | [0.3.2](https://www.npmjs.com/package/@nestarc/pagination/v/0.3.2) · 2026-10-27 | 0.3.2 | Corrected keyset traversal, filtered totals, and count-free offset navigation; [upgrade](./packages/pagination/installation#upgrading-to-0-3-2) |
 | [soft-delete](#nestarc-soft-delete) | [0.7.6](https://www.npmjs.com/package/@nestarc/soft-delete/v/0.7.6) · 2026-11-15 | 0.7.6 | Audit-log 0.8.0 / tenancy 0.16.4 compatibility with PostgreSQL isolation and rollback checks; [upgrade](./packages/soft-delete/installation#compatibility) |
@@ -81,6 +81,15 @@ The entries below preserve selected release history. The [package catalog](/pack
 [Release notes](https://github.com/nestarc/nestjs-rag/blob/v0.1.0/CHANGELOG.md) · [RAG installation](/packages/rag/installation)
 
 ## @nestarc/tenancy
+
+### 0.17.0 — 2026-12-26
+
+- **Breaking change for interactive transactions.** The Prisma extension no longer detects them automatically. On 0.16.7, switch to [`tenancyTransaction()`](/api/tenancy/#api-tenancytransaction) on the base client or pass [`tenancyTransactionCallback()`](/api/tenancy/#api-tenancytransactioncallback) to the transaction owner. Run every statement on the supplied `tx` and set required tenant fields explicitly. Then remove `interactiveTransactionSupport`. Leaving it set to `true` throws when the extension is created.
+- Ordinary model queries keep the default `failClosed: true`. Upgrading from 0.16.7 requires no schema or RLS policy changes. RPC tenant ID validation remains opt-in.
+- Both `TenancyModule.forRoot()` and `forRootAsync()` export `TenancyContext` for injection into workers. The root and `/testing` entry points support `skipLibCheck: false` without optional cache, event or OpenTelemetry packages. Libraries can import the new `TenancySpan`, `TenancySpanAttributes`, `TenancySpanContext` and `TenancyTraceState` types.
+- Check [optional integrations](/packages/tenancy/migration#check-optional-integrations) before installing. Soft-delete 0.7.6 and Inbox 0.2.0 exclude Tenancy 0.17.0 from their peer ranges.
+
+[Release notes](https://github.com/nestarc/nestjs-tenancy/releases/tag/v0.17.0) · [Upgrade from 0.16.7](/packages/tenancy/migration#upgrade-to-0-17-0) · [API reference](/api/tenancy/modules)
 
 ### 0.16.7 — 2026-12-18
 

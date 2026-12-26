@@ -46,9 +46,9 @@ npm install --save-exact @nestarc/tenancy@0.16.4
 
 ---
 
-::: info Audit-log 0.9.x boundary
-Soft-delete 0.7.6 does not include audit-log 0.9.x in its optional peer range. Keep the
-verified lifecycle combination on audit-log 0.8.0; do not bypass strict peer validation.
+::: info Tenancy and Audit Log compatibility
+Soft-delete 0.7.6 excludes Tenancy 0.17.0 and Audit Log 0.9.x from its optional peer ranges. Keep
+the verified lifecycle combination on Tenancy 0.16.4 and Audit Log 0.8.0 with strict peer validation.
 The new [audit-to-Outbox path](/packages/audit-log/atomic-outbox) has a separate scope.
 :::
 
@@ -324,7 +324,7 @@ SoftDeleteModule.forRoot({
 
 For PostgreSQL, use **tenancy 0.16.4**, **audit-log 0.8.0**, and **soft-delete 0.7.6** to commit a tenant's deletion or restore with its audit records. Add a tenant column to each tenant-scoped model, including cascade children. Enforce RLS on the business and audit tables, use a restricted application role, and authorize the tenant before entering the callback. The [release fixture](https://github.com/nestarc/nestjs-soft-delete/tree/v0.7.6/test/consumer-audit-lifecycle) includes the SQL grants, policies, and rollback checks.
 
-Build a dedicated lifecycle client from the base Prisma client. Apply audit-log first and soft-delete second. Keep the per-query tenancy extension on the separate client used for ordinary queries. When migrating from `interactiveTransactionSupport: true`, move the tenant binding into the callback of `withAuditTransaction()`.
+Build a dedicated lifecycle client from the base Prisma client. Apply audit-log first and soft-delete second. Keep the per-query tenancy extension on the separate client used for ordinary queries. If you previously enabled automatic Prisma transaction detection, move tenant binding into the callback of `withAuditTransaction()` before removing `interactiveTransactionSupport`.
 
 ```typescript
 // prisma.service.ts
