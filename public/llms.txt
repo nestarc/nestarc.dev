@@ -274,6 +274,19 @@ Use published 0.16.0 with the declared NestJS 10/11 and Swagger 8/11 peer lines;
 
 Only success types admitting undefined can omit data; SafeSuccessResponse is a conditional type alias, so use intersections instead of interface extension/declaration merging. Express payload limits return 413/PAYLOAD_TOO_LARGE. Deprecation fallback uses RFC 9745 date syntax. Field selection is immutable, parent selection includes its whole value, and repeated cursor filters survive navigation. Response envelopes use the handler's final status. Keep concrete DTO and pagination schema constraints; untyped payload schemas allow primitives, arrays, and null.
 
+## @nestarc/pagination 0.4.0
+
+Use offset pagination for page numbers or a cursor for sequential navigation. For non-unique sorts, use a keyset cursor with a unique tie-breaker. Keep authorization predicates in the server-controlled where clause. Allowlist filters and sorting. Use PaginateService to apply module defaults.
+
+NestJS 10, 11 and ^12.0.1 are supported with Prisma 5, 6 or 7. For NestJS 12, match the HTTP adapter, use TypeScript NodeNext and install Swagger 12 for OpenAPI decorators. Both paginate() and PaginateService accept Prisma $extends model delegates. A custom countQuery must return a numeric total. Pass the supplied where to delegate.count({ where }). The callback delegate excludes select. For field counts, use the application's typed Prisma client with the same filters and return a number.
+
+- Upgrade and custom counts: https://nestarc.dev/packages/pagination/installation#upgrading-to-0-4-0
+- Korean guide: https://nestarc.dev/ko/packages/pagination/
+- Example endpoint: https://nestarc.dev/guide/pagination-quick-start
+- Offset and keyset navigation: https://nestarc.dev/packages/pagination/offset-vs-cursor
+- Public import paths: https://nestarc.dev/api/pagination/modules
+- Release source: https://github.com/nestarc/nestjs-pagination/blob/v0.4.0/CHANGELOG.md
+
 ## @nestarc/soft-delete 0.7.6
 
 Version 0.7.6 adds optional audit-log ^0.8.0 compatibility while preserving all earlier audit-log, tenancy, NestJS, Prisma, and standalone Node.js ranges. Upgrade soft-delete to 0.7.6 before adding audit-log 0.8.0; do not bypass peer validation. The schema and atomic lifecycle protocol are unchanged. Version 0.7.5's shared root/testing runtime identity and configured cascade fixtures remain available within matching CommonJS or ESM imports. Supply explicit DMMF for cascade and use raw Prisma delegates for deletion assertions.
@@ -288,18 +301,25 @@ Version 0.7.6 adds optional audit-log ^0.8.0 compatibility while preserving all 
 
 The verified PostgreSQL integration uses tenancy 0.16.4, audit-log 0.8.0, and soft-delete 0.7.6. Use the same base Prisma client to create two clients. Apply the per-query tenancy extension to the ordinary query client. For audit-owned transactions, apply audit-log then soft-delete to the separate lifecycle client and call withAuditTransaction(tenancyTransactionCallback(tenancyService, work)). Configure audit-log's tenantResolver from that TenancyService and inject the same lifecycle client into SoftDeleteService. The combined Node range is ^22.23.4 || ^24.22.1 and the shared NestJS range is 10/11. The latest composition passes Node 22.23.4/24.22.1 × Prisma 6.19.3/7.10.1 checks for strict installation, PostgreSQL FORCE RLS tenant isolation, restore and permanent deletion, and transaction rollback. Standalone soft-delete retains Node ^20.19.0 || ^22.12.0 || >=24.0.0 and Prisma 5/6/7 peers.
 
-## @nestarc/idempotency 1.1.0
+## @nestarc/idempotency 1.2.0
 
-Published 1.1.0 supports Node.js 22 or 24 with NestJS 10, 11 or ^12.7.2. For NestJS 12 use a current Node release with synchronous ESM loading and strict TypeScript NodeNext. Match the Express or Fastify adapter to NestJS. Import RedisStorage from @nestarc/idempotency/redis and PostgreSQL storage/sweep APIs from @nestarc/idempotency/postgres. Install optional drivers explicitly; PostgreSQL TypeScript consumers also install @types/pg. Root memory-only imports do not require those drivers.
+Published 1.2.0 supports Node.js 22 or 24 with NestJS 10, 11 or ^12.7.2. For NestJS 12 use a current Node release with synchronous ESM loading and strict TypeScript NodeNext. Match the Express or Fastify adapter to NestJS. Import RedisStorage from @nestarc/idempotency/redis and PostgreSQL storage/sweep APIs from @nestarc/idempotency/postgres. Install optional drivers explicitly; PostgreSQL TypeScript consumers also install @types/pg. Root memory-only imports do not require those drivers.
 
 - Installation: https://nestarc.dev/packages/idempotency/installation
+- Upgrade from 1.1: https://nestarc.dev/packages/idempotency/migration#upgrade-to-1-2-0
+- Korean guide: https://nestarc.dev/ko/packages/idempotency/
+- Guard PostgreSQL writes: https://nestarc.dev/packages/idempotency/storage#guard-postgresql-writes
 - Coordinated migration and rollback: https://nestarc.dev/packages/idempotency/migration
 - HTTP and failure semantics: https://nestarc.dev/packages/idempotency/how-it-works
 - Storage adapters and ownership: https://nestarc.dev/packages/idempotency/storage
 - Public import paths: https://nestarc.dev/api/idempotency/modules
-- Release source: https://github.com/nestarc/idempotency/blob/v1.1.0/CHANGELOG.md
+- Release source: https://github.com/nestarc/idempotency/blob/v1.2.0/CHANGELOG.md
 
-Authenticate and authorize in a guard before the interceptor on every request. For delegated actions, scope the HTTP key to the verified tenant, principal and acting agent. An in-flight duplicate gets 409 and a changed payload gets 422. Cache only a receipt ID and reauthorize detail reads. Keep a durable business key across new HTTP keys, tool calls and cache loss. See the [delegated request example](https://github.com/nestarc/idempotency/blob/v1.1.0/test/consumers/postgres/delegated-action.ts).
+Upgrading from 1.1 requires no storage migration. For optional PostgreSQL protection, call requireIdempotencyLease(request) inside a required intercepted handler. Pass the original request and use the same PostgresStorage instance as the interceptor. Consume the handle once with withLease(lease, work) for a managed transaction or withLeaseInTransaction(lease, client, work) on a pinned connection in an active transaction. Use the supplied tx for every guarded write. A host must commit before returning success and roll back on error.
+
+Failed ownership checks roll back guarded writes and raise IdempotencyLeaseLostError (HTTP 409). Errors after claiming a lease retain the request record. Business commit precedes HTTP replay storage. Reconcile uncertain outcomes using a durable receipt stored with the business change. Keep external effects outside the callback.
+
+Authenticate and authorize in a guard before the interceptor on every request. For delegated actions, scope the HTTP key to the verified tenant, principal and acting agent. An in-flight duplicate gets 409 and a changed payload gets 422. Cache only a receipt ID and reauthorize detail reads. Keep a durable business key across new HTTP keys, tool calls and cache loss. See the [delegated request example](https://github.com/nestarc/idempotency/blob/v1.2.0/test/consumers/postgres/delegated-action.ts).
 
 Move 0.x installations to a separate empty namespace and stop old/new process overlap in both upgrade and rollback. Hashed keys have no legacy fallback; opaque response bodies must be stored unchanged. A namespace switch cannot prevent historical business duplicates: preserve durable business deduplication and reconcile past retries. Custom scope identities augment endpoint isolation. Unsupported response capture retains its processing lease; expiry or ambiguous storage writes still need business reconciliation. Register idempotency before response transformers. Telemetry exposes hashed namespace/keyHash and fixed error classifications; hashes are not anonymity guarantees or metric labels.
 

@@ -14,9 +14,9 @@ Check your package and Prisma versions in the [compatibility matrix](#compatibil
 
 <PrismaCompatibilityTable />
 
-Prisma 7 requires Node.js `^20.19.0`, `^22.12.0`, or `>=24.0.0`. Choose a runtime supported by every package you install. Tenancy 0.17.0 and Audit Log 0.9.1 require Node.js `^22.23.4 || ^24.22.1`. API Keys 0.4 declares Node.js 22.13+ within the 22.x line or Node.js 24.x. Outbox 0.5.0 requires Node 22+, while Jobs 0.4 and Idempotency 1.1.0 support Node 22/24.
+Prisma 7 requires Node.js `^20.19.0`, `^22.12.0`, or `>=24.0.0`. Choose a runtime supported by every package you install. Tenancy 0.17.0 and Audit Log 0.9.1 require Node.js `^22.23.4 || ^24.22.1`. API Keys 0.4 declares Node.js 22.13+ within the 22.x line or Node.js 24.x. Outbox 0.5.0 requires Node 22+, while Jobs 0.4 and Idempotency 1.2.0 support Node 22/24.
 
-For [Actions 0.2.0 with Tenancy, Idempotency, Audit Log and Outbox](/packages/actions/#how-the-packages-fit-together), the [published-package checks](https://github.com/nestarc/actions/blob/v0.2.0/test/consumers/README.md#verify-published-packages) cover NestJS 11.2.8 and 12.7.2 with Prisma 7.10.1. Use TypeScript `NodeNext` on NestJS 12. Idempotency 1.1.0 sets the shared NestJS 12 minimum at 12.7.2. The PostgreSQL recovery example with Inbox runs on NestJS 11.
+For [Actions 0.2.0 with Tenancy, Idempotency, Audit Log and Outbox](/packages/actions/#how-the-packages-fit-together), the [published-package checks](https://github.com/nestarc/actions/blob/v0.2.0/test/consumers/README.md#verify-published-packages) cover NestJS 11.2.8 and 12.7.2 with Prisma 7.10.1. Use TypeScript `NodeNext` on NestJS 12. Both the tested Idempotency 1.1.0 and the current 1.2.0 require NestJS 12.7.2 or later within 12.x. The PostgreSQL recovery example with Inbox runs on NestJS 11.
 
 ## Install the PostgreSQL Adapter
 
@@ -182,7 +182,7 @@ feature-flag 0.6 uses Prisma 7 for its default PostgreSQL repository. Create the
 
 ### pagination
 
-Pagination accepts a normal Prisma model delegate, so the pagination API does not change. Only standalone client construction changes for Prisma 7.
+[Pagination 0.4.0](/packages/pagination/installation#upgrading-to-0-4-0) accepts both generated and `$extends` model delegates in `paginate()` and `PaginateService`. Pass the model delegate, such as `extended.user`. In a custom `countQuery`, use `delegate.count({ where })` for a numeric total. For field-level counts, use the typed Prisma model directly and return one number. The package supports NestJS 10, 11 and `^12.0.1`.
 
 ### inbox
 

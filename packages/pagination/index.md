@@ -17,7 +17,9 @@ The [example feed endpoint](/guide/pagination-quick-start#step-3-add-to-a-contro
 
 Request the URL in `links.next` to get user 3. The final page has `links.next: null`. For timestamps that can tie, [use a keyset cursor with `createdAt` and `id`](./offset-vs-cursor#keyset-cursors-for-non-unique-ordering). See the [Prisma pagination comparison](/blog/cursor-vs-offset-pagination-prisma) for the queries and index choices.
 
-[Install the module](./installation) or read the [0.3.2 upgrade notes](./installation#upgrading-to-0-3-2), including nullable `links.last` when counts are omitted.
+[Version 0.4.0](./installation#upgrading-to-0-4-0) adds NestJS 12 support. Both `paginate()` and `PaginateService` accept model delegates from Prisma `$extends` clients. For a custom `countQuery`, use `delegate.count({ where })` to return a numeric total.
+
+[Install the module](./installation) · [Update custom counts](./installation#update-custom-counts) · [Handle nullable `links.last` since 0.3.2](./installation#upgrading-to-0-3-2)
 
 ## Features
 
@@ -31,17 +33,17 @@ Request the URL in `links.next` to get user 3. The final page has `links.next: n
 - **Swagger** auto-documentation (optional)
 - **Standalone** `paginate()` function — callable without creating a Nest application; the package's NestJS peers are still required
 - **Prisma 7-first** compatibility, with Prisma 5 and 6 retained in the peer range
-- Compatible with `@nestarc/tenancy` (RLS) and `@nestarc/soft-delete` via Prisma extension chain
+- **Extended Prisma clients** for tenant-scoped or soft-deleted records. [Check peer ranges](/packages/tenancy/migration#check-optional-integrations) before combining packages.
 
 ## Quick Start
 
 ### Install
 
 ```bash
-npm install @nestarc/pagination@0.3.2
+npm install --save-exact @nestarc/pagination@0.4.0
 ```
 
-Peer dependencies: `@nestjs/common`, `@nestjs/core`, `@prisma/client` 5/6/7, `reflect-metadata`, `rxjs`
+Use matching `@nestjs/common` and `@nestjs/core` versions in `^10.0.0 || ^11.0.0 || ^12.0.1`, plus `@prisma/client` 5/6/7, `reflect-metadata` and `rxjs`.
 
 Prisma 7 is the primary generated-client and CI target. Prisma 5 and 6 remain accepted peer versions for existing applications.
 
@@ -64,7 +66,7 @@ export class AppModule {}
 ### 2. Use in a controller
 
 ```typescript
-import { Paginate, PaginateQuery, ApiPaginatedResponse } from '@nestarc/pagination';
+import { Paginate, type PaginateQuery, ApiPaginatedResponse } from '@nestarc/pagination';
 import { ApiExtraModels } from '@nestjs/swagger';
 
 @Controller('users')
@@ -85,7 +87,7 @@ For Swagger output, install `@nestjs/swagger` and register the response DTO with
 ### 3. Use in a service
 
 ```typescript
-import { PaginateService, PaginateQuery } from '@nestarc/pagination';
+import { PaginateService, type PaginateQuery } from '@nestarc/pagination';
 
 @Injectable()
 export class UserService {

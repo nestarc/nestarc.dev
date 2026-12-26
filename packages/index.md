@@ -51,14 +51,14 @@ See the [Adoption Roadmap](/guide/adoption-roadmap) for the checks to run before
 | --- | --- | --- | --- | --- |
 | <span data-catalog-surface="package-matrix" data-catalog-package="tenancy" data-version="0.17.0" data-status="Supported"><a href="/packages/tenancy/"><code>@nestarc/tenancy</code></a></span> | Supported | `0.17.0` | Tenant context, PostgreSQL TEXT/UUID RLS, explicit Prisma 6/7 transaction helpers, worker injection and opt-in RPC tenant ID validation. | You need tenant data isolation enforced below application code. |
 | <span data-catalog-surface="package-matrix" data-catalog-package="safe-response" data-version="0.16.0" data-status="Supported"><a href="/packages/safe-response/"><code>@nestarc/safe-response</code></a></span> | Supported | `0.16.0` | Consistent API envelopes, errors, field selection, pagination, Swagger helpers. | Frontend teams need predictable responses across controllers. |
-| <span data-catalog-surface="package-matrix" data-catalog-package="pagination" data-version="0.3.2" data-status="Supported"><a href="/packages/pagination/"><code>@nestarc/pagination</code></a></span> | Supported | `0.3.2` | Prisma 7 cursor, keyset, and offset pagination with filters, sorting, and Swagger. | List endpoints are gaining custom query parsing and repeated DTOs. |
+| <span data-catalog-surface="package-matrix" data-catalog-package="pagination" data-version="0.4.0" data-status="Supported"><a href="/packages/pagination/"><code>@nestarc/pagination</code></a></span> | Supported | `0.4.0` | Offset, cursor and keyset pagination with Prisma $extends delegates, custom counts, filtering, sorting and Swagger. | List endpoints are gaining custom query parsing and repeated DTOs. |
 
 ### Data safety
 
 | Package | Status | Version | Solves | Start here |
 | --- | --- | --- | --- | --- |
 | <span data-catalog-surface="package-matrix" data-catalog-package="soft-delete" data-version="0.7.6" data-status="Supported"><a href="/packages/soft-delete/"><code>@nestarc/soft-delete</code></a></span> | Supported | `0.7.6` | Prisma 5/6/7 soft delete, relation filters, cascade, bulk restore, purge, and optional atomic audit lifecycles. | Deleting records must preserve auditability and avoid accidental reads. |
-| <span data-catalog-surface="package-matrix" data-catalog-package="idempotency" data-version="1.1.0" data-status="Preview"><a href="/packages/idempotency/"><code>@nestarc/idempotency</code></a></span> | Preview | `1.1.0` | HTTP request deduplication, versioned hashed keys, bounded response replay, and Redis/PostgreSQL ownership leases. | Retries can duplicate payments, orders, refunds, imports, or webhook receivers. |
+| <span data-catalog-surface="package-matrix" data-catalog-package="idempotency" data-version="1.2.0" data-status="Preview"><a href="/packages/idempotency/"><code>@nestarc/idempotency</code></a></span> | Preview | `1.2.0` | HTTP request deduplication, bounded response replay and processing lease checks for PostgreSQL writes. | Retries can duplicate payments, orders, refunds, imports, or webhook receivers. |
 
 ### Operations and auth
 

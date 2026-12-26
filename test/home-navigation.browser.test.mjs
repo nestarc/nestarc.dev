@@ -105,7 +105,7 @@ test('local search finds package guides, the first read and ActionsService', asy
     await input.waitFor()
     assert.equal(await input.getAttribute('placeholder'), prefix ? '검색' : 'Search')
     const results = page.locator('.VPLocalSearchBox a.result')
-    for (const slug of ['tenancy', 'outbox', 'actions']) {
+    for (const slug of ['tenancy', 'pagination', 'idempotency', 'outbox', 'actions']) {
       await input.fill('@nestarc/' + slug)
       await page.waitForFunction(path =>
         document.querySelector('.VPLocalSearchBox a.result')?.pathname === path, prefix + '/packages/' + slug + '/')

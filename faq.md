@@ -54,7 +54,7 @@ The worker commits the role change and its receipt in one PostgreSQL transaction
 
 - **Proposal** — Repeat it with the same verified actor, tenant, action name, business key and normalized input.
 - **Execution** — Call `get(actor, actionId)` to [check the status](/packages/actions/approval#recover-a-lost-response). If it is `executed`, use the stored result. Stop on `rejected` or `revoked`. For `expired`, confirm the intent and request approval with a new key.
-- **HTTP retry** — [Idempotency 1.1.0](/packages/idempotency/) can replay a stored response. Authorize every replay and scope the key to the verified tenant, principal and agent. Keep the same durable business key even if the HTTP key changes.
+- **HTTP retry** — [Idempotency 1.2.0](/packages/idempotency/) can replay a stored response. Authorize every replay and scope the key to the verified tenant, principal and agent. Keep the same durable business key even if the HTTP key changes.
 
 ### How do I retry only the failure a reviewer approved?
 
@@ -78,7 +78,8 @@ Each package works on its own. When combining them, check the optional peer rang
 | --- | --- |
 | [Actions](/packages/actions/) 0.2.0 | `^11.2.8` or `^12.0.1` |
 | [Tenancy](/packages/tenancy/) 0.17.0 and [Audit Log](/packages/audit-log/) 0.9.1 | 10, 11 or `^12.0.1` |
-| [Idempotency](/packages/idempotency/) 1.1.0 | 10, 11 or `^12.7.2` |
+| [Pagination](/packages/pagination/) 0.4.0 | 10, 11 or `^12.0.1` |
+| [Idempotency](/packages/idempotency/) 1.2.0 | 10, 11 or `^12.7.2` |
 | [Outbox](/packages/outbox/) 0.5.0 | 10, 11 or 12 |
 | [Inbox](/packages/inbox/) 0.2.0 | `^11.2.8` |
 | Jobs and Webhook | 10 or 11 |
@@ -282,7 +283,21 @@ No. `accept()` means the receipt was stored; both `accepted` and `duplicate` all
 
 ---
 
+## @nestarc/idempotency
+
+### Does a processing lease prevent every duplicate write?
+
+No. With Idempotency 1.2.0, [PostgreSQL can check the lease](/packages/idempotency/storage#guard-postgresql-writes) before and after your transaction callback. If ownership is lost, guarded changes roll back and the handler receives `IdempotencyLeaseLostError` (HTTP 409). A business commit can still succeed before the HTTP response is stored. Keep a unique business command ID and its receipt in the same transaction as the write. Check that receipt before retrying an uncertain outcome.
+
+### Do I need a new request table for 1.2.0?
+
+No. The [upgrade from 1.1](/packages/idempotency/migration#upgrade-to-1-2-0) preserves the storage schema. The lease helpers are optional and specific to `PostgresStorage`. Memory and Redis retain their existing replay behavior.
+
 ## @nestarc/pagination
+
+### Can I paginate an extended Prisma client?
+
+Yes. Pagination 0.4.0 accepts model delegates from `prisma.$extends(...)` in both `paginate()` and `PaginateService`. In a [custom count](/packages/pagination/installation#upgrading-to-0-4-0), use `delegate.count({ where })` to return the filtered total. The callback's delegate requires `where` and excludes `select`. For a field-level count, query your typed Prisma client directly and return one number.
 
 ### Should I use cursor or offset pagination?
 

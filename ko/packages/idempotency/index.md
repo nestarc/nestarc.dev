@@ -1,26 +1,55 @@
 ---
 title: NestJS 멱등성 처리와 재시도 안전성
-description: "@nestarc/idempotency 1.1.0의 NestJS 12 지원 범위와 HTTP 재시도, 위임된 좌석 예약의 중복 방지, 0.4와 1.0에서의 업그레이드 방법을 설명합니다."
+description: "@nestarc/idempotency 1.2.0으로 NestJS에서 HTTP 재시도를 처리하고 PostgreSQL 트랜잭션에서 요청 처리 권한을 검사하세요. 중복 예약 방지와 업그레이드 방법을 설명합니다."
 ---
 
 # NestJS 멱등성 처리와 재시도 안전성
 
-`@nestarc/idempotency` **1.1.0**은 NestJS의 Express와 Fastify에서 HTTP 요청을 재시도할 때 저장된 응답을 돌려줍니다. 같은 범위에서 같은 키와 요청 지문으로 다시 호출하면 저장된 완료 응답을 반환합니다. 아직 처리 중이면 `409`, 같은 키로 다른 본문을 보내면 기본 설정에서 `422`를 반환합니다.
+`@nestarc/idempotency` **1.2.0**은 NestJS의 Express와 Fastify에서 HTTP 요청을 재시도할 때 저장된 응답을 돌려줍니다. 같은 범위에서 같은 `Idempotency-Key`와 요청 지문으로 다시 호출하면 보관 중인 완료 응답을 반환합니다. 아직 처리 중이면 `409`, 같은 키로 다른 본문을 보내면 기본 설정에서 `422`를 반환합니다.
 
-## 1.0에서 1.1.0으로 업그레이드
+## 설치하기
 
-기존 Node.js 22·24와 NestJS 10·11 지원을 유지하고 **NestJS `^12.7.2`**를 추가했습니다. 1.0.0에서 올릴 때 어댑터 경로, 저장소 키, 응답 형식, SQL 스키마는 그대로입니다. 기존 저장소를 계속 사용할 수 있습니다.
+Node.js 22·24와 NestJS 10·11 또는 `^12.7.2`를 지원합니다. 0.4에서 올린다면 먼저 [저장소 전환 절차](/packages/idempotency/migration)를 확인하세요.
 
 ```bash
-npm install --save-exact @nestarc/idempotency@1.1.0
+npm install --save-exact @nestarc/idempotency@1.2.0
 npm ls @nestarc/idempotency @nestjs/common @nestjs/core
 ```
 
-NestJS 12에서는 `@nestjs/common`, `@nestjs/core`, Express 또는 Fastify 어댑터의 버전을 맞추세요. 동기 ESM 로딩을 지원하는 최신 Node 22 또는 24를 사용하고 TypeScript의 `module`과 `moduleResolution`을 모두 `NodeNext`로 지정합니다. [설치 검증](https://github.com/nestarc/idempotency/blob/v1.1.0/test/consumers/README.md)에는 NestJS 10·11에서 TypeScript 5.7.3, NestJS 12에서 5.9.3을 사용했습니다.
+PostgreSQL 저장소를 사용한다면 `pg@^8.11`을 설치하고 TypeScript 프로젝트에는 개발 의존성으로 `@types/pg@^8.11`도 추가하세요. Redis 저장소에는 `ioredis@^5`가 필요합니다. 메모리 저장소는 드라이버 없이 사용할 수 있습니다.
+
+## 1.2.0으로 업그레이드하기 {#upgrade-to-1-2-0}
+
+1.0 또는 1.1에서 올릴 때는 **기존 요청 테이블을 변경할 필요가 없습니다.** 새 기능은 PostgreSQL 저장소에서 선택해 사용할 수 있고 기존 핸들러의 오류 처리 방식은 그대로입니다.
+
+예를 들어 좌석 예약 도중 처리 기한이 지나면 같은 HTTP 키를 다른 요청이 다시 획득할 수 있습니다. 1.2.0에서는 현재 핸들러가 여전히 이 키의 처리권(`lease`)을 갖는지 업무 쿼리 실행 전후에 검사할 수 있습니다.
+
+1. 인증 가드에서 매 요청의 접근 권한을 확인하고, 검증된 테넌트와 호출자로 응답 범위를 구분하세요. 응답을 재사용할 때도 같은 검사가 필요합니다.
+2. `IdempotencyInterceptor`를 등록한 `@Idempotent({ required: true })` 핸들러에서 원본 `@Req()` 객체로 `requireIdempotencyLease(request)`를 호출하세요. 반환된 핸들은 핸들러가 실행 중일 때 한 번만 사용할 수 있습니다.
+3. `IDEMPOTENCY_STORAGE`로 인터셉터와 같은 `PostgresStorage` 인스턴스를 주입받고, 트랜잭션을 여는 주체에 따라 아래 메서드 중 하나를 사용하세요.
+
+- **저장소가 트랜잭션을 열 때**는 `await storage.withLease(lease, work)`를 호출하세요. 저장소가 `READ COMMITTED` 트랜잭션을 열고 커밋한 뒤 결과를 반환합니다.
+- **앱에서 이미 트랜잭션을 열었다면** `await storage.withLeaseInTransaction(lease, client, work)`를 사용하세요. 같은 DB와 스키마에서 `BEGIN`을 실행한 연결을 전달하고, 앱에서 커밋 성공을 확인한 뒤 HTTP 응답을 반환하세요.
+
+`work`에서는 전달받은 `tx.query()`로 매개변수화한 SQL만 실행하고 모든 작업이 끝날 때까지 기다리세요. 기존 트랜잭션에 참여할 때는 연결 풀이나 자동 커밋 연결을 전달할 수 없습니다. 오류가 발생하면 앱도 트랜잭션을 롤백하고 오류를 전달하세요. 커밋 결과를 확인할 수 없다면 성공 응답을 반환하지 마세요.
+
+요청 레코드를 잠근 뒤와 콜백 실행 후에 소유권과 만료 시각을 검사합니다. 처리권을 잃으면 콜백에서 실행한 변경을 롤백하고 `IdempotencyLeaseLostError`(HTTP 409)가 발생합니다. 마지막 검사와 커밋 사이에도 시간이 흐르므로 트랜잭션은 짧게 유지하세요.
+
+::: warning 응답이 끊겼다면 업무 키로 결과를 확인하세요
+HTTP 응답은 업무 트랜잭션이 커밋된 뒤에 저장됩니다. 핸들을 사용한 뒤 오류가 발생하면 콜백을 롤백했어도 요청 레코드는 만료되거나 결과를 대조해 정리할 때까지 남습니다. HTTP 키가 바뀌거나 캐시가 만료돼도 같은 예약을 두 번 처리하지 않도록 예약과 접수 내역을 한 트랜잭션에 저장하세요. 접수 테이블에는 `(tenant, command)` 같은 고유 업무 키와 입력 지문, 원래 결과를 기록합니다.
+:::
+
+[좌석 예약과 롤백 검증 코드](https://github.com/nestarc/idempotency/blob/v1.2.0/test/consumers/postgres/lease.ts) · [PostgreSQL 쓰기 예제(영문)](/packages/idempotency/storage#guard-postgresql-writes) · [1.2.0 마이그레이션(영문)](/packages/idempotency/migration#upgrade-to-1-2-0)
+
+## 1.0에서 1.1.0으로 업그레이드
+
+1.1.0부터 NestJS `^12.7.2`를 지원합니다. 1.0.0에서 올릴 때 어댑터 경로, 저장소 키, 응답 형식, SQL 스키마는 그대로입니다.
+
+NestJS 12에서는 `@nestjs/common`, `@nestjs/core`, Express 또는 Fastify 어댑터의 버전을 맞추세요. 동기 ESM 로딩을 지원하는 최신 Node 22 또는 24를 사용하고 TypeScript의 `module`과 `moduleResolution`을 모두 `NodeNext`로 지정합니다. [설치 검증](https://github.com/nestarc/idempotency/blob/v1.2.0/test/consumers/README.md)에는 NestJS 10·11에서 TypeScript 5.7.3, NestJS 12에서 5.9.3을 사용했습니다.
 
 ## 에이전트가 좌석 예약을 재시도할 때
 
-[좌석 예약 예제](https://github.com/nestarc/idempotency/blob/v1.1.0/test/consumers/postgres/delegated-action.ts)는 `POST /seats/:command`에 `{"seats":1}`을 보냅니다. 서버는 매 요청에서 가드로 권한을 먼저 검사하고 검증한 테넌트, 사용자, 에이전트를 HTTP 메서드와 경로에 더해 응답을 구분합니다.
+이 [좌석 예약 예제](https://github.com/nestarc/idempotency/blob/v1.2.0/test/consumers/postgres/delegated-action.ts)는 HTTP 응답을 메모리에, 업무 기록을 PostgreSQL에 저장합니다. `POST /seats/:command`에 `{"seats":1}`을 보내면 서버는 매 요청에서 가드로 권한을 먼저 검사하고 검증한 테넌트, 사용자, 에이전트를 HTTP 메서드와 경로에 더해 응답을 구분합니다.
 
 ```ts
 import { IdempotencyModule, MemoryStorage } from '@nestarc/idempotency';
@@ -73,4 +102,4 @@ IdempotencyModule.forRoot({
 
 인증과 권한 검사는 replay에서도 실행되는 guard에 배치하고, idempotency interceptor는 응답 serializer보다 먼저 등록합니다. 메모리 저장소는 재시작 시 사라지고 여러 프로세스를 조정하지 않으므로 운영에서는 공유 Redis 또는 PostgreSQL을 사용합니다.
 
-[설치](/packages/idempotency/installation) · [동작 원리](/packages/idempotency/how-it-works) · [저장소 어댑터](/packages/idempotency/storage) · [1.1.0 변경 이력](https://github.com/nestarc/idempotency/blob/v1.1.0/CHANGELOG.md)
+[설치](/packages/idempotency/installation) · [동작 원리](/packages/idempotency/how-it-works) · [저장소 어댑터](/packages/idempotency/storage) · [1.2.0 변경 이력](https://github.com/nestarc/idempotency/blob/v1.2.0/CHANGELOG.md)

@@ -242,9 +242,13 @@ Compare `SHOW TIME ZONE` on the application connection with the UTC instant you 
 
 ### A client times out after requesting a change
 
-For [Idempotency 1.1.0](/packages/idempotency/), a matching request can replay a retained completed response. An in-flight duplicate returns `409`. Reusing its key with a different fingerprint returns `422`. Verify the authenticated scope before allowing replay. If the caller has a different HTTP key or the cache has expired, use the [durable business key](/packages/idempotency/how-it-works#delegated-seat-reservation) to reconcile the operation.
+For [Idempotency 1.2.0](/packages/idempotency/), a matching request can replay a retained completed response. An in-flight duplicate returns `409`. Reusing its key with a different fingerprint returns `422`. Verify the authenticated scope before allowing replay. If the caller has a different HTTP key or the cache has expired, use the [durable business key](/packages/idempotency/how-it-works#delegated-seat-reservation) to reconcile the operation.
 
 With [Actions](/packages/actions/approval#recover-a-lost-response), look up the original `actionId` under the verified delegation. An executed receipt confirms the local transaction. A retry result of `queued` still needs a separate delivery check.
+
+### PostgreSQL raises IdempotencyLeaseLostError
+
+The [processing lease check](/packages/idempotency/how-it-works#postgresql-lease-checks) returned `409` because the request record expired, changed or lost its owner. Guarded writes roll back. If your application owns the transaction, propagate the error and roll back the outer transaction. Check lock waits and handler duration against `processingTtl`. Once the helper claims the lease, errors leave the request record in place. Look up the business receipt before retrying.
 
 ### Actions returns STALE_PLAN after approval
 

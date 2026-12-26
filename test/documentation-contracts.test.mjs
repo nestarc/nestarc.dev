@@ -919,6 +919,41 @@ test('tenancy guides preserve authentication, RLS, and identifier boundaries', a
   assert.match(llms, /not a ranking or citation signal/)
 })
 
+test('Pagination and Idempotency releases link matching English, Korean and generated references', async () => {
+  const [history, agents] = await Promise.all(['changelog.md', 'public/llms.txt'].map(read))
+  for (const [slug, version, page, hash, terms] of [
+    ['pagination', '0.4.0', 'installation', '#upgrading-to-0-4-0', ['$extends', 'delegate.count({ where })']],
+    ['idempotency', '1.2.0', 'migration', '#upgrade-to-1-2-0', ['requireIdempotencyLease', 'withLeaseInTransaction']],
+  ]) {
+    const en = 'packages/' + slug + '/' + page
+    const ko = 'ko/packages/' + slug + '/'
+    const [english, korean, metadata, modules] = await Promise.all([
+      en + '.md', ko + 'index.md', 'api/' + slug + '/.generated.json', 'api/' + slug + '/modules.md',
+    ].map(read))
+    assert.equal(packageCatalog.find(pkg => pkg.slug === slug).version, version)
+    assert.equal(JSON.parse(metadata).tag, 'v' + version)
+    assert.ok(modules.includes('@nestarc/' + slug + '@' + version))
+    assert.ok(history.includes('[' + slug + '](#nestarc-' + slug + ') | [' + version + ']'))
+    assert.ok(agents.includes('## @nestarc/' + slug + ' ' + version + '\n'))
+    for (const term of terms) {
+      for (const doc of [english, korean, agents]) assert.ok(doc.includes(term), 'Missing ' + term)
+    }
+    assert.equal(localeSwitchLink(en + '.md', 'ko', hash), '/' + ko + hash)
+    assert.equal(localeSwitchLink(ko + 'index.md', 'root', hash), '/' + en + hash)
+  }
+  const pagination = await read('api/pagination/index.md')
+  assert.match(pagination, /id="api-countquery"[\s\S]*?Promise<number>[\s\S]*?CountDelegate/)
+  assert.match(pagination, /PaginateDelegate/)
+  const root = await read('api/idempotency/index.md')
+  for (const id of ['requireidempotencylease', 'idempotencylease', 'idempotencyleaselosterror']) {
+    assert.ok(root.includes('id="api-' + id + '"'))
+  }
+  const postgres = await read('api/idempotency/postgres.md')
+  for (const id of ['withlease', 'withleaseintransaction', 'postgresleasetransaction']) {
+    assert.ok(postgres.includes('id="api-' + id + '"'))
+  }
+})
+
 test('Tenancy migration guidance matches the published API and both quickstarts', async () => {
   const { version } = packageCatalog.find(pkg => pkg.slug === 'tenancy')
   const [api, migration, korean, agents, englishStart, koreanStart, history] = await Promise.all([

@@ -23,8 +23,8 @@ The versions below come from the package catalog. “In this snapshot” describ
 | [`@nestarc/audit-log`](/packages/audit-log/) | <PackageVersion slug="audit-log" /> | PostgreSQL automatic tracking, PostgreSQL/SQL Server manual transactions, validation, diagnostics, and history queries | Applies the earlier audit extension to `User` writes |
 | [`@nestarc/feature-flag`](/packages/feature-flag/) | <PackageVersion slug="feature-flag" /> | DB-backed flags, cache adapters, rollouts, tenant overrides, and an Admin API | Gates the analytics route with `@FeatureFlag()` |
 | [`@nestarc/soft-delete`](/packages/soft-delete/) | <PackageVersion slug="soft-delete" /> | Prisma soft-delete, relation filters, cascade, bulk restore, purge, and lifecycle events | Rewrites `User` deletes and filters deleted records |
-| [`@nestarc/pagination`](/packages/pagination/) | <PackageVersion slug="pagination" /> | Prisma cursor, keyset, and offset pagination with filters, sorting, and Swagger helpers | Parses and applies list pagination/filter options |
-| [`@nestarc/idempotency`](/packages/idempotency/) | <PackageVersion slug="idempotency" /> | Draft-07 `Idempotency-Key`, stable fingerprints, response/header replay, and Redis/Postgres storage | Uses `MemoryStorage` and protects write routes with the interceptor |
+| [`@nestarc/pagination`](/packages/pagination/) | <PackageVersion slug="pagination" /> | Cursor, keyset and offset pagination with [extended Prisma clients](/packages/pagination/installation#upgrading-to-0-4-0) and custom counts | Parses and applies list pagination/filter options |
+| [`@nestarc/idempotency`](/packages/idempotency/) | <PackageVersion slug="idempotency" /> | HTTP response replay and optional [PostgreSQL lease checks](/packages/idempotency/storage#guard-postgresql-writes) | Uses `MemoryStorage` and protects write routes with the interceptor |
 
 ::: warning Snapshot versus current releases
 The repository's verified [`main` snapshot at `6af390e`](https://github.com/nestarc/example-saas-api/tree/6af390e657072384d5c2a32465915102a64f62d1) pins Prisma `6.19.3`, the legacy `prisma-client-js` generator, and earlier nestarc package releases. The snippets below explain that snapshot. For a new application, check peer compatibility before combining the catalog versions above and follow the [SaaS Quickstart](/getting-started#saas-api), [Prisma 7 Setup](/guide/prisma-7), and each package's installation page instead of upgrading the snapshot piecemeal.
@@ -67,8 +67,8 @@ In an existing NestJS 11 application, install these pinned packages and the shar
 
 ```bash
 npm install --strict-peer-deps @nestarc/tenancy@0.16.4 @nestarc/safe-response@0.16.0 @nestarc/audit-log@0.8.0 \
-  @nestarc/feature-flag@0.6.0 @nestarc/soft-delete@0.7.6 @nestarc/pagination@0.3.0 \
-  @nestarc/idempotency@1.1.0 @prisma/client@^7 @prisma/adapter-pg@^7 pg dotenv \
+  @nestarc/feature-flag@0.6.0 @nestarc/soft-delete@0.7.6 @nestarc/pagination@0.4.0 \
+  @nestarc/idempotency@1.2.0 @prisma/client@^7 @prisma/adapter-pg@^7 pg dotenv \
   @nestjs/swagger@^11 class-transformer class-validator
 npm install --save-dev prisma@^7
 ```
@@ -250,7 +250,7 @@ Expose the dedicated audit-log → soft-delete client above as `PrismaService.li
 export class AppModule {}
 ```
 
-For Idempotency 1.1.0, import production adapters from `@nestarc/idempotency/redis` or `@nestarc/idempotency/postgres`, scope replay to authenticated identities, and register the idempotency interceptor before response transformers such as safe-response and `ClassSerializerInterceptor`. The snapshot's controller-local interceptor is not a complete registration recipe for that ordering. Existing 0.4 deployments also require the [coordinated storage cutover](/packages/idempotency/migration).
+For Idempotency 1.2.0, import production adapters from `@nestarc/idempotency/redis` or `@nestarc/idempotency/postgres`, scope replay to authenticated identities, and register the idempotency interceptor before response transformers such as safe-response and `ClassSerializerInterceptor`. The snapshot's controller-local interceptor is not a complete registration recipe for that ordering. Existing 0.4 deployments also require the [coordinated storage cutover](/packages/idempotency/migration).
 
 For delegated writes, keep one business key across HTTP retries. The [seat reservation example](/packages/idempotency/how-it-works#delegated-seat-reservation) shows how a unique database constraint protects the operation even after the HTTP cache expires. An [Actions receipt](/packages/actions/approval#recover-a-lost-response) lets an authorized caller check the result after a lost response.
 

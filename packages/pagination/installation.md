@@ -1,17 +1,64 @@
 ---
 title: "Configure NestJS Pagination with Prisma"
-description: "Install @nestarc/pagination, register PaginationModule, and set limits and sorting for Prisma queries. Check the 0.3.2 upgrade notes for count-free pagination."
+description: "Install @nestarc/pagination 0.4.0, configure NestJS 12 and Prisma, and update custom counts for extended model delegates."
 ---
 
 # Installation
 
 ```bash
-npm install @nestarc/pagination@0.3.2
+npm install --save-exact @nestarc/pagination@0.4.0
 ```
 
-Peer dependencies: `@nestjs/common`, `@nestjs/core`, `@prisma/client` 5/6/7, `reflect-metadata`, `rxjs`
+Use matching `@nestjs/common` and `@nestjs/core` versions in `^10.0.0 || ^11.0.0 || ^12.0.1`, plus `@prisma/client` 5/6/7, `reflect-metadata` and `rxjs`.
 
 Prisma 7 is the primary development and CI target. For a direct PostgreSQL connection, install `@prisma/adapter-pg` and `pg`, configure the `prisma-client` generator and `prisma.config.ts`, and import from your generated output. See [Prisma 7 Setup](/guide/prisma-7).
+
+## Upgrading to 0.4.0 {#upgrading-to-0-4-0}
+
+Both `paginate()` and `PaginateService.paginate()` now accept model delegates from Prisma `$extends` clients. Pass the model, such as `extended.product`, to keep the extension active for both reads and counts.
+
+### Update custom counts
+
+A custom `countQuery` returns a `Promise<number>`. The callback’s `delegate.count()` signature now requires `where` and excludes `select`. Pass the supplied `where` to count the same filtered results as the page. If you already call `delegate.count({ where })`, you can keep that callback.
+
+This example uses a generated `Product` model with an `id` and a `category`. The extension records how often Prisma runs the count.
+
+```typescript
+import { paginate } from '@nestarc/pagination';
+import type { PrismaClient, Product } from './generated/prisma/client.js';
+
+export async function listBooks(prisma: PrismaClient) {
+  let counts = 0;
+  const extended = prisma.$extends({
+    query: {
+      product: {
+        count({ args, query }) {
+          counts++;
+          return query(args);
+        },
+      },
+    },
+  });
+
+  const page = await paginate<Product>({ path: '/books', limit: 20 }, extended.product, {
+    sortableColumns: ['id'],
+    defaultSortBy: [['id', 'ASC']],
+    where: { category: 'books' },
+    countStrategy: 'custom',
+    countQuery: ({ where, delegate }) => delegate.count({ where }),
+  });
+
+  return { page, counts };
+}
+```
+
+The example runs one count. For a plain total, `countStrategy: 'exact'` already does this. If you need field-level counts, call the typed Prisma model directly with the same scope and filters, then return a single number from `countQuery`. Keep any tenant or access restrictions on both paths.
+
+### NestJS 12 setup
+
+Use `^12.0.1` for both NestJS core packages and match the HTTP adapter version. Set TypeScript `module` and `moduleResolution` to `NodeNext`, enable `experimentalDecorators` and `emitDecoratorMetadata`, and install [Swagger 12](./swagger) if you use OpenAPI decorators. NestJS 10 and 11 remain supported.
+
+The [packed-package checks](https://github.com/nestarc/nestjs-pagination/tree/v0.4.0/test/nest12) exercise NestJS 12.0.1 and 12.7.6 on Node.js 24 with Prisma 7.10.1, PostgreSQL and Swagger 12.2.0. They compile strict ESM applications, verify the generated OpenAPI schema and follow filtered keyset links in both directions over HTTP. See the [0.4.0 changelog](https://github.com/nestarc/nestjs-pagination/blob/v0.4.0/CHANGELOG.md).
 
 ## Upgrading to 0.3.2
 
@@ -21,7 +68,7 @@ Version 0.3.2 includes the 0.3.1 keyset fixes and corrects offset navigation whe
 - Keyset `before` requests return the immediately preceding page in the requested order. Cursors include every effective sort column; restart from the first page if a saved older cursor lacks a sort value. Send only one of `after` or `before` per request; supplying both returns HTTP 400.
 - Keyset exact/custom totals describe the entire result set matching the base conditions, filters, and search, rather than the rows remaining after the cursor. Calls through `PaginateService` now apply module-level `withTotalCount`; override it per endpoint with `withTotalCount: false` or `countStrategy: 'none'` when totals are unnecessary.
 
-The unused `withLinks` and `fieldNamingStrategy` module options are deprecated: links remain included and metadata remains camelCase. The [benchmark measurements](./benchmark) remain the historical 0.3.0 results, not a new 0.3.2 performance claim.
+The unused `withLinks` and `fieldNamingStrategy` module options are deprecated. Links remain included and metadata remains camelCase. The [benchmark measurements](./benchmark) cover version 0.3.0.
 
 ## Module Options
 

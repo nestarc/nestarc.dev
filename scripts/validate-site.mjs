@@ -1075,6 +1075,8 @@ async function main() {
     { pathname: '/ko/packages/', target: '/packages/', label: 'English packages locale switch' },
     { pathname: '/packages/feature-flag/', target: '/ko/packages/feature-flag/', label: 'Korean feature-flag locale switch' },
     { pathname: '/ko/packages/feature-flag/', target: '/packages/feature-flag/', label: 'English feature-flag locale switch' },
+    { pathname: '/packages/pagination/', target: '/ko/packages/pagination/', label: 'Korean pagination locale switch' },
+    { pathname: '/ko/packages/pagination/', target: '/packages/pagination/', label: 'English pagination locale switch' },
     { pathname: '/packages/idempotency/', target: '/ko/packages/idempotency/', label: 'Korean idempotency locale switch' },
     { pathname: '/ko/packages/idempotency/', target: '/packages/idempotency/', label: 'English idempotency locale switch' },
     { pathname: '/packages/outbox/', target: '/ko/packages/outbox/', label: 'Korean outbox locale switch' },

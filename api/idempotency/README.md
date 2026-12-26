@@ -10,7 +10,9 @@ Express and Fastify, with Redis, PostgreSQL and in-memory storage adapters.
 [![node](https://img.shields.io/badge/node-22%20%7C%2024-brightgreen.svg)](https://nodejs.org/)
 [![NestJS](https://img.shields.io/badge/NestJS-10.x%20%7C%2011.x%20%7C%20%5E12.7.2-ea2845.svg)](https://nestjs.com/)
 
-> **Version 1.1.0** adds support for NestJS `^12.7.2` alongside NestJS 10 and 11.
+> **Version 1.2.0** adds [PostgreSQL processing leases](#guarding-business-writes-with-the-processing-lease).
+> Guard business writes in a managed transaction or join an existing transaction.
+> Upgrading from 1.1 requires no change to the request table.
 > Upgrading from 0.4 changes adapter imports, storage formats and
 > runtime support. Follow the [upgrade procedure](#upgrading-from-0-4-to-1-0)
 > before deploying. The [0.4.0 documentation](https://github.com/nestarc/idempotency/blob/v0.4.0/README.md)
@@ -45,11 +47,11 @@ message-broker consumers or background jobs.
 
 ## Install
 
-Install version 1.1 in a NestJS application running a
+Install version 1.2 in a NestJS application running a
 [supported Node and Nest version](#supported-versions).
 
 ```bash
-npm install '@nestarc/idempotency@^1.1.0'
+npm install '@nestarc/idempotency@^1.2.0'
 ```
 
 If you plan to use the Redis storage adapter, also install `ioredis`:
@@ -75,9 +77,9 @@ reflect-metadata and rxjs dependencies.
 
 | Import path | Public API | Additional dependency |
 | --- | --- | --- |
-| `@nestarc/idempotency` | Module, interceptor, decorator, MemoryStorage, tokens and common types | None beyond Nest peers |
+| `@nestarc/idempotency` | Module, interceptor, decorator, MemoryStorage, requireIdempotencyLease, IdempotencyLease, IdempotencyLeaseLostError, tokens and common types | None beyond Nest peers |
 | `@nestarc/idempotency/redis` | RedisStorage, RedisStorageOptions | `ioredis ^5` |
-| `@nestarc/idempotency/postgres` | PostgresStorage, PostgresStorageOptions, PostgresSweepService, SweepOptions | `pg ^8.11`, and `@types/pg ^8.11` for TypeScript |
+| `@nestarc/idempotency/postgres` | PostgresStorage, PostgresStorageOptions, PostgresLeaseTransaction, PostgresSweepService, SweepOptions | `pg ^8.11`, and `@types/pg ^8.11` for TypeScript |
 | `@nestarc/idempotency/sql/init.sql` | Schema file, located with `require.resolve()` | None |
 | `@nestarc/idempotency/package.json` | Package metadata | None |
 
@@ -94,7 +96,7 @@ The root also exports `IdempotencyKeyResolver`, `IdempotencyFingerprintInput`,
 
 ## Supported versions
 
-| Component | 1.1.0 support |
+| Component | 1.2.0 support |
 | --- | --- |
 | Node.js | 22 or 24; Node 20 is no longer supported |
 | NestJS | 10, 11 or `^12.7.2` with the matching Express or Fastify adapter |
@@ -409,6 +411,119 @@ The injected `pool` remains usable after `await app.close()`; its application
 owner then calls `await pool.end()`. [Postgres lifecycle examples](https://github.com/nestarc/idempotency/blob/main/test/consumers/postgres/examples.ts)
 verify both injected and adapter-owned pools against a real database.
 
+### Guarding business writes with the processing lease
+
+Use `requireIdempotencyLease(request)` inside an acquired `@Idempotent()`
+handler. Pass the original Nest `@Req()` object and inject the same
+`PostgresStorage` instance the interceptor uses. The frozen handle carries
+no readable token, key or fingerprint. It is single-use and expires when
+the handler finishes, fails or unsubscribes. Missing, ambiguous, reused or
+foreign handles fail before business work. Keep `required: true` on these routes.
+
+```ts
+import { Controller, Inject, Post, Req, UnprocessableEntityException } from '@nestjs/common';
+import { IDEMPOTENCY_STORAGE, IdempotencyModule, Idempotent, requireIdempotencyLease } from '@nestarc/idempotency';
+import { PostgresStorage } from '@nestarc/idempotency/postgres';
+
+// Register IdempotencyInterceptor globally. A guard authenticates the actor,
+// authorizes the command and populates the validated fields before interception.
+interface ChargeRequest {
+  tenant: string;
+  principal: string;
+  command: string;
+  digest: string; // server-computed from the command and canonical business payload
+  cents: number;
+}
+
+// Import this dynamic module in the application that registers Charges.
+export function chargeModule(storage: PostgresStorage) {
+  return IdempotencyModule.forRoot({
+    storage,
+    scope: (ctx) => {
+      const { tenant, principal } = ctx.switchToHttp().getRequest<ChargeRequest>();
+      return [tenant, principal];
+    },
+  });
+}
+
+@Controller('charges')
+export class Charges {
+  constructor(@Inject(IDEMPOTENCY_STORAGE) private readonly storage: PostgresStorage) {}
+
+  @Post()
+  @Idempotent({
+    required: true,
+    processingTtl: 30,
+    fingerprint: ({ context }) => context.switchToHttp().getRequest<ChargeRequest>().digest,
+  })
+  charge(@Req() request: ChargeRequest) {
+    const { tenant, command, digest, cents } = request;
+    return this.storage.withLease(requireIdempotencyLease(request), async (tx) => {
+      const accepted = await tx.query<{ receipt: string }>(
+        `INSERT INTO charge_receipts (tenant, command, digest, receipt)
+         VALUES ($1, $2, $3, gen_random_uuid())
+         ON CONFLICT (tenant, command) DO NOTHING RETURNING receipt`,
+        [tenant, command, digest],
+      );
+      if (accepted.rows.length) {
+        await tx.query('INSERT INTO charges (tenant, command, cents) VALUES ($1, $2, $3)',
+          [tenant, command, cents]);
+        return accepted.rows[0];
+      }
+      const prior = await tx.query<{ receipt: string }>(
+        'SELECT receipt FROM charge_receipts WHERE tenant=$1 AND command=$2 AND digest=$3',
+        [tenant, command, digest],
+      );
+      if (!prior.rows.length) throw new UnprocessableEntityException('Command conflict');
+      return prior.rows[0];
+    });
+  }
+}
+```
+
+Apply a unique, non-null business key such as `PRIMARY KEY (tenant, command)`
+on the application's receipt table. Retain that row, digest and original result
+through the entire retry and recovery horizon. Every writer must use the
+same rule. Before enabling replay, scope the HTTP key to the authenticated
+tenant and authorized audience, include all meaningful inputs in the request
+fingerprint and check access before **every** cache hit. The default endpoint
+scope alone cannot isolate callers. See [Scope](#scope).
+
+- `withLease(lease, work)` checks out one connection, begins a READ COMMITTED
+  transaction and returns after COMMIT. Callback or ownership failures
+  before COMMIT trigger rollback.
+- `withLeaseInTransaction(lease, client, work)` joins an existing transaction
+  on the same database, schema and pinned session. A checked-out `pg` client
+  after BEGIN or an Actions `ActionTransaction` works. A pool or autocommit
+  session fails. A savepoint protects the callback's changes even if the host
+  catches an error. On failure propagate the error and roll back the host.
+  On success the host must **commit before returning the HTTP result**.
+  With `pg`, verify that `(await client.query('COMMIT')).command === 'COMMIT'`.
+  A rollback or an unknown commit outcome must propagate as an error.
+  The interceptor cannot detect a host that hides its own commit failure.
+- Both methods lock the request row, then check token, PROCESSING status,
+  fingerprint and database wall time after any wait and again after the
+  callback. A missing, superseded, changed or expired lease raises
+  `IdempotencyLeaseLostError` (HTTP 409). The check covers the last guard.
+  Time can still pass before COMMIT, especially in a host transaction.
+  Set suitable lock and statement timeouts and keep the transaction short.
+- Await the method and every query. Use only the provided
+  `PostgresLeaseTransaction` for trusted parameterized business SQL.
+  Each call must start with SELECT, INSERT, UPDATE, DELETE, WITH or MERGE.
+  Omit embedded semicolons. Keep transaction control, changes to the lease
+  table, session settings and external effects out of the callback.
+
+The HTTP replay write follows the business commit. After consuming a lease,
+an error leaves the request record in place until expiry or reconciliation,
+even after a callback rollback. A handler cannot cache a fallback value after
+a failed or unfinished lease callback or guard. A lost COMMIT acknowledgement, a
+timeout or a failed replay write can still follow a durable change. Resolve
+the outcome by business key. A new HTTP key or an expired record can run
+the handler again. Use a transactional outbox for external delivery.
+
+Existing unguarded handlers and the low-level storage contract keep their
+behavior. No change to the bundled PostgreSQL schema is needed.
+
 ### Schema migration
 
 Three options, pick whichever fits your tooling:
@@ -620,7 +735,8 @@ no automatic heartbeat; use durable business deduplication and the
 
 ### Errors, timeouts and recovery
 
-Handler errors retain the existing best-effort token-delete policy. This also
+By default a handler error triggers best-effort token deletion. A consumed
+[PostgreSQL lease](#guarding-business-writes-with-the-processing-lease) disables that cleanup. The default also
 applies to a timeout inside the handler Observable; an exception after a business
 commit can therefore permit another execution. A successful handler whose
 response cannot be captured retains its PROCESSING lease. A failed `complete`
@@ -810,7 +926,8 @@ Client Request (with Idempotency-Key header)
           │   └─ throws/rejects    → ERROR log + emit (don't delete;
           │                            failed acknowledgment may follow a write)
           ├─ capture unavailable  → bypass + warn + emit, keep PROCESSING
-          └─ handler threw         → token delete (best-effort) + original error
+          ├─ guarded handler threw → keep record + original error
+          └─ other handler threw   → token delete (best-effort) + original error
 ```
 
 The interceptor waits for the ordinary HTTP source to complete and uses RxJS `concatMap` to await the storage write before emitting the final value. Intermediate emissions are never published as completed responses.
@@ -843,9 +960,10 @@ command ID, identity, endpoint and intended payload stable on retries.
 | --- | --- |
 | Missing key, required route (400) | Supply the previously allocated command ID. The interceptor did not run the handler. On `required: false`, missing keys bypass protection. |
 | Invalid key (400) | Fix the header/resolver contract (one nonblank key within the byte limit). Invalid keys never bypass, even on optional routes. Do not silently remap a command with an uncertain earlier attempt. |
+| Lost PostgreSQL lease (409) | Reconcile the durable business receipt before retrying the same command. A different worker may have completed it. |
 | Processing or unreplayable stored response (409) | Use bounded backoff for known in-flight work, keeping the same key/body. Persistent 409 or an unknown prior result requires business lookup/reconciliation. No automatic `Retry-After` or wait API is supplied. |
 | Fingerprint mismatch (422) | Compare the original command and payload. Restore the original payload for the same intent. Allocate a new command ID only for a deliberately new operation after resolving the old outcome; never rotate keys just to avoid 422. |
-| Handler error, including an inner timeout | Cleanup attempts token deletion and a later request may run again. A 5xx does not prove rollback. Query the command ledger/provider first; retry only under durable deduplication when safe. |
+| Handler error, including an inner timeout | Cleanup attempts token deletion unless the handler consumed a PostgreSQL lease. A later request may run again. A 5xx does not prove rollback. Query the command ledger/provider first; retry only under durable deduplication when safe. |
 | Storage get/create/race lookup error | Handler is not invoked by that attempt, but a failed create acknowledgment may leave a lease. Respect earlier uncertain attempts; fix storage and reconcile before retrying. |
 | Successful response with `complete_error` or `stale` | Preserve the successful result. The replay record may be PROCESSING, COMPLETED or gone. Do not submit a new command to repair caching. Status headers may be disabled, so clients cannot require them. |
 | TTL expired / record absent | The next request can execute again. Retained business/inbox IDs must still prevent duplicate effects; expiry is not evidence of failure. |

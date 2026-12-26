@@ -269,13 +269,16 @@ Tenancy와 [Actions 0.2.0](/ko/packages/actions/)을 함께 쓴다면 승인 권
 
 - [Tenancy](/ko/packages/tenancy/)를 사용하는 워커는 권한을 확인한 테넌트와 저장된 작업의 테넌트를 대조하고 기존 Prisma 트랜잭션에 연결합니다.
 - 위의 `/users` 예제는 `app.current_tenant`를 사용합니다. Actions의 Prisma 예제를 적용할 때는 Tenancy의 `dbSettingKey`와 업무 테이블의 RLS 정책에서 모두 액션 원장과 같은 `nestarc.tenant_id`를 사용하세요.
-- [Idempotency 1.1.0](/ko/packages/idempotency/)은 같은 HTTP 요청에 접수 번호를 다시 돌려줄 수 있습니다. HTTP 키가 바뀌어도 업무가 중복되지 않도록 명령 기록을 데이터베이스에 보관하세요.
+- [Idempotency 1.2.0](/ko/packages/idempotency/)은 같은 HTTP 요청에 접수 번호를 다시 돌려줄 수 있습니다. HTTP 키가 바뀌어도 업무가 중복되지 않도록 명령 기록을 데이터베이스에 보관하세요.
 - [Audit Log 0.9.1](/ko/packages/audit-log/)으로 실행 주체와 변경 내용을 기록하고, [Outbox 0.5.0](/ko/packages/outbox/)으로 커밋 후 전달할 이벤트를 같은 트랜잭션에 저장합니다.
 
-Actions의 NestJS 요구사항은 `^11.2.8` 또는 `^12.0.1`입니다. Idempotency 1.1.0도 함께 쓴다면 NestJS 12의 하한은 **12.7.2**입니다. [Actions 0.2.0의 패키지 통합 검사](https://github.com/nestarc/actions/blob/v0.2.0/test/consumers/README.md)는 Tenancy **0.16.7**과 위 세 패키지를 NestJS 11.2.8과 12.7.2에 함께 설치해 검증합니다. Inbox 0.2.0을 포함한 데이터베이스 복구 예제는 NestJS 11에서 실행합니다. Inbox 0.2.0의 선택적 Tenancy 의존성 범위는 `^0.16.2`입니다.
+Actions의 NestJS 요구사항은 `^11.2.8` 또는 `^12.0.1`입니다. Idempotency 1.2.0도 함께 쓴다면 NestJS 12의 하한은 **12.7.2**입니다.
+
+[Actions 0.2.0의 패키지 통합 검사](https://github.com/nestarc/actions/blob/v0.2.0/test/consumers/README.md)는 Tenancy 0.16.7, Idempotency 1.1.0, Audit Log 0.9.1, Outbox 0.5.0을 NestJS 11.2.8과 12.7.2에 함께 설치해 검증합니다. Inbox 0.2.0을 포함한 데이터베이스 복구 예제는 NestJS 11에서 실행합니다. Inbox 0.2.0의 선택적 Tenancy 의존성 범위는 `^0.16.2`입니다.
 
 ### 다른 도입 예제
 
+- [Pagination 0.4.0으로 목록 나눠 보기](/ko/packages/pagination/) — 앞에서 만든 `/users` API에 정렬과 필터를 추가할 때는 테넌트별로 격리된 `this.prisma.client.user`를 전달하세요.
 - [삭제·복구와 감사 기록을 같은 트랜잭션에 저장하기](/guide/prisma-extension-chaining) — tenancy 0.16.4, audit-log 0.8.0, soft-delete 0.7.6으로 검증한 NestJS 10·11 예제입니다. soft-delete 0.7.6은 tenancy 0.17.0과 audit-log 0.9.x를 지원하지 않습니다.
 - [테넌트 추출기](/packages/tenancy/extractors) — 헤더, 서브도메인, JWT, 커스텀 전략
 - [라이프사이클 훅](/packages/tenancy/lifecycle-hooks) — 테넌트 해석 이벤트 처리

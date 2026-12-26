@@ -3,8 +3,8 @@ title: "Prisma Cursor vs Offset Pagination with a createdAt Tie-Breaker"
 date: 2026-04-09
 description: "Compare Prisma 7 offset, cursor, and keyset pagination with working queries, createdAt tie-breakers, deleted cursor rows, and benchmark limits."
 author: nestarc
-reviewed: 2026-10-29
-versionScope: "Prisma 7 query examples; @nestarc/pagination 0.3.2; historical benchmarks: @nestarc/pagination 0.3.0, Prisma 7.9.1, PostgreSQL 16; NestJS 10/11"
+reviewed: 2026-12-26
+versionScope: "Prisma 7 examples with @nestarc/pagination 0.4.0 and NestJS 10, 11 or ^12.0.1. Historical benchmarks use @nestarc/pagination 0.3.0, Prisma 7.9.1 and PostgreSQL 16."
 ---
 
 # Prisma Pagination: Offset vs Cursor vs Keyset
@@ -165,7 +165,7 @@ Deleting the boundary row does not invalidate the saved tuple, but keyset does n
 
 Before shipping, test tied timestamps spanning a page boundary, deletion of the boundary row, empty/final pages, and changes before that boundary. Every traversal should retain the same sort and filters.
 
-## Using @nestarc/pagination
+## Implement a newest-first feed in NestJS {#using-nestarc-pagination}
 
 [`@nestarc/pagination`](/packages/pagination/) provides NestJS query parsing, response links, and both cursor strategies. After [installation](/packages/pagination/installation), configure the same newest-first tuple:
 
@@ -184,8 +184,8 @@ async function listUsers(query: PaginateQuery, prisma: PrismaClient) {
 }
 ```
 
-The first request can omit `after` because cursor mode is explicit. Follow the returned `links.next` or `links.previous`, preserving filters and sort; package cursors have their own format. Version 0.3.2 includes the keyset navigation fixes from 0.3.1 and count-free offset navigation fixes. With `countStrategy: 'none'`, offset totals are omitted and `links.last` is `null`; follow `links.next` until it becomes `null`. See the [response contract](/packages/pagination/offset-vs-cursor#response-format).
+The first request can omit `after` because cursor mode is explicit. Follow the returned `links.next` or `links.previous` to preserve filters and sort. For count-free offset requests, `countStrategy: 'none'` omits totals and sets `links.last` to `null`. Follow `links.next` until it becomes `null`. See the [response contract](/packages/pagination/offset-vs-cursor#response-format).
 
-The package also supplies filter operators, multi-column sorting, case-insensitive contains search, and Swagger documentation. An exact total still has a database cost; choose the count policy independently of pagination strategy.
+[Version 0.4.0](/packages/pagination/installation#upgrading-to-0-4-0) also accepts model delegates from Prisma `$extends` clients in both `paginate()` and `PaginateService`. For a custom total, pass the same filters to `delegate.count({ where })`. Choose the count policy independently of the pagination strategy because an exact total adds database work.
 
 [Documentation](/packages/pagination/) · [GitHub](https://github.com/nestarc/nestjs-pagination) · [Benchmark](/packages/pagination/benchmark)

@@ -1,5 +1,5 @@
 export const koreanPackageSlugs = [
-  'actions', 'audit-log', 'feature-flag', 'idempotency', 'inbox', 'outbox', 'rag', 'tenancy', 'webhook',
+  'actions', 'audit-log', 'feature-flag', 'idempotency', 'inbox', 'outbox', 'pagination', 'rag', 'tenancy', 'webhook',
 ]
 
 export function packageLink(slug, locale) {

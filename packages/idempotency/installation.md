@@ -1,11 +1,11 @@
 ---
 title: "Handle Idempotency Keys in NestJS"
-description: "Install @nestarc/idempotency 1.1.0 on Node 22/24 and NestJS 10/11/12 with public adapter imports, authenticated scoping, and correct response serializer ordering."
+description: "Install @nestarc/idempotency 1.2.0 on Node 22/24 and NestJS 10/11/12 with public adapter imports, authenticated scoping, and correct response serializer ordering."
 ---
 
 # Installation
 
-This guide targets **1.1.0**. [Upgrading from 1.0](./migration#upgrade-from-1-0-to-1-1) keeps the same response encoding and storage keys. Existing 0.4 deployments must follow [Migration to 1.0](/packages/idempotency/migration) before changing serving instances or storage.
+This guide targets **1.2.0**. [Upgrading from 1.0 or 1.1](./migration#upgrade-to-1-2-0) preserves the response encoding, storage keys and PostgreSQL schema. Existing 0.4 deployments must follow [Migration to 1.0](./migration#migration-to-1-0) before changing serving instances or storage.
 
 ## 1. Install
 
@@ -17,7 +17,7 @@ Use Node.js **22 or 24**. Match `@nestjs/common`, `@nestjs/core` and the Nest Ex
 | `^12.7.2` | 5.9.3 | `module` and `moduleResolution` both set to `NodeNext`. Use a current Node 22 or 24 release with synchronous ESM loading enabled. |
 
 ```bash
-npm install --save-exact @nestarc/idempotency@1.1.0
+npm install --save-exact @nestarc/idempotency@1.2.0
 
 # Only if using Redis:
 npm install 'ioredis@^5'
@@ -31,9 +31,9 @@ Memory needs no database driver or database type package. Keep the usual Nest pe
 
 | Import path | Public API |
 | --- | --- |
-| `@nestarc/idempotency` | Module, decorator, interceptor, MemoryStorage, injection tokens, and common types. |
+| `@nestarc/idempotency` | Module, decorator, interceptor, `MemoryStorage`, injection tokens, `requireIdempotencyLease`, `IdempotencyLeaseLostError`, the `IdempotencyLease` type and common types. |
 | `@nestarc/idempotency/redis` | `RedisStorage`, `RedisStorageOptions`. |
-| `@nestarc/idempotency/postgres` | `PostgresStorage`, `PostgresStorageOptions`, `PostgresSweepService`, `SweepOptions`. |
+| `@nestarc/idempotency/postgres` | `PostgresStorage`, `PostgresStorageOptions`, `PostgresLeaseTransaction`, `PostgresSweepService`, `SweepOptions`. |
 | `@nestarc/idempotency/sql/init.sql` | Exported SQL schema asset. |
 
 Internal `dist/*` and storage-barrel paths are not public exports. Redis and Postgres classes are no longer root exports.
@@ -160,6 +160,12 @@ For a custom `tableName`, use a matching migration or `PostgresStorage.createSch
 
 `app.close()` runs lifecycle hooks; `enableShutdownHooks()` connects process signals to that lifecycle. Register each storage instance once and arrange cleanup for externally owned resources, including startup failures.
 
+### Guard a PostgreSQL transaction
+
+To check lease ownership before and after a write, follow the [PostgreSQL order example](./storage#guard-postgresql-writes). Inject the registered `PostgresStorage` instance with `@Inject(IDEMPOTENCY_STORAGE)`. Inside a handler with `@Idempotent({ required: true })`, pass the original Nest `@Req()` object to `requireIdempotencyLease(request)`. A route that accepts requests without a key can run without a lease.
+
+Use `withLease(lease, work)` for a new transaction. When another component owns the transaction, use `withLeaseInTransaction(lease, client, work)` and confirm the host commit before returning success. Both helpers consume the handle once. [Lease checks and error handling](./how-it-works#postgresql-lease-checks)
+
 ## 4. Order authentication and serialization
 
 Guards must authenticate and authorize each request **before** idempotency, including replay. A replay skips the handler, so authentication or webhook signature checks performed only inside the handler are insufficient.
@@ -267,4 +273,4 @@ Events contain `outcome`, hashed `namespace`, `keyHash`, optional `statusCode`, 
 
 Status headers are enabled while the response remains writable. `Idempotency-Status` reports `created`, `replayed`, `conflict`, `mismatch`, `bypassed`, `stale`, or `complete_error`; replay also sets `Idempotency-Replayed: true`. `storage_error` is event-only and assigns no status header. Set `observability: { exposeStatusHeaders: false }` to disable package-generated headers. They are generated for the current request and never loaded from cached copies.
 
-The [version-pinned executable consumers](https://github.com/nestarc/idempotency/blob/v1.1.0/test/consumers/README.md) demonstrate strict public imports, module wiring, initialization/shutdown, and real HTTP replay.
+The [version-pinned executable consumers](https://github.com/nestarc/idempotency/blob/v1.2.0/test/consumers/README.md) demonstrate strict public imports, module wiring, initialization/shutdown, and real HTTP replay.

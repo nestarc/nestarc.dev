@@ -45,8 +45,10 @@ Response includes pagination metadata:
 ## Step 1: Install
 
 ```bash
-npm install @nestarc/pagination
+npm install --save-exact @nestarc/pagination@0.4.0
 ```
+
+Use NestJS 10, 11 or `^12.0.1` with Prisma 5, 6 or 7. For NestJS 12, follow the [NodeNext and decorator setup](/packages/pagination/installation#nestjs-12-setup).
 
 ## Step 2: Register the Module
 
@@ -73,8 +75,8 @@ export class AppModule {}
 ```typescript
 // users/users.controller.ts
 import { Controller, Get } from '@nestjs/common';
-import { Paginate, PaginateQuery, PaginateService } from '@nestarc/pagination';
-import { PrismaService } from '../prisma.service';
+import { Paginate, type PaginateQuery, PaginateService } from '@nestarc/pagination';
+import { PrismaService } from '../prisma.service.js';
 
 @Controller('users')
 export class UsersController {
@@ -112,6 +114,8 @@ export class UsersController {
 ```
 
 The feed uses cursor mode from its first request, even without `after` or `before`. Follow `links.next` from that response; the package encodes the cursor, so a raw record ID or invented string is not valid. For timestamp-sorted feeds, use the [keyset strategy](/packages/pagination/offset-vs-cursor#keyset-cursors-for-non-unique-ordering).
+
+If your Prisma service exposes a `$extends` client, pass its model delegate, such as `this.prisma.client.user`, in both handlers. Version 0.4.0 also accepts extended delegates in standalone `paginate()`. See [custom counts](/packages/pagination/installation#update-custom-counts) if you supply your own `countQuery`.
 
 ## Step 4: Test It
 

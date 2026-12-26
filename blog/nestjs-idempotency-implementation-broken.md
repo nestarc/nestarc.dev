@@ -3,18 +3,16 @@ title: Why Your NestJS Idempotency Implementation Is Probably Broken
 date: 2026-04-10
 description: Three race conditions hiding in typical NestJS idempotency interceptors -- and how the IETF Idempotency-Key draft addresses them.
 author: nestarc
-reviewed: 2026-12-18
+reviewed: 2026-12-26
 versionScope: "@nestarc/idempotency 0.4.x, NestJS 10/11, and IETF Idempotency-Key draft-07"
 ---
 
 # Why Your NestJS Idempotency Implementation Is Probably Broken
 
 ::: info Current release
-The race examples below retain their original 0.4 scope. The current npm release is **1.1.0** and supports NestJS `^12.7.2` alongside 10 and 11.
-Use its [installation guide](/packages/idempotency/installation) for Node 22/24, adapter subpath
-imports, authenticated scoping, and response serialization. Existing 0.4 deployments must follow
-the [1.0 migration procedure](/packages/idempotency/migration); a dependency-only upgrade is not
-sufficient because storage identities and replay bodies changed.
+The examples below describe 0.4.x. The current npm release, **1.2.0**, supports NestJS 10, 11 and `^12.7.2`. PostgreSQL users can now [guard writes with the processing lease](/packages/idempotency/storage#guard-postgresql-writes). An ownership check that fails after the handler's SQL rolls those writes back and raises HTTP `409`. A durable command ID still protects retries after cache expiry.
+
+See [installation](/packages/idempotency/installation) for Node 22/24, adapter imports and authenticated scoping. Existing 0.4 deployments need the [coordinated 1.x migration](/packages/idempotency/migration#migration-to-1-0) because storage identities and replay bodies changed.
 :::
 
 Adding an `Idempotency-Key` header check to your API sounds simple: store the key, return the cached response on duplicates. But most implementations have subtle race conditions that only surface under real production traffic — double charges, phantom 409s, and clobbered responses that are nearly impossible to reproduce in local testing.
@@ -84,7 +82,7 @@ if (result === 'stale') {
 // Still emit the response to our client — the handler succeeded
 ```
 
-Without token-based CAS, there is no safe way to handle TTL expiry in a concurrent system.
+This check protects the cached response. If request A already charged a card, rejecting its cache write cannot undo the charge. Retain a durable receipt for the command and reconcile uncertain outcomes with the provider before retrying.
 
 ## 3. The Key Reuse: Same Key, Different Payload
 

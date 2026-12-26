@@ -1,6 +1,6 @@
 ---
 title: nestarc 핵심 패키지 한국어 가이드
-description: "NestJS에서 @nestarc/actions로 AI 에이전트 작업을 승인하는 방법을 알아보세요. 테넌트 격리, 멱등성, 감사 로그, 이벤트 전달, 기능 플래그와 RAG 검색을 위한 SaaS 패키지도 비교할 수 있습니다."
+description: "NestJS에서 @nestarc/actions로 AI 에이전트 작업을 승인하는 방법을 알아보세요. 테넌트 격리, 페이지네이션, 멱등성, 감사 로그, 이벤트 전달, 기능 플래그와 RAG 검색을 위한 SaaS 패키지도 비교할 수 있습니다."
 ---
 
 # 핵심 패키지 한국어 가이드
@@ -9,6 +9,7 @@ description: "NestJS에서 @nestarc/actions로 AI 에이전트 작업을 승인�
 
 - [AI 에이전트 작업 승인](/ko/packages/actions/) · [DB 없이 첫 조회 실행하기](/ko/packages/actions/#first-read)
 - [멀티테넌시와 PostgreSQL RLS](/ko/packages/tenancy/)
+- [Prisma 목록 조회와 페이지네이션](/ko/packages/pagination/)
 - [NestJS 멱등성 처리](/ko/packages/idempotency/)
 - [감사 로그와 업무 변경 기록](/ko/packages/audit-log/)
 - [트랜잭셔널 인박스와 메시지 중복 처리 방지](/ko/packages/inbox/)

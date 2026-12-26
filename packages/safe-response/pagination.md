@@ -4,6 +4,8 @@ description: "Add offset and cursor pagination metadata to API responses, parse 
 
 # Pagination
 
+The decorators below format results in `meta.pagination` with Safe Response 0.16.0 on NestJS 10 or 11. For Prisma queries with filters, sorting and top-level navigation links, see [Pagination 0.4.0](/packages/pagination/). Its NestJS 12 support is specific to that package.
+
 ## `@Paginated(options?)`
 
 Enables offset pagination metadata auto-calculation. Options: `maxLimit`, `links`.

@@ -4,7 +4,9 @@ description: "Auto-document paginated endpoints in Swagger with @nestarc/paginat
 
 # Swagger
 
-Install the `@nestjs/swagger` major matching your NestJS application for auto-documentation. The integration is optional at runtime; the published 0.3.2 manifest does not declare a Swagger version range, so install it explicitly.
+Install a version of `@nestjs/swagger` compatible with your NestJS application to generate OpenAPI documentation. The [0.4.0 manifest](https://github.com/nestarc/nestjs-pagination/blob/v0.4.0/package.json) leaves Swagger optional and declares no version range.
+
+For [NestJS 12](./installation#nestjs-12-setup), install `@nestjs/swagger@^12`. The [release example](https://github.com/nestarc/nestjs-pagination/blob/v0.4.0/test/nest12/app/check.ts) checks the cursor parameters, response reference and DTO schema with Swagger 12.2.0.
 
 Register each response DTO with `@ApiExtraModels()`. The pagination decorators create a `$ref` to the DTO but do not register it in `components.schemas`:
 

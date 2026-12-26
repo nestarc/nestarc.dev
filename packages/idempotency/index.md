@@ -1,10 +1,10 @@
 ---
-description: "Handle NestJS POST retries with Idempotency-Key, replay a stored JSON response, and distinguish HTTP 409 from 422. Compare Redis and PostgreSQL storage."
+description: "Handle NestJS POST retries, replay JSON responses and guard PostgreSQL writes with the processing lease in @nestarc/idempotency 1.2.0."
 ---
 
 # @nestarc/idempotency
 
-`@nestarc/idempotency` **1.1.0** handles retries when a client loses the response to a NestJS write request. On Express or Fastify, the interceptor can replay a stored JSON response for the same `Idempotency-Key` without running the handler again.
+`@nestarc/idempotency` **1.2.0** handles retries when a client loses the response to a NestJS write request. On Express or Fastify, the interceptor can replay a stored JSON response for the same `Idempotency-Key` without running the handler again.
 
 In the [local NestJS example](./installation#_2-run-a-local-example), send this request twice. The demo echoes the payment details without moving money.
 
@@ -25,6 +25,12 @@ curl -i http://localhost:3000/payments \
 
 HTTP replay does not guarantee exactly-once execution. A lease can expire while the first handler is still running. Enforce a durable business command ID to prevent duplicate writes and [reconcile uncertain outcomes](./how-it-works#failure-and-recovery). Background jobs and message consumers need their own deduplication.
 
+## What changed in 1.2.0
+
+A handler using `PostgresStorage` can now [guard database writes with the request's processing lease](./storage#guard-postgresql-writes). Call `requireIdempotencyLease(request)` inside the handler. Use `withLease()` to open a transaction or `withLeaseInTransaction()` to join one your application owns.
+
+If an ownership check fails, PostgreSQL rolls back the guarded writes and the handler receives `IdempotencyLeaseLostError` (HTTP `409`). After a lease is claimed, errors leave the record in place for [reconciliation](./how-it-works#postgresql-lease-checks). The [upgrade from 1.1.0](./migration#upgrade-to-1-2-0) requires no storage migration. Handlers that skip these helpers retain their existing cleanup behavior.
+
 ## What changed in 1.1.0
 
 NestJS `^12.7.2` joins NestJS 10 and 11 on Node 22 or 24. For NestJS 12, use TypeScript 5.9.3 with NodeNext. The [upgrade from 1.0](./migration#upgrade-from-1-0-to-1-1) preserves the response format, storage keys and adapter imports.
@@ -32,7 +38,7 @@ NestJS `^12.7.2` joins NestJS 10 and 11 on Node 22 or 24. For NestJS 12, use Typ
 The [delegated seat reservation](./how-it-works#delegated-seat-reservation) demonstrates why two HTTP requests with different keys can return the same receipt. The application records the command and reserves one seat in PostgreSQL, even across a cache restart. For workflows that require a proposal, human approval and a durable execution record, pair the HTTP layer with [Actions](/packages/actions/).
 
 ::: warning Upgrading from 0.4
-1.0 changes adapter imports, runtime support, storage addresses, response encoding, and observability. Deployment requires a **separate empty storage namespace**, durable deduplication covering previous commands, and a coordinated replacement of all writers. Follow [Migration to 1.0](/packages/idempotency/migration); changing only the dependency version can execute an old command again.
+1.0 changes adapter imports, runtime support, storage addresses, response encoding, and observability. Deployment requires a **separate empty storage namespace**, durable deduplication covering previous commands, and a coordinated replacement of all writers. Follow [Migration to 1.0](./migration#migration-to-1-0) because changing only the dependency version can execute an old command again.
 :::
 
 ## What changed in 1.0
@@ -81,6 +87,6 @@ The HTTP profile follows selected draft-07 behavior; it does **not** implement e
 4. Choose a lease that covers the intended processing window and a replay TTL matching the client retry window.
 5. Keep durable business deduplication beyond cache expiry, restarts, and upgrades.
 
-[Installation](/packages/idempotency/installation) · [How It Works](/packages/idempotency/how-it-works) · [Storage Adapters](/packages/idempotency/storage) · [Migration to 1.0](/packages/idempotency/migration) · [Benchmark](/packages/idempotency/benchmark)
+[Installation](/packages/idempotency/installation) · [How It Works](/packages/idempotency/how-it-works) · [Storage Adapters](/packages/idempotency/storage) · [Migration guide](/packages/idempotency/migration) · [Benchmark](/packages/idempotency/benchmark)
 
 Applications remaining on 0.4 can use the [version-pinned 0.4.0 documentation](https://github.com/nestarc/idempotency/blob/v0.4.0/README.md).

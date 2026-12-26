@@ -11,15 +11,15 @@ Version history for all nestarc packages. Each package follows [Semantic Version
 
 These are releases of **nestarc's NestJS libraries**. For the NestJS framework itself, use the [NestJS release history](https://github.com/nestjs/nest/releases).
 
-The catalog covers **17 published packages** (16 SaaS libraries and one Labs tool). Publication dates below use UTC. **Documented version** identifies this site's API scope. Review each package's migration guidance before upgrading, especially [Tenancy's Prisma transaction changes](#nestarc-tenancy) and idempotency 1.0's coordinated storage cutover.
+All **17 published packages** (16 SaaS libraries and one Labs tool) matched npm's `latest` tags on **2026-12-26**. Publication dates below use UTC. **Documented version** identifies this site's API scope. Review each package's migration guidance before upgrading, especially [Tenancy's Prisma transaction changes](#nestarc-tenancy) and idempotency 1.0's coordinated storage cutover.
 
 | Package and history | npm release · published | Documented version | Covered changes and next step |
 |---|---|---|---|
 | [tenancy](#nestarc-tenancy) | [0.17.0](https://www.npmjs.com/package/@nestarc/tenancy/v/0.17.0) · 2026-12-26 | 0.17.0 | Automatic Prisma transaction detection removed. [Migrate on 0.16.7 before upgrading](/packages/tenancy/migration#upgrade-to-0-17-0). |
 | [safe-response](#nestarc-safe-response) | [0.16.0](https://www.npmjs.com/package/@nestarc/safe-response/v/0.16.0) · 2026-10-02 | 0.16.0 | Corrected payload, OpenAPI, status, and deprecation contracts; [setup](./packages/safe-response/installation) |
-| [pagination](#nestarc-pagination) | [0.3.2](https://www.npmjs.com/package/@nestarc/pagination/v/0.3.2) · 2026-10-27 | 0.3.2 | Corrected keyset traversal, filtered totals, and count-free offset navigation; [upgrade](./packages/pagination/installation#upgrading-to-0-3-2) |
+| [pagination](#nestarc-pagination) | [0.4.0](https://www.npmjs.com/package/@nestarc/pagination/v/0.4.0) · 2026-12-24 | 0.4.0 | NestJS 12 and Prisma `$extends` support. [Check custom counts](/packages/pagination/installation#upgrading-to-0-4-0). |
 | [soft-delete](#nestarc-soft-delete) | [0.7.6](https://www.npmjs.com/package/@nestarc/soft-delete/v/0.7.6) · 2026-11-15 | 0.7.6 | Audit-log 0.8.0 / tenancy 0.16.4 compatibility with PostgreSQL isolation and rollback checks; [upgrade](./packages/soft-delete/installation#compatibility) |
-| [idempotency](#nestarc-idempotency) | [1.1.0](https://www.npmjs.com/package/@nestarc/idempotency/v/1.1.0) · 2026-12-18 | 1.1.0 | NestJS 12.7.2+ within 12.x, strict NodeNext and delegated reservation recovery. [Integration guide](/packages/idempotency/) |
+| [idempotency](#nestarc-idempotency) | [1.2.0](https://www.npmjs.com/package/@nestarc/idempotency/v/1.2.0) · 2026-12-19 | 1.2.0 | Guard PostgreSQL writes with the request's processing lease. [Upgrade from 1.1](/packages/idempotency/migration#upgrade-to-1-2-0). |
 | [audit-log](#nestarc-audit-log) | [0.9.1](https://www.npmjs.com/package/@nestarc/audit-log/v/0.9.1) · 2026-12-18 | 0.9.1 | Fix NestJS 12 NodeNext route types and PostgreSQL UTC query and scan boundaries. [Run the example](/packages/audit-log/quickstart) |
 | [api-keys](#nestarc-api-keys) | [0.4.0](https://www.npmjs.com/package/@nestarc/api-keys/v/0.4.0) · 2026-08-31 | 0.4.0 | Prisma 6/7 support; [upgrade](./packages/api-keys/installation#upgrade-to-0-4) |
 | [feature-flag](#nestarc-feature-flag) | [0.6.0](https://www.npmjs.com/package/@nestarc/feature-flag/v/0.6.0) · 2026-09-10 | 0.6.0 | Repository/tenant providers and corrected rollout targeting; [upgrade](./packages/feature-flag/agent-guide#version-boundary) |
@@ -583,6 +583,13 @@ The installation guide now covers adding tenancy to an existing PostgreSQL/Prism
 
 ## @nestarc/pagination
 
+### 0.4.0 — 2026-12-24
+
+- Use Prisma `$extends` model delegates with both `paginate()` and `PaginateService`. For a custom [`countQuery`](/api/pagination/#api-countquery), return `delegate.count({ where })`. The callback's count signature requires `where` and excludes `select`. For field-level counts, query your typed Prisma client directly and return one number.
+- NestJS 10 and 11 remain supported. NestJS 12 requires `@nestjs/common` and `@nestjs/core` at `^12.0.1`. The [packed consumer example](https://github.com/nestarc/nestjs-pagination/blob/v0.4.0/test/nest12/app/check.ts) exercises strict TypeScript NodeNext, Prisma 7 and Swagger 12.
+
+[Release notes](https://github.com/nestarc/nestjs-pagination/blob/v0.4.0/CHANGELOG.md) · [Upgrade from 0.3.2](/packages/pagination/installation#upgrading-to-0-4-0) · [API reference](/api/pagination/modules)
+
 ### 0.3.2 — 2026-10-27
 
 - Count-free offset pagination fetches one extra matching row to determine `links.next`, while returning no more than the requested limit.
@@ -628,6 +635,14 @@ The installation guide now covers adding tenancy to an existing PostgreSQL/Prism
 ---
 
 ## @nestarc/idempotency
+
+### 1.2.0 — 2026-12-19
+
+- Inside an intercepted handler, use [`requireIdempotencyLease(request)`](/api/idempotency/#api-requireidempotencylease) to get a single-use handle. Use [`withLease()`](/api/idempotency/postgres#api-withlease) for a managed PostgreSQL transaction or [`withLeaseInTransaction()`](/api/idempotency/postgres#api-withleaseintransaction) to join one the application owns.
+- If the lease check fails, guarded writes roll back and `IdempotencyLeaseLostError` returns HTTP 409. Errors after the helper claims the lease retain the request record. Reconcile uncertain outcomes using a durable business receipt because the HTTP replay write follows the business commit.
+- Existing handlers keep their cleanup behavior. Upgrading from 1.1 requires no storage migration.
+
+[Release notes](https://github.com/nestarc/idempotency/blob/v1.2.0/CHANGELOG.md) · [Upgrade from 1.1](/packages/idempotency/migration#upgrade-to-1-2-0) · [Guard PostgreSQL writes](/packages/idempotency/storage#guard-postgresql-writes)
 
 ### 1.1.0 — 2026-12-18
 

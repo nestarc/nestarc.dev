@@ -4,7 +4,7 @@ description: "Historical @nestarc/pagination 0.3.0 measurements with query, sort
 
 # Benchmark
 
-Records the published `@nestarc/pagination` **0.3.0** scenarios at different depths, plus filtering, sorting, and search. These measurements predate 0.3.1/0.3.2; the numbers below have not been rerun for those releases.
+Records the published `@nestarc/pagination` **0.3.0** scenarios at different depths, plus filtering, sorting, and search. These measurements predate the 0.3.1 and 0.3.2 navigation fixes and the [0.4.0 changes to Prisma delegates](./installation#upgrading-to-0-4-0).
 
 ## What We Measure
 

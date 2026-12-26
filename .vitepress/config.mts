@@ -204,6 +204,18 @@ const sidebar: Record<string, SidebarGroup[]> = {
       ],
     },
   ],
+  '/ko/packages/pagination/': [
+    {
+      text: 'pagination',
+      items: [
+        { text: '목록 API에 페이지네이션 적용하기', link: '/ko/packages/pagination/' },
+        { text: '0.4.0으로 업그레이드하기', link: '/ko/packages/pagination/#upgrading-to-0-4-0' },
+        { text: '오프셋과 커서 비교 (영문)', link: '/packages/pagination/offset-vs-cursor' },
+        { text: '필터와 정렬 (영문)', link: '/packages/pagination/filters-sorting' },
+        { text: 'API 참조', link: '/api/pagination/modules' },
+      ],
+    },
+  ],
   '/packages/idempotency/': [
     {
       text: 'idempotency',
@@ -212,8 +224,20 @@ const sidebar: Record<string, SidebarGroup[]> = {
         { text: 'Installation', link: '/packages/idempotency/installation' },
         { text: 'How It Works', link: '/packages/idempotency/how-it-works' },
         { text: 'Storage Adapters', link: '/packages/idempotency/storage' },
-        { text: 'Migration to 1.0', link: '/packages/idempotency/migration' },
+        { text: 'Migration Guide', link: '/packages/idempotency/migration' },
         { text: 'Benchmark', link: '/packages/idempotency/benchmark' },
+      ],
+    },
+  ],
+  '/ko/packages/idempotency/': [
+    {
+      text: 'idempotency',
+      items: [
+        { text: 'HTTP 요청의 멱등성', link: '/ko/packages/idempotency/' },
+        { text: '1.2.0으로 업그레이드하기', link: '/ko/packages/idempotency/#upgrade-to-1-2-0' },
+        { text: 'PostgreSQL 쓰기 보호 (영문)', link: '/packages/idempotency/storage#guard-postgresql-writes' },
+        { text: '마이그레이션 (영문)', link: '/packages/idempotency/migration' },
+        { text: 'API 참조', link: '/api/idempotency/modules' },
       ],
     },
   ],
@@ -607,6 +631,7 @@ export default defineConfig({
         ['/ko/guide/adoption-roadmap', '2026-12-20'],
         ['/ko/packages/', '2026-08-19'],
         ['/ko/packages/tenancy/', '2026-08-19'],
+        ['/ko/packages/pagination/', '2026-12-26'],
         ['/ko/packages/idempotency/', '2026-08-19'],
         ['/ko/packages/inbox/', '2026-10-28'],
         ['/packages/inbox/', '2026-10-28'],

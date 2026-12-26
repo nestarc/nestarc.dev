@@ -1,8 +1,26 @@
 ---
-description: "Upgrade @nestarc/idempotency from 1.0 to 1.1 for NestJS 12 support, or migrate 0.4 with isolated storage, durable command IDs and a coordinated cutover."
+description: "Upgrade @nestarc/idempotency to 1.2.0, adopt optional PostgreSQL lease checks, or migrate 0.4 with isolated storage and a coordinated cutover."
 ---
 
 # Migration guide
+
+## Upgrade to 1.2.0
+
+**From 1.0 or 1.1**, keep your storage namespace, SQL schema, replay format and existing adapter imports. The [1.2.0 release](https://github.com/nestarc/idempotency/blob/v1.2.0/CHANGELOG.md#120---2026-12-19) adds optional PostgreSQL transaction helpers. Existing handlers and custom storage adapters require no code changes. If you still run 0.4, first review the [coordinated cutover](#coordinated-cutover).
+
+```bash
+npm install --save-exact @nestarc/idempotency@1.2.0
+npm ls @nestarc/idempotency @nestjs/common @nestjs/core
+```
+
+### Adopt the PostgreSQL lease helpers
+
+1. Confirm that every writer uses a durable, unique business command ID. Store the original inputs and receipt with the business change. Keep committed receipts across HTTP cache expiry and application version rollbacks.
+2. [Guard a selected route](./storage#guard-postgresql-writes) with authenticated scope and a required HTTP key. Call `requireIdempotencyLease(request)` in the handler and use the same `PostgresStorage` instance as the interceptor. Choose `withLease()` for a new transaction or `withLeaseInTransaction()` for an existing one.
+3. Test lease expiry during a write, host rollback and lost commit acknowledgment. A failed ownership check raises `IdempotencyLeaseLostError` (`409`). Once a helper claims the lease, handler errors leave the record in place even after rollback. [Reconcile by business command](./how-it-works#failure-and-recovery) before retrying.
+4. Repeat a successful command with a new HTTP key and again after cache expiry. Verify that both attempts return the original receipt with one business effect. Change a meaningful input and verify that your application rejects the conflict.
+
+To roll back to 1.1, restore the previous application build and lockfile together. Remove any calls to 1.2-only APIs before rebuilding against 1.1. Preserve the business history and reconcile any uncertain commands. The HTTP storage format is unchanged.
 
 ## Upgrade from 1.0 to 1.1
 
@@ -17,7 +35,7 @@ Match the HTTP adapter to the NestJS version. On NestJS 12, use the [NodeNext co
 
 ## Migration to 1.0
 
-The rest of this guide covers the **0.4 to 1.x** transition. These steps also apply if you upgrade directly from 0.4 to 1.1.0.
+The rest of this guide covers the **0.4 to 1.x** transition. These steps also apply if you upgrade directly from 0.4 to 1.2.0.
 
 `@nestarc/idempotency` **1.0.0**, released October 7, 2026, changes request identity and response storage as well as public imports. This guide summarizes the [version-pinned migration runbook](https://github.com/nestarc/idempotency/blob/v1.0.0/docs/migration-1.0.md) and the released [1.0 README](https://github.com/nestarc/idempotency/blob/v1.0.0/README.md#upgrading-from-04-to-10). The runbook's introductory “unreleased” wording is historical; the tagged package and changelog identify 1.0.0.
 

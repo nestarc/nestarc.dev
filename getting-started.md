@@ -269,10 +269,10 @@ If you combine Tenancy with [Actions 0.2.0](/packages/actions/), [test what happ
 
 - In Tenancy 0.17.0, inject `TenancyContext` and `TenancyService` into the worker. Compare the authorized tenant with the stored task, then [bind the existing Prisma transaction](/packages/tenancy/installation#delegated-worker-transactions) with `tenancyTransactionCallback()`.
 - The `/users` example uses `app.current_tenant`. The Actions Prisma example uses `nestarc.tenant_id`. When adapting that example, set Tenancy’s `dbSettingKey` and the RLS policies on your business tables to use `nestarc.tenant_id` too.
-- [Idempotency 1.1.0](/packages/idempotency/how-it-works#delegated-seat-reservation) can replay an HTTP receipt. Keep a durable command record so a new HTTP key cannot repeat the change.
+- [Idempotency 1.2.0](/packages/idempotency/how-it-works#delegated-seat-reservation) can replay an HTTP receipt. For PostgreSQL writes, [check the processing lease](/packages/idempotency/storage#guard-postgresql-writes) and keep a durable command record so a new HTTP key cannot repeat the change.
 - [Audit Log 0.9.1](/packages/audit-log/) records who acted. [Outbox 0.5.0](/packages/outbox/) stores an event in the same transaction for delivery after commit.
 
-Actions requires NestJS `^11.2.8` or `^12.0.1`. With Idempotency 1.1.0 the NestJS 12 minimum rises to **12.7.2**. The [Actions 0.2.0 consumer checks](https://github.com/nestarc/actions/blob/v0.2.0/test/consumers/README.md) use Tenancy 0.16.7 on NestJS 11.2.8 and 12.7.2. Keep that pin for the NestJS 11 recovery example because Inbox 0.2.0 requires `^0.16.2` when Tenancy is present.
+Actions requires NestJS `^11.2.8` or `^12.0.1`. With Idempotency 1.2.0 the NestJS 12 minimum rises to **12.7.2**. The [Actions 0.2.0 consumer checks](https://github.com/nestarc/actions/blob/v0.2.0/test/consumers/README.md) use Tenancy 0.16.7 and Idempotency 1.1.0 on NestJS 11.2.8 and 12.7.2. Keep the Tenancy pin for the NestJS 11 recovery example because Inbox 0.2.0 requires `^0.16.2` when Tenancy is present.
 
 ### Other starting points
 
@@ -316,8 +316,8 @@ Your NestJS App
 | [@nestarc/audit-log](/packages/audit-log/) | PostgreSQL automatic tracking and PostgreSQL/SQL Server transactional manual events |
 | [@nestarc/feature-flag](/packages/feature-flag/) | DB-based feature flags with tenant overrides |
 | [@nestarc/soft-delete](/packages/soft-delete/) | Prisma soft-delete with cascade and restore |
-| [@nestarc/pagination](/packages/pagination/) | Cursor + offset pagination with filters |
-| [@nestarc/idempotency](/packages/idempotency/) | IETF draft-07-compatible idempotency with response/header replay |
+| [@nestarc/pagination](/packages/pagination/) | Cursor and offset pagination for Prisma queries, including [extended clients](/packages/pagination/installation#upgrading-to-0-4-0) |
+| [@nestarc/idempotency](/packages/idempotency/) | HTTP response replay and optional PostgreSQL lease checks |
 | [@nestarc/outbox](/packages/outbox/) | Transactional outbox for reliable domain events |
 | [@nestarc/inbox](/packages/inbox/) | Durable incoming event deduplication with business writes and completion in one transaction |
 | [@nestarc/webhook](/packages/webhook/) | Outbound webhook delivery with signing, retry, and logs |

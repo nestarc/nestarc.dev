@@ -45,11 +45,20 @@ const sharedSections = {
 
 const approvalDetails = ['#approval-binding', '#recover-a-lost-response']
 
+// Korean package overviews include upgrade sections from separate English guides.
+const packageUpgrades = {
+  '#upgrade-to-0-17-0': ['tenancy', 'migration'],
+  '#upgrading-to-0-4-0': ['pagination', 'installation'],
+  '#upgrade-to-1-2-0': ['idempotency', 'migration'],
+}
+
 export function localeSwitchLink(relativePath, locale, hash = '') {
-  // The Korean package page includes the 0.17.0 migration guide.
-  if (hash === '#upgrade-to-0-17-0') {
-    if (locale === 'ko' && relativePath === 'packages/tenancy/migration.md') return '/ko/packages/tenancy/' + hash
-    if (locale === 'root' && relativePath === 'ko/packages/tenancy/index.md') return '/packages/tenancy/migration' + hash
+  if (Object.hasOwn(packageUpgrades, hash)) {
+    const [slug, guide] = packageUpgrades[hash]
+    const en = `packages/${slug}/${guide}`
+    const ko = `ko/packages/${slug}/`
+    if (locale === 'ko' && relativePath === en + '.md') return '/' + ko + hash
+    if (locale === 'root' && relativePath === ko + 'index.md') return '/' + en + hash
   }
   // The Korean overview combines the English installation and approval guides.
   if (locale === 'ko' && relativePath === 'packages/actions/installation.md') {

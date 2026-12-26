@@ -16,11 +16,11 @@ export const apiNavigation = {
     },
   },
   idempotency: {
-    guide: ['Migration to 1.0', 'migration'],
+    guide: ['Upgrade and rollback', 'migration'],
     modules: {
       'index.md': 'Register IdempotencyModule, apply the interceptor and route decorators, configure endpoint identity and replay policy, and use dependency-free memory storage and public contracts.',
       'redis.md': 'Use RedisStorage with an application-owned ioredis client. Install ioredis separately and select a new key prefix when migrating from 0.x.',
-      'postgres.md': 'Use PostgresStorage with an application-owned pg Pool. Install pg separately and apply the package SQL before accepting traffic.',
+      'postgres.md': 'Use PostgresStorage with a pg Pool. Guard writes with withLease or join a host transaction with withLeaseInTransaction. See [PostgreSQL lease checks](/packages/idempotency/storage#guard-postgresql-writes).',
     },
   },
   'data-subject': {
@@ -41,7 +41,7 @@ export const apiNavigation = {
   pagination: {
     guide: ['Offset vs cursor pagination', 'offset-vs-cursor'],
     modules: {
-      'index.md': 'Configure PaginationModule, parse route queries with Paginate, and apply paginate or PaginateService to list queries. Includes filter and sort options, cursor results, validation errors, and Swagger decorators.',
+      'index.md': 'Use paginate or PaginateService with Prisma model delegates, including extended clients. [Review custom counts](/packages/pagination/installation#upgrading-to-0-4-0) and configure filters, sorting, cursor results and Swagger decorators.',
       'testing.md': 'Use TestPaginationModule and createPaginateQuery to build pagination inputs and Nest test modules without repeating query fixture setup.',
     },
   },

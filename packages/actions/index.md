@@ -52,6 +52,8 @@ The core can run independently. The [published-package checks](https://github.co
 
 For a new integration with [Tenancy 0.17.0](/packages/tenancy/), bind the authorized tenant to the worker’s existing Prisma transaction with `tenancyTransactionCallback()`. Keep every business query on the supplied `tx`. The [transaction migration guide](/packages/tenancy/migration#upgrade-to-0-17-0) explains how to replace automatic detection.
 
+When an HTTP handler executes an action within the same request, [Idempotency 1.2.0](/packages/idempotency/) can [guard writes on the active PostgreSQL transaction](/packages/idempotency/storage#guard-postgresql-writes) with `withLeaseInTransaction()`. The handle expires when the handler ends. A later approval worker must use the durable action ID and business key.
+
 The [NestJS 11 Prisma example](https://github.com/nestarc/actions/blob/v0.2.0/examples/prisma/README.md) binds the ledger, business update, audit and Outbox to one transaction. A receipt confirms that transaction. Check the receiver separately for effects outside PostgreSQL.
 
 [API overview](/api/actions/modules) · [Core API](/api/actions/) · [PostgreSQL adapter](/api/actions/postgres)

@@ -1,10 +1,10 @@
 ---
-description: "Use @nestarc/pagination 0.3.2 query parameters and response links for numbered pages, Prisma cursors, and keyset traversal. Check when totals and last-page links are available."
+description: "Use @nestarc/pagination 0.4.0 query parameters and response links for numbered pages, Prisma cursors, and keyset traversal. Check when totals and last-page links are available."
 ---
 
 # Offset and Cursor Pagination Query Parameters and Response Links {#offset-vs-cursor-pagination}
 
-On an offset endpoint, the client requests a numbered page with `page` and `limit`. On an endpoint configured with `paginationType: 'cursor'`, start with `limit` alone, then follow the returned `links.next` or `links.previous` to keep the sort, filters, and cursor together. The examples below show the HTTP contract in `@nestarc/pagination` 0.3.2. To choose the database strategy, see [Cursor vs Offset Pagination in Prisma](/blog/cursor-vs-offset-pagination-prisma).
+On an offset endpoint, the client requests a numbered page with `page` and `limit`. On an endpoint configured with `paginationType: 'cursor'`, start with `limit` alone, then follow the returned `links.next` or `links.previous` to keep the sort, filters, and cursor together. The examples below show the HTTP contract in `@nestarc/pagination` 0.4.0. To choose the database strategy, see [Cursor vs Offset Pagination in Prisma](/blog/cursor-vs-offset-pagination-prisma).
 
 ## Query Parameters
 
@@ -57,7 +57,7 @@ Use non-null scalar sort columns: this keyset strategy does not support traversa
 
 Default cursors contain Base64url-encoded JSON with every effective sort value. If `select` omits a cursor field, the package fetches it internally and removes it from returned `data`, but the value remains in the cursor. Only allow sorting on fields that may be exposed to the client; field selection does not conceal cursor values.
 
-Keyset cursors store the effective sort values, so they can continue after the boundary record is deleted. Prisma's record cursor needs that record to locate its boundary. Changes to sort values or filters can still cause skips or repeats with either strategy. The 0.3.1 fixes, included in 0.3.2, restore the immediately preceding keyset page for `before` and preserve all effective sort fields in newly generated cursors. Restart a traversal when a cursor from an older version lacks a required sort field.
+Keyset cursors store the effective sort values, so they can continue after the boundary record is deleted. Prisma's record cursor needs that record to locate its boundary. Changes to sort values or filters can still cause skips or repeats with either strategy. Since 0.3.1, `before` returns the immediately preceding keyset page, and new cursors preserve every effective sort field. Restart a traversal when a cursor from an older version lacks a required sort field.
 
 ## Response Format
 
@@ -85,7 +85,7 @@ With the default exact count, totals and a last-page link are available:
 }
 ```
 
-With `countStrategy: 'none'` in 0.3.2, `totalItems` and `totalPages` are omitted. The query reads at most one extra matching row to determine `links.next`, but returns at most the requested limit. `links.last` is always `null`, including on the final or an empty page. Follow `links.next` until it is `null`, and guard against `null` when rendering a last-page control. No count query runs in this mode.
+Since 0.3.2, `countStrategy: 'none'` omits `totalItems` and `totalPages`. The query reads at most one extra matching row to determine `links.next`, but returns at most the requested limit. `links.last` is always `null`, including on the final or an empty page. Follow `links.next` until it is `null`, and guard against `null` when rendering a last-page control. No count query runs in this mode.
 
 ### Cursor
 
@@ -110,4 +110,4 @@ This example shows the first record of a 20-record page spanning IDs 10–29; th
 }
 ```
 
-Cursor mode omits totals by default. An explicit `countStrategy: 'exact'` or `'custom'` counts the full filtered result set; it does not count only rows remaining after a keyset boundary. Calls through `PaginateService` honor module-level `withTotalCount`, while standalone `paginate()` needs its configuration passed explicitly.
+Cursor mode omits totals by default. An explicit `countStrategy: 'exact'` or `'custom'` counts the full filtered result set; it does not count only rows remaining after a keyset boundary. Calls through `PaginateService` honor module-level `withTotalCount`, while standalone `paginate()` needs its configuration passed explicitly. For [custom counts in 0.4.0](./installation#update-custom-counts), pass the supplied filters to `delegate.count({ where })`.

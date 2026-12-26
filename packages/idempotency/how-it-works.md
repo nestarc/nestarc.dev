@@ -1,10 +1,10 @@
 ---
-description: "Idempotency 1.1.0 request/replay state machine, raw key validation, authenticated scopes, response serialization, processing leases, and failure recovery."
+description: "Idempotency 1.2.0 request/replay state machine, raw key validation, authenticated scopes, response serialization, processing leases, and failure recovery."
 ---
 
 # How It Works
 
-`@nestarc/idempotency` **1.1.0** coordinates selected NestJS HTTP handlers through shared records. It prevents an expired writer from replacing a new owner's record, but cache ownership is separate from whether a business action committed.
+`@nestarc/idempotency` **1.2.0** coordinates selected NestJS HTTP handlers through shared records. It prevents an expired writer from replacing a new owner's record, but cache ownership is separate from whether a business action committed.
 
 ## Request lifecycle
 
@@ -28,7 +28,9 @@ storage.get(encodedKey)
   |-- Not found: atomic create PROCESSING with ownership token
        |-- Lost race: re-read and dispatch; absent race result: 409
        |-- Acquired: run downstream handler and response transformers
-            |-- Source error: token-owned delete, rethrow original error
+            |-- Error without a PostgreSQL lease claim: try token-owned delete, rethrow
+            |-- Error after a claim: preserve record, rethrow original error
+            |-- Claimed transaction failed or unfinished: reject fallback
             |-- Successful completion: capture last emitted value
                  |-- Unsupported/capture failure: retain lease, pass through
                  |-- Supported: complete live PROCESSING owner once
@@ -47,6 +49,7 @@ The package implements a **selected draft-07-compatible profile**, not every IET
 | --- | --- | --- |
 | `400` | Missing required key, duplicate/invalid header, invalid resolver result, or too many UTF-8 bytes. | Fix key production. Optional routes still reject invalid keys. |
 | `409` | In-flight record, lost acquisition race without a readable winner, or completed record that cannot safely replay. | Preserve command identity. Back off for active work; reconcile unsafe completed records. |
+| `409` | [PostgreSQL lease ownership check](#postgresql-lease-checks) failed. | Reconcile the durable receipt before retrying. Another worker may have completed the command. |
 | `422` | Existing and current fingerprints differ. | Investigate changed command parameters; do not create a new key to force the same business command. |
 | Original status/body | Matching completed record with a supported payload. | Use the replayed result. |
 | Normally `500` | Invalid TTL, `maxKeyLength`, scope, or unsupported response-mode configuration. | Correct server configuration. |
@@ -90,7 +93,7 @@ Put idempotency before all response serializers, for example `@UseInterceptors(I
 
 Supported payloads are recursively plain or null-prototype objects, normal arrays, strings, booleans, finite numbers, and `null`. Root `undefined` represents an empty body. The payload is stored as an opaque versioned string.
 
-| Response shape or mode | 1.1.0 behavior |
+| Response shape or mode | 1.2.0 behavior |
 | --- | --- |
 | Supported plain JSON or Promise | Capture original status/body and allowed headers. |
 | Ordinary HTTP Observable | Capture its last value only after successful completion. |
@@ -113,12 +116,22 @@ A successful `create()` returns an ownership token. Only the same unexpired `PRO
 
 A lease can expire while the original handler or provider request is still running. A retry may then acquire a new token and run again; CAS only stops the old owner from overwriting the new record. There is no lease heartbeat or exactly-once business transaction. Keep a durable command/inbox record through the actual retry horizon and reconcile external provider results.
 
+## PostgreSQL lease checks
+
+For a route using `PostgresStorage`, the interceptor makes an opaque `IdempotencyLease` available after acquisition. Inside the handler, [`requireIdempotencyLease(request)`](/api/idempotency/#api-requireidempotencylease) looks it up by the original request object. The frozen handle exposes no key, token or fingerprint. It becomes inactive on completion, error or unsubscribe. A copied request, ambiguous scope, different storage instance or second claim fails before business work.
+
+[The two PostgreSQL helpers](./storage#guard-postgresql-writes) consume the handle and lock the request row with `SELECT … FOR UPDATE`. After any lock wait, they verify the owner token, `PROCESSING` status and fingerprint, then compare the deadline with PostgreSQL's `clock_timestamp()`. They repeat the check after the callback. A missing, expired, changed or replaced record raises `IdempotencyLeaseLostError` (`409`) and rolls back the guarded SQL.
+
+A successful check covers the instant of that check. Time can pass before commit, and HTTP response storage happens afterward. Keep the transaction short, set appropriate lock and statement timeouts, and retain a durable business receipt. A new HTTP key or an expired record can still run the handler again.
+
 ## Failure and recovery
 
 | Failure | Record handling | Outcome |
 | --- | --- | --- |
 | Initial `get`, `create`, or race re-read fails | Handler does not run for this attempt; an ambiguous create may already have acquired a lease. | Original storage error; `storage_error` with the operation. |
-| Handler fails, including an inner timeout | Attempt token-owned deletion. Failure after a business commit is still possible. | Original handler error, even if cleanup fails. Failed cleanup emits `storage_error` for `delete`. |
+| Handler fails without a PostgreSQL lease claim, including an inner timeout | Attempt token-owned deletion. Failure after a business commit is still possible. | Original handler error, even if cleanup fails. Failed cleanup emits `storage_error` for `delete`. |
+| Handler fails after claiming a PostgreSQL lease | Skip deletion even if the guarded writes rolled back. | Propagate the error. A failed or unfinished helper also prevents caching a fallback response. |
+| Host commit fails or its acknowledgment is lost | The host must report failure and withhold success. | Reconcile by command ID. The interceptor cannot detect a hidden host rollback. |
 | Unsupported response or capture failure | Keep existing processing lease. | Original value passes through; `bypassed`. |
 | `complete()` fails | Never delete. The write may already have committed before acknowledgment failed. | Successful handler value passes through; `complete_error`. |
 | `complete()` returns `'stale'` | Leave storage unchanged. | Successful handler value passes through; `stale`. |
@@ -141,7 +154,7 @@ The hook is unawaited and best effort. Throws/rejections do not change the reque
 
 ## Delegated seat reservation
 
-The [1.1.0 executable example](https://github.com/nestarc/idempotency/blob/v1.1.0/test/consumers/postgres/delegated-action.ts) sends `POST /seats/:command` with `{"seats":1}`. A guard verifies the current user and agent. The [custom scope](./installation#scope-a-delegated-request) adds tenant, principal and agent to the HTTP method and path. The response contains only a receipt.
+The [1.2.0 delegated request example](https://github.com/nestarc/idempotency/blob/v1.2.0/test/consumers/postgres/delegated-action.ts) sends `POST /seats/:command` with `{"seats":1}`. A guard verifies the current user and agent. The [custom scope](./installation#scope-a-delegated-request) adds tenant, principal and agent to the HTTP method and path. The response contains only a receipt.
 
 Two requests with **different HTTP keys** can both reach the handler. The handler uses a PostgreSQL primary key on `(tenant, command)`. Only the insert that wins the conflict check increments the seat count, in the same SQL statement. The handler then retrieves the receipt for the verified tenant, principal and agent.
 
@@ -162,6 +175,8 @@ If a worker gets `STALE_PLAN` because the [reviewer's permission was reissued](/
 
 ## Source verification
 
-Version 1.1.0 checks Express and Fastify with Memory, Redis and PostgreSQL. The [HTTP contract tests](https://github.com/nestarc/idempotency/blob/v1.1.0/test/consumers/common/http-contract.ts) hold a handler open to test concurrent `409`, a changed payload with `422` and replay after completion. From the tagged repository, set `TEST_REDIS_URL` and `TEST_DATABASE_URL` for isolated test services and run `npm run test:consumers -- --nest 12` after `npm ci`.
+Version 1.2.0 checks Express and Fastify with Memory, Redis and PostgreSQL. The [HTTP contract tests](https://github.com/nestarc/idempotency/blob/v1.2.0/test/consumers/common/http-contract.ts) hold a handler open to test concurrent `409`, a changed payload with `422` and replay after completion. From the tagged repository, set `TEST_REDIS_URL` and `TEST_DATABASE_URL` for isolated test services and run `npm run test:consumers -- --nest 12` after `npm ci`.
+
+The [PostgreSQL lease example](https://github.com/nestarc/idempotency/blob/v1.2.0/test/consumers/postgres/lease.ts) checks both HTTP adapters. After a host rollback the same HTTP key returns `409`, with no committed reservation. Two different keys for one command then return the same receipt. The example checks replay, cache expiry and a changed seat under a fresh key. The [database tests](https://github.com/nestarc/idempotency/blob/v1.2.0/test/storage/postgres.lease.spec.ts) cover expiry during a lock wait and after a tentative write.
 
 The [1.0.0 release validation documentation](https://github.com/nestarc/idempotency/blob/v1.0.0/docs/1.0.0/work-items/S8-release-validation.md) describes testing the same tarball across Node 22/24, Nest 10/11, and minimum/representative optional peers, with real PostgreSQL 16 and Redis 7 plus Express/Fastify installed consumers. These checks support the package contract; validate authorization, serializer order, provider recovery, and storage topology in your own application.

@@ -68,10 +68,20 @@ Actions 0.2.0은 **Preview**로 배포됐으며 API와 운영 조건이 바뀔 �
 | --- | --- | --- |
 | [Actions](/ko/packages/actions/) 0.2.0 | `^11.2.8` 또는 `^12.0.1` | 선택 사항 |
 | [Tenancy](/ko/packages/tenancy/) 0.17.0 | 10, 11 또는 `^12.0.1` | 6, 7 |
+| [Pagination](/ko/packages/pagination/) 0.4.0 | 10, 11 또는 `^12.0.1` | 5, 6, 7 |
+| [Idempotency](/ko/packages/idempotency/) 1.2.0 | 10, 11 또는 `^12.7.2` | 필요 없음 |
 | [Audit Log](/ko/packages/audit-log/) 0.9.1 | 10, 11 또는 `^12.0.1` | 5, 6, 7 |
 | [Inbox](/ko/packages/inbox/) 0.2.0 | `^11.2.8` | `^7.10.1` |
 
-NestJS 12에서 Idempotency 1.1.0을 쓴다면 `^12.7.2`가 필요합니다. 다른 조합은 [패키지별 지원 버전(영문)](/faq#which-nestjs-versions-are-supported)과 [Prisma 호환성 표(영문)](/guide/prisma-7#compatibility-matrix)에서 확인하세요.
+다른 조합은 [패키지별 지원 버전(영문)](/faq#which-nestjs-versions-are-supported)과 [Prisma 호환성 표(영문)](/guide/prisma-7#compatibility-matrix)에서 확인하세요.
+
+### Prisma 확장을 적용한 모델로도 목록을 조회할 수 있나요?
+
+[Pagination 0.4.0](/ko/packages/pagination/#upgrading-to-0-4-0)부터 `paginate()`와 `PaginateService`에 `$extends`로 확장한 클라이언트의 모델을 전달할 수 있습니다. 사용자 정의 `countQuery`에서는 `delegate.count({ where })`로 전체 건수를 숫자로 반환하세요.
+
+### HTTP 응답을 저장하면 예약이 중복되지 않나요?
+
+HTTP 키가 바뀌거나 응답이 만료되면 핸들러가 다시 실행될 수 있습니다. [Idempotency 1.2.0](/ko/packages/idempotency/#upgrade-to-1-2-0)의 PostgreSQL 저장소에서 `withLease()`를 쓰면 요청 처리권을 잃었을 때 보호 대상 변경을 롤백합니다. 재시도 시 같은 예약인지 판별할 수 있도록 고유 업무 키와 접수 번호를 예약과 함께 저장하세요.
 
 ### Tenancy 0.17.0으로 올리면 Prisma 코드를 바꿔야 하나요?
 

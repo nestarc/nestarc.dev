@@ -111,6 +111,8 @@ Docker가 있다면 첫 조회를 실행한 디렉터리에서 `npm run test:pos
 
 새로 [Tenancy 0.17.0](/ko/packages/tenancy/)을 도입하면 워커에 `TenancyContext`와 `TenancyService`를 함께 주입할 수 있습니다. 워커가 이미 Prisma 트랜잭션을 열었다면 [`tenancyTransactionCallback()`으로 테넌트를 설정](/ko/packages/tenancy/#upgrade-to-0-17-0)하고 전달받은 `tx`로 업무 쿼리를 실행하세요.
 
+[Idempotency 1.2.0](/ko/packages/idempotency/)의 PostgreSQL 저장소를 쓰면 HTTP 핸들러가 같은 세션에서 진행 중인 `ActionTransaction`에 [`withLeaseInTransaction()`으로 참여](/ko/packages/idempotency/#upgrade-to-1-2-0)할 수 있습니다. 트랜잭션을 연 쪽에서 커밋을 확인한 뒤 응답하세요. HTTP 키가 달라져도 같은 변경 요청에는 같은 `businessKey`를 사용합니다.
+
 [공개 배포판 조합 테스트](https://github.com/nestarc/actions/blob/v0.2.0/test/consumers/README.md#verify-published-packages)는 NestJS 11과 12에서 다음 네 버전을 확인합니다. 필요한 기능만 골라서 연동할 수 있습니다.
 
 - [Tenancy 0.16.7](/ko/packages/tenancy/)로 요청과 워커에서 테넌트를 확인하고 업무 테이블에도 격리를 적용합니다.
