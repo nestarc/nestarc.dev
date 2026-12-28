@@ -29,6 +29,7 @@ You can use each SaaS package independently of Actions. [Compare packages](/pack
 ### Build an API
 
 - [Build a multi-tenant task API with PostgreSQL RLS](/guide/multi-tenant-saas)
+- [Run a Prisma RLS check in CI without changing your NestJS app](/guide/prisma-rls-check)
 - [Set up Prisma 7 and check package compatibility](/guide/prisma-7)
 - [Standardize API responses](/guide/safe-response-quick-start) · [Add filters and pagination](/guide/pagination-quick-start)
 - [Explore a seven-package SaaS API example](/guide/example-saas-api) · [Source on GitHub](https://github.com/nestarc/example-saas-api)

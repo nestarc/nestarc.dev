@@ -4,7 +4,13 @@ description: "Scaffold and validate RLS policies, then audit an applied PostgreS
 
 # CLI
 
+For an existing app, [run a Prisma RLS check in CI using only `doctor`](/guide/prisma-rls-check). This path needs no `init`, generated SQL file, NestJS module registration or Prisma extension.
+
+## Scaffold a new setup
+
 From the application directory containing `schema.prisma` or `prisma/schema.prisma`, run the setup wizard in an interactive terminal.
+
+For automated evaluation, [review prerequisites and acceptance tests](/guide/nestjs-prisma-tenant-isolation#verify). Tenancy 0.18.0 includes interactive `init` and four non-interactive commands, `plan`, `render`, `check` and `doctor`. Verify the installed binary and its output format before relying on an exit code.
 
 ```bash
 npx @nestarc/tenancy init
@@ -28,7 +34,28 @@ The preview also prompts for setup choices. It prints both generated files to th
 npx @nestarc/tenancy init --dry-run
 ```
 
+## Evaluate and render offline
+
+Use a pinned CLI outside the assessed npm project. Run `plan` first and review the missing evidence. Supply a project-relative [configuration](https://github.com/nestarc/nestjs-tenancy/blob/v0.18.0/adoption/README.md#inputs-and-limits) only for facts you have verified.
+
+```sh
+tools=$(mktemp -d)
+npm install --prefix "$tools" --save-exact --strict-peer-deps @nestarc/tenancy@0.18.0
+"$tools/node_modules/.bin/tenancy" plan --project ./api --json
+```
+
+For `nestarc.adoption-plan` schema version 1, match the package, version, scope and process status. A `candidate` (0) needs an integration test. Respect `skip` (10), resolve `blocked` (11) and investigate `review` (12). Invalid input or execution errors exit 2. When the app already locks 0.18.0, supply `releaseIntegrity` from the independently reviewed [npm release metadata](/adoption/v1/tenancy/0.18.0.json), not from the app's lockfile.
+
+After reviewing the inputs, run these commands in the same shell. The preview returns SQL and NestJS setup in `files`. Neither command installs packages in the project, runs its scripts, writes files or connects to PostgreSQL.
+
+```sh
+"$tools/node_modules/.bin/tenancy" plan --project ./api --config tenancy.adoption.json --json
+"$tools/node_modules/.bin/tenancy" render --project ./api --config tenancy.adoption.json --json
+```
+
 ## Check for drift
+
+For shared reference data, keep the generated `-- Country (shared model, read-only)` marker, table mapping and `GRANT SELECT` for the app role. In 0.18.0 the wizard preselects read-only access for shared models. To request the same behavior with `render`, include `"sharedModels": ["Country"]` and `"readOnlySharedModels": ["Country"]` in the config. A legacy shared marker allows either SELECT-only or the original CRUD grant. Use the read-only marker to reject added writes. Verify effective privileges on the database, including existing sequence grants. [Review a complete example](https://github.com/nestarc/nestjs-tenancy/blob/v0.18.0/adoption/README.md#read-only-shared-tables).
 
 ```bash
 npx @nestarc/tenancy check
@@ -40,7 +67,19 @@ npx @nestarc/tenancy check --db-setting-key=custom.tenant_key
 
 ## Audit the live database
 
-Version 0.15 adds `doctor` for checking the applied database through the same non-superuser role used by the application:
+For multiple tables on 0.18.0, review this [sample inventory](/adoption/v1/tenancy/0.18.0-doctor.json) and save it as `doctor.json`. Set the role, tenant column, setting key and test IDs inside the file. Use the application role connection from your CI secret.
+
+```sh
+DATABASE_URL="${APP_DATABASE_URL:?}" ./node_modules/.bin/tenancy doctor --manifest=doctor.json --active --json
+```
+
+The JSON output contains `results` for each listed table. Add new scoped tables to the manifest when you change the schema. Audit shared lookup grants separately. Alternatively, [derive the inventory from a single Prisma schema](/guide/prisma-rls-check#prisma) using `--from-prisma`. Use one input mode per run. Replace the role and tenant IDs with your seeded values, and name only intentionally shared models.
+
+```sh
+DATABASE_URL="${APP_DATABASE_URL:?}" ./node_modules/.bin/tenancy doctor --from-prisma --shared-models=Country --role=app_user --active --tenant-a=A --tenant-b=B --json
+```
+
+To inspect a single table, connect as the same non-superuser role used by the application.
 
 ```bash
 DATABASE_URL='postgresql://app_user:...@localhost/app' \
@@ -49,7 +88,7 @@ DATABASE_URL='postgresql://app_user:...@localhost/app' \
   --role=app_user
 ```
 
-Run it once for every tenant-scoped table. The catalog audit checks:
+The catalog audit covers the following items.
 
 - the current/login roles and reachable `SUPERUSER` or `BYPASSRLS` risks;
 - table ownership plus enabled, forced, and active RLS state;

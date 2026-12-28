@@ -8,9 +8,9 @@ Step-by-step debugging guides for common issues. Each section starts with the **
 
 ## Tenant Isolation
 
-### npm reports `ERESOLVE` when adding Tenancy 0.17.0
+### npm reports `ERESOLVE` when adding Tenancy 0.18.0
 
-Run `npm ls @nestarc/tenancy @nestarc/soft-delete @nestarc/inbox` to identify the installed versions. Soft-delete 0.7.6 and Inbox 0.2.0 both exclude Tenancy 0.17.0 from their optional peer ranges. If you use either in the same app, keep a compatible 0.16.x version and [check the full combination](/packages/tenancy/migration#check-optional-integrations) before upgrading.
+Run `npm ls @nestarc/tenancy @nestarc/soft-delete @nestarc/inbox` to identify the installed versions. Soft-delete 0.7.6 and Inbox 0.2.0 both exclude Tenancy 0.18.0 from their optional peer ranges. If you use either in the same app, keep a compatible 0.16.x version and [check the full combination](/packages/tenancy/migration#check-optional-integrations) before upgrading.
 
 ### Prisma rejects `interactiveTransactionSupport` after upgrading
 

@@ -1,14 +1,22 @@
 ---
-description: "Upgrade @nestarc/tenancy to 0.17.0. Replace automatic Prisma transaction detection, check optional package compatibility and verify tenant isolation under PostgreSQL RLS."
+description: "Upgrade @nestarc/tenancy to 0.18.0. Replace automatic Prisma transaction detection, check optional package compatibility and verify tenant isolation under PostgreSQL RLS."
 ---
 
 # Migration Guide
 
-**Upgrading from 0.16.7?** [Review Prisma transactions](#upgrade-to-0-17-0) before installing 0.17.0. If your application uses only ordinary model queries and omits `interactiveTransactionSupport`, the extension needs no changes.
+**Upgrading from 0.16.7?** [Review Prisma transactions](#upgrade-to-0-17-0) before installing 0.18.0. If your application uses only ordinary model queries and omits `interactiveTransactionSupport`, the extension needs no changes.
 
 From 0.16.6, follow the [0.16.7 upgrade](#upgrade-to-0-16-7) for NestJS 12 support. If you run 0.16.5, start with the [0.16.6 upgrade](#upgrade-to-0-16-6). For earlier releases back to 0.11.x, follow the intervening changes, including the [0.16.2 runtime and resource-key requirements](#upgrade-to-0-16-2) and [0.16.4 audit transaction setup](#upgrade-to-0-16-4).
 
 The 0.12–0.15 release notes do not declare a tenancy-owned database migration. The 0.14 Prisma 7 work changes client generation and runtime construction, while 0.15 adds verification and integration boundaries without changing tenant columns or PostgreSQL RLS policies. Keep application schema migrations separate and run the tenancy drift check and live doctor before and after deployment.
+
+## Upgrade to 0.18.0
+
+The range `^0.17.0` excludes 0.18.0. [Install the exact version](./installation) and review the lockfile. The Node.js and peer requirements are unchanged from 0.17.0. No runtime or database migration is required for that upgrade.
+
+- Existing transactions can keep using [doctor as a development dependency](/guide/prisma-rls-check). Keep a reviewed manifest or switch to `--from-prisma` after comparing every table. Pass shared model names explicitly.
+- For explicitly shared tables, `check` now accepts a SELECT-only grant. Specify `readOnlySharedModels` alongside `sharedModels` in [render](./cli#evaluate-and-render-offline) to catch later additions of write grants. Recheck effective privileges separately. Upgrading the package does not revoke grants.
+- On rollback, restore the prior manifest, lockfile and CLI commands together. Keep the restricted database privileges. The older CLI lacks `plan`, `render` and `--from-prisma` and can report a false positive for a SELECT-only shared grant.
 
 ## Compatibility by release
 
@@ -26,14 +34,15 @@ The 0.12–0.15 release notes do not declare a tenancy-owned database migration.
 | 0.16.6 | `^22.23.4 \|\| ^24.22.1` | `^6.0.0 \|\| ^7.0.0` | 10 or 11 | Replace unattended CLI generation with `check`. Forward the numeric tenant-binding row count from Prisma transaction wrappers. |
 | 0.16.7 | `^22.23.4 \|\| ^24.22.1` | `^6.0.0 \|\| ^7.0.0` | 10, 11 or `^12.0.1` | On NestJS 12 use TypeScript NodeNext and compatible optional integrations. |
 | 0.17.0 | `^22.23.4 \|\| ^24.22.1` | `^6.0.0 \|\| ^7.0.0` | 10, 11 or `^12.0.1` | Remove `interactiveTransactionSupport` after migrating interactive transactions to explicit helpers. |
+| 0.18.0 | `^22.23.4 \|\| ^24.22.1` | `^6.0.0 \|\| ^7.0.0` | 10, 11 or `^12.0.1` | Review read-only grants and check the scoped table inventory. |
 
-The earlier rows record historical engine declarations. Patch the actual runtime and HTTP parser graph even if the application temporarily retains an older tenancy artifact. The 0.17.0 engine range covers Node 22 and 24.
+The earlier rows record historical engine declarations. Patch the actual runtime and HTTP parser graph even if the application temporarily retains an older tenancy artifact. The 0.18.0 engine range covers Node 22 and 24.
 
-Tenancy 0.17.0 supports Prisma 6. If you are also moving to Prisma 7, use separate deployments for the two upgrades.
+Tenancy 0.18.0 supports Prisma 6. If you are also moving to Prisma 7, use separate deployments for the two upgrades.
 
-1. Upgrade the runtime to Node `^22.23.4 || ^24.22.1` for the 0.17.0 target, and update the application's HTTP parser graph.
+1. Upgrade the runtime to Node `^22.23.4 || ^24.22.1` for the 0.18.0 target, and update the application's HTTP parser graph.
 2. Upgrade `@nestarc/tenancy` through 0.16.7 while staying on Prisma 6, reviewing the 0.16 RLS upgrade and any 0.16.2 resource-key migration separately.
-3. Migrate interactive transactions on 0.16.7 and verify tenant isolation. Upgrade to 0.17.0 and repeat the checks.
+3. Migrate interactive transactions on 0.16.7 and verify tenant isolation. Upgrade to 0.18.0 and repeat the checks.
 4. Migrate Prisma 6 to Prisma 7 as a separate deployment.
 
 This separates tenancy behavior from generated-client and driver-adapter changes and gives each transition its own rollback point.
@@ -600,7 +609,7 @@ The [0.16.7 consumer tests](https://github.com/nestarc/nestjs-tenancy/blob/v0.16
 
 **Breaking change.** The Prisma extension no longer detects interactive transactions automatically. From 0.16.7, the database schema, RLS policies and runtime requirements stay the same. [RPC tenant ID validation](./microservice#inbound-context-restoration) remains opt-in.
 
-The tagged README still describes a release candidate. [npm published 0.17.0](https://www.npmjs.com/package/@nestarc/tenancy/v/0.17.0) on December 26, 2026. The [API reference](/api/tenancy/modules) uses that release.
+The [0.17.0 package](https://www.npmjs.com/package/@nestarc/tenancy/v/0.17.0) shipped on December 26, 2026. The [API reference](/api/tenancy/modules) now covers 0.18.0.
 
 ### Check optional integrations
 
@@ -610,12 +619,12 @@ Tenancy runs independently. If your application installs other Nestarc packages,
 npm ls @nestarc/tenancy @nestarc/soft-delete @nestarc/inbox
 ```
 
-| Installed package | Accepted Tenancy versions | Accepts 0.17.0? |
+| Installed package | Accepted Tenancy versions | Accepts 0.17.0 or 0.18.0? |
 | --- | --- | --- |
 | [Soft-delete 0.7.5](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.5/package.json) or [0.7.6](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.6/package.json) | `^0.15.0 \|\| ^0.16.0` | No |
 | [Inbox 0.2.0](https://github.com/nestarc/inbox/blob/v0.2.0/package.json) | `^0.16.2` | No |
 
-If either range applies, keep your tested combination temporarily and leave strict peer checks enabled. The [audit and soft-delete example](./installation#use-a-transaction-opened-by-audit-log) is scoped to Tenancy 0.16.x. Plan the move to a compatible release because the [Tenancy security policy](https://github.com/nestarc/nestjs-tenancy/blob/v0.17.0/SECURITY.md#supported-versions) covers only the latest published minor line, now 0.17.x.
+If either range applies, keep your tested combination temporarily and leave strict peer checks enabled. The [audit and soft-delete example](./installation#use-a-transaction-opened-by-audit-log) is scoped to Tenancy 0.16.x. Plan the move to a compatible release because the [Tenancy security policy](https://github.com/nestarc/nestjs-tenancy/blob/v0.18.0/SECURITY.md#supported-versions) covers only the latest published minor line, now 0.18.x.
 
 ### Migrate interactive transactions on 0.16.7
 
@@ -656,7 +665,7 @@ Both `TenancyModule.forRoot()` and `TenancyModule.forRootAsync()` now export the
 
 ### Verified package combinations
 
-The [0.17.0 consumer tests](https://github.com/nestarc/nestjs-tenancy/blob/v0.17.0/scripts/test-peer-compat.js) install the packed release with strict peer checks and compile with TypeScript 5.9.3 and `skipLibCheck: false`. Use `NodeNext` for both `module` and `moduleResolution` on NestJS 12. Rows marked “Omitted” also omit OpenTelemetry. Other rows include `@opentelemetry/api@1.9.1`.
+The [0.18.0 consumer tests](https://github.com/nestarc/nestjs-tenancy/blob/v0.18.0/scripts/test-peer-compat.js) install the packed release with strict peer checks and compile with TypeScript 5.9.3 and `skipLibCheck: false`. Use `NodeNext` for both `module` and `moduleResolution` on NestJS 12. Rows marked “Omitted” also omit OpenTelemetry. Other rows include `@opentelemetry/api@1.9.1`.
 
 | NestJS | Prisma client | Optional cache and event integrations |
 | --- | --- | --- |

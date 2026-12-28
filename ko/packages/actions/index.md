@@ -109,7 +109,7 @@ Docker가 있다면 첫 조회를 실행한 디렉터리에서 `npm run test:pos
 
 ## 다른 패키지와 함께 사용하기
 
-새로 [Tenancy 0.17.0](/ko/packages/tenancy/)을 도입하면 워커에 `TenancyContext`와 `TenancyService`를 함께 주입할 수 있습니다. 워커가 이미 Prisma 트랜잭션을 열었다면 [`tenancyTransactionCallback()`으로 테넌트를 설정](/ko/packages/tenancy/#upgrade-to-0-17-0)하고 전달받은 `tx`로 업무 쿼리를 실행하세요.
+새로 [Tenancy 0.18.0](/ko/packages/tenancy/)을 도입하면 워커에 `TenancyContext`와 `TenancyService`를 함께 주입할 수 있습니다. 워커가 이미 Prisma 트랜잭션을 열었다면 [`tenancyTransactionCallback()`으로 테넌트를 설정](/ko/packages/tenancy/#upgrade-to-0-17-0)하고 전달받은 `tx`로 업무 쿼리를 실행하세요.
 
 [Idempotency 1.2.0](/ko/packages/idempotency/)의 PostgreSQL 저장소를 쓰면 HTTP 핸들러가 같은 세션에서 진행 중인 `ActionTransaction`에 [`withLeaseInTransaction()`으로 참여](/ko/packages/idempotency/#upgrade-to-1-2-0)할 수 있습니다. 트랜잭션을 연 쪽에서 커밋을 확인한 뒤 응답하세요. HTTP 키가 달라져도 같은 변경 요청에는 같은 `businessKey`를 사용합니다.
 

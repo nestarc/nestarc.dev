@@ -68,7 +68,7 @@ Payloads must not contain `__nestarcCtx` or `__nestarcJob`. Both are reserved fo
 
 ## Bind a worker's Prisma transaction to a tenant {#why-this-matters-for-nestarc-tenancy}
 
-In Tenancy 0.17.0, a NestJS worker can inject `TenancyContext` alongside `TenancyService` after registering `TenancyModule.forRoot()` or `forRootAsync()`. The static Jobs configuration above constructs the context directly. Both approaches use the same async-local storage.
+In Tenancy 0.18.0, a NestJS worker can inject `TenancyContext` alongside `TenancyService` after registering `TenancyModule.forRoot()` or `forRootAsync()`. The static Jobs configuration above constructs the context directly. Both approaches use the same async-local storage.
 
 `TenancyContext.run()` restores the tenant in AsyncLocalStorage. For database work, use the tenancy Prisma extension for ordinary model queries or `tenancyTransaction()` to open a tenant-scoped transaction. If the handler calls an audit transaction owner, pass `tenancyTransactionCallback()` from tenancy 0.16.4 or later to that owner. PostgreSQL evaluates the deployed RLS policies on the restricted runtime connection after the tenant setting is applied. See [Tenancy installation](/packages/tenancy/installation#interactive-transactions).
 

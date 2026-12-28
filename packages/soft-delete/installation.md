@@ -47,7 +47,7 @@ npm install --save-exact @nestarc/tenancy@0.16.4
 ---
 
 ::: info Tenancy and Audit Log compatibility
-Soft-delete 0.7.6 excludes Tenancy 0.17.0 and Audit Log 0.9.x from its optional peer ranges. Keep
+Soft-delete 0.7.6 excludes Tenancy 0.18.0 and Audit Log 0.9.x from its optional peer ranges. Keep
 the verified lifecycle combination on Tenancy 0.16.4 and Audit Log 0.8.0 with strict peer validation.
 The new [audit-to-Outbox path](/packages/audit-log/atomic-outbox) has a separate scope.
 :::

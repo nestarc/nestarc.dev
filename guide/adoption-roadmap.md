@@ -53,6 +53,8 @@ In the [role change exercise](/guide/actions-role-change), simulate losing the r
 
 ## Choose a SaaS package {#recommended-adoption-path}
 
+If a missing Prisma filter could expose another company's orders, [compare tenant isolation options](/guide/nestjs-prisma-tenant-isolation) before installing a package.
+
 Start a new service with the [multi-tenant API quickstart](/getting-started#saas-api), or pick the stage that solves your current problem. The seven SaaS stages work without Actions. [Compare all packages](/packages/) or use the [build-vs-buy decision guide](/blog/build-vs-buy-saas-backend-modules) to decide what to implement yourself.
 
 <AdoptionPathTable view="roadmap" />
@@ -60,7 +62,7 @@ Start a new service with the [multi-tenant API quickstart](/getting-started#saas
 Each command below installs a group of related packages. For individual setup and required peers, follow the package links or browse the [SaaS guides](/guide/#saas-guides).
 
 ::: warning Check Tenancy before combining stages
-Step 1 installs Tenancy 0.17.0. Soft-delete 0.7.6 in Step 2 and Inbox 0.2.0 in Step 4 both exclude that version from their optional peer ranges. If you need either in the same app, choose a compatible Tenancy 0.16.x release that satisfies all peers before installing. See the [pinned lifecycle recipe](#prisma-extension-order) and [Inbox tenant setup](/packages/inbox/operations#tenant-context-and-postgresql-rls).
+Step 1 installs Tenancy 0.18.0. Soft-delete 0.7.6 in Step 2 and Inbox 0.2.0 in Step 4 both exclude that version from their optional peer ranges. If you need either in the same app, choose a compatible Tenancy 0.16.x release that satisfies all peers before installing. See the [pinned lifecycle recipe](#prisma-extension-order) and [Inbox tenant setup](/packages/inbox/operations#tenant-context-and-postgresql-rls).
 :::
 
 ### 1. SaaS API foundation {#step-1-saas-api-foundation}

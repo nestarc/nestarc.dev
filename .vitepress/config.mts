@@ -466,6 +466,8 @@ const sidebar: Record<string, SidebarGroup[]> = {
       text: 'SaaS Guides',
       items: [
         { text: 'SaaS Quickstart', link: '/getting-started#saas-api' },
+        { text: 'Choosing Tenant Isolation', link: '/guide/nestjs-prisma-tenant-isolation' },
+        { text: 'Prisma RLS Check in CI', link: '/guide/prisma-rls-check' },
         { text: 'Multi-tenant SaaS API', link: '/guide/multi-tenant-saas' },
         { text: 'Audit Trail', link: '/guide/audit-trail' },
         { text: 'Role-Based Access', link: '/guide/rbac-access-control' },
@@ -503,6 +505,8 @@ const sidebar: Record<string, SidebarGroup[]> = {
     {
       text: 'SaaS 가이드',
       items: [
+        { text: '고객사 격리 방식 선택', link: '/ko/guide/nestjs-prisma-tenant-isolation' },
+        { text: 'CI에서 Prisma RLS 검사', link: '/ko/guide/prisma-rls-check' },
         { text: '멀티테넌트 API 만들기', link: '/ko/getting-started#saas-api' },
         { text: '한국어 핵심 패키지', link: '/ko/packages/' },
         { text: '아웃박스 전송 실패 복구', link: '/ko/guide/retry-failed-outbox-events' },
@@ -609,6 +613,10 @@ export default defineConfig({
       const initialLastmod = new Map([
         ['/guide/actions-role-change', '2026-12-20'],
         ['/ko/guide/actions-role-change', '2026-12-20'],
+        ['/guide/nestjs-prisma-tenant-isolation', '2026-12-28'],
+        ['/ko/guide/nestjs-prisma-tenant-isolation', '2026-12-28'],
+        ['/guide/prisma-rls-check', '2026-12-28'],
+        ['/ko/guide/prisma-rls-check', '2026-12-28'],
         ['/products/', '2026-12-12'],
         ['/ko/products/', '2026-12-12'],
         ['/products/outbox-console/', '2026-12-12'],

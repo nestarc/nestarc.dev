@@ -70,14 +70,14 @@ Each package works on its own. When combining them, check the optional peer rang
 
 - The [Jobs 0.4.2 bridge](/packages/jobs/outbox-bridge) accepts Outbox `^0.2.1 || ^0.3.0 || ^0.4.0`. Its shutdown example uses **0.4.1**. Keep that pairing separate from the **0.5.0** conditional retry example.
 - The [soft-delete lifecycle recipe](/guide/prisma-extension-chaining) pins tenancy **0.16.4**, audit-log **0.8.0** and soft-delete **0.7.6**.
-- Soft-delete 0.7.6 and Inbox 0.2.0 both exclude Tenancy 0.17.0. If you install either alongside Tenancy, [choose a compatible 0.16.x release](/packages/tenancy/migration#check-optional-integrations).
+- Soft-delete 0.7.6 and Inbox 0.2.0 both exclude Tenancy 0.18.0. If you install either alongside Tenancy, [choose a compatible 0.16.x release](/packages/tenancy/migration#check-optional-integrations).
 
 ### Which NestJS versions are supported?
 
 | Package | NestJS versions |
 | --- | --- |
 | [Actions](/packages/actions/) 0.2.0 | `^11.2.8` or `^12.0.1` |
-| [Tenancy](/packages/tenancy/) 0.17.0 and [Audit Log](/packages/audit-log/) 0.9.1 | 10, 11 or `^12.0.1` |
+| [Tenancy](/packages/tenancy/) 0.18.0 and [Audit Log](/packages/audit-log/) 0.9.1 | 10, 11 or `^12.0.1` |
 | [Pagination](/packages/pagination/) 0.4.0 | 10, 11 or `^12.0.1` |
 | [Idempotency](/packages/idempotency/) 1.2.0 | 10, 11 or `^12.7.2` |
 | [Outbox](/packages/outbox/) 0.5.0 | 10, 11 or 12 |

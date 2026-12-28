@@ -12,6 +12,8 @@ for (const route of [
   '/guide/',
   '/guide/actions-role-change',
   '/guide/adoption-roadmap',
+  '/guide/nestjs-prisma-tenant-isolation',
+  '/guide/prisma-rls-check',
   '/packages/',
   ...koreanPackageSlugs.map(slug => `/packages/${slug}/`),
   '/products/',
@@ -37,6 +39,8 @@ const sharedSections = {
     '#try-it', '#first-read', '#run-the-test', '#review', '#recover', '#failures', '#next-steps',
   ],
   '/guide/adoption-roadmap': ['#agent-actions', '#recommended-adoption-path'],
+  '/guide/nestjs-prisma-tenant-isolation': ['#compare', '#compatibility', '#ownership', '#verify', '#rollback'],
+  '/guide/prisma-rls-check': ['#install', '#inventory', '#run', '#prisma', '#limits'],
   '/guide/retry-failed-outbox-events': ['#approved-retry'],
   '/blog/': ['#agent-actions', '#saas-articles'],
   '/blog/nestjs-ai-agent-human-approval': ['#run-the-test'],
@@ -47,6 +51,7 @@ const approvalDetails = ['#approval-binding', '#recover-a-lost-response']
 
 // Korean package overviews include upgrade sections from separate English guides.
 const packageUpgrades = {
+  '#upgrade-to-0-18-0': ['tenancy', 'migration'],
   '#upgrade-to-0-17-0': ['tenancy', 'migration'],
   '#upgrading-to-0-4-0': ['pagination', 'installation'],
   '#upgrade-to-1-2-0': ['idempotency', 'migration'],

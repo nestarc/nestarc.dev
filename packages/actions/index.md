@@ -50,7 +50,7 @@ The core can run independently. The [published-package checks](https://github.co
 | [Audit Log 0.9.1](/packages/audit-log/) | Record the domain change and accountable identities in the same transaction as the write. |
 | [Outbox 0.5.0](/packages/outbox/) | Stage external delivery at commit. A conditional retry can target the specific failed attempt a person reviewed. |
 
-For a new integration with [Tenancy 0.17.0](/packages/tenancy/), bind the authorized tenant to the worker’s existing Prisma transaction with `tenancyTransactionCallback()`. Keep every business query on the supplied `tx`. The [transaction migration guide](/packages/tenancy/migration#upgrade-to-0-17-0) explains how to replace automatic detection.
+For a new integration with [Tenancy 0.18.0](/packages/tenancy/), bind the authorized tenant to the worker’s existing Prisma transaction with `tenancyTransactionCallback()`. Keep every business query on the supplied `tx`. The [transaction migration guide](/packages/tenancy/migration#upgrade-to-0-17-0) explains how to replace automatic detection.
 
 When an HTTP handler executes an action within the same request, [Idempotency 1.2.0](/packages/idempotency/) can [guard writes on the active PostgreSQL transaction](/packages/idempotency/storage#guard-postgresql-writes) with `withLeaseInTransaction()`. The handle expires when the handler ends. A later approval worker must use the durable action ID and business key.
 

@@ -120,11 +120,33 @@ Fetch combines repeated response headers, so a bare `noindex` or `none` after an
 scope is reported as ambiguous. Repeat the crawler name on restrictive directives intended
 only for that crawler.
 
+## Tenancy decision guide
+
+Edit [the bilingual source](./data/adoption/tenancy.json) and the reviewed npm
+snapshot in `data/adoption/releases/`. Recheck the support policy, API commit,
+reverse peer requirements and the actual test combinations for each new version.
+Keep the earlier version's JSON available for applications pinned to it.
+
+`npm run adoption:render` writes the decision and [standalone doctor](./guide/prisma-rls-check.md)
+guides in English and Korean, the versioned JSON and the downloadable inventory.
+Keep the [doctor guide template](./scripts/doctor-guide.mjs) and sample aligned
+with the published CLI and the package's `adoption/doctor.json`. The offline
+`npm run adoption:check` gate in `catalog:validate` rejects stale files. Run
+`npm run adoption:release` separately with network access to compare the exact
+npm artifact, metadata, latest tag and reverse peer ranges before release.
+Update the versioned links in `public/llms.txt` and the Tenancy agent guide
+together and run `npm run docs:check`.
+
+After a build, `npm run adoption:search` replays English and Korean queries
+against VitePress's actual indexes. Its results count matching sections in the
+first 16 hits. Match the VitePress client and the local boost configuration
+when upgrading search. Track npm and external web placement separately after release.
+
 ## Tenancy documentation corrections
 
 Keep `packages/tenancy/`, its agent guide, `public/llms.txt`, and the package repository's README/JSDoc aligned. Source examples linked from `main` can be newer than the published release; publish their source before deploying links to new paths, and state the applicable package version.
 
-Generate the Tenancy 0.17.0 API from the catalog's immutable published tag. Check that the [migration guide](./packages/tenancy/migration.md#upgrade-to-0-17-0) covers the removed Prisma option and that the reference includes the public telemetry types. Keep older versions in examples whose optional peers exclude 0.17.0. Run generation on Node.js `^22.23.4 || ^24.22.1`. The `.generated.json` file records the exact package version, tag, and commit used by TypeDoc.
+Generate the Tenancy 0.18.0 API from the catalog's immutable published tag. Check that the [migration guide](./packages/tenancy/migration.md#upgrade-to-0-17-0) covers the removed Prisma option and that the reference includes the public telemetry types. Keep older versions in examples whose optional peers exclude 0.18.0. Run generation on Node.js `^22.23.4 || ^24.22.1`. The `.generated.json` file records the exact package version, tag, and commit used by TypeDoc.
 
 ```bash
 # Regenerate tenancy only after its npm version and immutable tag are public:

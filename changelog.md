@@ -11,11 +11,11 @@ Version history for all nestarc packages. Each package follows [Semantic Version
 
 These are releases of **nestarc's NestJS libraries**. For the NestJS framework itself, use the [NestJS release history](https://github.com/nestjs/nest/releases).
 
-All **17 published packages** (16 SaaS libraries and one Labs tool) matched npm's `latest` tags on **2026-12-26**. Publication dates below use UTC. **Documented version** identifies this site's API scope. Review each package's migration guidance before upgrading, especially [Tenancy's Prisma transaction changes](#nestarc-tenancy) and idempotency 1.0's coordinated storage cutover.
+All **17 published packages** (16 SaaS libraries and one Labs tool) matched npm's `latest` tags on **2026-12-28**. Publication dates below use UTC. **Documented version** identifies this site's API scope. Review each package's migration guidance before upgrading, especially [Tenancy's Prisma transaction changes](#nestarc-tenancy) and idempotency 1.0's coordinated storage cutover.
 
 | Package and history | npm release · published | Documented version | Covered changes and next step |
 |---|---|---|---|
-| [tenancy](#nestarc-tenancy) | [0.17.0](https://www.npmjs.com/package/@nestarc/tenancy/v/0.17.0) · 2026-12-26 | 0.17.0 | Automatic Prisma transaction detection removed. [Migrate on 0.16.7 before upgrading](/packages/tenancy/migration#upgrade-to-0-17-0). |
+| [tenancy](#nestarc-tenancy) | [0.18.0](https://www.npmjs.com/package/@nestarc/tenancy/v/0.18.0) · 2026-12-28 | 0.18.0 | Check Prisma RLS in CI, keep shared tables read-only and preview setup offline. [Upgrade guide](/packages/tenancy/migration#upgrade-to-0-18-0). |
 | [safe-response](#nestarc-safe-response) | [0.16.0](https://www.npmjs.com/package/@nestarc/safe-response/v/0.16.0) · 2026-10-02 | 0.16.0 | Corrected payload, OpenAPI, status, and deprecation contracts; [setup](./packages/safe-response/installation) |
 | [pagination](#nestarc-pagination) | [0.4.0](https://www.npmjs.com/package/@nestarc/pagination/v/0.4.0) · 2026-12-24 | 0.4.0 | NestJS 12 and Prisma `$extends` support. [Check custom counts](/packages/pagination/installation#upgrading-to-0-4-0). |
 | [soft-delete](#nestarc-soft-delete) | [0.7.6](https://www.npmjs.com/package/@nestarc/soft-delete/v/0.7.6) · 2026-11-15 | 0.7.6 | Audit-log 0.8.0 / tenancy 0.16.4 compatibility with PostgreSQL isolation and rollback checks; [upgrade](./packages/soft-delete/installation#compatibility) |
@@ -81,6 +81,14 @@ The entries below preserve selected release history. The [package catalog](/pack
 [Release notes](https://github.com/nestarc/nestjs-rag/blob/v0.1.0/CHANGELOG.md) · [RAG installation](/packages/rag/installation)
 
 ## @nestarc/tenancy
+
+### 0.18.0 — 2026-12-28
+
+- Run [standalone doctor](/guide/prisma-rls-check) with a manifest or derive the inventory from one Prisma schema with `--from-prisma`. Explicitly name shared models and verify the results against migrations.
+- Keep SELECT-only grants on shared tables. `check` accepts restricted access and rejects added writes under the read-only marker. Review effective grants separately.
+- [Plan and render](/packages/tenancy/cli#evaluate-and-render-offline) read a local npm project and preview setup files offline. Run integration tests before adopting the result.
+
+[Release notes](https://github.com/nestarc/nestjs-tenancy/releases/tag/v0.18.0) · [Upgrade from 0.17.x](/packages/tenancy/migration#upgrade-to-0-18-0)
 
 ### 0.17.0 — 2026-12-26
 

@@ -391,7 +391,7 @@ test('current releases retain tenancy safeguards and share Prisma 6/7 auth suppo
   const rbacGuide = await read('guide/rbac-access-control.md')
   const changelog = await read('changelog.md')
 
-  assert.equal(packageCatalog.find(({ slug }) => slug === 'tenancy')?.version, '0.17.0')
+  assert.equal(packageCatalog.find(({ slug }) => slug === 'tenancy')?.version, '0.18.0')
   assert.equal(packageCatalog.find(({ slug }) => slug === 'jobs')?.version, '0.4.2')
   assert.equal(packageCatalog.find(({ slug }) => slug === 'api-keys')?.version, '0.4.0')
 

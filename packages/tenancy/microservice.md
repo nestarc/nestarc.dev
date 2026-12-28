@@ -99,7 +99,7 @@ const tenantId = propagator.extract(call.metadata);
 
 ## Inbound Context Restoration
 
-`TenantContextInterceptor` automatically restores tenant context from incoming microservice messages. It wraps handler execution in `TenancyContext.run()`. In 0.17.0, RPC tenant ID validation remains opt-in. Configure [`validateTenantId`](#validate-inbound-tenant-ids-in-0-16) on each inbound interceptor and separately authorize the authenticated producer for that tenant.
+`TenantContextInterceptor` automatically restores tenant context from incoming microservice messages. It wraps handler execution in `TenancyContext.run()`. In 0.18.0, RPC tenant ID validation remains opt-in. Configure [`validateTenantId`](#validate-inbound-tenant-ids-in-0-16) on each inbound interceptor and separately authorize the authenticated producer for that tenant.
 
 ```typescript
 import { TenantContextInterceptor, TenancyContext } from '@nestarc/tenancy';

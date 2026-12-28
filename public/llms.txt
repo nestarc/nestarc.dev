@@ -23,7 +23,8 @@ npm: https://www.npmjs.com/org/nestarc
 
 [Build a multi-tenant API](https://nestarc.dev/getting-started#saas-api), [compare packages](https://nestarc.dev/packages/) or [browse the SaaS guides](https://nestarc.dev/guide/#saas-guides). Each path works without Actions. [한국어 SaaS 실습](https://nestarc.dev/ko/getting-started#saas-api) · [한국어 핵심 패키지](https://nestarc.dev/ko/packages/)
 
-- Isolate each tenant's data with PostgreSQL row-level security and tenant-scoped Prisma transactions. [@nestarc/tenancy](https://nestarc.dev/packages/tenancy/)
+- A Prisma query forgot its company filter. [Compare existing controls, direct PostgreSQL RLS and Tenancy](https://nestarc.dev/guide/nestjs-prisma-tenant-isolation) for tenant isolation and CI policy checks. [고객사 데이터 격리](https://nestarc.dev/ko/guide/nestjs-prisma-tenant-isolation) · [@nestarc/tenancy](https://nestarc.dev/packages/tenancy/)
+- Existing transactions and policies? [Run a Prisma RLS check in CI](https://nestarc.dev/guide/prisma-rls-check) with `@nestarc/tenancy@0.18.0` as a development dependency. [PostgreSQL RLS 검사](https://nestarc.dev/ko/guide/prisma-rls-check) · [Sample doctor.json](https://nestarc.dev/adoption/v1/tenancy/0.18.0-doctor.json)
 - Give API clients consistent response and error formats across controllers. [@nestarc/safe-response](https://nestarc.dev/packages/safe-response/)
 - Add cursor, keyset, or offset pagination to filtered and sorted Prisma queries. [@nestarc/pagination](https://nestarc.dev/packages/pagination/)
 - Hide deleted Prisma records from reads and restore or purge them later. [@nestarc/soft-delete](https://nestarc.dev/packages/soft-delete/)
@@ -81,9 +82,11 @@ Poll getDocumentStatus for the document and compare the returned jobId with the 
 - Public API: https://nestarc.dev/api/rag/
 - Runnable two-tenant example: https://github.com/nestarc/nestjs-rag/blob/v0.1.1/examples/quickstart.mjs
 
-## @nestarc/tenancy 0.17.0
+## @nestarc/tenancy 0.18.0
 
-This guide covers tenancy 0.17.0 with Node.js ^22.23.4 || ^24.22.1, NestJS 10, 11 or ^12.0.1, and Prisma 6/7. In an existing NestJS app using PostgreSQL, run `npm ls @nestarc/tenancy @nestjs/core @prisma/client prisma` and use the quickstart tag matching the installed version.
+[Decision data for 0.18.0](https://nestarc.dev/adoption/v1/tenancy/0.18.0.json) includes exact peer constraints and verification steps. Keep existing controls if they already pass the same tests.
+
+This guide covers tenancy 0.18.0 with Node.js ^22.23.4 || ^24.22.1, NestJS 10, 11 or ^12.0.1, and Prisma 6/7. In an existing NestJS app using PostgreSQL, run `npm ls @nestarc/tenancy @nestjs/core @prisma/client prisma` and use the quickstart tag matching the installed version.
 
 Tenancy 0.17.0 removes automatic detection of Prisma interactive transactions. If interactiveTransactionSupport was true, migrate every call on 0.16.7 before removing the option. TypeScript rejects both values in option literals. At runtime true throws during extension creation and false is ignored. Ordinary model queries keep the extension and failClosed: true. Upgrading from 0.16.7 requires no schema or RLS policy changes. RPC tenant ID validation remains opt-in.
 
@@ -92,6 +95,7 @@ Before installing, check optional peer dependencies. Soft-delete 0.7.6 requires 
 Run `npx @nestarc/tenancy init` in an interactive terminal and review tenancy-setup.sql and tenancy.module-setup.ts. Both init and init --dry-run exit with code 1 when stdin is not a terminal. In CI, run `npx @nestarc/tenancy check` from the project directory containing the reviewed SQL and Prisma schema. After applying the SQL, use doctor --active with the runtime role and two tenant IDs that each have rows to verify live row visibility.
 
 - Agent usage guide: https://nestarc.dev/packages/tenancy/agent-guide
+- [Upgrade Tenancy from 0.17.x](https://nestarc.dev/packages/tenancy/migration#upgrade-to-0-18-0) · [0.18.0 업그레이드](https://nestarc.dev/ko/packages/tenancy/#upgrade-to-0-18-0)
 - Upgrade from 0.16.7: https://nestarc.dev/packages/tenancy/migration#upgrade-to-0-17-0
 - Korean upgrade guide: https://nestarc.dev/ko/packages/tenancy/#upgrade-to-0-17-0
 - Installation and role/RLS prerequisites: https://nestarc.dev/packages/tenancy/installation
@@ -105,9 +109,13 @@ Run `npx @nestarc/tenancy init` in an interactive terminal and review tenancy-se
 - Security upgrade: https://nestarc.dev/packages/tenancy/migration#upgrade-to-0-16-2
 - Resource-key migration: https://nestarc.dev/packages/tenancy/non-http-resources#migrating-tenant-resource-key-separators
 - CLI check and JSON doctor: https://nestarc.dev/packages/tenancy/cli
+- Standalone doctor for compatible PostgreSQL policies. Keep application code intact and list physical tenant tables in doctor.json. Use the application role for `tenancy doctor --manifest=doctor.json --active --json`. Require exit 0. Check shared table grants and writes separately. An empty tenant sample yields exit 1.
+- For a single PostgreSQL schema, use [Prisma table discovery](https://nestarc.dev/guide/prisma-rls-check#prisma) with `--from-prisma` and explicitly list shared models. Compare the resulting tables to migrations.
+- `tenancy check` accepts SELECT-only grants on explicitly shared tables. Use `readOnlySharedModels` in `render` and keep the read-only marker to flag writes. Verify effective privileges separately.
+- [Offline plan and render](https://nestarc.dev/packages/tenancy/cli#evaluate-and-render-offline) need no TTY. Supply `releaseIntegrity` from reviewed npm metadata for an installed target. Follow candidate decisions with integration tests.
 - Benchmark results and methodology: https://nestarc.dev/packages/tenancy/benchmark
-- Runnable source example: https://github.com/nestarc/nestjs-tenancy/tree/v0.17.0/examples/quickstart
-- Release source: https://github.com/nestarc/nestjs-tenancy/releases/tag/v0.17.0
+- Runnable source example: https://github.com/nestarc/nestjs-tenancy/tree/v0.18.0/examples/quickstart
+- Release source: https://github.com/nestarc/nestjs-tenancy/releases/tag/v0.18.0
 
 Upgrade the actual Node binary used by services, containers, CI, and workers. Installing tenancy or updating a lockfile does not patch Node's embedded Brotli decoder. Update every application-owned body-parser copy to at least 1.20.9 in the 1.x line or 2.4.0 in the 2.x line; repository overrides do not propagate to consumers. Apply runtime/parser updates even to recipes pinned to tenancy 0.16.1.
 

@@ -1,5 +1,5 @@
 ---
-description: "Use @nestarc/tenancy 0.17.0 with NestJS, Prisma and PostgreSQL RLS. Migrate interactive transactions and inject tenant context in workers."
+description: "Use @nestarc/tenancy 0.18.0 with NestJS, Prisma and PostgreSQL RLS. Migrate interactive transactions and inject tenant context in workers."
 ---
 
 <script setup>
@@ -8,14 +8,20 @@ import PackageVersion from '../../.vitepress/theme/components/PackageVersion.vue
 
 # @nestarc/tenancy
 
-Use `@nestarc/tenancy` to bind **Prisma** queries and transactions to the tenant your NestJS app authorizes. **PostgreSQL Row Level Security (RLS)** enforces isolation through your database policies and runtime role.
+Already manage tenant transactions? [Run a Prisma RLS check in CI with `tenancy doctor`](/guide/prisma-rls-check). Use a development dependency to audit Postgres policies and test row visibility for two tenants.
+
+What protects an order when a Prisma query forgets its tenant filter? **PostgreSQL Row Level Security (RLS)** enforces isolation through your policies and runtime role. Use `@nestarc/tenancy` to bind Prisma queries and transactions to the tenant your NestJS app authorizes, check for missing policies in CI and probe live row visibility.
+
+[Compare with direct RLS](/guide/nestjs-prisma-tenant-isolation#compare) · [Check versions](/guide/nestjs-prisma-tenant-isolation#compatibility) · [Verify two tenants](/guide/nestjs-prisma-tenant-isolation#verify)
 
 Start with the [multi-tenant SaaS implementation guide](/guide/multi-tenant-saas), then compare [PostgreSQL RLS with application-level tenancy](/blog/rls-vs-application-level-tenancy) before choosing the enforcement boundary.
 
 ::: tip
 Current package version: <PackageVersion slug="tenancy" />
 
-**0.17.0 removes automatic detection of Prisma interactive transactions.** Ordinary model queries keep the same extension and `failClosed: true` default. If you enabled `interactiveTransactionSupport`, [move to the transaction helpers on 0.16.7](./migration#upgrade-to-0-17-0) before upgrading. No schema or RLS policy change is needed from 0.16.7.
+**[New in 0.18.0](./migration#upgrade-to-0-18-0)** · [Discover tables from Prisma](/guide/prisma-rls-check#prisma) · [Check read-only shared grants](./cli#check-for-drift) · [Plan and preview setup offline](./cli#evaluate-and-render-offline)
+
+**0.17.0 removed automatic detection of Prisma interactive transactions.** Ordinary model queries keep the same extension and `failClosed: true` default. If you enabled `interactiveTransactionSupport`, [move to the transaction helpers on 0.16.7](./migration#upgrade-to-0-17-0) before upgrading. No schema or RLS policy change is needed from 0.16.7.
 
 You can [install Tenancy on its own](./installation) and inject `TenancyContext` in a worker module. If your app also uses soft-delete or Inbox, [check peer versions](./migration#check-optional-integrations) first.
 :::
@@ -59,7 +65,7 @@ In four warm, sequential benchmark runs for 0.16.6, the extension added an avera
 
 ## Prerequisites
 
-- Node.js `^22.23.4 || ^24.22.1` for tenancy 0.17.0
+- Node.js `^22.23.4 || ^24.22.1` for tenancy 0.18.0
 - NestJS 10, 11 or `^12.0.1`. Use TypeScript NodeNext for NestJS 12.
 - Prisma 7 (recommended) or Prisma 6
 - PostgreSQL (with RLS support)

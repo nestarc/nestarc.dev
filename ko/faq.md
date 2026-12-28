@@ -67,7 +67,7 @@ Actions 0.2.0은 **Preview**로 배포됐으며 API와 운영 조건이 바뀔 �
 | 패키지 | NestJS | Prisma |
 | --- | --- | --- |
 | [Actions](/ko/packages/actions/) 0.2.0 | `^11.2.8` 또는 `^12.0.1` | 선택 사항 |
-| [Tenancy](/ko/packages/tenancy/) 0.17.0 | 10, 11 또는 `^12.0.1` | 6, 7 |
+| [Tenancy](/ko/packages/tenancy/) 0.18.0 | 10, 11 또는 `^12.0.1` | 6, 7 |
 | [Pagination](/ko/packages/pagination/) 0.4.0 | 10, 11 또는 `^12.0.1` | 5, 6, 7 |
 | [Idempotency](/ko/packages/idempotency/) 1.2.0 | 10, 11 또는 `^12.7.2` | 필요 없음 |
 | [Audit Log](/ko/packages/audit-log/) 0.9.1 | 10, 11 또는 `^12.0.1` | 5, 6, 7 |

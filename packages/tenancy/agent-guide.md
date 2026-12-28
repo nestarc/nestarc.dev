@@ -4,9 +4,15 @@ description: "Version-scoped @nestarc/tenancy guidance for coding agents: confir
 
 # Agent Usage Guide
 
-This consumer guide covers **@nestarc/tenancy 0.17.0**, Node.js `^22.23.4 || ^24.22.1`, NestJS 10, 11 or `^12.0.1`, and Prisma 6/7. Use TypeScript [NodeNext for NestJS 12](./migration#verified-package-combinations).
+If transaction binding already works, consider a [standalone Prisma RLS check](/guide/prisma-rls-check) first. See `doctorOnly` in the [decision data](/adoption/v1/tenancy/0.18.0.json) for the tested manifest and command. Check the policy contract, table coverage and exit codes before proposing a runtime migration.
+
+Before adding a dependency, [compare existing controls, direct RLS and Tenancy](/guide/nestjs-prisma-tenant-isolation). Apply the same [acceptance tests](/guide/nestjs-prisma-tenant-isolation#verify) to each candidate. The [versioned decision data](/adoption/v1/tenancy/0.18.0.json) lists peer constraints, tested combinations and checks the host must run.
+
+This consumer guide covers **@nestarc/tenancy 0.18.0**, Node.js `^22.23.4 || ^24.22.1`, NestJS 10, 11 or `^12.0.1`, and Prisma 6/7. Use TypeScript [NodeNext for NestJS 12](./migration#verified-package-combinations).
 
 **Before upgrading**, check [optional peer ranges](./migration#check-optional-integrations). Search shared configuration for `interactiveTransactionSupport` and review each `$transaction` call. If automatic detection was enabled, [migrate the calls on 0.16.7](./migration#upgrade-to-0-17-0) before deleting the flag.
+
+For an offline evaluation, follow [plan and render](./cli#evaluate-and-render-offline). Confirm the target version and the process exit code. An existing 0.18.0 install also needs a reviewed `releaseIntegrity` value. To run doctor alone, choose the manifest or `--from-prisma`. Keep `Country` explicitly shared and verify its effective grants separately.
 
 ## Confirm the installed version
 
@@ -23,17 +29,17 @@ The security requirements introduced in 0.16.2 still apply. Patch the actual Nod
 
 ## Integration sequence
 
-1. Follow the installation steps for an existing NestJS app. To run the seeded HTTP example with Docker, clone the tag matching the installed version and run the setup and start scripts from the repository root. [Installation](./installation) · [0.17.0 example](https://github.com/nestarc/nestjs-tenancy/tree/v0.17.0/examples/quickstart)
+1. Follow the installation steps for an existing NestJS app. To run the seeded HTTP example with Docker, clone the tag matching the installed version and run the setup and start scripts from the repository root. [Installation](./installation) · [0.18.0 example](https://github.com/nestarc/nestjs-tenancy/tree/v0.18.0/examples/quickstart)
 2. Add a required tenant column to each tenant-scoped model. Run `init` in a terminal and review both `tenancy-setup.sql` and `tenancy.module-setup.ts`. In CI, run `npx @nestarc/tenancy check` against the reviewed SQL and matching schema. Both `init` and `init --dry-run` exit with code 1 without interactive standard input. Apply the validated SQL through the migration connection. Use a separate non-owner runtime role with `NOSUPERUSER` and `NOBYPASSRLS`. [CLI](./cli)
 3. Register authentication with `app.use()` before `app.init()` or `app.listen()`. All generated HTTP extractors include an `onTenantResolved` hook that checks `request.user.allowedTenantIds`. Have the middleware populate memberships from the authenticated principal, verifying the same token for JWT extraction. A Guard runs after tenant middleware. [Extraction examples](./extractors)
 4. Register `TenancyModule` and create a Prisma client extension. Keep the raw client private to the provider and expose the extended model operations to request handlers. Align the Prisma tenant field name, SQL column mapping, and canonical `dbSettingKey`.
 5. For interactive transactions, use `tenancyTransaction(baseClient, tenancyService, work)` to open a transaction or pass `tenancyTransactionCallback(tenancyService, work)` to its owner. Both paths use a client without the per-query extension. Use only the supplied `tx`, include required tenant fields, and bind raw SQL values.
-6. Keep the audit and soft-delete example on its tested **0.16.x** combination. Soft-delete 0.7.5 and 0.7.6 exclude Tenancy 0.17.0. The published integration test pins `0.16.4 / 0.8.0 / 0.7.6` for tenancy, audit-log, and soft-delete respectively. Build a dedicated client from the same base with audit first and soft-delete second. Pass `tenancyTransactionCallback(tenancyService, work)` directly to that client's `withAuditTransaction()`. The ordinary client retains the per-query tenancy extension. [Integration guide](/guide/prisma-extension-chaining)
+6. Keep the audit and soft-delete example on its tested **0.16.x** combination. Soft-delete 0.7.5 and 0.7.6 exclude Tenancy 0.18.0. The published integration test pins `0.16.4 / 0.8.0 / 0.7.6` for tenancy, audit-log, and soft-delete respectively. Build a dedicated client from the same base with audit first and soft-delete second. Pass `tenancyTransactionCallback(tenancyService, work)` directly to that client's `withAuditTransaction()`. The ordinary client retains the per-query tenancy extension. [Integration guide](/guide/prisma-extension-chaining)
 7. Skip response caching on personalized routes, or include the verified user and the permissions that affect the response in the route's base key. Scope Redis keys per tenant and authorize incoming messages independently. [Response caching](./caching#responses-that-vary-by-user) · [Message validation and authorization](./microservice)
 
 ## Delegated tasks
 
-Register `TenancyModule.forRoot()` or `TenancyModule.forRootAsync()` once. In 0.17.0 workers in other modules can inject both `TenancyContext` and `TenancyService`. For each attempt, verify the principal, agent and current grant on the server. Pass the authorized tenant to `TenancyContext.run()`. Compare it to the tenant stored on the task and reject missing, mismatched or bypassed contexts before writing. If [Actions](/packages/actions/) already owns the transaction through its store, apply `tenancyTransactionCallback()` on that client. [Worker code and PostgreSQL verification](./installation#delegated-worker-transactions)
+Register `TenancyModule.forRoot()` or `TenancyModule.forRootAsync()` once. In 0.18.0 workers in other modules can inject both `TenancyContext` and `TenancyService`. For each attempt, verify the principal, agent and current grant on the server. Pass the authorized tenant to `TenancyContext.run()`. Compare it to the tenant stored on the task and reject missing, mismatched or bypassed contexts before writing. If [Actions](/packages/actions/) already owns the transaction through its store, apply `tenancyTransactionCallback()` on that client. [Worker code and PostgreSQL verification](./installation#delegated-worker-transactions)
 
 ## Behaviors to preserve
 

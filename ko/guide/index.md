@@ -29,6 +29,7 @@ outline: [2, 3]
 ### API 만들기
 
 - [테넌트 격리와 PostgreSQL RLS](/ko/packages/tenancy/) · [멀티테넌트 작업 관리 API 만들기(영문)](/guide/multi-tenant-saas)
+- [NestJS 앱을 변경하지 않고 CI에서 Prisma RLS 검사하기](/ko/guide/prisma-rls-check)
 - [Prisma 7 설정과 패키지 호환성 확인(영문)](/guide/prisma-7)
 - [API 응답 형식 통일하기(영문)](/guide/safe-response-quick-start) · [필터와 페이지네이션 적용하기](/ko/packages/pagination/) · [사용자 목록 API 실습(영문)](/guide/pagination-quick-start)
 - [HTTP 요청 재시도와 PostgreSQL 중복 쓰기 방지](/ko/packages/idempotency/#upgrade-to-1-2-0)
