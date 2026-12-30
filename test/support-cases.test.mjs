@@ -7,7 +7,7 @@ import { cases } from "../support-server/cases.js";
 const customer = { id: "github:1", name: "Case owner", admin: false };
 const other = { id: "github:3", name: "Case owner", admin: false };
 const admin = { id: "github:2", name: "Agent", admin: true };
-const data = { subject: "Install help", product: "outbox-console", category: "technical", body: "My question" };
+const data = { subject: "Install help", product: "outbox", category: "technical", body: "My question" };
 const log = new File(["hello\n"], "테스트.log");
 
 function fixture(t) {
@@ -105,6 +105,23 @@ test("access uses account IDs even when display names match, including files, re
   const second = await call(other, "/cases", data);
   assert.equal(await call(other, "/cases/" + second.id + "/files/" + messages[0].id), 404);
   assert.equal((await call(admin)).cases.length, 2);
+});
+
+test("retired product cases remain readable but cannot be created or linked to a purchase", async t => {
+  const { call, sql } = fixture(t);
+  const product = "outbox-console";
+  assert.equal(await call(customer, "/cases", { ...data, product }), 400);
+  const { id } = await call(customer, "/cases", data);
+  const path = "/cases/" + id;
+  assert.equal((await call(customer, path)).ticket.product, "outbox");
+  sql.prepare("UPDATE support_cases SET product = ? WHERE id = ?").run(product, id);
+  assert.equal(await call(customer, path + "/purchase", { code: "unused" }), 404);
+  const thread = await call(customer, path);
+  assert.equal(thread.ticket.product, product);
+  assert.equal(thread.messages[0].body, data.body);
+  assert.equal("purchase" in thread, false);
+  assert.equal(await call(other, path), 404);
+  assert.deepEqual(await call(admin, path + "/replies", { body: "Reply" }), { id });
 });
 
 test("admins and owners reply, close and reopen, preserving history and last author role", async t => {

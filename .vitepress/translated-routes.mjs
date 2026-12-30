@@ -17,7 +17,6 @@ for (const route of [
   '/packages/',
   ...koreanPackageSlugs.map(slug => `/packages/${slug}/`),
   '/products/',
-  '/products/outbox-console/',
   '/support/',
   '/support/privacy',
   '/terms',

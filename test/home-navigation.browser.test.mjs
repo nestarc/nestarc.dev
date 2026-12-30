@@ -93,6 +93,27 @@ test('home buttons open the localized tutorials before and after hydration', asy
   }
 })
 
+test('the catalog still opens the OSS Outbox guide without loading the retired product', async t => {
+  const browser = await chromium.launch()
+  t.after(() => browser.close())
+  for (const prefix of ['', '/ko']) {
+    const page = await newPage(t, browser, prefix ? 390 : 1440)
+    const requests = []
+    page.on('request', request => {
+      if (/console\.nestarc\.dev|outbox-console|outbox-layers\.png/.test(request.url())) requests.push(request.url())
+    })
+    await page.goto(site + prefix + '/products/')
+    await page.waitForFunction(() => !!document.getElementById('app')?.__vue_app__)
+    const guide = prefix + '/packages/outbox/'
+    assert.doesNotMatch(await page.content(), /outbox[ -]console|console\.nestarc\.dev/i)
+    await page.locator(`main a[href="${guide}"]`).click()
+    await page.waitForURL(site + guide)
+    await page.locator('main h1').waitFor()
+    assert.doesNotMatch(await page.content(), /outbox[ -]console|console\.nestarc\.dev/i)
+    assert.deepEqual(requests, [])
+  }
+})
+
 test('local search finds package guides, the first read and ActionsService', async t => {
   const browser = await chromium.launch()
   t.after(() => browser.close())

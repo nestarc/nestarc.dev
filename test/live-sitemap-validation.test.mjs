@@ -1,18 +1,17 @@
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import {
   sitemapLastmods,
   sitemapLocations,
-  validateLiveConsoleRedirects,
+  validateRetiredPages,
   validateLiveSeoControls,
   validateLiveSitemap,
 } from '../scripts/validate-live-sitemap.mjs'
 
-function htmlPage(url, { head = '', body = '<h1>Reference</h1>', title = 'Reference', canonical = true, headers = {}, lang = 'en' } = {}) {
+function htmlPage(url, { head = '', body = '<h1>Reference</h1>', title = 'Reference', canonical = true, headers = {} } = {}) {
   const responseHeaders = new Headers({ 'content-type': 'text/html; charset=utf-8' })
   new Headers(headers).forEach((value, name) => responseHeaders.set(name, value))
-  return new Response(`<!doctype html><html lang="${lang}"><head>
+  return new Response(`<!doctype html><html lang="en"><head>
     <title>${title}</title>
     ${canonical ? `<link rel="canonical" href="${url}">` : ''}
     ${head}
@@ -89,77 +88,54 @@ test('requests every live sitemap URL without following redirects', async () => 
   assert.ok(requests.every(({ options }) => options.signal instanceof AbortSignal))
 })
 
-async function consolePages() {
-  const rules = await readFile(new URL('../public/_redirects', import.meta.url), 'utf8')
-  const pages = new Map()
-  for (const line of rules.split(/\r?\n/)) {
-    const [from, to, status] = line.split(/\s+/)
-    if (!to?.startsWith('https://console.nestarc.dev/')) continue
-    pages.set('https://nestarc.dev' + from, Response.redirect(to, Number(status)))
-    const lang = new URL(to).pathname.startsWith('/ko/') ? 'ko' : 'en'
-    const policy = to.match(/\/legal\/(v\d+)\/(\w+)\/$/)
-    const head = policy ? `<meta name="outbox-policy" content="${policy[1]}/${lang}/${policy[2]}">` : ''
-    pages.set(to, htmlPage(to, { lang, head, headers: { 'content-language': lang } }))
-  }
-  return pages
-}
-
-test('checks both slash variants of every Console redirect and each localized destination once with DNT', async () => {
-  const pages = await consolePages()
-  const requests = []
-  const result = await validateLiveConsoleRedirects({ fetchImpl: async (url, options) => {
-    requests.push(url)
-    assert.equal(options.method, 'GET')
+test('the retired pages and assets are gone in both locales and no external URL is contacted', async () => {
+  const paths = new Set()
+  const result = await validateRetiredPages({ fetchImpl: async (url, options) => {
+    const { origin, pathname } = new URL(url)
+    assert.equal(origin, 'https://nestarc.dev')
     assert.equal(options.redirect, 'manual')
     assert.equal(new Headers(options.headers).get('DNT'), '1')
-    return pages.get(url)
+    paths.add(pathname)
+    return new Response(null, { status: pathname.endsWith('/') ? 410 : 404 })
   } })
-  assert.deepEqual(result, { redirectsChecked: 20, destinationsChecked: 10 })
-  assert.deepEqual(requests.sort(), [...pages.keys()].sort())
+  assert.equal(result.pathsChecked, 27)
+  assert.equal(paths.size, 27)
+  for (const prefix of ['', '/ko']) {
+    for (const ending of ['', '/']) {
+      assert.ok(paths.has(prefix + '/pricing' + ending))
+      for (const suffix of ['', '/docs', '/legal/v1/terms', '/legal/v1/refund', '/legal/v1/privacy']) {
+        assert.ok(paths.has(prefix + '/products/outbox-console' + suffix + ending))
+      }
+    }
+  }
+  for (const image of ['layers', 'console-preview-en', 'console-preview-ko']) {
+    assert.ok(paths.has('/outbox-' + image + '.png'))
+  }
 })
 
-test('rejects temporary redirects, changed locations and destination errors without following untrusted URLs', async () => {
-  const pages = await consolePages()
-  const site = 'https://nestarc.dev'
-  const consoleSite = 'https://console.nestarc.dev'
-  pages.set(site + '/pricing', Response.redirect(consoleSite + '/pricing/', 302))
-  pages.set(site + '/ko/pricing/', Response.redirect(consoleSite + '/pricing/', 301))
-  pages.set(site + '/products/outbox-console/docs/', Response.redirect('https://other.example/', 301))
-  pages.set(consoleSite + '/docs/', Response.redirect('https://other.example/', 301))
-  pages.set(consoleSite + '/ko/docs/', new Response(null, { status: 204 }))
-  const requests = []
-  await assert.rejects(validateLiveConsoleRedirects({ fetchImpl: async url => {
-    requests.push(url)
-    return pages.get(url)
+test('a redirect or a success response on a retired URL fails validation', async () => {
+  await assert.rejects(validateRetiredPages({ fetchImpl: async url => {
+    if (url.endsWith('/pricing/')) return Response.redirect('https://other.example/', 301)
+    if (url.endsWith('/outbox-layers.png')) return new Response('stale')
+    return new Response(null, { status: 404 })
   } }), ({ message }) => {
-    assert.match(message, /pricing expected 301 .*got 302/)
-    assert.match(message, /ko\/pricing\/ expected 301 .*ko\/pricing\//)
-    assert.match(message, /outbox-console\/docs\/ expected 301 .*other\.example/)
-    assert.match(message, /docs\/ returned 301, expected 200/)
-    assert.match(message, /ko\/docs\/ returned 204, expected 200/)
+    assert.match(message, /pricing\/ returned 301/)
+    assert.match(message, /outbox-layers\.png returned 200/)
     return true
   })
-  assert.ok(requests.every(url => pages.has(url)))
 })
 
-test('rejects wrong Console canonicals, languages and missing or mismatched v1 policy markers', async () => {
-  const pages = await consolePages()
-  const origin = 'https://console.nestarc.dev'
-  const headers = { 'content-language': 'en' }
-  pages.set(origin + '/pricing/', htmlPage(origin + '/ko/pricing/', { headers }))
-  pages.set(origin + '/docs/', htmlPage(origin + '/docs/', { headers, lang: 'ko' }))
-  pages.set(origin + '/ko/docs/', htmlPage(origin + '/ko/docs/', { headers, lang: 'ko' }))
-  const policy = origin + '/products/outbox-console/legal/v1/'
-  pages.set(policy + 'terms/', htmlPage(policy + 'terms/', { headers }))
-  pages.set(policy + 'refund/', htmlPage(policy + 'refund/', {
-    headers, head: '<meta name="outbox-policy" content="v2/en/refund">',
+test('the sitemap retains open-source Outbox and rejects retired product links and pages', async () => {
+  const pkg = 'https://nestarc.dev/packages/outbox/'
+  const product = 'https://nestarc.dev/products/outbox-console/'
+  const ok = pageFetcher([pkg], url => htmlPage(url, { body: '<h1>@nestarc/outbox</h1>' }))
+  assert.equal((await validateLiveSitemap({ fetchImpl: ok })).urlsChecked, 1)
+  const stale = pageFetcher([product, pkg], url => htmlPage(url, {
+    body: '<h1>Outbox</h1><a href="https://console.nestarc.dev/">product</a>',
   }))
-  await assert.rejects(validateLiveConsoleRedirects({ fetchImpl: async url => pages.get(url) }), ({ message }) => {
-    assert.match(message, /pricing\/ is missing its absolute self-canonical/)
-    assert.match(message, /docs\/ must declare en/)
-    assert.match(message, /ko\/docs\/ must declare ko/)
-    assert.match(message, /outbox-policy meta tag for v1\/en\/terms/)
-    assert.match(message, /outbox-policy meta tag for v1\/en\/refund/)
+  await assert.rejects(validateLiveSitemap({ fetchImpl: stale }), ({ message }) => {
+    assert.match(message, /publishes a retired Console URL/)
+    assert.match(message, /references the retired Console/)
     return true
   })
 })

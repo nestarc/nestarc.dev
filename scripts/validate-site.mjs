@@ -3,22 +3,16 @@ import path from 'node:path'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 import { packageCatalog, toolCatalog } from '../data/package-catalog.mjs'
-import { consolePolicyPath } from '../.vitepress/console-policy-guard.mjs'
-import { consoleLink } from '../.vitepress/theme/console-offer.mjs'
+import { retiredConsoleReference } from './validate-live-sitemap.mjs'
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const distDir = path.join(rootDir, '.vitepress', 'dist')
 const siteOrigin = 'https://nestarc.dev'
-// Move this pin with both general privacy notices after Console publication.
-// It never changes the archived v1 routes or enables an offer.
-const publishedConsolePrivacyVersion = 'v1'
-// Site revision dates, independent of the product's publication and effective dates.
-const consolePrivacyRevisions = { v1: '2026-12-19' }
 
 const forbiddenPublicRoutes = [
   {
-    pattern: consolePolicyPath,
-    reason: 'Outbox Console policies belong on console.nestarc.dev. Exclude local archives and previews',
+    pattern: /^\/(?:ko\/)?(?:products\/outbox-console|pricing)(?:[/.]|$)/i,
+    reason: 'retired commercial product pages must not be published',
   },
   {
     pattern: /^\/docs\/superpowers(?:\/|$)/,
@@ -456,19 +450,10 @@ async function fileExists(absolutePath) {
   }
 }
 
-export function validateConsolePrivacyLink(hrefs, prefix, version = publishedConsolePrivacyVersion) {
-  if (!['v1', 'v2'].includes(version)) throw new Error('Unknown Console privacy version')
-  const target = 'https://console.nestarc.dev' + prefix + '/products/outbox-console/legal/' + version + '/privacy/'
-  const links = hrefs.filter(href => href.includes('/products/outbox-console/legal/') && href.includes('/privacy'))
-  if (links.length !== 1 || links[0] !== target) {
-    throw new Error(prefix + '/privacy must link to exactly one Console privacy notice at ' + target)
-  }
-}
-
-export function validateConsolePrivacyPair(bodies, version = publishedConsolePrivacyVersion, revision = consolePrivacyRevisions[version]) {
+export function validatePrivacyPair(bodies, revision = '2026-12-30') {
   const date = new Date(revision + 'T00:00:00Z')
   if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== revision) {
-    throw new Error('Missing or invalid site privacy revision for ' + version)
+    throw new Error('Missing or invalid site privacy revision')
   }
   const notices = {
     '': 'Last updated ' + date.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' }),
@@ -476,64 +461,9 @@ export function validateConsolePrivacyPair(bodies, version = publishedConsolePri
   }
   for (const [prefix, label] of Object.entries(notices)) {
     const html = bodies[prefix] ?? ''
-    validateConsolePrivacyLink(extractAttributes(html, 'href'), prefix, version)
     const dates = [...html.matchAll(/<strong>((?:Last updated|최종 수정일)[^<]*)<\/strong>/g)]
     if (dates.length !== 1 || dates[0][1] !== label) {
-      throw new Error(prefix + '/privacy must use the reviewed revision date for ' + version)
-    }
-  }
-}
-
-function validateProductNavigation(routeToPage) {
-  try {
-    validateConsolePrivacyPair({
-      '': extractEntryBody(routeToPage.get('/privacy')?.html ?? ''),
-      '/ko': extractEntryBody(routeToPage.get('/ko/privacy')?.html ?? ''),
-    })
-  } catch (error) {
-    fail(error.message)
-  }
-  const consoleOrigin = new URL(process.env.VITE_CONSOLE_ORIGIN || 'https://console.nestarc.dev').origin
-  const demo = consoleOrigin + '/demo/outbox-console/'
-
-  for (const prefix of ['', '/ko']) {
-    const products = prefix + '/products/'
-    const product = prefix + '/products/outbox-console/'
-    const lang = prefix ? 'ko' : 'en'
-    const menu = extractElementByClass(routeToPage.get(products)?.html ?? '', 'nav', 'VPNavBarMenu')
-    // Products is the active dropdown on the product listing page.
-    const dropdown = extractElementByClass(menu ?? '', 'div', 'active')
-    const links = extractAttributes(dropdown ?? '', 'href')
-    if (links.length !== 2 || links[0] !== products || links[1] !== product) {
-      fail(products + ': Products menu must contain only the product list and Outbox Console, in that order')
-    }
-
-    for (const target of [product, prefix + '/packages/', '/tools/mcp-guard/']) {
-      validateRequiredEntryLink({ routeToPage, pathname: products, target, scope: 'Products' })
-    }
-    for (const oldRoute of [product + 'docs/', prefix + '/pricing/']) {
-      if (routeToPage.has(oldRoute)) fail(oldRoute + ': migrated Console guide must redirect without a local copy')
-    }
-    for (const target of [
-      consoleLink(consoleOrigin, prefix + '/docs/', 'direct', lang),
-      consoleLink(consoleOrigin, prefix + '/pricing/', 'direct', lang),
-      prefix + '/guide/retry-failed-outbox-events',
-    ]) {
-      validateRequiredEntryLink({ routeToPage, pathname: product, target, scope: 'Outbox Console' })
-    }
-    const landing = consoleLink(consoleOrigin, process.env.VITE_CONSOLE_LANDING_URL || '/', 'direct', lang)
-    const buttons = extractElementByClass(routeToPage.get(product)?.html ?? '', 'div', 'product-buttons')
-    if (landing && extractAttributes(buttons ?? '', 'href')[0] !== landing) {
-      fail(`${product}: the first product button must link to ${landing}`)
-    }
-    for (const pathname of [products, product]) {
-      const body = extractEntryBody(routeToPage.get(pathname)?.html ?? '')
-      const hasDemo = extractAttributes(body ?? '', 'href').some(href => {
-        if (!href.startsWith(demo + '?')) return false
-        const params = new URL(href).searchParams
-        return params.get('src')?.trim() && params.get('lang') === lang
-      })
-      if (!hasDemo) fail(`${pathname}: must link to ${demo} with src and lang=${lang}`)
+      throw new Error(prefix + '/privacy must use the reviewed revision date ' + revision)
     }
   }
 }
@@ -544,6 +474,13 @@ async function main() {
   }
 
   const allFiles = await walkFiles(distDir)
+  // Cover orphaned assets, the client search index, and redirects as well as rendered pages.
+  for (const file of allFiles) {
+    const relative = path.relative(distDir, file)
+    if (retiredConsoleReference.test(relative)) fail(`${relative}: retired Console file`)
+    if (!/\.(?:js|css|json|xml|txt)$|^_redirects$/.test(relative)) continue
+    if (retiredConsoleReference.test(await readFile(file, 'utf8'))) fail(`${relative}: retired Console reference`)
+  }
   const htmlFiles = allFiles.filter((file) => file.endsWith('.html')).sort()
   const routeToPage = new Map()
   const titleToRoutes = new Map()
@@ -554,6 +491,7 @@ async function main() {
     const relative = path.relative(distDir, file)
     const route = routeForHtml(relative)
     const html = await readFile(file, 'utf8')
+    if (retiredConsoleReference.test(html)) fail(`${route}: retired Console reference`)
     routeToPage.set(route, { file, html, ids: extractIds(html) })
 
     const reason = forbiddenReason(route)
@@ -565,7 +503,7 @@ async function main() {
       if (extractAttributes(menu ?? '', 'href')[0] !== prefix + '/packages/actions/') {
         fail(`${route}: expected Actions first in main navigation`)
       }
-      for (const path of ['/packages/actions/', '/getting-started', '/guide/', '/blog/', '/support/']) {
+      for (const path of ['/packages/actions/', '/getting-started', '/guide/', '/products/', '/blog/', '/support/']) {
         const links = tagsWithAttribute(menu ?? '', 'a', 'href', prefix + path)
         const direct = links.filter(tag => extractAttributes(tag, 'class').join(' ').split(/\s+/).includes('VPNavBarMenuLink'))
         if (direct.length !== 1 || (path === '/support/' && links.length !== 1)) {
@@ -645,8 +583,6 @@ async function main() {
             ['/packages/', 'CollectionPage'],
             ['/products/', 'CollectionPage'],
             ['/ko/products/', 'CollectionPage'],
-            ['/products/outbox-console/', 'SoftwareApplication'],
-            ['/ko/products/outbox-console/', 'SoftwareApplication'],
             ['/support/', 'ContactPage'],
             ['/ko/support/', 'ContactPage'],
             ['/support/privacy', 'WebPage'],
@@ -991,7 +927,19 @@ async function main() {
     })
   }
 
-  validateProductNavigation(routeToPage)
+  try {
+    validatePrivacyPair({
+      '': extractEntryBody(routeToPage.get('/privacy')?.html ?? ''),
+      '/ko': extractEntryBody(routeToPage.get('/ko/privacy')?.html ?? ''),
+    })
+  } catch (error) {
+    fail(error.message)
+  }
+  for (const prefix of ['', '/ko']) {
+    for (const target of [prefix + '/packages/', prefix + '/packages/outbox/', '/tools/mcp-guard/']) {
+      validateRequiredEntryLink({ routeToPage, pathname: prefix + '/products/', target, scope: 'Products' })
+    }
+  }
 
   if (!routeToPage.get('/getting-started')?.html.includes('<!--email_off-->@nestarc/tenancy@')) {
     fail('/getting-started: the versioned tenancy install command needs a Cloudflare email protection exception')
@@ -1046,13 +994,6 @@ async function main() {
   }
 
   for (const contract of [
-    ...['', '/ko'].flatMap(prefix =>
-      ['/products/', '/products/outbox-console/']
-        .map(pathname => ({
-          pathname: prefix + pathname,
-          target: prefix + '/support/?product=outbox-console',
-          scope: 'Outbox Console support',
-        }))),
     { pathname: '/guide/', target: '/guide/async-delivery-workflow', scope: 'landing' },
     { pathname: '/blog/nestjs-ai-agent-human-approval', target: '/packages/actions/installation', scope: 'Actions first read' },
     { pathname: '/blog/nestjs-ai-agent-human-approval', target: '/packages/actions/approval', scope: 'Actions approval setup' },
@@ -1066,7 +1007,7 @@ async function main() {
   }
 
   for (const contract of [
-    ...[...introPages, ...guidePages, roleChangeLab, '/blog/', blogPost, '/packages/actions/', '/packages/audit-log/', '/products/', '/products/outbox-console/', '/support/', '/support/privacy', '/terms', '/privacy', '/guide/retry-failed-outbox-events']
+    ...[...introPages, ...guidePages, roleChangeLab, '/blog/', blogPost, '/packages/actions/', '/packages/audit-log/', '/products/', '/support/', '/support/privacy', '/terms', '/privacy', '/guide/retry-failed-outbox-events']
       .flatMap(pathname => [
         { pathname, target: '/ko' + pathname, label: 'Korean locale switch' },
         { pathname: '/ko' + pathname, target: pathname, label: 'English locale switch' },

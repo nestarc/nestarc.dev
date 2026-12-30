@@ -3,6 +3,9 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parse } from '@vue/compiler-dom'
 
+// Keep the OSS package, API and delivery guides public. Only the commercial product was retired.
+export const retiredConsoleReference = /outbox[ -]console|console\.nestarc\.dev|outbox-layers\.png/i
+
 const defaultOrigin = 'https://nestarc.dev'
 const defaultTimeoutMs = 15_000
 const voidElements = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr'])
@@ -67,7 +70,7 @@ async function fetchWithoutRedirect(fetchImpl, url, timeoutMs, readBody = (respo
           signal: controller.signal,
           headers: {
             accept: 'text/html,application/xml;q=0.9,*/*;q=0.8',
-            dnt: '1', // Exclude automated pricing page checks from Console visit counts.
+            dnt: '1',
             'user-agent': 'nestarc-live-sitemap-validator/2.0',
           },
         })
@@ -133,8 +136,9 @@ function headerIndexingFailure(value) {
   return null
 }
 
-function pageSeoFailures(url, response, body, { lang, policy } = {}) {
+function pageSeoFailures(url, response, body) {
   const failures = []
+  if (retiredConsoleReference.test(body)) failures.push(`${url} references the retired Console`)
   const contentType = response.headers.get('content-type')?.split(';')[0].trim().toLowerCase()
   if (!['text/html', 'application/xhtml+xml'].includes(contentType)) {
     failures.push(`${url} returned a non-HTML content type: ${contentType || '(missing)'}`)
@@ -160,8 +164,6 @@ function pageSeoFailures(url, response, body, { lang, policy } = {}) {
   const canonicals = []
   const titles = []
   const headings = []
-  const policyMarkers = []
-  let htmlLang
   let notFoundTemplate = false
   function visit(node, inHead = false) {
     if (node.type !== 1) return
@@ -169,8 +171,6 @@ function pageSeoFailures(url, response, body, { lang, policy } = {}) {
     if (inertElements.has(tag)) return
     const props = attributes(node)
     const insideHead = inHead || tag === 'head'
-    if (tag === 'html') htmlLang = props.lang
-    if (tag === 'meta' && insideHead && props.name === 'outbox-policy') policyMarkers.push(props.content)
     if (tag === 'link' && props.rel?.toLowerCase().split(/\s+/).includes('canonical')) {
       canonicals.push({ href: props.href, inHead: insideHead })
     }
@@ -187,12 +187,6 @@ function pageSeoFailures(url, response, body, { lang, policy } = {}) {
   }
   for (const child of document.children) visit(child)
 
-  if (lang && (htmlLang !== lang || response.headers.get('content-language') !== lang)) {
-    failures.push(`${url} must declare ${lang} in both <html lang> and Content-Language`)
-  }
-  if (policy && (policyMarkers.length !== 1 || policyMarkers[0] !== policy)) {
-    failures.push(`${url} must have one outbox-policy meta tag for ${policy}`)
-  }
   if (canonicals.length !== 1 || !canonicals[0].inHead) {
     failures.push(`${url} must have exactly one canonical link, inside <head> (found ${canonicals.length})`)
   } else {
@@ -278,6 +272,8 @@ export async function validateLiveSitemap({
 
     if (url.origin !== expectedOrigin) {
       failures.push(`${location} uses unexpected origin ${url.origin}`)
+    } else if (retiredConsoleReference.test(url.pathname)) {
+      failures.push(`${location} publishes a retired Console URL`)
     } else if (url.search || url.hash) {
       failures.push(`${location} includes a query string or fragment`)
     } else {
@@ -397,62 +393,44 @@ export async function validateLiveSeoControls({
   return { origin: expectedOrigin, controlsChecked: 8 }
 }
 
-export async function validateLiveConsoleRedirects({
+export async function validateRetiredPages({
   origin = defaultOrigin,
   fetchImpl = globalThis.fetch,
   timeoutMs = defaultTimeoutMs,
 } = {}) {
   const site = normalizedOrigin(origin)
   validateRequestOptions(fetchImpl, timeoutMs)
-  const redirects = []
-  const destinations = []
+  const product = '/products/outbox-console'
+  const paths = ['/outbox-layers.png', '/outbox-console-preview-en.png', '/outbox-console-preview-ko.png']
   for (const prefix of ['', '/ko']) {
-    const lang = prefix ? 'ko' : 'en'
-    function add(source, destination, policy) {
-      const target = 'https://console.nestarc.dev' + prefix + destination
-      const from = site + prefix + source
-      redirects.push({ url: from, target }, { url: from + '/', target })
-      destinations.push({ url: target, lang, policy })
-    }
-    add('/products/outbox-console/docs', '/docs/')
-    add('/pricing', '/pricing/')
-    for (const name of ['terms', 'refund', 'privacy']) {
-      const route = '/products/outbox-console/legal/v1/' + name
-      add(route, route + '/', `v1/${lang}/${name}`)
+    const policies = ['terms', 'refund', 'privacy'].map(name => product + '/legal/v1/' + name)
+    for (const route of [product, product + '/docs', '/pricing', ...policies]) {
+      paths.push(prefix + route, prefix + route + '/')
     }
   }
 
-  // Request only the fixed destinations, once each. Never follow a Location supplied by the server.
-  const failures = await validateInBatches([...redirects, ...destinations], 8, async ({ url, target, lang, policy }) => {
+  // Check direct access as well as the sitemap. Never follow a stale redirect off-site.
+  const failures = await validateInBatches(paths, 8, async pathname => {
+    const url = site + pathname
     try {
-      const { response, body } = await fetchWithoutRedirect(fetchImpl, url, timeoutMs, res => !target && res.status === 200)
-      if (target) {
-        const location = response.headers.get('location')
-        if (response.status !== 301 || location !== target) {
-          return `${url} expected 301 to ${target}, got ${response.status} with Location ${location ?? '(missing)'}`
-        }
-        return
-      }
-      if (response.status !== 200) return `${url} returned ${response.status}, expected 200`
-      return pageSeoFailures(url, response, body, { lang, policy })
+      const { response } = await fetchWithoutRedirect(fetchImpl, url, timeoutMs, () => false)
+      if (![404, 410].includes(response.status)) return `${url} returned ${response.status}, expected 404 or 410`
     } catch (error) {
       return error instanceof Error ? error.message : String(error)
     }
   })
-  if (failures.length) {
-    throw new Error(`Live Console redirect validation failed with ${failures.length} issue(s):\n${failures.sort().map(failure => `- ${failure}`).join('\n')}`)
-  }
-  return { redirectsChecked: redirects.length, destinationsChecked: destinations.length }
+  if (failures.length) throw new Error('Retired URLs still available or unreachable:\n' + failures.sort().join('\n'))
+  return { pathsChecked: paths.length }
 }
 
 async function main() {
   const origin = process.argv[2] ?? defaultOrigin
   const result = await validateLiveSitemap({ origin })
   await validateLiveSeoControls({ origin })
-  const consolePages = await validateLiveConsoleRedirects({ origin })
+  const retiredPages = await validateRetiredPages({ origin })
   console.log(`Live sitemap validation passed: ${result.urlsChecked} URLs passed HTTP and HTML indexability checks (content type, self-canonical, robots directives, title, H1, and 404 template).`)
   console.log('Live SEO controls passed: sitemap lastmod, robots, llms.txt, 404, canonical, JSON-LD, and social image checks.')
-  console.log(`Live Console checks passed: ${consolePages.redirectsChecked} permanent redirects and ${consolePages.destinationsChecked} localized destinations.`)
+  console.log(`Retired URL checks passed: ${retiredPages.pathsChecked} paths returned 404 or 410.`)
 }
 
 const scriptPath = fileURLToPath(import.meta.url)

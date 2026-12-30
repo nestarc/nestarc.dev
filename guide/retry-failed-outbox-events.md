@@ -73,5 +73,3 @@ The [conditional retry example](/packages/outbox/retry-backoff#conditional-tenan
 ## 4. Verify the business result
 
 `SENT` means the configured publisher or local handlers completed. For a broker, follow the event ID through the consumer and verify the expected report revision. If the receiver committed but the acknowledgement was lost, the sender can still show `FAILED`. Reconcile that receipt with the report owner. If a new attempt failed, its new token invalidates the earlier approval.
-
-Teams using a self-hosted UI can [review the Outbox Console workflow](/products/outbox-console/) for tenant selection, retry reasons and request history. If the console leaves a request unresolved, look up its original request ID under **확인 필요** using the same account and tenant.

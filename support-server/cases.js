@@ -2,7 +2,6 @@ import { supportProducts } from '../data/support-products.mjs'
 import { intakeOnly, mailConfig } from './mail-common.js'
 import { mailDetail, manageMail, queueReply, replyContact } from './mail-api.js'
 import { deletion } from './retention.js'
-import { linkPurchase, readPurchase } from './purchase.js'
 
 const fileLimit = 5 * 1024 * 1024;
 const products = new Set([...supportProducts.keys(), "other"]);
@@ -185,7 +184,7 @@ export async function cases(request, env, user, path) {
     return Response.json({ cases: results.slice(0, 25).map(row => present(row, admin)), more: results.length > 25, counts: await counts() });
   }
 
-  const match = /^\/cases(?:\/([^/]+)(?:\/(replies|status|purchase|deletion|email|files\/([^/]+)))?)?$/.exec(path);
+  const match = /^\/cases(?:\/([^/]+)(?:\/(replies|status|deletion|email|files\/([^/]+)))?)?$/.exec(path);
   if (!match) reject(404);
   const [, id, action, fileId] = match;
   // Email intake may also belong to a GitHub account. Only unlinked cases require email.
@@ -194,7 +193,6 @@ export async function cases(request, env, user, path) {
 
   if (post && action === "deletion") return deletion(await actionBody(request), env, user, id);
   if (post && action === "email") return manageMail(request, env, user, id);
-  if (post && action === "purchase") return linkPurchase(request, env, user, id);
 
   if (get && fileId) {
     const row = await scoped(`SELECT m.id, m.case_id AS caseId, m.file_name AS name, m.file_size AS size
@@ -222,12 +220,10 @@ export async function cases(request, env, user, path) {
     }
     const messages = results.map(({ name, size, seq: _seq, ...message }) =>
       ({ ...message, attachment: name && !record.deletionApprovedAt ? { name, size } : null }));
-    const purchase = record.product === "outbox-console" && !record.deletionApprovedAt
-      ? await readPurchase(env, user, id) : null;
     const mail = email && !record.deletionApprovedAt ? await mailDetail(env, id) : undefined;
     const { emailOnly, ...details } = record;
     if (emailOnly) details.emailOnly = true;
-    return Response.json({ ticket: present(details, admin), messages, purchase, mail });
+    return Response.json({ ticket: present(details, admin), messages, mail });
   }
 
   if (post && action === "status") {

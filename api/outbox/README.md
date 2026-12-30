@@ -290,8 +290,6 @@ Use `OutboxOperatorService` for authorized operators. For tenant-facing actions,
 
 If a retry requires approval for a particular failure, enable [conditional tenant retry](_media/USAGE.md#conditional-tenant-retry). Review with `getFailure(tx, eventId)` and call `retryIfUnchanged(tx, eventId, failureToken)` in the same transaction as the approval receipt. A later failure invalidates the previous review.
 
-[Outbox Console](https://nestarc.dev/products/outbox-console/?src=github) provides an optional self-hosted UI with tenant permissions and retry history.
-
 ## Configuration
 
 The default local setup needs only Prisma. Add the options that match your application.

@@ -1,6 +1,6 @@
 ---
 title: How Nestarc handles support data
-description: Learn what Nestarc stores when you contact support, how purchase verification works, when we delete cases and files, and how to request deletion.
+description: Learn what Nestarc stores when you contact support, when we delete cases and files, and how to request deletion.
 ---
 
 # How Nestarc handles support data
@@ -23,12 +23,6 @@ We use Cloudflare Email Service to process mail. We record delivery status and p
 
 The designated Nestarc operator can review pending submissions before confirmation. Mail to other Nestarc addresses and messages that cannot enter the case workflow, including attachments and automated notices, go to a separate private inbox. We encrypt the original message and attachments in R2, and sender details, subjects and replies in D1. This correspondence does not have an automatic deletion date. You can request its removal through [Nestarc Support](/support/).
 
-## Optional Outbox Console purchase verification
-
-To verify a purchase, get a one-time code from the Outbox Console customer portal and use it to link the purchase to your case. You don't need to send your license key, payment details or email address.
-
-We store a reference with the case so staff can check the purchased version, support expiration date, license status and Paddle transaction ID with the sales server. The purchased version remains usable after support expires. This check is read-only. Support staff cannot charge you or issue a refund through it.
-
 ## How long we keep your data
 
 You or a support staff member can close or reopen a case. We keep open cases and their files unless staff approve a deletion request. Closing a case starts the following retention periods.
@@ -36,7 +30,7 @@ You or a support staff member can close or reopen a case. We keep open cases and
 | Data | When it becomes eligible for deletion |
 | --- | --- |
 | Attached files | 90 days after the case closes |
-| Case, messages, purchase reference and minimal case activity records | 12 calendar months after the case closes |
+| Case, messages, any previously linked purchase reference and minimal case activity records | 12 calendar months after the case closes |
 
 Reopening a case restarts these periods from the next time it closes. Files already deleted cannot be restored by reopening the case.
 

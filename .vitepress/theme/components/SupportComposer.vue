@@ -3,13 +3,13 @@ import { ref } from 'vue'
 import { supportProducts } from '../../../data/support-products.mjs'
 import { useData } from 'vitepress'
 
-const props = defineProps({ creating: Boolean, busy: Boolean, sending: Boolean, emailReply: Boolean, emailOnly: Boolean, salesEnabled: Boolean, product: String, error: String })
+const props = defineProps({ creating: Boolean, busy: Boolean, sending: Boolean, emailReply: Boolean, emailOnly: Boolean, product: String, error: String })
 const emit = defineEmits(['submit', 'cancel'])
 const { lang } = useData()
 const t = (en, ko) => lang.value === 'ko' ? ko : en
 const file = ref(null)
 const sendEmail = ref(true)
-const selectedProduct = ref(props.product || 'outbox-console')
+const selectedProduct = ref(props.product || '')
 const validation = ref('')
 const body = ref('')
 const subject = ref('')
@@ -49,6 +49,7 @@ function submit(event) {
       <div class="sc-choices">
         <label>{{ t('Product', '제품') }}
           <select v-model="selectedProduct" name="product" required>
+            <option disabled value="">{{ t('Select a product', '제품을 선택하세요') }}</option>
             <option v-for="[key, label] of supportProducts" :key="key" :value="key">{{ label }}</option>
             <option value="other">{{ t('Other Nestarc products', '기타 Nestarc 제품') }}</option>
           </select>
@@ -62,10 +63,6 @@ function submit(event) {
           </select>
         </label>
       </div>
-      <p v-if="selectedProduct === 'outbox-console'" class="sc-muted sc-hint">
-        {{ t('No purchase is required to ask. Outbox Console includes 12 months of technical support.', '구매 전에도 문의할 수 있습니다. Outbox Console 구매 시 12개월간 기술 지원을 제공합니다.') }}
-        <template v-if="salesEnabled">{{ t('You can link your purchase after submitting.', '문의를 등록한 뒤 구매 내역을 연결할 수 있습니다.') }}</template>
-      </p>
       <label>{{ t('Subject', '제목') }}
         <input v-model="subject" name="subject" maxlength="120" required
           :placeholder="t('Summarize the issue', '문의 제목을 입력하세요')">

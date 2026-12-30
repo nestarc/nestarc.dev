@@ -230,18 +230,6 @@ export function structuredDataForPage(pageData) {
     }
   }
 
-  if (relativePath.replace(/^ko\//, '') === 'products/outbox-console/index.md') {
-    return {
-      ...common,
-      '@type': 'SoftwareApplication',
-      author: nestarc,
-      applicationCategory: 'DeveloperApplication',
-      operatingSystem: 'Cross-platform',
-      softwareRequirements: 'NestJS 11, Express, PostgreSQL, @nestarc/outbox 0.4.1',
-      screenshot: siteOrigin + (relativePath.startsWith('ko/') ? '/outbox-console-preview-ko.png' : '/outbox-console-preview-en.png'),
-    }
-  }
-
   if (relativePath === 'tools/mcp-guard/index.md') {
     const repository = toolCatalog.find((item) => item.slug === 'mcp-guard')?.repository
     return {
@@ -294,8 +282,6 @@ function breadcrumbName(path, title) {
     ['/ko/support/', '고객 지원'],
     ['/products/', 'Products'],
     ['/ko/products/', '제품'],
-    ['/products/outbox-console/', 'Outbox Console'],
-    ['/ko/products/outbox-console/', 'Outbox Console'],
     ['/tools/', 'Developer Tools'],
   ])
   if (names.has(path)) return names.get(path)
@@ -324,10 +310,7 @@ function breadcrumbParentPaths(canonicalPath) {
   if (canonicalPath === '/support/privacy') parents.push('/support/')
   if (canonicalPath === '/ko/support/privacy') parents.push('/ko/support/')
   const productRoot = segments[0] === 'ko' ? '/ko/products/' : '/products/'
-  if (canonicalPath.startsWith(productRoot)) {
-    parents.push(productRoot)
-    if (canonicalPath.startsWith(productRoot + 'outbox-console/')) parents.push(productRoot + 'outbox-console/')
-  }
+  if (canonicalPath.startsWith(productRoot)) parents.push(productRoot)
 
   return [...new Set(parents)].filter((path) => path !== canonicalPath)
 }

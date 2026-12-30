@@ -45,7 +45,7 @@ Actions는 단독으로 사용할 수 있습니다. 백엔드에 필요한 기�
 
 - **접근 제어** — [Tenancy](/ko/packages/tenancy/)로 고객사별 데이터를 격리하고 [RBAC(영문)](/packages/rbac/)로 역할 변경을 승인할 권한이 있는지 확인합니다.
 - **데이터 변경** — [Idempotency](/ko/packages/idempotency/)로 중복 HTTP 요청을 처리하고 [Audit Log](/ko/packages/audit-log/)로 누가 무엇을 바꿨는지 기록합니다.
-- **이벤트 전달** — [Outbox](/ko/packages/outbox/)로 역할 변경과 이벤트를 함께 저장합니다. [Inbox](/ko/packages/inbox/)로 중복 수신을 처리하고 [Outbox Console](/ko/products/outbox-console/)에서 전달 실패 원인을 확인합니다.
+- **이벤트 전달** — [Outbox](/ko/packages/outbox/)로 역할 변경과 이벤트를 함께 저장합니다. [Inbox](/ko/packages/inbox/)로 중복 수신을 처리합니다.
 
 ## SaaS 패키지 라인업 {#패키지-라인업}
 

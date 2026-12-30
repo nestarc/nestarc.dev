@@ -13,7 +13,7 @@ export function intakeOnly(env) {
 
 export function mailConfig(env) {
   if (env.SUPPORT_MAIL_ENABLED !== 'true' || !/^[a-f0-9]{64}$/.test(env.SUPPORT_MAIL_SECRET || '') ||
-      [env.SUPPORT_SALES_SECRET, env.SUPPORT_GITHUB_CLIENT_SECRET].includes(env.SUPPORT_MAIL_SECRET)) return null
+      env.SUPPORT_GITHUB_CLIENT_SECRET === env.SUPPORT_MAIL_SECRET) return null
   const origin = env.SUPPORT_ORIGIN
   const address = env.SUPPORT_MAIL_ADDRESS
   if (origin === production && address === 'support@nestarc.dev' && !env.SUPPORT_MAIL_TEST_TO)

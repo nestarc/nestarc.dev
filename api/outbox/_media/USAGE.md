@@ -232,9 +232,7 @@ values, `NaN`, and infinities raise `OutboxConfigurationError` with
 
 Before retrying a timed-out delivery, check the receiver for a previous
 commit using the event ID. The [failed event guide](https://nestarc.dev/guide/retry-failed-outbox-events)
-walks through that decision. [Outbox Console](https://nestarc.dev/products/outbox-console/?src=github)
-provides an optional self-hosted UI for inspecting a single event and
-recording who requested a retry and why.
+walks through that decision.
 
 `list()` remains the compatibility range API. It now has a deterministic
 display order of `created_at DESC, id DESC`; its `before`/`after` values are

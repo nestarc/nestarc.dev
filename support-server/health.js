@@ -1,8 +1,6 @@
-import { salesSettings } from './purchase.js'
-
 // Only authenticated staff can probe bindings. Never return a key, query or upstream response.
 export async function checkHealth(env) {
-  const checks = { database: false, files: false, sales: null, retention: null }
+  const checks = { database: false, files: false, retention: null }
   await Promise.all([
     (async () => {
       try {
@@ -21,19 +19,6 @@ export async function checkHealth(env) {
         await env.SUPPORT_FILES.head('checks/readiness')
         checks.files = true
       } catch { /* R2 unavailable */ }
-    })(),
-    (async () => {
-      if (!env.SUPPORT_SALES_ORIGIN && !env.SUPPORT_SALES_SECRET) return
-      checks.sales = false
-      if (!salesSettings(env).salesEnabled) return
-      try {
-        const result = await fetch(env.SUPPORT_SALES_ORIGIN + '/support/verify', {
-          method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(5000),
-          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + env.SUPPORT_SALES_SECRET },
-          body: JSON.stringify({ check: true }),
-        })
-        checks.sales = result.status === 204
-      } catch { /* Sales unavailable */ }
     })(),
   ])
   return Response.json({ healthy: !Object.values(checks).includes(false), checks })

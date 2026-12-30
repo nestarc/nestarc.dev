@@ -1,7 +1,6 @@
 import { defineConfig } from 'vitepress'
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import path from 'node:path'
-import { checkConsolePolicyPage, checkConsolePolicySources, configureConsolePolicyMarkdown } from './console-policy-guard.mjs'
 import { configureApiMarkdown } from './api-page.mjs'
 import { renderForSearch, splitGeneratedApiForSearch } from './local-search.mjs'
 import { packageLink } from './package-locales.mjs'
@@ -32,16 +31,6 @@ function blogEditorialLastmods() {
   }
 
   return lastmods
-}
-
-const policyPreview = process.env.NESTARC_POLICY_PREVIEW === '1'
-checkConsolePolicySources((route: string) =>
-  statSync(path.resolve(route.slice(1), 'index.md'), { throwIfNoEntry: false })?.isFile(), policyPreview)
-// Static files bypass transformPageData, including in a preview.
-for (const prefix of ['', 'ko/']) {
-  if (existsSync(path.resolve('public', prefix + 'products/outbox-console/legal'))) {
-    throw new Error('Outbox Console policies cannot be served from public/.')
-  }
 }
 
 const editorialLastmod = blogEditorialLastmods()
@@ -81,18 +70,7 @@ const toolingNavKo = buildToolingNav('ko')
 type SidebarItem = { text: string; link: string }
 type SidebarGroup = { text: string; items: SidebarItem[] }
 
-function productLinks(locale: 'en' | 'ko') {
-  const ko = locale === 'ko'
-  const base = ko ? '/ko' : ''
-  return [
-    { text: ko ? '제품 목록' : 'All products', link: base + '/products/' },
-    { text: 'Outbox Console', link: base + '/products/outbox-console/' },
-  ]
-}
-
 const sidebar: Record<string, SidebarGroup[]> = {
-  '/products/': [{ text: 'Products', items: productLinks('en') }],
-  '/ko/products/': [{ text: '제품', items: productLinks('ko') }],
   '/packages/': [
     {
       text: 'Packages',
@@ -561,7 +539,6 @@ export default defineConfig({
   markdown: {
     config(md) {
       configureApiMarkdown(md)
-      if (policyPreview) configureConsolePolicyMarkdown(md)
     },
   },
   transformHtml: protectPackageVersions,
@@ -585,8 +562,6 @@ export default defineConfig({
   lastUpdated: true,
   srcExclude: [
     'README.md',
-    // Retain both language archives for checksum verification and isolated previews only.
-    ...(policyPreview ? [] : ['**/products/outbox-console/legal/v1/**']),
     '.notes/**',
     'docs/SEO_DIRECTION.md',
     'docs/seo-reports/**',
@@ -619,8 +594,6 @@ export default defineConfig({
         ['/ko/guide/prisma-rls-check', '2026-12-28'],
         ['/products/', '2026-12-12'],
         ['/ko/products/', '2026-12-12'],
-        ['/products/outbox-console/', '2026-12-12'],
-        ['/ko/products/outbox-console/', '2026-12-12'],
         ['/support/', '2026-12-12'],
         ['/ko/support/', '2026-12-12'],
         ['/support/privacy', '2026-12-12'],
@@ -708,7 +681,6 @@ export default defineConfig({
 
   transformPageData(pageData) {
     const metadata = metadataForPage(pageData)
-    checkConsolePolicyPage(metadata.canonicalPath, pageData.frontmatter.policyReview, policyPreview)
     const editorialLastUpdated = editorialLastUpdatedForPage(pageData)
     const lastUpdated = editorialLastUpdated ?? withContentDependencies(metadata.canonicalPath, pageData.lastUpdated)
     const resolvedPageData = {
@@ -760,7 +732,7 @@ export default defineConfig({
           { text: '시작하기', link: '/ko/getting-started' },
           { text: '가이드', link: '/ko/guide/', activeMatch: '^/ko/guide/' },
           { text: '패키지', items: packagesNavKo, activeMatch: '^/(?:ko/)?packages/' },
-          { text: '제품', items: productLinks('ko'), activeMatch: '^/ko/products/' },
+          { text: '제품', link: '/ko/products/', activeMatch: '^/ko/products/' },
           { text: '블로그', link: '/ko/blog/', activeMatch: '^/ko/blog/' },
           { text: '고객 지원', link: '/ko/support/', activeMatch: '^/ko/support/' },
           {
@@ -788,7 +760,7 @@ export default defineConfig({
       { text: 'Getting Started', link: '/getting-started' },
       { text: 'Guide', link: '/guide/', activeMatch: '^/guide/' },
       { text: 'Packages', items: packagesNav, activeMatch: '^/packages/' },
-      { text: 'Products', items: productLinks('en'), activeMatch: '^/products/' },
+      { text: 'Products', link: '/products/', activeMatch: '^/products/' },
       { text: 'Blog', link: '/blog/', activeMatch: '^/blog/' },
       { text: 'Support', link: '/support/', activeMatch: '^/support/' },
       {

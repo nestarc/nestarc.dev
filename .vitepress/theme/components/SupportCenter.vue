@@ -25,8 +25,6 @@ const mailEnabled = ref(false)
 const mailboxEnabled = ref(false)
 const mailIntakeOnly = ref(false)
 const mailAddress = ref('')
-const salesEnabled = ref(false)
-const portalUrl = ref(null)
 const privacy = computed(() => lang.value === 'ko' ? '/ko/support/privacy' : '/support/privacy')
 const emptyCounts = () => ({ open: 0, awaiting: 0, unread: 0, deletion: 0, email: 0 })
 const counts = ref(emptyCounts())
@@ -35,7 +33,6 @@ const health = ref(null)
 const healthChecks = computed(() => [
   ['database', t('Database', '데이터베이스')],
   ['files', t('Attachments', '첨부파일')],
-  ['sales', t('Purchases', '구매 연결')],
   ['retention', t('Retention', '보관 정책')],
 ])
 const filter = ref('open')
@@ -117,11 +114,10 @@ function clearSession() {
   clearTimeout(searchTimer)
   user.value = null
   counts.value = emptyCounts()
-  mailboxEnabled.value = mailEnabled.value = salesEnabled.value = more.value = false
+  mailboxEnabled.value = mailEnabled.value = more.value = false
   mailIntakeOnly.value = false
   mailAddress.value = ''
   filter.value = 'open'
-  portalUrl.value = null
   saving.value = notice.value = actionError.value = formError.value = ''
   thread.value = null
   rows.value = []
@@ -167,8 +163,6 @@ async function connect() {
     mailIntakeOnly.value = !mailEnabled.value && session.mailIntakeOnly === true
     mailAddress.value = (mailEnabled.value || mailIntakeOnly.value) && typeof session.mailAddress === 'string' &&
       /^[\w.+-]+@[\w.-]+\.[a-z]{2,}$/i.test(session.mailAddress) ? session.mailAddress : ''
-    salesEnabled.value = session.salesEnabled === true
-    portalUrl.value = salesEnabled.value ? session.portalUrl : null
     phase.value = user.value ? 'ready' : 'guest'
     if (user.value?.admin) checkHealth()
     if (user.value) await list()
@@ -340,10 +334,6 @@ async function write(fields, action = 'message') {
       actionError.value = fields.action === 'verify'
         ? t('The code is invalid or expired. Check it or turn off email and request another code.', '인증 코드가 틀렸거나 만료되었습니다. 코드를 확인하거나 수신 해제 후 다시 요청하세요.')
         : t('Check your email address and try again.', '이메일 주소를 확인한 후 다시 시도하세요.')
-    else if (action === 'purchase' && [400, 409].includes(code))
-      actionError.value = code === 400
-        ? t('Check the one-time code or get a new one from the portal.', '일회용 코드를 확인하거나 포털에서 새로 발급받으세요.')
-        : t('This code or case is already linked. Refresh to check.', '이미 연결된 코드나 문의입니다. 새로고침해 확인하세요.')
     else actionError.value = problem(code)
   } finally { if (session === sessionVersion) saving.value = '' }
 }
@@ -440,8 +430,7 @@ onBeforeUnmount(() => {
     <div v-if="phase !== 'ready'" class="sc-welcome">
       <div>
         <h2>{{ t('Your private support inbox', '나만의 비공개 문의함') }}</h2>
-        <p>{{ t('Ask about a product, get help with a license or troubleshoot an integration. Read replies here with the same GitHub account.', '제품 구매부터 라이선스, 설치와 연동까지 문의하세요. 같은 GitHub 계정으로 로그인하면 문의 내역과 답변을 확인할 수 있습니다.') }}</p>
-        <p>{{ t('You can ask a question before you buy.', '구매 전에도 문의할 수 있습니다.') }}</p>
+        <p>{{ t('Ask about installation, configuration or integration. Sign in with the same GitHub account to read replies.', '설치, 설정, 연동에 관해 문의하세요. 같은 GitHub 계정으로 로그인하면 문의 내역과 답변을 확인할 수 있습니다.') }}</p>
         <button v-if="phase === 'guest'" class="sc-primary" :disabled="busy" @click="signIn">
           <span class="vpi-social-github" aria-hidden="true" />{{ t('Sign in with GitHub', 'GitHub로 로그인') }}
         </button>
@@ -507,7 +496,7 @@ onBeforeUnmount(() => {
       <section ref="detail" class="sc-detail" :aria-busy="reading">
         <button v-if="focused && !creating" class="sc-back" :disabled="busy" @click="showList">← {{ t('All cases', '문의 목록') }}</button>
         <SupportComposer v-if="creating" key="new" :product="product" :busy="busy" :error="formError"
-          creating :sales-enabled="salesEnabled" :sending="saving === 'message'" @submit="write" @cancel="showList" />
+          creating :sending="saving === 'message'" @submit="write" @cancel="showList" />
         <template v-else-if="thread">
           <div class="sc-subject">
             <h2>{{ selected.subject }}</h2>
@@ -526,8 +515,8 @@ onBeforeUnmount(() => {
               </button>
             </div>
           </div>
-          <SupportCaseActions :key="selected.id" :ticket="selected" :purchase="thread.purchase"
-            :admin="user.admin" :busy="busy || reading" :sales-enabled="salesEnabled" :portal-url="portalUrl"
+          <SupportCaseActions :key="selected.id" :ticket="selected"
+            :admin="user.admin" :busy="busy || reading"
             @change="write" />
           <SupportCaseMail v-if="mailEnabled && !selected.deletionApprovedAt" :key="'mail-' + selected.id"
             :mail="thread.mail" :channel="selected.channel" :admin="user.admin" :open="selected.status === 'open'"
@@ -554,9 +543,7 @@ onBeforeUnmount(() => {
             :email-reply="canEmailReply" :email-only="selected.emailOnly"
             :key="'reply-' + selected.id" :busy="busy || reading" :sending="saving === 'message'" :error="formError" @submit="write" />
           <p v-else-if="!selected.deletionApprovedAt" class="sc-muted">
-            {{ salesEnabled && !user.admin && selected.product === 'outbox-console' && !thread.purchase
-              ? t('Reopen this case to reply or link a purchase.', '답변을 추가하거나 구매 내역을 연결하려면 문의를 다시 여세요.')
-              : t('Reopen this case to continue the conversation.', '답변을 추가하려면 문의를 다시 여세요.') }}
+            {{ t('Reopen this case to continue the conversation.', '답변을 추가하려면 문의를 다시 여세요.') }}
           </p>
         </template>
         <div v-else class="sc-empty sc-muted" role="status">

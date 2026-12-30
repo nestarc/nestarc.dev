@@ -53,7 +53,7 @@ For audit events, [atomic audit delivery](/packages/audit-log/atomic-outbox) sta
 
 ## Investigate a failed event
 
-Use the built-in admin API to [check a timed-out delivery and retry one event](/guide/retry-failed-outbox-events). If your support team needs a self-hosted UI, [Outbox Console](/products/outbox-console/) lets authorized operators inspect failures by tenant and review who requested a retry and why.
+Use the built-in admin API to [check a timed-out delivery and retry one event](/guide/retry-failed-outbox-events).
 
 ### Approve one failed attempt
 

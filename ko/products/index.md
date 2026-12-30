@@ -2,7 +2,7 @@
 layout: page
 sidebar: false
 title: NestJS 팀을 위한 Nestarc 제품
-description: 실패한 이벤트를 관리하는 Outbox Console, SaaS 개발용 NestJS 오픈소스 패키지와 MCP 설정을 점검하는 mcp-guard를 살펴보세요.
+description: SaaS 개발용 NestJS 오픈소스 패키지와 MCP 설정을 점검하는 mcp-guard를 살펴보세요.
 ---
 
 <script setup>
@@ -14,14 +14,7 @@ import ProductCatalog from '../../.vitepress/theme/components/ProductCatalog.vue
 
 # Nestarc 제품 {#제품}
 
-NestJS 팀을 위한 자체 호스팅 소프트웨어와 오픈소스 도구를 만나보세요.
-
-</template>
-<template #featured>
-
-## Outbox Console {#nestarc-outbox-console}
-
-기존 NestJS 앱에서 고객사별로 실패한 이벤트를 찾아 재처리를 요청하고, 누가 어떤 조치를 했는지 확인하세요.
+NestJS 패키지로 SaaS를 개발하고 mcp-guard로 MCP 설정을 점검하세요.
 
 </template>
 <template #resources>

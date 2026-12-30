@@ -5,7 +5,6 @@ import { mailboxEnabled } from './mailbox-storage.js'
 import { confirmMail } from './mail-api.js'
 import { manageGuestDeletion } from './mail-deletion.js'
 import { cases } from './cases.js'
-import { salesSettings } from './purchase.js'
 import { checkHealth } from './health.js'
 
 const sessionSeconds = 12 * 60 * 60
@@ -175,7 +174,7 @@ async function route(request, env, fetchGitHub) {
   const operator = user?.admin && user.id === 'github:' + env.SUPPORT_MAILBOX_ADMIN_ID && mailboxEnabled(env)
   if (read && path === '/session') {
     const mail = mailConfig(env)
-    const info = user ? { user: { name: user.name, admin: user.admin }, ...salesSettings(env) } : { user: null }
+    const info = user ? { user: { name: user.name, admin: user.admin } } : { user: null }
     if (operator) info.mailboxEnabled = true
     if (intakeOnly(env)) return Response.json({ ...info, mailIntakeOnly: true, mailAddress: env.SUPPORT_MAIL_ADDRESS })
     return Response.json(mail ? { ...info, mailEnabled: true, mailAddress: mail.address } : info)

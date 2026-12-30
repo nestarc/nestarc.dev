@@ -80,7 +80,7 @@ function fixture(t, profile = { id: 42, login: 'octo-support' }, redirectAt = 0)
   }
 
   async function begin() {
-    const response = await send('login?lang=ko&product=outbox-console')
+    const response = await send('login?lang=ko&product=outbox')
     assert.equal(response.status, 302)
     const url = new URL(response.headers.get('location'))
     assert.equal(url.origin + url.pathname, 'https://github.com/login/oauth/authorize')
@@ -100,7 +100,7 @@ function fixture(t, profile = { id: 42, login: 'octo-support' }, redirectAt = 0)
     const { state, challenge, cookies } = await begin()
     const response = await callback(state, cookies)
     assert.equal(response.status, 302)
-    assert.equal(new URL(response.headers.get('location'), origin).href, origin + '/ko/support/?product=outbox-console')
+    assert.equal(new URL(response.headers.get('location'), origin).href, origin + '/ko/support/?product=outbox')
     assert.equal(calls.length, 2)
     const [exchange, profileRequest] = calls
     assert.equal(exchange.method, 'POST')
@@ -139,14 +139,14 @@ test('support session is anonymous without a valid cookie', async t => {
 test('GitHub PKCE login restores the Korean product page and rechecks current admin IDs', async t => {
   const { env, login, session } = fixture(t)
   const cookie = await login()
-  assert.deepEqual(await session(cookie), { user: { name: 'octo-support', admin: true }, salesEnabled: false, portalUrl: null })
+  assert.deepEqual(await session(cookie), { user: { name: 'octo-support', admin: true } })
   env.SUPPORT_ADMIN_IDS = '51'
-  assert.deepEqual(await session(cookie), { user: { name: 'octo-support', admin: false }, salesEnabled: false, portalUrl: null })
+  assert.deepEqual(await session(cookie), { user: { name: 'octo-support', admin: false } })
 })
 
 test('a GitHub login matching an admin ID grants no privilege', async t => {
   const { login, session } = fixture(t, { id: 999, login: '42' })
-  assert.deepEqual(await session(await login()), { user: { name: '42', admin: false }, salesEnabled: false, portalUrl: null })
+  assert.deepEqual(await session(await login()), { user: { name: '42', admin: false } })
 })
 
 test('OAuth callback rejects bad state or missing cookies before contacting GitHub', async t => {
@@ -230,21 +230,8 @@ test('health is restricted to staff and exposes only component status', async t 
   const cookie = await login()
   const health = await send('health', cookie)
   assert.deepEqual(await health.json(), {
-    healthy: false, checks: { database: false, files: false, sales: null, retention: null },
+    healthy: false, checks: { database: false, files: false, retention: null },
   })
   env.SUPPORT_ADMIN_IDS = ''
   assert.equal((await send('health', cookie)).status, 403)
-})
-
-test('site settings keep the support portal and sandbox paired', async t => {
-  const { env, login, session } = fixture(t)
-  const cookie = await login()
-  env.SUPPORT_ORIGIN = origin
-  env.SUPPORT_SALES_SECRET = 'test-only'.repeat(5)
-  env.SUPPORT_SALES_ORIGIN = 'https://staging-console.nestarc.dev'
-  assert.equal((await session(cookie)).salesEnabled, false)
-  env.SUPPORT_SALES_ORIGIN = 'https://console.nestarc.dev'
-  assert.deepEqual(await session(cookie), {
-    user: { name: 'octo-support', admin: true }, salesEnabled: true, portalUrl: 'https://console.nestarc.dev/portal',
-  })
 })

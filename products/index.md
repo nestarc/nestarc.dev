@@ -2,7 +2,7 @@
 layout: page
 sidebar: false
 title: Nestarc products for NestJS teams
-description: Explore Outbox Console for failed events, open-source NestJS packages for SaaS applications and mcp-guard for checking MCP configurations.
+description: Explore open-source NestJS packages for SaaS applications and check MCP configurations with mcp-guard.
 ---
 
 <script setup>
@@ -14,14 +14,7 @@ import ProductCatalog from '../.vitepress/theme/components/ProductCatalog.vue'
 
 # Nestarc products {#products}
 
-Self-hosted software and open-source tools for NestJS teams.
-
-</template>
-<template #featured>
-
-## Outbox Console {#nestarc-outbox-console}
-
-Find failed events by tenant, request a retry and see who took action, right inside your NestJS app.
+Build SaaS applications with NestJS packages and check MCP configurations with mcp-guard.
 
 </template>
 <template #resources>

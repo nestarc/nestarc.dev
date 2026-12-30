@@ -33,7 +33,7 @@ export async function verifyStaging(origin, { configured = true, request = fetch
   const data = await session.json()
   assert.ok(configured ? data.user === null : data.error === 503, 'Unexpected signed-out session')
   await check('/support-api/cases', configured ? 401 : 503)
-  const login = await check('/support-api/login?lang=ko&product=outbox-console', configured ? 302 : 503)
+  const login = await check('/support-api/login?lang=ko&product=outbox', configured ? 302 : 503)
   if (!configured) return
 
   // Never print the redirect, state or cookie. Do not follow the redirect to GitHub.
@@ -47,7 +47,7 @@ export async function verifyStaging(origin, { configured = true, request = fetch
   assert.ok(cookie && ['Secure', 'HttpOnly', 'SameSite=Lax', 'Path=/'].every(flag => cookie.split(/;\s*/).includes(flag)))
   const pair = cookie.split(';')[0]
   const [state, verifier, lang, product] = pair.slice(pair.indexOf('=') + 1).split('.')
-  assert.ok(state && state === query.get('state') && lang === 'ko' && product === 'outbox-console')
+  assert.ok(state && state === query.get('state') && lang === 'ko' && product === 'outbox')
   assert.ok(verifier && createHash('sha256').update(verifier).digest('base64url') === query.get('code_challenge'))
 
   const canceled = await check('/support-api/callback?error=access_denied', 302, { headers: { cookie: pair } })

@@ -142,6 +142,18 @@ export async function enrichApiNavigation(outputDir, slug) {
   const pkg = getPackage(slug)
   if (!pkg) throw new Error(`Unknown API package: ${slug}`)
   const updates = []
+  // The immutable Outbox 0.5.0 release links to a retired product in two
+  // copied Markdown files. Keep the surrounding OSS examples and API links.
+  if (slug === 'outbox' && pkg.version === '0.5.0') {
+    for (const file of ['README.md', '_media/USAGE.md']) {
+      const filePath = path.join(outputDir, file)
+      const text = await readFile(filePath, 'utf8')
+      const clean = text
+        .replace(/^\[Outbox Console\]\([^)]+\) provides an optional self-hosted UI[^\n]*\n\n/m, '')
+        .replace(/ \[Outbox Console\]\([^)]+\)\nprovides an optional self-hosted UI[^\n]*\nrecording who requested a retry and why\./, '')
+      if (clean !== text) updates.push([filePath, clean])
+    }
+  }
   if (slug === 'data-subject') {
     // This reference publishes signatures and maintained navigation only. Fail
     // before publishing if TypeDoc starts copying upstream planning attachments.

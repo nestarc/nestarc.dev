@@ -125,8 +125,6 @@ switch (result.outcome) {
 
 Only `FAILED` rows move to `PENDING`. Retry preserves the lifetime counter, clears error/completion fields, and makes the row due now. `markFailed()` accepts only `PENDING`; admin operations never cancel an active `PROCESSING` callback. See [Admin setup](./installation#_6-operate-failed-events-with-the-admin-api).
 
-For a tenant-scoped UI with a history of retry requests, see [Outbox Console](/products/outbox-console/).
-
 ## Conditional tenant retry {#conditional-tenant-retry}
 
 Suppose a report delivery fails, a reviewer approves a retry and another worker retries it first. The second attempt also fails. The event ID still matches, but the first approval is now stale. With [failure tracking enabled](./installation#failure-tracking), Outbox 0.5.0 gives each failure its own `failureToken`.

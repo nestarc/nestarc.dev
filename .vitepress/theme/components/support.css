@@ -114,13 +114,12 @@
 .sc-meta button { min-height: 32px; }
 .sc-meta-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0 16px; }
 .sc-tools { font-size: 14px; color: var(--sc-muted); }
-.sc-tool-row, .sc-proof, .sc-choices-row, .sc-code-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+.sc-tool-row, .sc-choices-row, .sc-code-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
 .sc-tool-row { margin-top: 4px; }
 .sc-tool-row button { min-height: 36px; font-weight: 550; }
-.sc-tool-row .sc-link, .sc-panel a, .sc-policy a { color: var(--sc-green); }
+.sc-panel a, .sc-policy a { color: var(--sc-green); }
 .sc-tool-row button:hover, .sc-panel a, .sc-policy a { text-decoration: underline; text-underline-offset: 3px; }
 .sc-tool-row .sc-delete { margin-left: auto; }
-.sc-proof { margin-top: 10px; gap: 4px 12px; }
 .sc-panel { display: grid; gap: 10px; padding: 16px; background: var(--vp-c-bg-soft); border-radius: 9px; margin: 6px 0; }
 .sc-panel :is(strong, label, input) { color: var(--vp-c-text-1); }
 .sc-panel label { font-weight: 600; }
@@ -196,7 +195,6 @@
   .sc-search { margin: 8px 14px 14px; }
   .sc-queues { padding: 6px 6px 0; }
   .sc-queues button, .sc-tool-row button, .sc-mail-line button, .sc-check { min-height: 44px; }
-  .sc-proof { row-gap: 2px; }
   .sc-panel { padding: 12px; }
   .sc-policy { text-align: left; }
   .sc-subject { align-items: baseline; gap: 8px; }

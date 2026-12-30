@@ -7,7 +7,6 @@ import BlogPosts from './components/BlogPosts.vue'
 import ArticleTrust from './components/ArticleTrust.vue'
 import HomeApproval from './components/HomeApproval.vue'
 import SiteFooter from './components/SiteFooter.vue'
-import { trackConsoleSource } from './console-offer.mjs'
 
 export default {
   extends: DefaultTheme,
@@ -21,8 +20,6 @@ export default {
   enhanceApp({ app, router }) {
     app.component('BlogPosts', BlogPosts)
     if (!import.meta.env.SSR) {
-      app.provide('consoleVisitSource', trackConsoleSource(router, window))
-
       // VitePress intercepts clicks before its initial router.go() has loaded
       // the component. A second go() would hydrate the original HTML with
       // the wrong page. Let the browser load the destination in that gap.

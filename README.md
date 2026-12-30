@@ -37,7 +37,7 @@ npm run docs:check
 
 `catalog:releases` compares the pinned catalog versions with npm's `latest` dist-tags without changing generation inputs. `docs:check` validates the catalog schema and repository routes, verifies generated API provenance and local links, builds the site, and checks the rendered output.
 
-After building, run `npm exec -- playwright install chromium` once and `npm run test:browser` to check both homepages' SaaS links before and after Vue mounts, along with the Console offer tests. These tests serve the local build and intercept network requests.
+After building, run `npm exec -- playwright install chromium` once and `npm run test:browser` to check both homepages' SaaS links before and after Vue mounts, and verify both language versions of the product catalog. These tests serve the local build and intercept network requests.
 
 [Actions 0.2.0](./packages/actions/index.md) publishes npm SLSA provenance.
 Run `npm run api:generate -- actions` to verify the registry signature, package digest
@@ -109,11 +109,7 @@ The live check requests every sitemap URL without following redirects and checks
 content type, absolute self-canonical, robots meta tags and `X-Robots-Tag`, title, H1, and absence
 of the VitePress 404 template. Requests and body reads have a 15-second timeout. Site-level
 checks cover the sitemap dates, discovery files, missing-page behavior, and metadata samples.
-The check also verifies all 20 English and Korean redirects for Console installation,
-pricing and v1 policies, with and without trailing slashes. Each must return a single 301
-to its exact Console URL. The 10 destinations must return 200 with matching HTML language,
-`Content-Language`, self-canonical URL and, for policies, the original v1 policy identifier.
-Requests send `DNT: 1` so pricing checks stay out of visit counts.
+Retired product routes are checked for a 404 or 410 response.
 The weekly workflow runs the same command. These checks identify technical indexing obstacles;
 Google's selected canonical and actual index status still require Search Console URL inspection.
 Fetch combines repeated response headers, so a bare `noindex` or `none` after another crawler's
@@ -156,74 +152,10 @@ npm run docs:check
 
 For tenancy, the generated README is a short navigation page linking to the immutable source README and the maintained usage guides. TypeDoc does not copy the full consumer documentation into `_media`; API signatures and their source links are generated from the release itself. The documentation contract tests run in `docs:check` and the existing build workflow.
 
-## Outbox Console product page
-
-The English and Korean product pages link to the Console landing page at the root of
-`VITE_CONSOLE_ORIGIN` (default `https://console.nestarc.dev`). The secondary button opens
-the sample demo. The landing, demo, installation and pricing links carry the visit
-source and the page language.
-
-To override the landing page at build time, set `VITE_CONSOLE_LANDING_URL` to a path
-starting with `/` or a full URL on the same origin. An invalid or cross-origin URL
-leaves the demo as the primary button.
-
-The Console hosts installation at `/docs/` and pricing at `/pricing/`, with a `/ko`
-prefix for Korean. Publish those pages before deploying the matching 301 rules in
-`public/_redirects`. The redirects preserve old bookmarks to
-`/products/outbox-console/docs/` and `/pricing/` in both languages.
-
-Outbox Console also hosts the English and Korean v1 license terms, refund policy
-and privacy notice. The old URLs permanently redirect to the same language and
-version under `https://console.nestarc.dev/products/outbox-console/legal/v1/`
-or `https://console.nestarc.dev/ko/products/outbox-console/legal/v1/`.
-Keep those redirects in place when a new version is published.
-
-The six original Markdown files remain here for comparison with
-`outbox-console/sales/policies/v1/site.sha256`. VitePress excludes the archives
-from public pages, local search and the sitemap. Use `NESTARC_POLICY_PREVIEW=1`
-only in an isolated review copy. Production offers require all three approved
-Console v2 URLs. Moving v1 leaves online checkout paused.
-General website terms, privacy and support notices remain on `nestarc.dev`.
-
-### Coordinating a future policy release
-
-1. Keep `publishedConsolePrivacyVersion` in [site validation](scripts/validate-site.mjs)
-   at `v1` during review. Preparing or publishing a policy does not open checkout.
-2. After approval, verify all six English and Korean policy pages on Console against
-   the approved text with orders still paused. Check the current policy links on the
-   landing, installation, pricing, checkout and portal pages in both languages.
-3. In one change, update the Console privacy link and revision date in
-   [privacy.md](privacy.md) and [ko/privacy.md](ko/privacy.md) along with the version
-   in site validation. Run `npm run docs:check`. Leave the v1 originals, redirects and
-   their monitoring in place. If the current policy changes back, revert all three files together.
-4. Check both product pages with checkout paused. A valid production offer requires
-   `available: true`, `sandbox: false`, USD 99 and all three exact v2 URLs. Only then
-   should the price, tax and final total guidance, policy links and purchase link appear.
-   Test that state with a mock offer before opening orders.
-
-**정책 전환 순서** — 검토 중에는 일반 개인정보처리방침의 링크와 검증 버전을 v1으로 유지한다.
-승인 후에도 주문을 중지한 채 Console 한·영 정책 6개의 본문과 주요 화면의 링크를 확인한다.
-그다음 두 언어의 일반 개인정보처리방침에서 제품 정책 링크와 수정일을 갱신하고 검증 버전도
-함께 바꾼 뒤 `npm run docs:check`를 실행한다. 기존 v1 원문과 리디렉션은 유지한다.
-실제 주문을 열기 전에 모의 응답으로만 가격, 세금 안내, 정책 링크와 구매 버튼을 점검한다.
-
-Keep the reviewed site revision in `consolePrivacyRevisions` alongside the current link version.
-When only the direct Console v2 URLs are public, leave both site notices on v1.
-Change both dates and links after the Console switches its current links. Roll them back together.
-After a local build, run `npm exec -- playwright install chromium` once and `npm run test:offer`.
-Chromium serves the built pages from disk and intercepts all requests, including purchase availability
-and analytics. It never opens checkout.
-
-Console에서 v2 주소만 먼저 공개할 때는 이 사이트의 두 링크를 v1으로 유지한다.
-현행 정책이 바뀐 뒤에만 두 언어의 수정일, 링크와 검증기의 `consolePrivacyRevisions` 및 버전을
-함께 갱신한다. 복귀할 때도 모두 되돌린다. 로컬 빌드 후 위 명령으로 두 언어의 구매 버튼을
-검사한다. 모든 요청은 가로채며 운영 주문이나 조회 이벤트를 전송하지 않는다.
-
-#### Privacy checks before publication · 게시 전 개인정보 점검
+## Privacy checks before publication · 게시 전 개인정보 점검
 
 | Scope | English | 한국어 |
 | --- | --- | --- |
-| [Product page](.vitepress/theme/console-offer.mjs) | The browser checks offer availability and separately sends a page view with a source category. Both requests omit cookies and the referring URL. Verify that Console excludes DNT and GPC requests from counts. | 제품 소개 페이지는 구매 가능 여부를 조회하고 조회 이벤트와 유입 분류를 별도로 보낸다. 두 요청 모두 쿠키와 유입 URL을 제외한다. Console에서 DNT·GPC 요청을 집계에서 제외하는지 확인한다. |
 | [Support cases](support-server/retention.js) | Web cases and confirmed email cases share the same rules. Files become eligible for deletion 90 days after closure and cases after 12 calendar months. Staff approval of a deletion request makes both eligible immediately. Case deletion removes the support purchase reference. The sales ledger is separate. | 웹 문의와 확인을 마친 이메일 문의는 종료 후 첨부파일 90일, 문의 12개월이 지나면 삭제 대상이 된다. 관리자가 삭제 요청을 승인하면 둘 다 즉시 대상이 된다. 문의 삭제 시 지원센터의 구매 참조값도 삭제한다. 판매 원장은 별도로 관리한다. |
 | [Email-only cases](support-server/mail-worker.js) | STOP removes the delivery address and pending jobs. A case-specific verifier remains for deletion requests until [approval](migrations/0007_support_guest_deletion.sql) or case removal. | 이메일 전용 문의에서 STOP으로 수신을 거부하면 발송 주소와 대기 작업을 지운다. 삭제 요청을 위한 문의별 검증값은 삭제 승인 또는 문의 삭제 시까지 남는다. |
 | [Operator inbox](support-server/mailbox-storage.js) | Case cleanup excludes this inbox. Confirm the retention period and exceptions separately. For approved removals, verify deletion of both the R2 original and D1 records including replies. | 별도 메일함은 문의 정리 대상에서 제외된다. 보관 기간과 예외를 따로 확정한다. 삭제 승인 건은 R2 원본과 답변을 포함한 D1 기록이 모두 삭제됐는지 확인한다. |
@@ -242,7 +174,6 @@ The English and Korean pages at `/support/` and `/ko/support/` share one private
 The customer signs in with GitHub and can open a case, search their own open and closed cases,
 reply, attach a file, close a case or reopen it. Staff use the same screens with an all-cases
 queue and an indicator for cases awaiting a reply. A visible inbox polls for counts once per minute. Open a case to acknowledge a reply.
-The support role does not grant access to the separate commercial download portal.
 
 The Pages handler at `functions/support-api/[[path]].js` serves only `/support-api/*`.
 The public `/api/` package references stay static. GitHub login uses the
@@ -291,7 +222,7 @@ separately for each environment and allow only its intended HTTPS origin.
 | `SUPPORT_GITHUB_CLIENT_ID` | GitHub OAuth app client ID |
 | `SUPPORT_GITHUB_CLIENT_SECRET` | Encrypted Pages secret for the same app |
 | `SUPPORT_ADMIN_IDS` | Server-side numeric GitHub account IDs for staff |
-| `SUPPORT_ORIGIN` | The support API defaults to `https://nestarc.dev`. For preview sites and for purchase verification in every environment, set the exact site origin explicitly without a trailing slash. |
+| `SUPPORT_ORIGIN` | The support API defaults to `https://nestarc.dev`. For preview sites, set the exact site origin explicitly without a trailing slash. |
 
 Register the same origin plus `/support-api/callback` as the OAuth callback.
 Use a separate stable preview hostname and preview bindings for testing. Keep production
@@ -302,8 +233,7 @@ ID and D1 migration tracking. Confirm the selected target before applying any mi
 Check the signed-out session endpoint returns `{"user":null}` and the login flow succeeds
 before opening support. Missing bindings or OAuth credentials cause a 503 response.
 
-For a dedicated Pages staging project, use the stable project hostname. Build with
-`VITE_CONSOLE_ORIGIN` pointing to the sandbox console. Set `X-Robots-Tag: noindex, nofollow`
+For a dedicated Pages staging project, use the stable project hostname. Set `X-Robots-Tag: noindex, nofollow`
 on staging pages and keep these overrides out of the production build. Register a separate
 [GitHub OAuth app](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app)
 with the staging origin as its homepage. Leave device flow disabled. Configure the project
@@ -349,7 +279,7 @@ retries failed R2 deletions by opaque key and cascades case deletion to audit an
 Check queue length and schedule more frequent runs if a backlog develops. After a restore,
 reconcile deleted data and outstanding file removals before exposing the restored database.
 
-The staff-only `/support-api/health` checks D1, R2 and the optional sales connection.
+The staff-only `/support-api/health` checks D1 and R2.
 Set `SUPPORT_RETENTION_START_MS` to the initial live cleanup rollout time in Unix milliseconds.
 Check [retention health](support-server/health.js) alongside the deployed Worker mode,
 the latest scheduled results, failures and the `support_file_deletions` backlog.
@@ -487,32 +417,3 @@ or re-verification before rotation. Do not add email sending to Pages.
 For rollback, route incoming mail to the approved fallback first. Stop the delivery
 schedule before removing the sending binding. Disable the site flag and check pending
 jobs before resuming. Production routing and additional inboxes are separate changes.
-
-### Optional purchase verification
-
-The customer generates a one-time code in the paid portal and enters it in an existing Outbox
-case. A code lasts ten minutes and is distinct from a download key. Keep `SUPPORT_SALES_SECRET`
-in encrypted server settings on both sides, with a dedicated random value per environment.
-Explicitly set `SUPPORT_ORIGIN` even on production and set `SUPPORT_SALES_ORIGIN` to the
-matching sales site. Purchase verification requires both origins and the secret. Without
-this configuration, customers can still request help. Never put a secret in
-the URL, source tree, public build variables or case text.
-
-Only an opaque purchase reference is stored with the case. On each read the sales server
-checks the current entitlement and the support period. Only staff see a transaction ID.
-An unavailable sales server leaves the thread usable and displays an unverified status.
-Test paid, expired, revoked and reused codes in isolation before enabling real purchases.
-
-Keep this integration off while Console only reports readiness. Once the sales server
-is connected with new orders paused, verify both origins and the paired secret. Check
-that the staff health response reports `checks.sales === true`. From a customer's case,
-confirm that the code link opens `/portal?lang=en` or `/portal?lang=ko` according to
-the page language, including when the browser prefers the other language.
-Use test orders in isolation. Reserve the production code and refund checks for a
-separately approved operator purchase before public checkout.
-
-**구매 인증 점검** — 상태 조회 전용 단계에서는 지원센터 구매 인증을 비활성 상태로 유지한다.
-신규 주문이 중지된 판매 서버를 연결한 뒤 양쪽 주소와 공유 키 설정을 맞추고 관리자 상태 검사에서
-`checks.sales === true`를 확인한다. 브라우저 기본 언어가 달라도 문의 화면에서 포털로 같은
-언어가 이어지는지 확인한다. 먼저 격리 환경에서 만료·재사용·회수를 시험하고, 운영 검증은
-별도 승인을 받은 운영자 한정 구매와 환불 시험에서 진행한다.

@@ -45,7 +45,7 @@ Use Actions on its own or add open-source NestJS packages where your backend nee
 
 - Scope queries to the right customer with [Tenancy](/packages/tenancy/) and check who can approve a role change with [RBAC](/packages/rbac/).
 - Handle duplicate HTTP requests with [Idempotency](/packages/idempotency/) and record who changed what with [Audit Log](/packages/audit-log/).
-- Queue events alongside the update with [Outbox](/packages/outbox/). Use [Inbox](/packages/inbox/) to deduplicate deliveries and [Outbox Console](/products/outbox-console/) to investigate failures.
+- Queue events alongside the update with [Outbox](/packages/outbox/). Use [Inbox](/packages/inbox/) to deduplicate deliveries.
 
 ## SaaS package lineup {#package-lineup}
 

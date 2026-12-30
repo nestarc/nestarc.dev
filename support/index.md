@@ -1,6 +1,6 @@
 ---
 title: Nestarc Support
-description: Contact Nestarc about purchasing, licensing, downloads or technical issues with Outbox Console and other Nestarc products.
+description: Ask Nestarc for help installing, configuring or integrating packages and tools. Sign in with GitHub to view your cases and replies.
 layout: page
 outline: false
 ---

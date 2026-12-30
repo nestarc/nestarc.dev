@@ -1,6 +1,6 @@
 ---
 title: Nestarc 고객 지원
-description: Outbox Console을 비롯한 Nestarc 제품의 구매, 라이선스, 다운로드와 기술 문제를 Nestarc에 직접 문의하세요.
+description: Nestarc 패키지와 도구의 설치, 설정, 연동에 관해 문의하세요. GitHub 계정으로 로그인하면 문의 내역과 답변을 확인할 수 있습니다.
 layout: page
 outline: false
 ---

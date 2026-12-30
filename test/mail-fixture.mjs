@@ -160,7 +160,7 @@ export function fixture(t, overrides = {}) {
 
   async function create(owner = 1, fields = {}) {
     const response = await request(owner, '/cases', form({
-      subject: 'Help with setup', product: 'outbox-console', category: 'technical', body: 'Initial web question',
+      subject: 'Help with setup', product: 'outbox', category: 'technical', body: 'Initial web question',
       ...fields,
     }))
     assert.equal(response.status, 200)
