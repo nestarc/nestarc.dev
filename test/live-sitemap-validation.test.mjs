@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { readFileSync } from 'node:fs'
+import { onRequest } from '../functions/_middleware.js'
 import {
   sitemapLastmods,
   sitemapLocations,
@@ -110,6 +112,29 @@ test('the retired pages and assets are gone in both locales and no external URL 
   }
   for (const image of ['layers', 'console-preview-en', 'console-preview-ko']) {
     assert.ok(paths.has('/outbox-' + image + '.png'))
+  }
+})
+
+test('Pages sends retired requests to 410 before asset fallback and leaves public docs and support alone', async () => {
+  const { include, exclude } = JSON.parse(readFileSync(new URL('../public/_routes.json', import.meta.url)))
+  const routed = path => include.some(rule => rule.endsWith('*') ? path.startsWith(rule.slice(0, -1)) : path === rule)
+  assert.deepEqual(exclude, [])
+  const fetchImpl = async url => {
+    assert.ok(routed(new URL(url).pathname), url)
+    const response = await onRequest({ request: new Request(url), next: () => assert.fail(url) })
+    assert.equal(response.status, 410)
+    assert.equal(response.headers.get('Cache-Control'), 'no-store')
+    return response
+  }
+  await validateRetiredPages({ fetchImpl })
+  for (const path of ['/products/outbox-console/?src=github', '/ko/products/outbox-console/index.html',
+    '/assets/products_outbox-console_index.md.hash.js', '/assets/ko_products_outbox-console_index.md.hash.lean.js']) {
+    await fetchImpl('https://nestarc.dev' + path)
+  }
+  for (const path of ['/support-api/session', '/packages/outbox/', '/ko/packages/outbox/', '/api/outbox/',
+    '/guide/retry-failed-outbox-events', '/products/', '/ko/products/', '/assets/packages_outbox_index.md.hash.js']) {
+    assert.equal(routed(path), path.startsWith('/support-api/'))
+    assert.equal(onRequest({ request: new Request('https://nestarc.dev' + path), next: () => 'passed' }), 'passed')
   }
 })
 

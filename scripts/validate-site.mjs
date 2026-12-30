@@ -477,6 +477,9 @@ async function main() {
   // Cover orphaned assets, the client search index, and redirects as well as rendered pages.
   for (const file of allFiles) {
     const relative = path.relative(distDir, file)
+    // Cloudflare consumes this invocation manifest to route old URLs to HTTP 410.
+    // It is deployment configuration, never a public page or search asset.
+    if (relative === '_routes.json') continue
     if (retiredConsoleReference.test(relative)) fail(`${relative}: retired Console file`)
     if (!/\.(?:js|css|json|xml|txt)$|^_redirects$/.test(relative)) continue
     if (retiredConsoleReference.test(await readFile(file, 'utf8'))) fail(`${relative}: retired Console reference`)

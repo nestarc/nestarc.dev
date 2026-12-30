@@ -1,5 +1,18 @@
 {
   "version": 1,
-  "include": ["/support-api/*"],
+  "include": [
+    "/support-api/*",
+    "/products/outbox-console*",
+    "/ko/products/outbox-console*",
+    "/pricing",
+    "/pricing/",
+    "/ko/pricing",
+    "/ko/pricing/",
+    "/outbox-layers.png",
+    "/outbox-console-preview-en.png",
+    "/outbox-console-preview-ko.png",
+    "/assets/products_outbox-console_*",
+    "/assets/ko_products_outbox-console_*"
+  ],
   "exclude": []
 }
