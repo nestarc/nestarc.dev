@@ -1,5 +1,5 @@
 ---
-description: "Prisma soft-delete extension for NestJS — intercept deletes, filter root and relation reads, cascade, bulk restore, purge, and emit lifecycle events."
+description: "Build a trash bin for a NestJS API with Prisma soft delete. Hide deleted records, restore rows and check cascade limits before enabling permanent purge."
 ---
 
 <script setup>
@@ -8,7 +8,11 @@ import PackageVersion from '../../.vitepress/theme/components/PackageVersion.vue
 
 # @nestarc/soft-delete
 
-Prisma soft-delete extension for NestJS. Automatically intercepts delete operations, filters deleted records from queries, and supports cascade soft-delete, bulk restore, purge, events, and relation-aware reads.
+Use this Prisma extension when several NestJS models need a trash bin, restore and retention rules. On the extended client, deleting a configured record sets `deletedAt` and ordinary queries hide that row. Calling `delete()` on the base client permanently deletes it.
+
+[Compare with a custom repository](./agent-guide#compare) · [Check installation](./installation) · [Test restore](./agent-guide#verify) · [한국어 도입 가이드](/ko/packages/soft-delete/agent-guide)
+
+**Check before enabling cascade.** [Cascade restore](./cascade) matches children within ±1 second of the parent's deletion time. If a comment deleted 500 ms earlier must stay deleted, use operation IDs in your application instead. [Nested lists](./relation-filters) require explicit relation filters and Prisma schema metadata (DMMF). Protect trash and restore routes with your own authorization checks.
 
 For the database rules and client boundary behind a production setup, read [Prisma Soft Delete: Why `deletedAt` Alone Is Not Enough](/blog/prisma-soft-delete-done-right).
 
@@ -37,7 +41,7 @@ Prisma 5/6/7, and tenancy `^0.15.0 || ^0.16.0` remain supported. This peer range
 and [compatibility guide](./installation#compatibility) before upgrading a composed client.
 :::
 
-For a first integration, follow [installation](./installation) and use the extended Prisma client for both deletes and reads. If you also need audit evidence, use the [atomic lifecycle setup](./installation#atomic-audit-lifecycle) with the documented version pairing. Choose [relation filtering](./relation-filters) for nested reads, [cascade and active-row uniqueness](./cascade) for dependent records, or [restore and purge](./restore-purge) for retention workflows.
+For transaction-bound audit evidence, follow the [atomic lifecycle setup](./installation#atomic-audit-lifecycle) with the documented version pairing.
 
 ---
 
@@ -72,6 +76,7 @@ notes to design a comparison for your own data before drawing performance conclu
 
 ## Start Here
 
+- [Agent Guide](./agent-guide) — compare options, test a trash bin and plan rollback
 - [Installation & Quick Start](./installation) — supported versions and module setup
 - [Relation Filters](./relation-filters) — filter soft-deleted children in nested reads
 - [Cascade & Unique Constraints](./cascade) — cascade behavior and active-row uniqueness
@@ -84,47 +89,11 @@ notes to design a comparison for your own data before drawing performance conclu
 
 ## Installation
 
-```bash
-npm install @nestarc/soft-delete@0.7.6
-# or
-yarn add @nestarc/soft-delete@0.7.6
-# or
-pnpm add @nestarc/soft-delete@0.7.6
-```
-
-**Required peer dependencies** (install if not already present):
+In an existing NestJS 10/11 app with Prisma 5/6/7, keep the installed framework versions. NestJS 12 falls outside this release's peer range.
 
 ```bash
-npm install @nestjs/common @nestjs/core @prisma/client reflect-metadata rxjs
+npm install --save-exact --strict-peer-deps @nestarc/soft-delete@0.7.6
+npm ls @nestarc/soft-delete @nestjs/common @nestjs/core @prisma/client
 ```
 
-For direct PostgreSQL connections with Prisma 7:
-
-```bash
-npm install @prisma/adapter-pg pg
-```
-
-**Optional peer dependencies:**
-
-```bash
-# For lifecycle events
-npm install @nestjs/event-emitter
-
-# For scheduled purge jobs
-npm install @nestjs/schedule
-
-# For authoritative, same-transaction lifecycle evidence
-npm install --save-exact @nestarc/audit-log@0.8.0
-
-# Optional tenant context for the composed Prisma client
-npm install --save-exact @nestarc/tenancy@0.16.4
-```
-
-Supported peer ranges remain NestJS 10/11 and Prisma 5/6/7. The optional audit-log peer range is
-`^0.4.1 || ^0.5.0 || ^0.6.0 || ^0.7.0 || ^0.8.0`; upgrade soft-delete to 0.7.6 before adding
-audit-log 0.8.0. Soft-delete alone retains Node.js `^20.19.0 || ^22.12.0 || >=24.0.0`.
-The current composition with tenancy 0.16.4 and audit-log 0.8.0 requires
-Node.js `^22.23.4 || ^24.22.1`. Prisma 7 is the primary development and PostgreSQL E2E target;
-the dedicated latest-composition checks also exercise Prisma 6 consumers. See the
-[installation guide](./installation#compatibility), [atomic lifecycle setup](./installation#atomic-audit-lifecycle),
-and [Prisma 7 setup guide](/guide/prisma-7).
+Starting from scratch? Use the [pinned NestJS 11 and Prisma 7 dependencies](./installation#new-project). Review [Node.js and optional peer requirements](./installation#compatibility) before adding integrations.

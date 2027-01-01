@@ -789,7 +789,9 @@ async function main() {
       statusField: 'supportStatus',
       expectedHrefs: ({ slug }) => {
         const translated = `/ko/packages/${slug}/`
-        return routeToPage.has(translated) ? [translated] : packageGuideHref({ slug })
+        if (routeToPage.has(translated)) return [translated]
+        const guide = translated + 'agent-guide'
+        return routeToPage.has(guide) ? [guide] : packageGuideHref({ slug })
       },
       summaryLocale: 'ko',
     },
@@ -1039,6 +1041,9 @@ async function main() {
     { pathname: '/packages/tenancy/', target: '/ko/packages/tenancy/', label: 'Korean tenancy locale switch' },
     { pathname: '/ko/packages/tenancy/', target: '/packages/tenancy/', label: 'English tenancy locale switch' },
     { pathname: '/packages/soft-delete/', target: '/ko/', label: 'fallback Korean locale switch' },
+    { pathname: '/packages/soft-delete/', target: '/packages/soft-delete/agent-guide', label: 'soft-delete agent guide' },
+    { pathname: '/packages/soft-delete/agent-guide', target: '/ko/packages/soft-delete/agent-guide', label: 'Korean soft-delete guide' },
+    { pathname: '/ko/packages/soft-delete/agent-guide', target: '/packages/soft-delete/agent-guide', label: 'English soft-delete guide' },
     { pathname: '/packages/soft-delete/', target: '/blog/prisma-soft-delete-done-right', label: 'soft-delete explanatory article' },
     { pathname: '/packages/audit-log/', target: '/blog/nestjs-audit-log-without-refactoring', label: 'audit-log explanatory article' },
     { pathname: '/guide/audit-trail', target: '/blog/nestjs-audit-log-without-refactoring', label: 'audit guide explanatory article' },

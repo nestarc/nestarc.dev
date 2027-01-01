@@ -6,6 +6,8 @@ description: "Soft-delete lifecycle events, testing utilities, and API reference
 
 ## Events
 
+For a first trial, [run the trash bin example](./agent-guide#try-it). It covers actor tracking and restore without an event emitter.
+
 Lifecycle events are notification-only. Use them for metrics, cache invalidation, and downstream
 notifications, not as authoritative proof that a database transaction committed. For atomic
 lifecycle evidence, use the 0.7 bridge with `auditLifecycle: 'atomic-required'` and
@@ -14,7 +16,7 @@ lifecycle evidence, use the 0.7 bridge with `auditLifecycle: 'atomic-required'` 
 Enable events and install `@nestjs/event-emitter`:
 
 ```bash
-npm install @nestjs/event-emitter
+npm install --strict-peer-deps @nestjs/event-emitter@3
 ```
 
 ```typescript

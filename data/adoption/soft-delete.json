@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "slug": "soft-delete",
+  "forVersion": "0.7.6",
+  "reviewedOn": "2027-01-01",
+  "searchTerms": [
+    "NestJS Prisma soft delete",
+    "Prisma deletedAt",
+    "trash bin admin restore",
+    "purge expired records",
+    "Prisma 소프트 삭제",
+    "휴지통 복원"
+  ],
+  "useWhen": [
+    "Several models need shared filters for normal reads, an administrator trash view, restore and retention."
+  ],
+  "avoidWhen": [
+    "A single repository already handles deletedAt consistently and passes the same checks.",
+    "The app needs automatic to-one filtering or nested write interception.",
+    "A required peer falls outside the release ranges. This includes NestJS 12, Tenancy 0.18.0 and Audit Log 0.9.x."
+  ],
+  "hostOwns": [
+    "Migrate nullable deletedAt and optional deletedBy fields and decide whether deleted rows reserve unique values.",
+    "Use the same extended Prisma client for reads, deletes and SoftDeleteService. Base client deletes are permanent.",
+    "Authorize trash and restore routes separately. @OnlyDeleted() changes query filtering.",
+    "Set a retention policy and review foreign keys before scheduling permanent purge."
+  ],
+  "conditionalVerification": {
+    "deletedBy": "Authenticate before the actor middleware. A guard that first sets req.user runs too late.",
+    "toManyReads": "Enable relationFilters with full DMMF. Test include and select with a deleted child.",
+    "cascadeRestore": "Seed children independently deleted 500 ms and 3 seconds before the parent. The ±1 second window can revive the first. For exact membership keep cascade off and persist a deletion operation ID in an application transaction."
+  },
+  "example": {
+    "sha256": "7ac2bc42e096c261a320f468c30dae893265b995897fd68a5c32569083bdd957",
+    "testedWith": {
+      "node": "24.23.0",
+      "npm": "11.21.3",
+      "nest": "11.2.12",
+      "prisma": "7.10.1",
+      "postgres": "16.16"
+    },
+    "scope": "One Article model with cascade disabled. Test relations, tenancy and audit integration separately.",
+    "requiredEnv": ["DATABASE_URL"],
+    "requires": "Disposable PostgreSQL on localhost or 127.0.0.1 with schema creation privileges. Include the database name and omit URL query parameters.",
+    "workingDirectory": "examples/trash-bin",
+    "commands": ["npm ci --strict-peer-deps", "npm test"],
+    "expectedExitCode": 0
+  },
+  "verification": [
+    "Anonymous delete returns 401. After an admin deletes the article, normal reads hide it and deletedBy is editor.",
+    "Members receive 403 on trash and restore. An admin can list and restore the article. Normal reads see it again and deletedBy is null.",
+    "Purge removes only rows strictly older than the 30-day cutoff. The active row and the row at the cutoff survive."
+  ],
+  "rollback": [
+    "Pause purge and writes. Restore the previous lockfile and keep filtering deleted rows.",
+    "Preserve deletion markers during recovery. Recover purged rows from a backup."
+  ]
+}

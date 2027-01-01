@@ -10,6 +10,8 @@ Use tenancy 0.16.4, audit-log 0.8.0 and soft-delete 0.7.6 for the tenant-scoped 
 
 ## SoftDeleteService Methods
 
+Apply the application's authorization policy to every recovery or purge route. [Test member denial and admin restore](./agent-guide#try-it) before scheduling any permanent deletes.
+
 ### `restore()`
 
 Restore a soft-deleted record by clearing its `deletedAt` (and `deletedBy`) field. If cascade is configured, related children deleted within ±1 second of the parent are restored recursively up to `maxCascadeDepth`. Previously deleted children outside that window remain deleted; see [cascade restore semantics](./cascade#cascade-configuration).
@@ -17,6 +19,7 @@ Restore a soft-deleted record by clearing its `deletedAt` (and `deletedBy`) fiel
 ```typescript
 // Restore a soft-deleted user
 @Post(':id/restore')
+@UseGuards(AdminGuard)
 restore(@Param('id') id: string) {
   return this.softDelete.restore('User', { id: +id });
 }
@@ -103,7 +106,7 @@ The example below assumes the atomic audit lifecycle setup. If the bridge is dis
 `purge()` directly instead.
 
 ```bash
-npm install @nestjs/schedule
+npm install --strict-peer-deps @nestjs/schedule@5
 ```
 
 ```typescript

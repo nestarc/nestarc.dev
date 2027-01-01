@@ -99,6 +99,8 @@ Add these before user actions can accidentally create duplicate or unrecoverable
 
 <AdoptionStagePackages :step="2" />
 
+[Compare a Prisma repository with a NestJS trash bin](/packages/soft-delete/agent-guide) before changing your schema. Try one model and check admin restore, actor tracking and retention in a disposable database.
+
 ---
 
 ### 3. Auditing and rollouts {#step-3-operational-traceability-and-release-control}

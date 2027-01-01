@@ -28,7 +28,7 @@ export async function verifyRelease(source, fetchImpl = globalThis.fetch) {
   for (const key of ['gitHead', 'engines', 'peerDependencies', 'peerDependenciesMeta']) {
     assert.deepEqual(pkg[key], release[key], 'Review npm ' + key)
   }
-  for (const [consumer, versions] of Object.entries(release.reversePeers)) {
+  for (const [consumer, versions] of Object.entries(release.reversePeers ?? {})) {
     for (const [v, range] of Object.entries(versions)) {
       const reverse = await metadata(consumer, v, fetchImpl)
       assert.equal(reverse.peerDependencies?.[name], range, 'Review ' + consumer + '@' + v)
@@ -38,5 +38,6 @@ export async function verifyRelease(source, fetchImpl = globalThis.fetch) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  console.log(JSON.stringify(await verifyRelease(await inputs()), null, 2))
+  const releases = await Promise.all(['tenancy', 'soft-delete'].map(async slug => verifyRelease(await inputs(slug))))
+  console.log(JSON.stringify(releases, null, 2))
 }

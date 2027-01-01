@@ -15,6 +15,7 @@ for (const route of [
   '/guide/nestjs-prisma-tenant-isolation',
   '/guide/prisma-rls-check',
   '/packages/',
+  '/packages/soft-delete/agent-guide',
   ...koreanPackageSlugs.map(slug => `/packages/${slug}/`),
   '/products/',
   '/support/',
@@ -31,6 +32,7 @@ for (const route of [
 // Only carry fragments with a matching section in both languages. Keep these
 // menu destinations separate from the page pairs used for hreflang.
 const sharedSections = {
+  '/packages/soft-delete/agent-guide': ['#try-it', '#compare', '#install', '#verify', '#rollback'],
   '/getting-started': ['#agent-actions', '#saas-api'],
   '/packages/actions/': ['#approval-example'],
   '/guide/': ['#agent-actions', '#saas-guides'],

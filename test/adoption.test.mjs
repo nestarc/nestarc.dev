@@ -12,6 +12,60 @@ const guide = 'guide/nestjs-prisma-tenant-isolation'
 const json = '/adoption/v1/tenancy/0.18.0.json'
 const read = file => readFile(new URL('../' + file, import.meta.url), 'utf8')
 
+test('the trash bin trial stays tied to its reviewed release and archive', async () => {
+  const source = await inputs('soft-delete')
+  const card = buildCard(source)
+  const manifest = { ...source.release, dist: { integrity: source.release.integrity } }
+  const registry = async () => ({ ok: true, json: async () => manifest })
+  assert.equal((await verifyRelease(source, registry)).gitHead, card.api.commit)
+  assert.equal(card.forVersion, '0.7.6')
+  assert.equal(card.install, 'npm install --save-exact --strict-peer-deps @nestarc/soft-delete@0.7.6')
+  assert.equal(card.example.url, 'https://nestarc.dev/examples/soft-delete-0.7.6.zip')
+  assert.equal(card.example.sha256, source.example.sha256)
+  assert.equal(card.release.peerDependencies['@nestjs/core'], '^10.0.0 || ^11.0.0')
+  assert.equal(card.release.peerDependencies['@nestarc/tenancy'], '^0.15.0 || ^0.16.0')
+  assert.equal(card.unlistedCombinations, 'unknown')
+  for (const change of [
+    x => { x.release.version = '0.7.7' },
+    x => { x.api.commit = 'a'.repeat(40) },
+    x => { x.example.sha256 = '0'.repeat(64) },
+    x => { delete x.card.conditionalVerification.cascadeRestore },
+  ]) {
+    const changed = structuredClone(source)
+    change(changed)
+    assert.throws(() => buildCard(changed))
+  }
+})
+
+test('both trash bin guides link from discovery to an executable trial and rollback', async () => {
+  const card = buildCard(await inputs('soft-delete'))
+  const route = 'packages/soft-delete/agent-guide'
+  const json = '/adoption/v1/soft-delete/' + card.forVersion + '.json'
+  const llms = await read('public/llms.txt')
+  assert.deepEqual(JSON.parse(await read('public' + json)), card)
+  for (const item of [json, card.example.url, card.install]) assert.ok(llms.includes(item), item)
+  for (const [locale, prefix] of [['en', ''], ['ko', 'ko/']]) {
+    const page = await read(prefix + route + '.md')
+    assert.ok(llms.includes(card.guides[locale]))
+    assert.ok((await read(prefix + 'guide/adoption-roadmap.md')).includes('/' + prefix + route))
+    for (const item of [json, card.manifest, card.install, new URL(card.example.url).pathname,
+      ...card.example.commands, ...card.example.requiredEnv, 'cd ' + card.example.workingDirectory,
+      '401', '403', 'DMMF', 'relationFilters: true', 'actorExtractor', '±1']) assert.ok(page.includes(item), item)
+    for (const anchor of ['#try-it', '#compare', '#install', '#verify', '#rollback']) {
+      assert.ok(page.includes('{' + anchor + '}'))
+      assert.equal(localeSwitchLink(route + '.md', 'ko', anchor), '/ko/' + route + anchor)
+      assert.equal(localeSwitchLink('ko/' + route + '.md', 'root', anchor), '/' + route + anchor)
+    }
+  }
+  for (const file of ['agent-guide', 'index', 'installation', 'events', 'restore-purge']) {
+    const doc = await read('packages/soft-delete/' + file + '.md')
+    assert.doesNotMatch(doc, /--legacy-peer-deps|--force\b/)
+    for (const [command] of doc.replaceAll('\\\n', ' ').matchAll(/^npm install .+$/gm)) {
+      assert.doesNotMatch(command, /@(?:nestjs\/[\w-]+|prisma\/client|nestarc\/soft-delete)(?=\s|$)/)
+    }
+  }
+})
+
 test('release check requires the exact npm artifact and reverse peers', async () => {
   const { release } = source
   const registry = (change = () => {}) => async url => {

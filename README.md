@@ -116,6 +116,22 @@ Fetch combines repeated response headers, so a bare `noindex` or `none` after an
 scope is reported as ambiguous. Repeat the crawler name on restrictive directives intended
 only for that crawler.
 
+## Soft-delete decision guide
+
+Keep the [English](./packages/soft-delete/agent-guide.md) and
+[Korean](./ko/packages/soft-delete/agent-guide.md) guides aligned with the
+[decision data](./data/adoption/soft-delete.json) and the released npm
+snapshot in `data/adoption/releases/`. The trial archive in `public/examples/`
+contains the package license and the tracked files under `examples/trash-bin/`
+from the soft-delete repository. Test the unpacked archive on disposable
+PostgreSQL with its published pin before updating the recorded SHA-256.
+
+Run `npm run adoption:render` to write the versioned JSON, then
+`npm run adoption:release` and `npm run docs:check` to verify metadata,
+guide links and search. A package upgrade also requires reviewing the
+optional peers in both directions, the install commands, the trial lockfile
+and the links in `public/llms.txt`. Keep previous versioned artifacts available.
+
 ## Tenancy decision guide
 
 Edit [the bilingual source](./data/adoption/tenancy.json) and the reviewed npm

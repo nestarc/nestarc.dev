@@ -27,7 +27,7 @@ npm: https://www.npmjs.com/org/nestarc
 - Existing transactions and policies? [Run a Prisma RLS check in CI](https://nestarc.dev/guide/prisma-rls-check) with `@nestarc/tenancy@0.18.0` as a development dependency. [PostgreSQL RLS 검사](https://nestarc.dev/ko/guide/prisma-rls-check) · [Sample doctor.json](https://nestarc.dev/adoption/v1/tenancy/0.18.0-doctor.json)
 - Give API clients consistent response and error formats across controllers. [@nestarc/safe-response](https://nestarc.dev/packages/safe-response/)
 - Add cursor, keyset, or offset pagination to filtered and sorted Prisma queries. [@nestarc/pagination](https://nestarc.dev/packages/pagination/)
-- Hide deleted Prisma records from reads and restore or purge them later. [@nestarc/soft-delete](https://nestarc.dev/packages/soft-delete/)
+- Hide deleted Prisma records from reads and restore or purge them later. [Compare deletedAt with a NestJS trash bin](https://nestarc.dev/packages/soft-delete/agent-guide) · [Prisma 소프트 삭제와 휴지통 복원](https://nestarc.dev/ko/packages/soft-delete/agent-guide) · [@nestarc/soft-delete](https://nestarc.dev/packages/soft-delete/)
 - Deduplicate HTTP requests by Idempotency-Key and replay the stored response on retry. [@nestarc/idempotency](https://nestarc.dev/packages/idempotency/)
 - Record who changed a business record and query its audit history by tenant. [@nestarc/audit-log](https://nestarc.dev/packages/audit-log/)
 - Issue, authorize, and rotate tenant-scoped API keys for customer integrations. [@nestarc/api-keys](https://nestarc.dev/packages/api-keys/)
@@ -296,6 +296,10 @@ NestJS 10, 11 and ^12.0.1 are supported with Prisma 5, 6 or 7. For NestJS 12, ma
 - Release source: https://github.com/nestarc/nestjs-pagination/blob/v0.4.0/CHANGELOG.md
 
 ## @nestarc/soft-delete 0.7.6
+
+Use the [decision guide](https://nestarc.dev/packages/soft-delete/agent-guide) or [한국어 도입 가이드](https://nestarc.dev/ko/packages/soft-delete/agent-guide) to compare a single repository with shared filters across models. Check [peer ranges and trial steps](https://nestarc.dev/adoption/v1/soft-delete/0.7.6.json) before installing. Version 0.7.6 excludes NestJS 12, Tenancy 0.18.0 and Audit Log 0.9.x. In an existing compatible app use `npm install --save-exact --strict-peer-deps @nestarc/soft-delete@0.7.6`.
+
+Try the [one-model PostgreSQL example](https://nestarc.dev/examples/soft-delete-0.7.6.zip) in a disposable database. Verify authorization, actor tracking, hidden rows, admin restore and the purge cutoff. The application must guard trash and restore routes and authenticate before actor extraction. Nested lists require relationFilters and full DMMF. Leave cascade restore off if only rows from the same deletion operation may return. The ±1 second window can include an independent deletion.
 
 Version 0.7.6 adds optional audit-log ^0.8.0 compatibility while preserving all earlier audit-log, tenancy, NestJS, Prisma, and standalone Node.js ranges. Upgrade soft-delete to 0.7.6 before adding audit-log 0.8.0; do not bypass peer validation. The schema and atomic lifecycle protocol are unchanged. Version 0.7.5's shared root/testing runtime identity and configured cascade fixtures remain available within matching CommonJS or ESM imports. Supply explicit DMMF for cascade and use raw Prisma delegates for deletion assertions.
 

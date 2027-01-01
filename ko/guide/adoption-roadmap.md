@@ -52,7 +52,7 @@ Prisma에서 필터를 빠뜨리면 다른 회사의 주문이 보일 수 있나
 Actions 없이도 각 패키지를 사용할 수 있습니다. 새 서비스라면 [멀티테넌트 API 실습](/ko/getting-started#saas-api)부터 시작하세요. 기존 서비스라면 아래 일곱 단계 중 지금 필요한 기능만 선택하세요.
 
 1. **API 기반** — [Tenancy](/ko/packages/tenancy/)로 고객사별 데이터를 격리합니다. [Safe Response(영문)](/packages/safe-response/)로 응답 형식을 통일하고 [Pagination](/ko/packages/pagination/)으로 목록을 나눠 조회합니다.
-2. **데이터 보호** — [Soft Delete(영문)](/packages/soft-delete/)로 삭제한 데이터를 복구하고, [Idempotency](/ko/packages/idempotency/)로 같은 HTTP 요청의 중복 처리를 줄입니다.
+2. **데이터 보호** — [Prisma 소프트 삭제와 휴지통 복원](/ko/packages/soft-delete/agent-guide) 예제로 관리자 권한과 복원 범위를 확인하고, [Idempotency](/ko/packages/idempotency/)로 같은 HTTP 요청의 중복 처리를 줄입니다.
 3. **변경 추적과 배포 관리** — [Audit Log](/ko/packages/audit-log/)로 변경 주체와 전후 값을 기록합니다. [API Keys(영문)](/packages/api-keys/)로 외부 클라이언트의 권한을 제한하고 [Feature Flag](/ko/packages/feature-flag/)로 고객사별 출시 범위를 정합니다.
 4. **비동기 처리** — [Outbox](/ko/packages/outbox/)로 발송할 이벤트를 업무 변경과 함께 저장하고 [Inbox](/ko/packages/inbox/)로 중복 수신을 처리합니다. 백그라운드 작업에는 [Jobs(영문)](/packages/jobs/), 서명된 웹훅 발송에는 [Webhook](/ko/packages/webhook/)을 사용하세요.
 5. **개인정보 관리** — [Data Subject(영문)](/packages/data-subject/)로 데이터 내보내기와 삭제 요청을 처리하고 보존 정책을 적용합니다.

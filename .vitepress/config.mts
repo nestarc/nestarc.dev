@@ -157,6 +157,7 @@ const sidebar: Record<string, SidebarGroup[]> = {
       text: 'soft-delete',
       items: [
         { text: 'Introduction', link: '/packages/soft-delete/' },
+        { text: 'Agent Guide', link: '/packages/soft-delete/agent-guide' },
         { text: 'Installation', link: '/packages/soft-delete/installation' },
         { text: 'Relation Filters', link: '/packages/soft-delete/relation-filters' },
         { text: 'Cascade', link: '/packages/soft-delete/cascade' },
@@ -166,6 +167,19 @@ const sidebar: Record<string, SidebarGroup[]> = {
         { text: 'Upgrade to 0.6', link: '/packages/soft-delete/release-0.6' },
         { text: 'v0.5 Changes & Fixes', link: '/packages/soft-delete/release-0.5' },
         { text: 'Benchmark', link: '/packages/soft-delete/benchmark' },
+      ],
+    },
+  ],
+  '/ko/packages/soft-delete/': [
+    {
+      text: 'soft-delete',
+      items: [
+        { text: '소프트 삭제 도입 가이드', link: '/ko/packages/soft-delete/agent-guide' },
+        { text: '설치와 설정 (영문)', link: '/packages/soft-delete/installation' },
+        { text: '관계 조회 필터 (영문)', link: '/packages/soft-delete/relation-filters' },
+        { text: '연쇄 복원 (영문)', link: '/packages/soft-delete/cascade' },
+        { text: '복원과 영구 삭제 (영문)', link: '/packages/soft-delete/restore-purge' },
+        { text: 'API 참조', link: '/api/soft-delete/modules' },
       ],
     },
   ],
@@ -639,6 +653,8 @@ export default defineConfig({
         ['/ko/packages/feature-flag/', '2026-09-10'],
         ['/packages/tenancy/non-http-resources', '2026-08-24'],
         ['/packages/tenancy/agent-guide', '2026-09-10'],
+        ['/packages/soft-delete/agent-guide', '2027-01-01'],
+        ['/ko/packages/soft-delete/agent-guide', '2027-01-01'],
         ['/packages/feature-flag/agent-guide', '2026-09-10'],
         ['/packages/audit-log/atomic-outbox', '2026-11-15'],
         ['/packages/audit-log/agent-guide', '2026-10-26'],

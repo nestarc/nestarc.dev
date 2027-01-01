@@ -7,41 +7,59 @@ description: "Install @nestarc/soft-delete and configure the Prisma extension wi
 
 ## Installation
 
-```bash
-npm install @nestarc/soft-delete@0.7.6
-# or
-yarn add @nestarc/soft-delete@0.7.6
-# or
-pnpm add @nestarc/soft-delete@0.7.6
+Read the [agent guide](./agent-guide) before enabling cascade, nested reads or actor tracking. This release supports NestJS 10/11 and Prisma 5/6/7. **Stop on NestJS 12** or a conflicting optional peer. Installing unversioned NestJS peers can replace a compatible version with an unsupported major.
+
+### Try the trash bin before changing your app {#try-it}
+
+[Download the trash bin example](/examples/soft-delete-0.7.6.zip) and open a terminal in the download directory. We tested it with Node.js 24.23.0 and npm 11.21.3. Replace the sample URL with a disposable PostgreSQL database on `localhost` or `127.0.0.1`. Use a role with permission to create schemas and omit URL query parameters.
+
+```sh
+unzip soft-delete-0.7.6.zip
+cd examples/trash-bin
+export DATABASE_URL='postgresql://test:test@127.0.0.1:5432/soft_delete_test'
+npm ci --strict-peer-deps
+npm test
 ```
 
-**Required peer dependencies** (install if not already present):
+The three checks cover anonymous deletion (401), normal reads, `deletedBy`, member access (403), admin restore and the 30-day purge cutoff. The example uses one `Article` model with cascade disabled.
+
+### Existing NestJS app {#existing-app}
+
+Keep the app's current NestJS, Prisma, `reflect-metadata` and `rxjs` versions if they satisfy the [release manifest](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.6/package.json). Check the lockfile first and add only soft-delete.
 
 ```bash
-npm install @nestjs/common @nestjs/core @prisma/client reflect-metadata rxjs
+node --version
+npm ls @nestjs/common @nestjs/core @prisma/client prisma
+npm install --save-exact --strict-peer-deps @nestarc/soft-delete@0.7.6
+npm ls @nestarc/soft-delete @nestjs/common @nestjs/core @prisma/client
 ```
 
-Prisma 7 direct PostgreSQL connections also require:
+### New NestJS 11 project with Prisma 7 {#new-project}
+
+Use these pins in an empty project with a `package.json` and PostgreSQL. The integration check used Node.js 24.23.0, NestJS 11.2.12, Prisma 7.10.1 and PostgreSQL 16.16. Keep the Prisma CLI, client and driver adapter on the same release.
+
+For a reproducible trial, start with the [example and lockfile](#try-it). The example pins Prisma's transitive `effect` and `mysql2` dependencies through npm overrides. The commands below pin direct dependencies only. Review your lockfile and run `npm audit` before adopting those versions.
 
 ```bash
-npm install @prisma/adapter-pg pg
-npm install --save-dev prisma dotenv
+npm install --strict-peer-deps --save-exact @nestarc/soft-delete@0.7.6 \
+  @nestjs/common@11.2.12 @nestjs/core@11.2.12 @nestjs/platform-express@11.2.12 \
+  @prisma/client@7.10.1 @prisma/adapter-pg@7.10.1 pg@8.23.1 \
+  reflect-metadata@0.2.2 rxjs@7.8.2
+npm install --save-dev --save-exact --strict-peer-deps prisma@7.10.1 dotenv@16.6.1 \
+  typescript@5.9.3 @types/node@24.19.5 @types/pg@8.20.3
+npm ls @nestarc/soft-delete @nestjs/common @nestjs/core @prisma/client prisma
 ```
 
-**Optional peer dependencies:**
+### Optional integrations
+
+The basic trash and restore setup needs no event emitter, scheduler, audit or tenancy package. Add integrations individually, using versions compatible with your installed framework. For the NestJS 11 example:
 
 ```bash
 # For lifecycle events
-npm install @nestjs/event-emitter
+npm install --strict-peer-deps @nestjs/event-emitter@3
 
 # For scheduled purge jobs
-npm install @nestjs/schedule
-
-# For authoritative, same-transaction lifecycle evidence
-npm install --save-exact @nestarc/audit-log@0.8.0
-
-# Optional tenant context and extension composition
-npm install --save-exact @nestarc/tenancy@0.16.4
+npm install --strict-peer-deps @nestjs/schedule@5
 ```
 
 ---
@@ -156,6 +174,15 @@ export default defineConfig({
 
 A plain `@unique` still includes soft-deleted rows. If a value must be reusable after deletion, remove the global unique constraint and add a database-specific active-row unique index. See [Cascade & Unique Constraints](./cascade#active-row-unique-constraints).
 
+Point `DATABASE_URL` at an isolated development database, review the migration and generate the client before compiling the example.
+
+```bash
+npx prisma migrate dev --create-only --name add_soft_delete
+# Review the generated SQL, then apply it to this development database.
+npx prisma migrate dev
+npx prisma generate
+```
+
 ### 2. Set up PrismaService
 
 Apply the soft-delete extension in your `PrismaService`. It intercepts `delete()` calls and injects query filters. The query-only extension preserves the generated model API; this factory narrows its schema-independent package type so `client.user` retains the generated types:
@@ -181,7 +208,7 @@ const adapter = new PrismaPg({
 
 @Injectable()
 export class PrismaService implements OnModuleInit, OnModuleDestroy {
-  readonly base = new PrismaClient({ adapter });
+  private readonly base = new PrismaClient({ adapter });
   readonly client = createSoftDeleteClient(this.base);
 
   async onModuleInit() {
@@ -195,7 +222,7 @@ export class PrismaService implements OnModuleInit, OnModuleDestroy {
 ```
 
 > **Important:** Use `prisma.client.user.delete()` (the extended client) for soft-delete behavior.
-> Direct `prisma.base.user.delete()` calls bypass the extension and perform hard deletes.
+> Calling `delete()` on the unextended base client permanently deletes rows.
 
 The basic setup above does not need DMMF. If you enable cascade or relation filters, follow [DMMF for Cascade and Relation Filters](#dmmf-for-cascade-and-relation-filters) and pass the same metadata to the extension and module.
 
@@ -257,6 +284,8 @@ import { UsersController } from './users.controller';
 export class AppModule {}
 ```
 
+For `actorExtractor`, authenticate the request before the package middleware runs, for example by registering authenticated identity middleware with `app.use()` before `app.init()` or `app.listen()`. If a guard first populates `req.user`, the extractor can record `null`. Verify the stored `deletedBy` value before testing restore, which clears it.
+
 `SoftDeleteModule` is global — you do not need to import it in feature modules. The minimal
 schema and quick start configure `User` only. Add a `Post` model with deletion fields before
 adopting the multi-model examples below. For a non-global provider module, use
@@ -267,7 +296,8 @@ adopting the multi-model examples below. For a non-global provider module, use
 Cascade and relation-filter lookup require full Prisma DMMF metadata. Audited bulk operations on models whose primary key is not named `id` also need this metadata, even without cascade. Pin `@prisma/internals` to exactly the same version as `prisma`:
 
 ```bash
-npm install @prisma/internals@<same-version-as-prisma>
+# For the Prisma 7.10.1 example
+npm install --save-exact --strict-peer-deps @prisma/internals@7.10.1
 ```
 
 Prisma 7.10.1 types the metadata returned by `getDMMF()` as read-only. Soft-delete 0.7.6's `PrismaDmmfLike` type expects mutable arrays. Copy the model, field, and relation-key arrays when you load the schema:
@@ -431,14 +461,17 @@ Keep one authorized tenant throughout the callback and supply tenant fields expl
 
 ### 4. Use in a controller
 
+Supply your application's `AdminGuard` for deletion, the all-records list and restore. `@WithDeleted()` and `@OnlyDeleted()` only change which rows a query returns. Run the [trash and restore checks](./agent-guide#verify) before enabling purge.
+
 The controller below belongs to the basic non-audit quick start. If you enabled the atomic audit
 lifecycle setup above, do not call either lifecycle path directly; use the atomic variants after
 this example.
 
 ```typescript
 // users.controller.ts
-import { Controller, Delete, Get, Param, Post } from '@nestjs/common';
+import { Controller, Delete, Get, Param, Post, UseGuards } from '@nestjs/common';
 import { SoftDeleteService, WithDeleted } from '@nestarc/soft-delete';
+import { AdminGuard } from './admin.guard';
 import { PrismaService } from './prisma.service';
 
 @Controller('users')
@@ -450,6 +483,7 @@ export class UsersController {
 
   // Soft-deletes the user (sets deletedAt) via the extended client
   @Delete(':id')
+  @UseGuards(AdminGuard)
   remove(@Param('id') id: string) {
     return this.prisma.client.user.delete({ where: { id: +id } });
   }
@@ -462,6 +496,7 @@ export class UsersController {
 
   // Include soft-deleted users in results
   @Get('all')
+  @UseGuards(AdminGuard)
   @WithDeleted()
   findAllIncludingDeleted() {
     return this.prisma.client.user.findMany();
@@ -469,6 +504,7 @@ export class UsersController {
 
   // Restore a soft-deleted user
   @Post(':id/restore')
+  @UseGuards(AdminGuard)
   restore(@Param('id') id: string) {
     return this.softDelete.restore('User', { id: +id });
   }

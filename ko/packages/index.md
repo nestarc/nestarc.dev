@@ -10,6 +10,7 @@ description: "NestJS에서 @nestarc/actions로 AI 에이전트 작업을 승인�
 - [AI 에이전트 작업 승인](/ko/packages/actions/) · [DB 없이 첫 조회 실행하기](/ko/packages/actions/#first-read)
 - [멀티테넌시와 PostgreSQL RLS](/ko/packages/tenancy/)
 - [Prisma 목록 조회와 페이지네이션](/ko/packages/pagination/)
+- [Prisma 소프트 삭제와 관리자 휴지통 복원](/ko/packages/soft-delete/agent-guide)
 - [NestJS 멱등성 처리](/ko/packages/idempotency/)
 - [감사 로그와 업무 변경 기록](/ko/packages/audit-log/)
 - [트랜잭셔널 인박스와 메시지 중복 처리 방지](/ko/packages/inbox/)

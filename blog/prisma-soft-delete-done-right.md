@@ -13,6 +13,8 @@ Adding a `deletedAt` column is only the first step. A production implementation 
 
 This guide uses `@nestarc/soft-delete` to build that boundary without hiding the database rules it depends on.
 
+[Compare a custom repository with the package](/packages/soft-delete/agent-guide#compare) or [run the PostgreSQL trash bin example](/packages/soft-delete/agent-guide#try-it) to check admin restore and the purge cutoff.
+
 ::: info Published lifecycle composition
 The audit examples use **soft-delete 0.7.6, audit-log 0.8.0, and tenancy 0.16.4**.
 This composition requires Node.js `^22.23.4 || ^24.22.1` and shares NestJS 10/11.

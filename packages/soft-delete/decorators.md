@@ -4,7 +4,7 @@ description: "Controller decorators for @nestarc/soft-delete — control root fi
 
 # Decorators
 
-Apply to controller route handlers to change the filter mode for that request.
+These decorators change query filtering for one request. Supply your own `AdminGuard` to authorize access to deleted records and [test it through HTTP](./agent-guide#try-it).
 
 ## `@WithDeleted()`
 
@@ -12,6 +12,7 @@ Include soft-deleted records alongside active ones.
 
 ```typescript
 @Get('trash-and-active')
+@UseGuards(AdminGuard)
 @WithDeleted()
 findAll() {
   return this.prisma.client.post.findMany();
@@ -24,6 +25,7 @@ Return only soft-deleted records.
 
 ```typescript
 @Get('trash')
+@UseGuards(AdminGuard)
 @OnlyDeleted()
 findTrashed() {
   return this.prisma.client.post.findMany();
@@ -36,6 +38,7 @@ Bypass soft-delete logic entirely — `delete` performs a real hard-delete.
 
 ```typescript
 @Delete(':id/hard')
+@UseGuards(AdminGuard)
 @SkipSoftDelete()
 hardDelete(@Param('id') id: string) {
   return this.prisma.client.post.delete({ where: { id: +id } });
@@ -48,6 +51,7 @@ When v0.5 relation filtering is enabled, include deleted rows for selected to-ma
 
 ```typescript
 @Get(':id')
+@UseGuards(AdminGuard)
 @WithDeletedRelations('posts', 'posts.comments')
 findOne(@Param('id') id: string) {
   return this.prisma.client.user.findUnique({

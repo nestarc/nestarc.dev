@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -18,23 +19,30 @@ const evidence = ['peer-ranges', 'consumer-tests', 'worker-test', 'app-responsib
 const text = value => typeof value === 'string' && value.trim().length > 0
 const strings = values => Array.isArray(values) && values.length > 0 && values.every(text)
 
-export async function inputs() {
+export async function inputs(slug = 'tenancy') {
+  assert.ok(['tenancy', 'soft-delete'].includes(slug))
   const json = async file => JSON.parse(await readFile(path.join(root, file), 'utf8'))
-  const card = await json('data/adoption/tenancy.json')
+  const card = await json(`data/adoption/${slug}.json`)
   assert.match(card.forVersion, /^\d+\.\d+\.\d+$/)
-  return {
-    card, pkg: getPackage('tenancy'),
-    api: await json('api/tenancy/.generated.json'),
-    release: await json(`data/adoption/releases/tenancy-${card.forVersion}.json`),
+  const source = {
+    card, pkg: getPackage(slug),
+    api: await json(`api/${slug}/.generated.json`),
+    release: await json(`data/adoption/releases/${slug}-${card.forVersion}.json`),
   }
+  if (slug === 'soft-delete') {
+    const archive = `/examples/${slug}-${card.forVersion}.zip`
+    const bytes = await readFile(path.join(root, 'public', archive))
+    source.example = { url: origin + archive, sha256: createHash('sha256').update(bytes).digest('hex') }
+  }
+  return source
 }
 
 // Explicit review is required before carrying an editorial decision or test
 // evidence to another release. A peer range alone does not certify a combination.
-export function buildCard({ card, pkg, api, release }) {
+export function buildCard({ card, pkg, api, release, example }) {
   const { slug, forVersion: version } = card
   assert.equal(card.schemaVersion, 1)
-  assert.equal(slug, 'tenancy')
+  assert.ok(['tenancy', 'soft-delete'].includes(slug))
   assert.equal(pkg.slug, slug)
   assert.equal(pkg.version, version, 'Review the adoption card for this catalog version')
   assert.equal(pkg.supportStatus, 'Supported', 'Reassess the release support policy')
@@ -50,12 +58,6 @@ export function buildCard({ card, pkg, api, release }) {
   assert.match(card.reviewedOn, /^\d{4}-\d{2}-\d{2}$/)
   assert.equal(new Date(card.reviewedOn).toISOString().slice(0, 10), card.reviewedOn)
   assert.ok(strings(card.searchTerms) && text(release.engines.node))
-  const { manifest } = card.doctorOnly
-  assert.deepEqual(manifest, {
-    schemaVersion: 1,
-    defaults: { role: 'app_user', dbSettingKey: 'app.current_tenant', tenantColumn: 'tenant_id', tenantA: 'A', tenantB: 'B' },
-    tables: [{ table: 'public.orders' }, { table: 'public.invoices' }],
-  }, 'Review the tested doctor example before changing it')
   const peers = release.peerDependencies
   for (const name of ['@nestjs/common', '@nestjs/core', '@prisma/client', 'reflect-metadata', 'rxjs']) {
     assert.ok(text(peers[name]) && !release.peerDependenciesMeta[name]?.optional, name)
@@ -64,6 +66,31 @@ export function buildCard({ card, pkg, api, release }) {
   for (const [name, meta] of Object.entries(release.peerDependenciesMeta)) {
     assert.ok(meta.optional === true && text(peers[name]), name)
   }
+  const base = {
+    kind: 'nestarc.adoption-card', ...card,
+    package: release.name, supportStatus: pkg.supportStatus, release, api,
+  }
+  if (slug === 'soft-delete') {
+    for (const key of ['useWhen', 'avoidWhen', 'hostOwns', 'verification', 'rollback']) assert.ok(strings(card[key]), key)
+    for (const key of ['deletedBy', 'toManyReads', 'cascadeRestore']) assert.ok(text(card.conditionalVerification[key]), key)
+    assert.match(card.example.sha256, /^[a-f0-9]{64}$/)
+    assert.equal(example.sha256, card.example.sha256, 'Review the trash bin example')
+    const guide = '/packages/soft-delete/agent-guide'
+    return {
+      ...base,
+      manifest: `https://github.com/nestarc/${pkg.repository}/blob/${api.tag}/package.json`,
+      guides: { en: origin + guide, ko: origin + '/ko' + guide },
+      install: `npm install --save-exact --strict-peer-deps ${release.name}@${version}`,
+      example: { ...card.example, url: example.url },
+      unlistedCombinations: 'unknown',
+    }
+  }
+  const { manifest } = card.doctorOnly
+  assert.deepEqual(manifest, {
+    schemaVersion: 1,
+    defaults: { role: 'app_user', dbSettingKey: 'app.current_tenant', tenantColumn: 'tenant_id', tenantA: 'A', tenantB: 'B' },
+    tables: [{ table: 'public.orders' }, { table: 'public.invoices' }],
+  }, 'Review the tested doctor example before changing it')
   for (const name of ['@nestarc/soft-delete', '@nestarc/inbox']) {
     const ranges = Object.entries(release.reversePeers[name])
     assert.ok(ranges.length && ranges.every(([v, range]) => /^\d+\.\d+\.\d+$/.test(v) && text(range)), name)
@@ -90,8 +117,7 @@ export function buildCard({ card, pkg, api, release }) {
   }
   assert.equal(tested.size, card.combinations.length)
   return {
-    kind: 'nestarc.adoption-card', ...card,
-    package: release.name, supportStatus: pkg.supportStatus, release, api,
+    ...base,
     supportPolicy: `https://github.com/nestarc/${pkg.repository}/blob/${api.tag}/SECURITY.md#supported-versions`,
     publishedCli: { interactive: ['init'], nonInteractive: ['check', 'doctor', 'plan', 'render'] },
     doctorOnly: {
@@ -168,8 +194,10 @@ function guide(card, lang, json) {
 export function render(input) {
   const card = buildCard(input)
   const json = `/adoption/v1/${card.slug}/${card.forVersion}.json`
+  const decision = ['public' + json, JSON.stringify(card, null, 2) + '\n']
+  if (card.slug === 'soft-delete') return new Map([decision])
   return new Map([
-    ['public' + json, JSON.stringify(card, null, 2) + '\n'],
+    decision,
     ['public' + new URL(card.doctorOnly.manifestUrl).pathname, JSON.stringify(card.doctorOnly.manifest, null, 2) + '\n'],
     [doctorRoute.slice(1) + '.md', doctorGuide(card, 'en', json)],
     ['ko' + doctorRoute + '.md', doctorGuide(card, 'ko', json)],
@@ -179,7 +207,8 @@ export function render(input) {
 }
 
 export async function generate(check = false, directory = root) {
-  for (const [name, contents] of render(await inputs())) {
+  const outputs = [...render(await inputs()), ...render(await inputs('soft-delete'))]
+  for (const [name, contents] of outputs) {
     const file = path.join(directory, name)
     if (check) {
       const current = await readFile(file, 'utf8')
