@@ -69,8 +69,8 @@ Enable failure tokens in [Outbox 0.5.0](/packages/outbox/installation). Keep the
 Each package works on its own. When combining them, check the optional peer ranges.
 
 - The [Jobs 0.4.2 bridge](/packages/jobs/outbox-bridge) accepts Outbox `^0.2.1 || ^0.3.0 || ^0.4.0`. Its shutdown example uses **0.4.1**. Keep that pairing separate from the **0.5.0** conditional retry example.
-- The [soft-delete lifecycle recipe](/guide/prisma-extension-chaining) pins tenancy **0.16.4**, audit-log **0.8.0** and soft-delete **0.7.6**.
-- Soft-delete 0.7.6 and Inbox 0.2.0 both exclude Tenancy 0.18.0. If you install either alongside Tenancy, [choose a compatible 0.16.x release](/packages/tenancy/migration#check-optional-integrations).
+- The [soft-delete lifecycle recipe](/guide/prisma-extension-chaining) pins tenancy **0.18.0**, audit-log **0.9.1** and soft-delete **0.7.7**. Together they require Node.js `^22.23.4 || ^24.22.1`, NestJS 10/11 and Prisma 6/7.
+- Inbox 0.2.0 still requires Tenancy `^0.16.2` when both packages are installed. [Check optional integrations](/packages/tenancy/migration#check-optional-integrations) before changing Tenancy.
 
 ### Which NestJS versions are supported?
 
@@ -78,6 +78,7 @@ Each package works on its own. When combining them, check the optional peer rang
 | --- | --- |
 | [Actions](/packages/actions/) 0.2.0 | `^11.2.8` or `^12.0.1` |
 | [Tenancy](/packages/tenancy/) 0.18.0 and [Audit Log](/packages/audit-log/) 0.9.1 | 10, 11 or `^12.0.1` |
+| [Soft-delete](/packages/soft-delete/) 0.7.7 | 10 or 11 |
 | [Pagination](/packages/pagination/) 0.4.0 | 10, 11 or `^12.0.1` |
 | [Idempotency](/packages/idempotency/) 1.2.0 | 10, 11 or `^12.7.2` |
 | [Outbox](/packages/outbox/) 0.5.0 | 10, 11 or 12 |
@@ -223,7 +224,7 @@ or [run the complete example](/packages/audit-log/quickstart) to verify the firs
 - **0.9.1** fixes `excludeRoutes` types for NestJS 12 with strict NodeNext. PostgreSQL queries and scans preserve UTC ranges and timestamps across session time zones. [Run the example](/packages/audit-log/quickstart)
 - **0.9.0** introduced [atomic PostgreSQL Outbox delivery](/packages/audit-log/atomic-outbox). Use the managed manual writer or `atomic-required` tracking. A failed enqueue prevents commit even if caught. Consumers deduplicate by tenant and audit ID.
 
-SQL Server delivery and historical backfill remain unsupported. Soft-delete 0.7.6 excludes audit-log 0.9.x, so keep its lifecycle recipe on audit-log 0.8.0.
+SQL Server delivery and historical backfill remain unsupported. For audited deletes and restores, soft-delete 0.7.7 accepts audit-log `^0.9.1`. Version 0.9.0 falls outside that range.
 
 ### What changed in audit-log 0.8?
 
@@ -231,7 +232,7 @@ Version 0.8.0 adds `withManualTransaction()`, opt-in `strictManualValidation`, a
 
 SQL Server now supports tenant-scoped `query()` and `getById()`, optional additive read indexes, and read-only schema inspection. Automatic tracking, scan/export, retention, partitioning, GIN indexes, and rule enforcement remain PostgreSQL-only. See [SQL Server](/packages/audit-log/sql-server).
 
-The required Node.js runtime is `^22.23.4 || ^24.22.1`, introduced in 0.7.1. Upgrade the deployed runtime as well as the npm dependency. For the combined lifecycle integration, upgrade soft-delete 0.7.5 or earlier to 0.7.6; the published 0.7.6 / audit-log 0.8.0 / tenancy 0.16.4 combination passes strict-peer and PostgreSQL lifecycle checks. Read the [migration guide](/packages/audit-log/migration).
+The required Node.js runtime is `^22.23.4 || ^24.22.1`, introduced in 0.7.1. Upgrade the deployed runtime as well as the npm dependency. Soft-delete 0.7.6 added support for audit-log 0.8.0 and verified the PostgreSQL lifecycle with Tenancy 0.16.4. Soft-delete 0.7.7 retains that combination for [staged upgrades](/guide/prisma-extension-chaining#interactive-transactions-with-tenancy). Read the [migration guide](/packages/audit-log/migration).
 
 ### What changed in audit-log 0.7?
 
@@ -253,9 +254,9 @@ including `experimentalTxAudit: false`, fail fast during the 0.5.x migration win
 
 ### Can soft-delete lifecycle changes be audited atomically?
 
-Yes. Use tenancy **0.16.4**, audit-log **0.8.0** and soft-delete **0.7.6**. Extend the base client with audit-log first and soft-delete second. Use `consistency: 'atomic-required'` for audit-log and `auditLifecycle: 'atomic-required'` for soft-delete. Pass the dedicated client to `SoftDeleteModule`, align tracked models, mappings and batch caps, and keep ordinary per-query tenancy on a separate client.
+Yes. Use tenancy **0.18.0**, audit-log **0.9.1** and soft-delete **0.7.7**. Extend the base client with audit-log first and soft-delete second. Use `consistency: 'atomic-required'` for audit-log and `auditLifecycle: 'atomic-required'` for soft-delete. Pass the dedicated client to `SoftDeleteModule`, align tracked models, mappings and batch caps, and keep ordinary per-query tenancy on a separate client.
 
-Pass `tenancyTransactionCallback(tenancyService, callback)` directly to `withAuditTransaction()` inside an authorized tenant context. The deletion or restore and its audit record then commit or roll back together. Soft-delete 0.7.6 adds audit-log 0.8.0 to its optional peer range without removing earlier support. See the [complete lifecycle configuration](/guide/prisma-extension-chaining).
+Pass `tenancyTransactionCallback(tenancyService, callback)` directly to `withAuditTransaction()` inside an authorized tenant context. The deletion or restore and its audit record then commit or roll back together. See the [complete lifecycle configuration](/guide/prisma-extension-chaining).
 
 ---
 

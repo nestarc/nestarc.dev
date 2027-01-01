@@ -297,9 +297,9 @@ test('the tenancy reference and audit lifecycle guide use the released callback'
   assert.match(callback, /any other result reports an invalid binding row count/)
 
   for (const guide of [chaining, roadmap]) {
-    assert.match(guide, /\btenancy`?[@ ]0\.16\.4\b/i)
-    assert.match(guide, /\baudit-log`?[@ ]0\.8\.0\b/i)
-    assert.match(guide, /\bsoft-delete`?[@ ]0\.7\.6\b/i)
+    assert.match(guide, /\btenancy`?[@ ]0\.18\.0\b/i)
+    assert.match(guide, /\baudit-log`?[@ ]0\.9\.1\b/i)
+    assert.match(guide, /\bsoft-delete`?[@ ]0\.7\.7\b/i)
   }
   const application = Array.from(chaining.matchAll(/^```(?:ts|typescript)\n([\s\S]*?)^```/gm), match => match[1])
     .find(snippet => snippet.includes('class PrismaService'))
@@ -585,7 +585,7 @@ test('audit-log 0.9 adoption keeps published identity and transaction boundaries
   assert.match(manual, /maxMetadataBytes/)
   assert.match(manual, /INSERT completion, not commit/)
   assert.match(migration, /\^22\.23\.4 \|\| \^24\.22\.1/)
-  assert.match(migration, /soft-delete@0\.7\.6/)
+  assert.match(migration, /Upgrade soft-delete from 0\.7\.6 to 0\.7\.7 first/)
   assert.match(migration, /0\.6[\s\S]*0\.7/)
   assert.match(quickstart, /audit-log-0\.9\.1\.zip/)
   assert.match(quickstart, /smoke:manual/)
@@ -625,7 +625,7 @@ test('coordinated audit-log and soft-delete releases stay aligned', async () => 
   const auditRelease = changelog.match(/## @nestarc\/audit-log[\s\S]*?### 0\.5\.0([\s\S]*?)### 0\.4\.1/)?.[1]
   const softRelease = changelog.match(/## @nestarc\/soft-delete[\s\S]*?### 0\.7\.0([\s\S]*?)### 0\.6\.0/)?.[1]
 
-  assert.equal(softDelete?.version, '0.7.6')
+  assert.equal(softDelete?.version, '0.7.7')
   assert.equal(softDelete?.supportStatus, 'Supported')
   assert.match(softDelete?.dependsOn ?? '', /audit-log/)
   assert.match(softDelete?.dependsOn ?? '', /tenancy/)
@@ -690,8 +690,8 @@ test('P0 SEO articles preserve the current soft-delete and audit-log contracts',
   const softDelete = await read('blog/prisma-soft-delete-done-right.md')
   const auditLog = await read('blog/nestjs-audit-log-without-refactoring.md')
 
-  assert.match(softDelete, /reviewed: 2026-11-15/)
-  assert.match(softDelete, /versionScope: "@nestarc\/soft-delete 0\.7\.6/)
+  assert.match(softDelete, /reviewed: 2027-01-01/)
+  assert.match(softDelete, /versionScope: "@nestarc\/soft-delete 0\.7\.7/)
   assert.match(softDelete, /CREATE UNIQUE INDEX users_email_active_unique/)
   assert.match(softDelete, /WHERE "deletedAt" IS NULL/)
   assert.match(softDelete, /prisma\.client\.user\.delete/)
@@ -968,7 +968,7 @@ test('Tenancy migration guidance matches the published API and both quickstarts'
   const agentGuide = agents.split('## @nestarc/tenancy ')[1]?.split('\n## ')[0]
   for (const page of [upgrade, korean, agentGuide]) {
     for (const term of ['interactiveTransactionSupport', 'tenancyTransaction(', 'tenancyTransactionCallback(',
-      'TenancyContext', 'skipLibCheck: false', '^0.16.0', '^0.16.2']) {
+      'TenancyContext', 'skipLibCheck: false', '^0.16.0', '^0.16.2', '0.7.7', '^0.18.0']) {
       assert.ok(page?.includes(term), 'Missing Tenancy migration detail ' + term)
     }
   }

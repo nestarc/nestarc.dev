@@ -47,6 +47,8 @@ Check the lockfile and optional peers in both directions. Use NodeNext for NestJ
 - `@nestarc/soft-delete@0.7.6` → `^0.15.0 || ^0.16.0`
 - `@nestarc/inbox@0.2.0` → `^0.16.2`
 
+For Tenancy 0.18.0, [upgrade soft-delete to 0.7.7](/packages/soft-delete/installation#upgrade-to-0-7-7) before upgrading Tenancy. The Inbox constraint still applies.
+
 [Peer constraints](/packages/tenancy/migration#check-optional-integrations) · [Consumer tests](/packages/tenancy/migration#verified-package-combinations) · [Worker test](/packages/tenancy/installation#delegated-worker-transactions)
 
 The 6 consumer combinations simulate transactions. The separate PostgreSQL worker test covers NestJS 12.7.2 + Prisma 7.10.1. Other database combinations are unverified here.

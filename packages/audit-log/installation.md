@@ -11,6 +11,8 @@ or one tracked model first, use [Incremental Adoption](./adoption).
 
 ## 1. Install
 
+If you already use soft-delete 0.7.6, [upgrade it first](./migration#upgrade-audited-deletes-and-restores).
+
 ```bash
 npm install @nestarc/audit-log@0.9.1 @prisma/client@7 @prisma/adapter-pg@7 pg dotenv
 npm install --save-dev prisma@7
@@ -31,8 +33,7 @@ For NestJS 12 and strict NodeNext, 0.9.1 fixes the `excludeRoutes` declaration. 
 PostgreSQL query and scan ranges in UTC across session time zones. Version 0.9.0 introduced
 optional PostgreSQL [Atomic Outbox Delivery](./atomic-outbox). Omit `delivery` to keep the
 standalone write path. Read [Migrating to 0.9.1](./migration) for its managed
-transaction requirements. Soft-delete 0.7.6 excludes 0.9.x; keep the audit-log 0.8.0 lifecycle
-recipe below on its tested versions.
+transaction requirements.
 :::
 
 ## 2. Configure Prisma 7
@@ -288,18 +289,17 @@ When neither `trackedModels` nor `ignoredModels` is configured, `createAuditExte
 
 ## Optional Atomic Soft-Delete Lifecycle
 
-This is a **separately pinned audit-log 0.8.0 recipe**, not the standalone 0.9.1 installation above.
-Soft-delete 0.7.6 accepts audit-log through `^0.8.0` and excludes 0.9.x. For tenant-scoped
-PostgreSQL deletes and restores, retain the composition verified by soft-delete 0.7.6.
-Upgrade soft-delete from 0.7.5 or earlier before adding audit-log 0.8.0.
-This composition requires Node.js `^22.23.4 || ^24.22.1` and supports NestJS 10/11 and Prisma 6/7.
+For tenant-scoped PostgreSQL deletes and restores, use **soft-delete 0.7.7**, **audit-log 0.9.1**
+and **tenancy 0.18.0**. The three packages share Node.js `^22.23.4 || ^24.22.1`, NestJS 10/11
+and Prisma 6/7. Soft-delete excludes NestJS 12, tenancy 0.17.x and audit-log 0.9.0.
 
 ```bash
-npm install --save-exact --strict-peer-deps @nestarc/tenancy@0.16.4 @nestarc/audit-log@0.8.0 @nestarc/soft-delete@0.7.6
+npm install --save-exact --strict-peer-deps @nestarc/tenancy@0.18.0 @nestarc/audit-log@0.9.1 @nestarc/soft-delete@0.7.7
 ```
 
-On a dedicated client derived from the same base Prisma client, apply audit-log before
-soft-delete and set `auditLifecycle: 'atomic-required'` on the soft-delete extension and module.
+Derive a dedicated client from the same base Prisma client. Apply audit-log first with
+`consistency: 'atomic-required'` and a resolver that reads the authorized tenant.
+Then apply soft-delete with `auditLifecycle: 'atomic-required'` on both the extension and module.
 Pass `tenancyTransactionCallback(tenancy, work)` to `withAuditTransaction()`. The callback binds
 the authorized tenant to the transaction's connection before the mutation. Inject the dedicated
 client into `SoftDeleteService` and keep the per-query tenancy extension on the ordinary client.

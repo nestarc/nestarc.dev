@@ -302,11 +302,11 @@ If the owner wraps Prisma's transaction client, return Prisma's numeric row coun
 
 ### Use a transaction opened by audit-log
 
-::: warning This example uses Tenancy 0.16.x
-Soft-delete 0.7.5 and 0.7.6 exclude Tenancy 0.18.0 from their peer range. Use this example only with compatible package versions. [Check optional integrations](./migration#check-optional-integrations)
-:::
+For tenant-scoped PostgreSQL deletes and restores, [install tenancy 0.18.0, audit-log 0.9.1 and soft-delete 0.7.7](/packages/audit-log/installation#optional-atomic-soft-delete-lifecycle). Use Node.js `^22.23.4 || ^24.22.1`, NestJS 10/11 and Prisma 6/7. If you use soft-delete 0.7.6, [upgrade it first](./migration#check-optional-integrations).
 
-Pass `tenancyTransactionCallback(tenancyService, work)` directly to the component opening the transaction. The published integration example uses tenancy 0.16.4, `audit-log@0.8.0`, and `soft-delete@0.7.6`. It derives a dedicated client from the same base Prisma client. Apply the audit extension first with `consistency: 'atomic-required'` and a tenant resolver that reads the authorized context. Then apply the soft-delete extension with `auditLifecycle: 'atomic-required'`. Keep the per-query tenancy extension on the client used for ordinary queries. [Integration guide](/guide/prisma-extension-chaining)
+Derive a dedicated client from the same base Prisma client. Apply the audit extension first with `consistency: 'atomic-required'` and a tenant resolver that reads the authorized context. Then apply the soft-delete extension with `auditLifecycle: 'atomic-required'`. Keep the per-query tenancy extension on the client used for ordinary queries. [Integration guide](/guide/prisma-extension-chaining)
+
+Pass `tenancyTransactionCallback(tenancyService, work)` directly to `withAuditTransaction()` so audit-log controls commit and rollback.
 
 ```typescript
 import { tenancyTransactionCallback } from '@nestarc/tenancy';
@@ -319,7 +319,7 @@ await lifecycle.withAuditTransaction(tenancyTransactionCallback(
 ));
 ```
 
-The wrapper reads the authorized tenant when the owner invokes it and passes through the owner's transaction client. It rejects a missing tenant context, a root Prisma client or a conflicting tenant binding before `work` runs. [Released composition and client typing](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.6/README.md#atomic-audit-log-integration)
+The wrapper reads the authorized tenant when the owner invokes it and passes through the owner's transaction client. It rejects a missing tenant context, a root Prisma client or a conflicting tenant binding before `work` runs. [Lifecycle client and transaction types](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.7/README.md#atomic-audit-log-integration)
 
 ### Delegated worker transactions
 

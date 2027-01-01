@@ -91,14 +91,14 @@ process termination, or a later rollback can therefore make event delivery diver
 database state. Do not call `AuditService.log()` from a listener and treat the result as atomic
 evidence.
 
-For tenant-scoped audit evidence, use tenancy 0.16.4, audit-log 0.8.0, and soft-delete 0.7.6. Apply audit-log before soft-delete on the lifecycle client and inject that client into `SoftDeleteModule`. Configure `auditLifecycle: 'atomic-required'`, bound bulk conversion with `auditMaxBatchRecords`, and pass `tenancyTransactionCallback()` to `withAuditTransaction()` before starting any lifecycle writes. [Atomic lifecycle setup](./installation#atomic-audit-lifecycle).
+For tenant-scoped audit evidence, use tenancy 0.18.0, audit-log 0.9.1, and soft-delete 0.7.7. Apply audit-log before soft-delete on the lifecycle client and inject that client into `SoftDeleteModule`. Configure `auditLifecycle: 'atomic-required'`, bound bulk conversion with `auditMaxBatchRecords`, and pass `tenancyTransactionCallback()` to `withAuditTransaction()` before starting any lifecycle writes. [Atomic lifecycle setup](./installation#atomic-audit-lifecycle).
 
 
 ---
 
 ## Testing
 
-For application integration tests on **0.7.6**, register the production `SoftDeleteModule`
+For application integration tests on **0.7.7**, register the production `SoftDeleteModule`
 with an imported provider module, just as the application does. Import assertions from
 `@nestarc/soft-delete/testing`, and give them the unextended database client so they can read
 both active and deleted rows.
@@ -226,7 +226,7 @@ shared context, Nest injection, cascade restore, and public types.
 
 ### Release compatibility checks
 
-The [0.7.6 source checkout](https://github.com/nestarc/nestjs-soft-delete/tree/v0.7.6) retains
+The [0.7.7 source checkout](https://github.com/nestarc/nestjs-soft-delete/tree/v0.7.7) retains
 its published audit-log 0.4.1 / tenancy 0.15.0 development baseline. `npm run test:e2e` runs
 the baseline PostgreSQL suite, while `npm run test:consumer:testing` verifies the packed
 root/testing boundary for CommonJS and ESM. These are source-checkout commands, not
@@ -238,7 +238,7 @@ Run it on Node.js 22.23.4 or 24.22.1 with `DATABASE_URL` pointing to a disposabl
 database; the source E2E suite creates and clears its fixture tables.
 
 ```bash
-# Published composition: tenancy 0.16.4, audit-log 0.8.0, Prisma 7.10.1 consumer.
+# Defaults for published packages are tenancy 0.18.0, audit-log 0.9.1 and Prisma 7.10.1.
 npm run test:tenancy-candidate:unit
 npm run test:e2e:tenancy-candidate -- \
   --report /tmp/soft-delete-lifecycle-report.json
@@ -248,10 +248,14 @@ npm run test:e2e:tenancy-candidate -- \
   --prisma-version 6.19.3 \
   --report /tmp/soft-delete-prisma6-report.json
 
-# Check an explicit tenancy candidate with the latest audit package.
+# Test a Tenancy upgrade before updating Audit Log.
+npm run test:e2e:tenancy-candidate -- \
+  --tenancy-version 0.18.0 --audit-log-version 0.8.0
+
+# Check an explicit tenancy candidate with the current audit package.
 npm run test:e2e:tenancy-candidate -- \
   --tenancy-tarball /absolute/path/to/tenancy-candidate.tgz \
-  --audit-log-version 0.8.0 \
+  --audit-log-version 0.9.1 \
   --report /tmp/soft-delete-candidate-report.json
 ```
 
@@ -260,11 +264,16 @@ and `--tenancy-tarball` are mutually exclusive; a tarball without an explicit au
 version retains the legacy audit-log baseline. `--prisma-version` selects the packed
 consumer's Prisma version; source E2E tests retain the repository toolchain.
 
-The [release fixture](https://github.com/nestarc/nestjs-soft-delete/tree/v0.7.6/test/consumer-audit-lifecycle)
-uses a restricted PostgreSQL role and FORCE RLS to check concurrent tenant isolation,
-missing or changed tenant rejection, restore and permanent deletion, and rollback on user or audit-write
-failure. CI runs Node.js 22.23.4 / 24.22.1 × Prisma 6.19.3 / 7.10.1; tagged publication runs
-both the baseline suite and the latest composition before publishing.
+The [release fixture](https://github.com/nestarc/nestjs-soft-delete/tree/v0.7.7/test/consumer-audit-lifecycle)
+checks generated Prisma transaction types and uses a restricted PostgreSQL role with FORCE RLS.
+It verifies concurrent tenant isolation, rejection of missing or changed tenant context, restore,
+permanent deletion and rollback after user or audit-write failures. A cross-tenant delete must
+leave both the target row and its audit history unchanged.
+
+[CI](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.7/.github/workflows/tenancy-candidate.yml)
+checks all 16 combinations of Tenancy 0.16.4/0.18.0, Audit Log 0.8.0/0.9.1, Node.js 22.23.4/24.22.1
+and Prisma 6.19.3/7.10.1 with NestJS 11.2.1. Tagged releases run the development baseline
+and all four Tenancy and Audit Log pairs with Prisma 7 before publication.
 
 ---
 

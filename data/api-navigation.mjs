@@ -64,7 +64,7 @@ export const apiNavigation = {
     },
   },
   'soft-delete': {
-    guide: ['Restore and purge', 'restore-purge'],
+    guide: ['Agent guide', 'agent-guide'],
     modules: {
       'index.md': 'Create the Prisma soft-delete extension and register SoftDeleteModule. Includes query-scope decorators, cascade and relation-filter options, service methods, and deletion lifecycle events.',
       'testing.md': 'Register TestSoftDeleteModule and use shared query-scope helpers with root imports in the same module format (CommonJS or ESM). Since 0.7.5, service tokens and context are shared and cascade configuration is honored. Use raw database delegates for deletion assertions; see the [application testing guide](/packages/soft-delete/events#testing).',
@@ -74,7 +74,7 @@ export const apiNavigation = {
     guide: ['Agent guide', 'agent-guide'],
     modules: {
       'cache.md': 'Configure TenantCacheInterceptor and SharedTenantCache for cache behavior that accounts for tenant context. Read the [caching guide](/packages/tenancy/caching) before sharing entries across tenants.',
-      'index.md': 'Configure tenant extraction, context, guards, Prisma isolation and tenant propagation. Use tenancyTransaction to open a transaction or tenancyTransactionCallback to bind an existing one. [Migrate from automatic transaction detection](/packages/tenancy/migration#upgrade-to-0-17-0) before upgrading. The [audit and soft-delete integration](/guide/prisma-extension-chaining) uses Tenancy 0.16.4.',
+      'index.md': 'Configure tenant extraction, context, guards, Prisma isolation and tenant propagation. Use tenancyTransaction to open a transaction or tenancyTransactionCallback to bind an existing one. [Migrate from automatic transaction detection](/packages/tenancy/migration#upgrade-to-0-17-0) before upgrading. The [audit and soft-delete integration](/guide/prisma-extension-chaining) uses Tenancy 0.18.0, Audit Log 0.9.1 and Soft Delete 0.7.7.',
       'testing.md': 'Use TestTenancyModule, withTenant, and expectTenantIsolation to supply tenant context and verify isolation in application tests.',
     },
   },

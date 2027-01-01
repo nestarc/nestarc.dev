@@ -1,0 +1,113 @@
+{
+  "kind": "nestarc.adoption-card",
+  "schemaVersion": 1,
+  "slug": "soft-delete",
+  "forVersion": "0.7.7",
+  "reviewedOn": "2027-01-01",
+  "searchTerms": [
+    "NestJS Prisma soft delete",
+    "Prisma deletedAt",
+    "trash bin admin restore",
+    "purge expired records",
+    "Prisma 소프트 삭제",
+    "휴지통 복원"
+  ],
+  "useWhen": [
+    "Several models need shared filters for normal reads, an administrator trash view, restore and retention."
+  ],
+  "avoidWhen": [
+    "A single repository already handles deletedAt consistently and passes the same checks.",
+    "The app needs automatic to-one filtering or nested write interception.",
+    "A required peer falls outside the release ranges. This includes NestJS 12, Tenancy 0.17.x and Audit Log 0.9.0."
+  ],
+  "hostOwns": [
+    "Migrate nullable deletedAt and optional deletedBy fields and decide whether deleted rows reserve unique values.",
+    "Use the same extended Prisma client for reads, deletes and SoftDeleteService. Base client deletes are permanent.",
+    "Authorize trash and restore routes separately. @OnlyDeleted() changes query filtering.",
+    "Set a retention policy and review foreign keys before scheduling permanent purge."
+  ],
+  "conditionalVerification": {
+    "tenantAudit": "Use Tenancy 0.18.0 and Audit Log 0.9.1 on Node ^22.23.4 || ^24.22.1, NestJS 10/11 and Prisma 6/7. Bind tenant scope inside withAuditTransaction using tenancyTransactionCallback. Verify cross-tenant denial and rollback before rollout.",
+    "deletedBy": "Authenticate before the actor middleware. A guard that first sets req.user runs too late.",
+    "toManyReads": "Enable relationFilters with full DMMF. Test include and select with a deleted child.",
+    "cascadeRestore": "Seed children independently deleted 500 ms and 3 seconds before the parent. The ±1 second window can revive the first. For exact membership keep cascade off and persist a deletion operation ID in an application transaction."
+  },
+  "example": {
+    "sha256": "fb85e5cb2756e7de8aa14e9b1e23f88d279cd8acf4a005ef0483c10fa1dbd728",
+    "testedWith": {
+      "node": "24.23.0",
+      "npm": "11.21.3",
+      "nest": "11.2.12",
+      "prisma": "7.10.1",
+      "postgres": "16.16"
+    },
+    "scope": "One Article model with cascade disabled. Test relations, tenancy and audit integration separately.",
+    "requiredEnv": [
+      "DATABASE_URL"
+    ],
+    "requires": "Disposable PostgreSQL on localhost or 127.0.0.1 with schema creation privileges. Include the database name and omit URL query parameters.",
+    "workingDirectory": "examples/trash-bin",
+    "commands": [
+      "npm ci --strict-peer-deps",
+      "npm test"
+    ],
+    "expectedExitCode": 0,
+    "url": "https://nestarc.dev/examples/soft-delete-0.7.7.zip"
+  },
+  "verification": [
+    "Anonymous delete returns 401. After an admin deletes the article, normal reads hide it and deletedBy is editor.",
+    "Members receive 403 on trash and restore. An admin can list and restore the article. Normal reads see it again and deletedBy is null.",
+    "Purge removes only rows strictly older than the 30-day cutoff. The active row and the row at the cutoff survive."
+  ],
+  "rollback": [
+    "Pause purge and writes. Restore the previous lockfile and keep filtering deleted rows.",
+    "Preserve deletion markers during recovery. Recover purged rows from a backup."
+  ],
+  "package": "@nestarc/soft-delete",
+  "supportStatus": "Supported",
+  "release": {
+    "name": "@nestarc/soft-delete",
+    "version": "0.7.7",
+    "gitHead": "1a368ced7c7ca5d841935301bcf65f62672d4d3a",
+    "integrity": "sha512-mbEhTmxT5FM7p/syRhPu7DJRYzVtwFJuJaIUyEOrqsHzIC51Pfk4VeOZ8j7TXiQZxTbmGTr1VfSUbrmLSh9mhQ==",
+    "engines": {
+      "node": "^20.19.0 || ^22.12.0 || >=24.0.0"
+    },
+    "peerDependencies": {
+      "rxjs": "^7.0.0",
+      "@nestjs/core": "^10.0.0 || ^11.0.0",
+      "@nestjs/common": "^10.0.0 || ^11.0.0",
+      "@prisma/client": "^5.0.0 || ^6.0.0 || ^7.0.0",
+      "@nestarc/tenancy": "^0.15.0 || ^0.16.0 || ^0.18.0",
+      "reflect-metadata": "^0.1.13 || ^0.2.0",
+      "@nestarc/audit-log": "^0.4.1 || ^0.5.0 || ^0.6.0 || ^0.7.0 || ^0.8.0 || ^0.9.1",
+      "@nestjs/event-emitter": "^2.0.0 || ^3.0.0"
+    },
+    "peerDependenciesMeta": {
+      "@nestarc/tenancy": {
+        "optional": true
+      },
+      "@nestarc/audit-log": {
+        "optional": true
+      },
+      "@nestjs/event-emitter": {
+        "optional": true
+      }
+    }
+  },
+  "api": {
+    "package": "@nestarc/soft-delete",
+    "slug": "soft-delete",
+    "repository": "nestjs-soft-delete",
+    "version": "0.7.7",
+    "tag": "v0.7.7",
+    "commit": "1a368ced7c7ca5d841935301bcf65f62672d4d3a"
+  },
+  "manifest": "https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.7/package.json",
+  "guides": {
+    "en": "https://nestarc.dev/packages/soft-delete/agent-guide",
+    "ko": "https://nestarc.dev/ko/packages/soft-delete/agent-guide"
+  },
+  "install": "npm install --save-exact --strict-peer-deps @nestarc/soft-delete@0.7.7",
+  "unlistedCombinations": "unknown"
+}

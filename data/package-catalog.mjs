@@ -136,7 +136,7 @@ export const packageCatalog = [
   {
     slug: 'soft-delete',
     repository: 'nestjs-soft-delete',
-    version: '0.7.6',
+    version: '0.7.7',
     releaseProvenance: 'gitHead',
     supportStatus: 'Supported',
     apiStatus: 'Generated',

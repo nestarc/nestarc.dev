@@ -72,7 +72,7 @@ Both paths include actor and tenant context, sensitive-field masking, and an API
 - **Recover after commit.** An Outbox worker delivers a fixed summary with stable audit identity; consumers deduplicate at-least-once delivery by tenant and audit ID.
 - **Keep existing adoption paths.** Without `delivery`, existing manual, automatic, SQL Server, export, and stream APIs retain their behavior.
 
-Follow [Atomic Outbox Delivery](./atomic-outbox) for the released audit-log 0.9.1 / Outbox 0.4.1 example, payload limits, and managed transaction requirements. Read [Migrating to 0.9.1](./migration) before enabling delivery. Soft-delete 0.7.6 still requires the separately pinned audit-log 0.8.0 lifecycle recipe below.
+Follow [Atomic Outbox Delivery](./atomic-outbox) for the released audit-log 0.9.1 / Outbox 0.4.1 example, payload limits, and managed transaction requirements. Read [Migrating to 0.9.1](./migration) before enabling delivery.
 
 ## Introduced in 0.8.0 {#whats-new-in-0-8-0}
 
@@ -113,7 +113,7 @@ The [standalone example](./quickstart) works independently of Actions.
 - [Atomic Outbox Delivery](./atomic-outbox) — stage new audit events with the producer transaction and recover downstream delivery.
 - [Streaming export](./streaming-export) and [durable streams](./durable-streams) — exports and checkpointed delivery, including polling limits.
 - [Retention](./retention) — append-only storage, privileges, and partition maintenance.
-- [Soft-delete integration](./auto-tracking#atomic-soft-delete-lifecycle) — separately pinned tenancy 0.16.4 / audit-log 0.8.0 / soft-delete 0.7.6 lifecycle recipe. Soft-delete 0.7.6 excludes audit-log 0.9.x.
+- [Soft-delete integration](./auto-tracking#atomic-soft-delete-lifecycle) — record tenant-scoped deletes and restores with tenancy 0.18.0, audit-log 0.9.1 and soft-delete 0.7.7 on NestJS 10/11 and Prisma 6/7.
 - [Benchmark guide](./benchmark) — measure the atomic path against an unaudited transaction.
 - [Agent guide](./agent-guide) — version-pinned integration checklist for coding agents.
 

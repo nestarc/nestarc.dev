@@ -301,7 +301,7 @@ for entry in "${PACKAGES[@]}"; do
   # These packages have maintained usage guides outside the API tree. Avoid copying
   # the release README and every linked guide/example into duplicate media.
   TYPEDOC_OPTIONS=(--options "$BASE_CONFIG" --tsconfig "$TSCONFIG" --skipErrorChecking)
-  if [ "$PKG" = "tenancy" ] || [ "$PKG" = "feature-flag" ] || [ "$PKG" = "inbox" ] || [ "$PKG" = "data-subject" ] || [ "$PKG" = "actions" ]; then
+  if [ "$PKG" = "tenancy" ] || [ "$PKG" = "soft-delete" ] || [ "$PKG" = "feature-flag" ] || [ "$PKG" = "inbox" ] || [ "$PKG" = "data-subject" ] || [ "$PKG" = "actions" ]; then
     TYPEDOC_OPTIONS+=(--readme none --entryFileName modules)
   fi
   if [ "$PKG" = "audit-log" ] || [ "$PKG" = "rag" ]; then
@@ -452,12 +452,12 @@ for entry in "${PACKAGES[@]}"; do
     ' "$OUT_DIR" "$VERSION" "$SOURCE_COMMIT"
   fi
 
-  if [ "$PKG" = "tenancy" ]; then
+  if [ "$PKG" = "tenancy" ] || [ "$PKG" = "soft-delete" ]; then
     node -e '
       const { writeFileSync } = require("node:fs");
-      const [outputPath, version, commit] = process.argv.slice(1);
-      writeFileSync(outputPath, `# @nestarc/tenancy ${version} release source\n\nThe API signatures and source links are generated from the immutable published release recorded in [the provenance file](https://github.com/nestarc/nestarc.dev/blob/main/api/tenancy/.generated.json).\n\nRead the [release README](https://github.com/nestarc/nestjs-tenancy/blob/${commit}/README.md) for the original package introduction. For integration, use [Installation](https://nestarc.dev/packages/tenancy/installation), [the agent guide](https://nestarc.dev/packages/tenancy/agent-guide), and [the public API modules](https://nestarc.dev/api/tenancy/modules).\n`);
-    ' "$OUT_DIR/README.md" "$VERSION" "$SOURCE_COMMIT"
+      const [outputPath, version, commit, slug, repo] = process.argv.slice(1);
+      writeFileSync(outputPath, `# @nestarc/${slug} ${version} release source\n\nThe API signatures and source links are generated from the immutable published release recorded in [the provenance file](https://github.com/nestarc/nestarc.dev/blob/main/api/${slug}/.generated.json).\n\nRead the [release README](https://github.com/nestarc/${repo}/blob/${commit}/README.md) for the original package introduction. For integration, use [Installation](https://nestarc.dev/packages/${slug}/installation), [the agent guide](https://nestarc.dev/packages/${slug}/agent-guide), and [the public API modules](https://nestarc.dev/api/${slug}/modules).\n`);
+    ' "$OUT_DIR/README.md" "$VERSION" "$SOURCE_COMMIT" "$PKG" "$REPO"
   fi
 
   if [ "$PKG" = "inbox" ]; then

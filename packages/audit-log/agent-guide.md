@@ -55,10 +55,10 @@ or [SQL Server guide](./sql-server).
     deduplication and CDC or reconciliation for historical capture. New opted-in producer writes can
     use [Atomic Outbox Delivery](./atomic-outbox) without relying on an audit timestamp checkpoint. Load required checkpoints before
     [retention](./retention); missing checkpoints must stop pruning.
-12. For tenant-scoped PostgreSQL lifecycle writes, pin tenancy 0.16.4, audit-log 0.8.0, and
-    soft-delete 0.7.6 with strict peer installation. This is a separate 0.8.0 recipe: soft-delete
-    0.7.6 excludes audit-log 0.9.x. Upgrade soft-delete from 0.7.5 or earlier first;
-    this composition supports NestJS 10/11 and Prisma 6/7. Create a dedicated
+12. For tenant-scoped PostgreSQL lifecycle writes, pin tenancy 0.18.0, audit-log 0.9.1, and
+    soft-delete 0.7.7 with strict peer checks. Use NestJS 10/11 and Prisma 6/7. The combination
+    excludes NestJS 12, tenancy 0.17.x and audit-log 0.9.0. Upgrade soft-delete first when
+    [migrating from 0.7.6](./migration#upgrade-audited-deletes-and-restores). Create a dedicated
     audit-log → soft-delete client, inject it into `SoftDeleteService`, and pass
     `tenancyTransactionCallback(tenancy, work)` directly to its `withAuditTransaction()`.
     [Lifecycle recipe](./auto-tracking#atomic-soft-delete-lifecycle)

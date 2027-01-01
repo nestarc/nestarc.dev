@@ -19,37 +19,22 @@ For the database rules and client boundary behind a production setup, read [Pris
 ::: tip Documented release
 Documented package version: <PackageVersion slug="soft-delete" />
 
-Version **0.7.6** adds audit-log 0.8.0 compatibility while retaining all previous peer ranges.
-The current PostgreSQL lifecycle composition uses **tenancy 0.16.4, audit-log 0.8.0, and
-soft-delete 0.7.6**. Its public `tenancyTransactionCallback()` binds the authorized tenant
-inside audit-log's transaction on a dedicated audit-log → soft-delete client.
+Version **0.7.7** adds optional support for Tenancy `^0.18.0` and Audit Log `^0.9.1`.
+It keeps the earlier peer ranges and requires no soft-delete schema changes.
+Standalone soft-delete supports NestJS 10/11 and Prisma 5/6/7.
 
-The release validates this composition with strict peer installation and packed PostgreSQL
-consumers on Node.js 22.23.4 / 24.22.1 and Prisma 6.19.3 / 7.10.1. Coverage includes tenant
-isolation under FORCE RLS, restore and permanent deletion, and rollback after user or audit-write failures.
-The existing audit-log 0.4.1 / tenancy 0.15.0 development baseline remains in place.
-[Release integration fixture](https://github.com/nestarc/nestjs-soft-delete/tree/v0.7.6/test/consumer-audit-lifecycle)
+For [tenant-scoped audit records](./installation#atomic-audit-lifecycle), use **tenancy 0.18.0,
+audit-log 0.9.1 and soft-delete 0.7.7** on Node.js `^22.23.4 || ^24.22.1`, NestJS 10/11
+and Prisma 6/7. Apply audit-log before soft-delete on a dedicated client and pass
+`tenancyTransactionCallback()` to `withAuditTransaction()` to bind the authorized tenant
+inside the transaction.
 
-Version 0.7.5 introduced shared service tokens and context between root and `/testing`
-imports within each module format, plus the configured cascade provider in
-`TestSoftDeleteModule`. These fixes remain available in 0.7.6; see
-[testing setup and the 0.7.4 migration boundary](./events#testing).
-
-No soft-delete schema or lifecycle protocol migration is required from 0.7.5. NestJS 10/11,
-Prisma 5/6/7, and tenancy `^0.15.0 || ^0.16.0` remain supported. This peer range excludes Tenancy 0.18.0. See the
-[0.7.6 release source](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.6/CHANGELOG.md)
-and [compatibility guide](./installation#compatibility) before upgrading a composed client.
+[Upgrade from 0.7.6](./installation#upgrade-to-0-7-7) · [PostgreSQL integration checks](./events#release-compatibility-checks) · [Release notes](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.7/CHANGELOG.md)
 :::
 
-For transaction-bound audit evidence, follow the [atomic lifecycle setup](./installation#atomic-audit-lifecycle) with the documented version pairing.
-
----
-
-::: info Audit-log 0.9.x boundary
-Soft-delete 0.7.6 does not include audit-log 0.9.x in its optional peer range. Keep the
-verified lifecycle combination on audit-log 0.8.0; do not bypass strict peer validation.
-The new [audit-to-Outbox path](/packages/audit-log/atomic-outbox) has a separate scope.
-:::
+NestJS 12, Tenancy 0.17.x and Audit Log 0.9.0 remain outside the supported ranges. Check
+[compatibility](./installation#compatibility) before upgrading. The [audit-to-Outbox guide](/packages/audit-log/atomic-outbox)
+covers delivery separately.
 
 ## Features
 
@@ -81,6 +66,7 @@ notes to design a comparison for your own data before drawing performance conclu
 - [Relation Filters](./relation-filters) — filter soft-deleted children in nested reads
 - [Cascade & Unique Constraints](./cascade) — cascade behavior and active-row uniqueness
 - [Restore, Force Delete & Purge](./restore-purge) — single and bulk recovery operations
+- [Testing and migration from 0.7.4](./events#testing) — shared service tokens and cascade restore in `TestSoftDeleteModule` since 0.7.5
 - [Upgrade to 0.6](./release-0.6) — Prisma 7 and explicit DMMF migration notes
 - [v0.5 Upgrade & Resolved Issues](./release-0.5) — changes, fixes, and adoption checklist
 - [API Reference](/api/soft-delete/) — generated TypeScript documentation
@@ -92,7 +78,7 @@ notes to design a comparison for your own data before drawing performance conclu
 In an existing NestJS 10/11 app with Prisma 5/6/7, keep the installed framework versions. NestJS 12 falls outside this release's peer range.
 
 ```bash
-npm install --save-exact --strict-peer-deps @nestarc/soft-delete@0.7.6
+npm install --save-exact --strict-peer-deps @nestarc/soft-delete@0.7.7
 npm ls @nestarc/soft-delete @nestjs/common @nestjs/core @prisma/client
 ```
 

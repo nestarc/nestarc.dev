@@ -168,4 +168,6 @@ Inventory API handlers, jobs, scripts, and related-model writes that change the 
 | Exclusions | Untracked models and `@NoAudit()` paths do not generate automatic records. Explicit manual events remain explicit calls. |
 | Best-effort | It is non-atomic and may retain success records or stale transaction-local diffs after rollback. |
 
-Review the [automatic tracking contract](./auto-tracking) for supported operations. The optional soft-delete lifecycle recipe remains separately pinned to audit-log 0.8.0; soft-delete 0.7.6 excludes 0.9.x. Once the first workflow is verified, add [history queries](./query-api), [Atomic Outbox Delivery](./atomic-outbox), [exports](./streaming-export), or [retention](./retention) as needed on PostgreSQL. SQL Server supports the history-query path; automatic tracking, Outbox delivery, scan/export, and retention remain unsupported.
+Review the [automatic tracking contract](./auto-tracking) for supported operations. For [tenant-scoped deletes and restores](./auto-tracking#atomic-soft-delete-lifecycle), use soft-delete 0.7.7 with tenancy 0.18.0 and audit-log 0.9.1 on NestJS 10/11 and Prisma 6/7.
+
+Once the first workflow is verified, add [history queries](./query-api), [Atomic Outbox Delivery](./atomic-outbox), [exports](./streaming-export), or [retention](./retention) as needed on PostgreSQL. SQL Server supports the history-query path; automatic tracking, Outbox delivery, scan/export, and retention remain unsupported.

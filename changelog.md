@@ -11,14 +11,14 @@ Version history for all nestarc packages. Each package follows [Semantic Version
 
 These are releases of **nestarc's NestJS libraries**. For the NestJS framework itself, use the [NestJS release history](https://github.com/nestjs/nest/releases).
 
-All **17 published packages** (16 SaaS libraries and one Labs tool) matched npm's `latest` tags on **2026-12-28**. Publication dates below use UTC. **Documented version** identifies this site's API scope. Review each package's migration guidance before upgrading, especially [Tenancy's Prisma transaction changes](#nestarc-tenancy) and idempotency 1.0's coordinated storage cutover.
+All **17 published packages** (16 SaaS libraries and one Labs tool) matched npm's `latest` tags on **2027-01-01**. Publication dates below use UTC. **Documented version** identifies this site's API scope. Review each package's migration guidance before upgrading, especially [Tenancy's Prisma transaction changes](#nestarc-tenancy) and idempotency 1.0's coordinated storage cutover.
 
 | Package and history | npm release · published | Documented version | Covered changes and next step |
 |---|---|---|---|
 | [tenancy](#nestarc-tenancy) | [0.18.0](https://www.npmjs.com/package/@nestarc/tenancy/v/0.18.0) · 2026-12-28 | 0.18.0 | Check Prisma RLS in CI, keep shared tables read-only and preview setup offline. [Upgrade guide](/packages/tenancy/migration#upgrade-to-0-18-0). |
 | [safe-response](#nestarc-safe-response) | [0.16.0](https://www.npmjs.com/package/@nestarc/safe-response/v/0.16.0) · 2026-10-02 | 0.16.0 | Corrected payload, OpenAPI, status, and deprecation contracts; [setup](./packages/safe-response/installation) |
 | [pagination](#nestarc-pagination) | [0.4.0](https://www.npmjs.com/package/@nestarc/pagination/v/0.4.0) · 2026-12-24 | 0.4.0 | NestJS 12 and Prisma `$extends` support. [Check custom counts](/packages/pagination/installation#upgrading-to-0-4-0). |
-| [soft-delete](#nestarc-soft-delete) | [0.7.6](https://www.npmjs.com/package/@nestarc/soft-delete/v/0.7.6) · 2026-11-15 | 0.7.6 | Audit-log 0.8.0 / tenancy 0.16.4 compatibility with PostgreSQL isolation and rollback checks; [upgrade](./packages/soft-delete/installation#compatibility) |
+| [soft-delete](#nestarc-soft-delete) | [0.7.7](https://www.npmjs.com/package/@nestarc/soft-delete/v/0.7.7) · 2027-01-01 | 0.7.7 | Use Tenancy 0.18.0 and Audit Log 0.9.1 for audited PostgreSQL deletes and restores. [Upgrade from 0.7.6](./packages/soft-delete/installation#upgrade-to-0-7-7). |
 | [idempotency](#nestarc-idempotency) | [1.2.0](https://www.npmjs.com/package/@nestarc/idempotency/v/1.2.0) · 2026-12-19 | 1.2.0 | Guard PostgreSQL writes with the request's processing lease. [Upgrade from 1.1](/packages/idempotency/migration#upgrade-to-1-2-0). |
 | [audit-log](#nestarc-audit-log) | [0.9.1](https://www.npmjs.com/package/@nestarc/audit-log/v/0.9.1) · 2026-12-18 | 0.9.1 | Fix NestJS 12 NodeNext route types and PostgreSQL UTC query and scan boundaries. [Run the example](/packages/audit-log/quickstart) |
 | [api-keys](#nestarc-api-keys) | [0.4.0](https://www.npmjs.com/package/@nestarc/api-keys/v/0.4.0) · 2026-08-31 | 0.4.0 | Prisma 6/7 support; [upgrade](./packages/api-keys/installation#upgrade-to-0-4) |
@@ -298,14 +298,13 @@ The installation guide now covers adding tenancy to an existing PostgreSQL/Prism
 
 ## @nestarc/audit-log
 
-> **Current documentation status (2026-12-18): 0.9.1.** PostgreSQL automatic tracking is Supported
-> for `atomic-required` writes through `withAuditTransaction()`; `best-effort` remains non-atomic.
+> **Audit Log 0.9.1** supports PostgreSQL automatic tracking
+> for `atomic-required` writes through `withAuditTransaction()`. The `best-effort` mode remains non-atomic.
 > PostgreSQL and SQL Server support manual logging, managed manual transactions, and history
 > queries. SQL Server automatic tracking, scan/export, retention, and partitioning remain unsupported.
 > For atomic soft-delete operations, the [PostgreSQL integration guide](/guide/prisma-extension-chaining)
-> pins tenancy 0.16.4, audit-log 0.8.0, and soft-delete 0.7.6. Upgrade soft-delete to 0.7.6
-> before adding audit-log 0.8.0; the earlier peer ranges exclude it. Soft-delete 0.7.6 does not
-> include audit-log 0.9.x in its peer range, so that lifecycle recipe stays on 0.8.0.
+> uses tenancy 0.18.0, audit-log 0.9.1 and soft-delete 0.7.7. When moving from soft-delete 0.7.6,
+> [upgrade soft-delete first](/packages/soft-delete/installation#upgrade-to-0-7-7).
 
 ### 0.9.1 — 2026-12-18
 
@@ -490,6 +489,16 @@ The installation guide now covers adding tenancy to an existing PostgreSQL/Prism
 ---
 
 ## @nestarc/soft-delete
+
+### 0.7.7 — 2027-01-01
+
+- Add optional support for Tenancy `^0.18.0` and Audit Log `^0.9.1` while keeping the existing peer ranges and standalone runtime requirements. No soft-delete schema change is required.
+- Pass `tenancyTransactionCallback()` to `withAuditTransaction()` for tenant-scoped writes. The current combination requires Node.js `^22.23.4 || ^24.22.1`, NestJS 10/11 and Prisma 6/7.
+- Verify 16 PostgreSQL combinations across Tenancy 0.16.4/0.18.0, Audit Log 0.8.0/0.9.1, Node.js 22.23.4/24.22.1 and Prisma 6.19.3/7.10.1. Check generated transaction types and confirm a cross-tenant delete leaves the target row and its audit history unchanged.
+- Add a [PostgreSQL trash bin example](/packages/soft-delete/agent-guide#try-it) with admin restore, actor tracking and a 30-day purge cutoff.
+- Remove absolute build paths from CommonJS source maps and restore the original package manifest before packing the test dependency.
+
+[Release notes](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.7/CHANGELOG.md) · [Upgrade from 0.7.6](/packages/soft-delete/installation#upgrade-to-0-7-7) · [PostgreSQL verification](/packages/soft-delete/events#release-compatibility-checks)
 
 ### 0.7.6 — 2026-11-15
 

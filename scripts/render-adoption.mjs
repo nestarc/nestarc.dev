@@ -72,7 +72,7 @@ export function buildCard({ card, pkg, api, release, example }) {
   }
   if (slug === 'soft-delete') {
     for (const key of ['useWhen', 'avoidWhen', 'hostOwns', 'verification', 'rollback']) assert.ok(strings(card[key]), key)
-    for (const key of ['deletedBy', 'toManyReads', 'cascadeRestore']) assert.ok(text(card.conditionalVerification[key]), key)
+    for (const key of ['deletedBy', 'toManyReads', 'cascadeRestore', 'tenantAudit']) assert.ok(text(card.conditionalVerification[key]), key)
     assert.match(card.example.sha256, /^[a-f0-9]{64}$/)
     assert.equal(example.sha256, card.example.sha256, 'Review the trash bin example')
     const guide = '/packages/soft-delete/agent-guide'
@@ -177,6 +177,8 @@ function guide(card, lang, json) {
     t('Check the lockfile and optional peers in both directions. Use NodeNext for NestJS 12. These package versions require a different Tenancy range. Keep strict peer checks enabled.',
       '잠금 파일에서 선택 의존성까지 양방향으로 확인하세요. NestJS 12에는 NodeNext를 사용하세요. 다음 버전은 다른 Tenancy 범위를 요구하므로 함께 설치하지 마세요. 엄격한 peer 검사를 유지하세요.'), '',
     list(conflicts), '',
+    t('For Tenancy 0.18.0, [upgrade soft-delete to 0.7.7](/packages/soft-delete/installation#upgrade-to-0-7-7) before upgrading Tenancy. The Inbox constraint still applies.',
+      'Tenancy 0.18.0을 도입하려면 먼저 [소프트 삭제 패키지를 0.7.7로 업그레이드](/ko/packages/soft-delete/agent-guide#install)하세요. Inbox의 버전 제약은 그대로 적용됩니다.'), '',
     link(t('Peer constraints', '버전 제약'), 0) + ' · ' + link(t('Consumer tests', '설치·컴파일 시험'), 1) + ' · ' + link(t('Worker test', '워커 시험'), 2), '',
     t(`The ${card.combinations.length} consumer combinations simulate transactions. The separate PostgreSQL worker test covers ${worker}. Other database combinations are unverified here.`,
       `설치·컴파일 시험 ${card.combinations.length}개 조합은 트랜잭션을 모의 실행합니다. 별도 PostgreSQL 워커 시험은 ${worker} 조합에서 수행했습니다. 나머지 조합의 DB 동작은 이 자료로 확인할 수 없습니다.`), '',

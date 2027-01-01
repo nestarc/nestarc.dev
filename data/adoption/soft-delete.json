@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "slug": "soft-delete",
-  "forVersion": "0.7.6",
+  "forVersion": "0.7.7",
   "reviewedOn": "2027-01-01",
   "searchTerms": [
     "NestJS Prisma soft delete",
@@ -17,7 +17,7 @@
   "avoidWhen": [
     "A single repository already handles deletedAt consistently and passes the same checks.",
     "The app needs automatic to-one filtering or nested write interception.",
-    "A required peer falls outside the release ranges. This includes NestJS 12, Tenancy 0.18.0 and Audit Log 0.9.x."
+    "A required peer falls outside the release ranges. This includes NestJS 12, Tenancy 0.17.x and Audit Log 0.9.0."
   ],
   "hostOwns": [
     "Migrate nullable deletedAt and optional deletedBy fields and decide whether deleted rows reserve unique values.",
@@ -26,12 +26,13 @@
     "Set a retention policy and review foreign keys before scheduling permanent purge."
   ],
   "conditionalVerification": {
+    "tenantAudit": "Use Tenancy 0.18.0 and Audit Log 0.9.1 on Node ^22.23.4 || ^24.22.1, NestJS 10/11 and Prisma 6/7. Bind tenant scope inside withAuditTransaction using tenancyTransactionCallback. Verify cross-tenant denial and rollback before rollout.",
     "deletedBy": "Authenticate before the actor middleware. A guard that first sets req.user runs too late.",
     "toManyReads": "Enable relationFilters with full DMMF. Test include and select with a deleted child.",
     "cascadeRestore": "Seed children independently deleted 500 ms and 3 seconds before the parent. The ±1 second window can revive the first. For exact membership keep cascade off and persist a deletion operation ID in an application transaction."
   },
   "example": {
-    "sha256": "7ac2bc42e096c261a320f468c30dae893265b995897fd68a5c32569083bdd957",
+    "sha256": "fb85e5cb2756e7de8aa14e9b1e23f88d279cd8acf4a005ef0483c10fa1dbd728",
     "testedWith": {
       "node": "24.23.0",
       "npm": "11.21.3",

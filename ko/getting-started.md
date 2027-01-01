@@ -43,7 +43,7 @@ Prisma와 PostgreSQL 행 수준 보안(RLS)을 적용한 NestJS `/users` API를 
 
 ### 1단계: 설치
 
-기존 앱에서 `interactiveTransactionSupport: true`를 사용한다면 0.16.7에서 먼저 [Prisma 트랜잭션 호출을 변경](/ko/packages/tenancy/#upgrade-to-0-17-0)하세요. Soft Delete나 Inbox를 함께 쓴다면 [지원 버전(영문)](/packages/tenancy/migration#check-optional-integrations)도 확인하세요.
+기존 앱에서 `interactiveTransactionSupport: true`를 사용한다면 0.16.7에서 먼저 [Prisma 트랜잭션 호출을 변경](/ko/packages/tenancy/#upgrade-to-0-17-0)하세요. Soft Delete 0.7.6을 사용 중이라면 Tenancy 0.18.0 설치 전에 0.7.7로 올리세요. Inbox 0.2.0을 함께 사용한다면 [호환되는 Tenancy 버전(영문)](/packages/tenancy/migration#check-optional-integrations)은 여전히 `^0.16.2`입니다.
 
 NestJS 앱에서 PostgreSQL과 Prisma 6 또는 7을 이미 사용한다면 Tenancy만 설치하고 실제 의존성 버전을 확인하세요.
 
@@ -279,7 +279,7 @@ Actions의 NestJS 요구사항은 `^11.2.8` 또는 `^12.0.1`입니다. Idempoten
 ### 다른 도입 예제
 
 - [Pagination 0.4.0으로 목록 나눠 보기](/ko/packages/pagination/) — 앞에서 만든 `/users` API에 정렬과 필터를 추가할 때는 테넌트별로 격리된 `this.prisma.client.user`를 전달하세요.
-- [삭제·복구와 감사 기록을 같은 트랜잭션에 저장하기](/guide/prisma-extension-chaining) — tenancy 0.16.4, audit-log 0.8.0, soft-delete 0.7.6으로 검증한 NestJS 10·11 예제입니다. soft-delete 0.7.6은 tenancy 0.18.0과 audit-log 0.9.x를 지원하지 않습니다.
+- [삭제·복구와 감사 기록을 같은 트랜잭션에 저장하기(영문)](/guide/prisma-extension-chaining) — NestJS 10·11과 Prisma 6·7에서 Tenancy 0.18.0, Audit Log 0.9.1, Soft Delete 0.7.7을 함께 사용합니다. `withAuditTransaction()`에 `tenancyTransactionCallback()`을 전달해 같은 트랜잭션에 테넌트를 설정하세요.
 - [테넌트 추출기](/packages/tenancy/extractors) — 헤더, 서브도메인, JWT, 커스텀 전략
 - [라이프사이클 훅](/packages/tenancy/lifecycle-hooks) — 테넌트 해석 이벤트 처리
 - [RBAC](/packages/rbac/) — 테넌트 인식 역할, 권한, 리소스 범위 guard

@@ -47,6 +47,8 @@ Node.js `^22.23.4 || ^24.22.1` · NestJS common/core `^10.0.0 || ^11.0.0 || ^12.
 - `@nestarc/soft-delete@0.7.6` → `^0.15.0 || ^0.16.0`
 - `@nestarc/inbox@0.2.0` → `^0.16.2`
 
+Tenancy 0.18.0을 도입하려면 먼저 [소프트 삭제 패키지를 0.7.7로 업그레이드](/ko/packages/soft-delete/agent-guide#install)하세요. Inbox의 버전 제약은 그대로 적용됩니다.
+
 [버전 제약](/packages/tenancy/migration#check-optional-integrations) · [설치·컴파일 시험](/packages/tenancy/migration#verified-package-combinations) · [워커 시험](/packages/tenancy/installation#delegated-worker-transactions)
 
 설치·컴파일 시험 6개 조합은 트랜잭션을 모의 실행합니다. 별도 PostgreSQL 워커 시험은 NestJS 12.7.2 + Prisma 7.10.1 조합에서 수행했습니다. 나머지 조합의 DB 동작은 이 자료로 확인할 수 없습니다.

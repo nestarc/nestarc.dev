@@ -1,11 +1,11 @@
 # @nestarc/soft-delete
 
 <!-- api-context:start -->
-API reference for `@nestarc/soft-delete` **0.7.6**. Prisma soft-delete with relation filters, cascade, bulk restore, purge, events, and optional atomic audit lifecycles.
+API reference for `@nestarc/soft-delete` **0.7.7**. Prisma soft-delete with relation filters, cascade, bulk restore, purge, events, and optional atomic audit lifecycles.
 
 ## Start here
 
-Install the documented release with `npm install @nestarc/soft-delete@0.7.6`. Follow [Installation](/packages/soft-delete/installation) for peer dependencies and application setup, then read [Restore and purge](/packages/soft-delete/restore-purge) for usage decisions and examples.
+Install the documented release with `npm install @nestarc/soft-delete@0.7.7`. Follow [Installation](/packages/soft-delete/installation) for peer dependencies and application setup, then read [Agent guide](/packages/soft-delete/agent-guide) for usage decisions and examples.
 
 Choose an import path below to find its exported signatures and types. The root package contains the main application APIs; named subpaths group the additional integrations and utilities. The reference is generated from the published release, with source links pinned to its commit.
 <!-- api-context:end -->

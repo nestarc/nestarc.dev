@@ -21,6 +21,8 @@ description: "@nestarc/tenancy 0.18.0에서 Prisma 트랜잭션 자동 감지를
 - `tenancy check`는 공유 표시가 있는 테이블의 `GRANT SELECT`를 허용합니다. 쓰기 권한이 추가될 때 실패하게 하려면 `sharedModels`와 `readOnlySharedModels` 양쪽에 모델을 지정하고 읽기 전용 주석을 유지하세요. 실제 DB 권한도 별도로 확인하세요.
 - [오프라인 도입 판단과 설정 미리보기(영문)](/packages/tenancy/cli#evaluate-and-render-offline)에서 `plan`과 `render`를 사용하세요. 버전을 되돌릴 때는 기존 잠금 파일과 CI 명령도 함께 복원하세요.
 
+[삭제·복구와 감사 기록을 함께 처리하는 예제](/guide/prisma-extension-chaining)는 **tenancy 0.18.0, audit-log 0.9.1, soft-delete 0.7.7**을 사용합니다. 세 패키지의 공통 지원 범위는 Node.js `^22.23.4 || ^24.22.1`, NestJS 10·11, Prisma 6·7입니다. `withAuditTransaction()`에 `tenancyTransactionCallback(tenancyService, work)`를 전달하면 같은 DB 연결에 테넌트가 설정됩니다. 다른 테넌트의 행을 삭제하려 했을 때 해당 행과 감사 이력이 모두 그대로인지 확인하세요.
+
 ## 0.17.0으로 업그레이드하기 {#upgrade-to-0-17-0}
 
 **0.17.0부터 Prisma 확장은 대화형 트랜잭션을 자동으로 감지하지 않습니다.** 앱이나 공통 설정에서 `interactiveTransactionSupport: true`를 사용했다면 **0.16.7에서 먼저** `$transaction` 호출을 아래와 같이 바꾸세요. 옵션만 삭제하면 기존 트랜잭션에 테넌트가 설정되지 않습니다.
@@ -35,7 +37,9 @@ description: "@nestarc/tenancy 0.18.0에서 Prisma 트랜잭션 자동 감지를
 전환을 마친 뒤 모든 설정에서 `interactiveTransactionSupport`를 삭제하세요. 0.17.0에서는 TypeScript가 옵션 객체 리터럴의 `true`와 `false`를 모두 거부합니다. 런타임에 `true`를 전달하면 확장 생성 시 오류가 발생하고 `false`는 무시됩니다. 0.16.7에서 올릴 때 DB 스키마와 RLS 정책은 그대로 사용할 수 있습니다. [0.17.0 마이그레이션(영문)](/packages/tenancy/migration#upgrade-to-0-17-0)
 
 ::: warning 함께 설치한 패키지의 지원 범위를 확인하세요
-`@nestarc/soft-delete` 0.7.5와 0.7.6은 Tenancy `^0.15.0 || ^0.16.0`을, [Inbox 0.2.0](/ko/packages/inbox/)은 선택적 연동에 `^0.16.2`를 요구합니다. 두 패키지 중 하나라도 함께 쓴다면 [호환되는 0.16.x 조합(영문)](/packages/tenancy/migration#check-optional-integrations)을 당분간 유지하세요. [보안 수정 지원 대상](https://github.com/nestarc/nestjs-tenancy/blob/v0.18.0/SECURITY.md#supported-versions)은 0.18.x로 바뀌었으므로 호환 버전이 나오면 함께 업그레이드하세요.
+soft-delete 0.7.5와 0.7.6이 허용하는 Tenancy 버전은 `^0.15.0 || ^0.16.0`입니다. [soft-delete를 먼저 0.7.7로 올리면](/packages/audit-log/migration#upgrade-audited-deletes-and-restores) Tenancy `^0.18.0`도 사용할 수 있습니다. 트랜잭션 코드를 전환하고 다른 패키지도 호환되면 Tenancy 0.18.0으로 바로 업그레이드하세요. soft-delete 0.7.7은 Tenancy 0.17.x와 audit-log 0.9.0을 지원하지 않습니다.
+
+[Inbox 0.2.0](/ko/packages/inbox/)의 선택적 연동에는 여전히 Tenancy `^0.16.2`가 필요합니다. Inbox를 함께 쓴다면 [호환되는 0.16.x 조합(영문)](/packages/tenancy/migration#check-optional-integrations)을 당분간 유지하세요. [보안 수정 지원 대상](https://github.com/nestarc/nestjs-tenancy/blob/v0.18.0/SECURITY.md#supported-versions)은 0.18.x로 바뀌었으므로 호환 버전이 나오면 함께 업그레이드하세요.
 :::
 
 ## 0.18.0 설치
@@ -103,9 +107,9 @@ export async function runTask<T>(
 
 `audit-log@0.8.0`과 `soft-delete@0.7.6`을 함께 쓰면 `withAuditTransaction()`이 트랜잭션을 엽니다. 여기에 0.16.4에서 추가된 `tenancyTransactionCallback(tenancyService, work)`를 전달하세요. `work`가 실행되기 전에 같은 연결에 현재 테넌트가 설정됩니다. 감사 기록을 저장하는 데 실패하면 앞서 실행한 업무 변경과 감사 기록도 함께 롤백됩니다.
 
-audit-log 0.8.0을 추가하기 전에 soft-delete를 0.7.6으로 올리세요. 0.7.5 이하의 peer 범위는 audit-log 0.8.0을 포함하지 않습니다. PostgreSQL RLS 격리와 롤백을 검증한 조합은 tenancy 0.16.4, audit-log 0.8.0, soft-delete 0.7.6입니다. 테스트는 Node.js 22.23.4/24.22.1과 Prisma 6.19.3/7.10.1에서 실행했습니다. [검증 코드](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.6/test/consumer-audit-lifecycle/verify.mjs)
+soft-delete 0.7.6에서 audit-log 0.8.0 지원을 추가했습니다. 당시 PostgreSQL RLS 격리와 롤백을 검증한 조합은 tenancy 0.16.4, audit-log 0.8.0, soft-delete 0.7.6입니다. 테스트는 Node.js 22.23.4/24.22.1과 Prisma 6.19.3/7.10.1에서 실행했습니다. [0.7.6 검증 코드](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.6/test/consumer-audit-lifecycle/verify.mjs)
 
-일반 조회용 클라이언트에는 기존 tenancy 확장을 적용합니다. 감사용 클라이언트는 같은 기본 Prisma 클라이언트에 audit 확장과 soft-delete 확장을 순서대로 적용해 만드세요. 하나의 트랜잭션에서는 권한을 확인한 테넌트 하나만 사용하고, 행을 추가할 때는 테넌트 필드를 명시하세요. [통합 가이드](/guide/prisma-extension-chaining) · [0.16.4 트랜잭션 예제](/packages/tenancy/installation#use-a-transaction-opened-by-audit-log)
+일반 조회용 클라이언트에는 기존 tenancy 확장을 적용합니다. 감사용 클라이언트는 같은 기본 Prisma 클라이언트에 audit 확장과 soft-delete 확장을 순서대로 적용해 만드세요. 하나의 트랜잭션에서는 권한을 확인한 테넌트 하나만 사용하고, 행을 추가할 때는 테넌트 필드를 명시하세요. [통합 가이드](/guide/prisma-extension-chaining) · [0.18.0 트랜잭션 예제](/packages/tenancy/installation#use-a-transaction-opened-by-audit-log)
 
 ## 0.16.2 보안 업데이트
 

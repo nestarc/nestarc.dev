@@ -24,7 +24,7 @@ and intentional exclusions are outside automatic coverage. An atomic audit row g
 supported business mutation and audit work share one transaction. Since 0.9.0, optional
 [`delivery: createOutboxAuditDelivery(emitter)`](./atomic-outbox) stages a summary on that same
 transaction. It requires `atomic-required`; delivery errors also prevent helper commit when caught.
-The separately pinned soft-delete lifecycle example below remains on audit-log 0.8.0.
+For audited deletes and restores, see the [soft-delete lifecycle example](#atomic-soft-delete-lifecycle).
 
 To measure the cost of enabling tracking on that model, compare the same write inside a
 transaction with and without the audit row. The [PostgreSQL benchmark](./benchmark#compare-equivalent-work)
@@ -179,11 +179,11 @@ sequential single-record operations inside the helper.
 
 ## Atomic Soft-Delete Lifecycle
 
-This is the **historical, separately pinned** tenant-scoped PostgreSQL recipe using
-**tenancy 0.16.4, audit-log 0.8.0, and soft-delete 0.7.6**. Soft-delete 0.7.6 accepts audit-log
-through `^0.8.0` and excludes 0.9.x; do not substitute the latest standalone audit-log release.
-Upgrade soft-delete from 0.7.5 or earlier before adding audit-log 0.8.0.
-The shared range is NestJS 10/11 and Prisma 6/7 on Node.js `^22.23.4 || ^24.22.1`.
+[Install tenancy 0.18.0, audit-log 0.9.1 and soft-delete 0.7.7](./installation#optional-atomic-soft-delete-lifecycle)
+for tenant-scoped PostgreSQL deletes and restores. Use Node.js `^22.23.4 || ^24.22.1`,
+NestJS 10/11 and Prisma 6/7. Soft-delete 0.7.7 excludes NestJS 12, tenancy 0.17.x and
+audit-log 0.9.0. [Upgrade soft-delete first](./migration#upgrade-audited-deletes-and-restores)
+if you use 0.7.6.
 
 Create a dedicated lifecycle client from the base Prisma client. Apply audit-log first and
 soft-delete second. Keep the per-query tenancy extension on the client for ordinary queries.
@@ -233,11 +233,15 @@ business code. `SoftDeleteService` joins the same transaction when configured wi
 `auditLifecycle: 'atomic-required'` and injected with this exact `client`. Keep one authorized
 tenant for the entire callback and supply tenant fields explicitly on inserts.
 
-The soft-delete 0.7.6 packed consumer runs under a restricted PostgreSQL role with FORCE RLS.
-It checks concurrent tenant deletes, same-tenant restore and permanent deletion, cross-tenant rejection, and
-rollback after user or audit-insert failure, including an audit failure caught by application code.
-The packed-consumer matrix covers Node.js 22.23.4/24.22.1 with Prisma 6.19.3/7.10.1.
-[PostgreSQL fixture](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.6/test/consumer-audit-lifecycle/verify.mjs) · [Compatibility matrix](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.6/.github/workflows/tenancy-candidate.yml) · [Prisma setup and provider wiring](/guide/prisma-extension-chaining)
+The [PostgreSQL tests](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.7/test/consumer-audit-lifecycle/verify.mjs)
+use a restricted role with `FORCE ROW LEVEL SECURITY`. A cross-tenant delete leaves the target row
+and its audit history unchanged. The tests also check concurrent deletes, restore, purge and rollback
+after a callback or audit insert fails, even when application code catches the audit error.
+
+The [soft-delete 0.7.7 test matrix](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.7/.github/workflows/tenancy-candidate.yml)
+covers 16 combinations on NestJS 11.2.1. Each pairing of tenancy 0.16.4 or 0.18.0 with
+audit-log 0.8.0 or 0.9.1 runs on Node.js 22.23.4 and 24.22.1 with Prisma 6.19.3 and 7.10.1.
+[Prisma setup and provider wiring](/guide/prisma-extension-chaining)
 
 Configure the same `auditLifecycle`, `auditMaxBatchRecords`, cascade, and DMMF values on
 `SoftDeleteModule`. Every soft-delete model, including cascade children, must be tracked and mapped

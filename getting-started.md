@@ -41,7 +41,7 @@ Not sure which module to adopt first? Start with the [package comparison](/packa
 
 This walkthrough uses [Tenancy 0.18.0](/packages/tenancy/). For NestJS 12, match `@nestjs/common` and `@nestjs/core` and set both TypeScript `module` and `moduleResolution` to `NodeNext`. Verify the deployed Node binary and application HTTP parser dependencies before rollout. [Runtime requirements](/packages/tenancy/migration#upgrade-to-0-16-2)
 
-Already using Tenancy? If you enabled `interactiveTransactionSupport`, [migrate your Prisma transactions on 0.16.7](/packages/tenancy/migration#upgrade-to-0-17-0) before installing 0.17.0. Check [package compatibility](/packages/tenancy/migration#check-optional-integrations) first if you use Inbox or Soft-delete.
+Already using Tenancy? If you enabled `interactiveTransactionSupport`, [migrate your Prisma transactions on 0.16.7](/packages/tenancy/migration#upgrade-to-0-17-0) before installing 0.18.0. If you use soft-delete 0.7.6, upgrade it to 0.7.7 first. Inbox 0.2.0 still requires [Tenancy `^0.16.2`](/packages/tenancy/migration#check-optional-integrations).
 
 ### Step 1: Install
 
@@ -335,7 +335,7 @@ For inbound webhooks or broker consumers, start with [Inbox installation](/packa
 
 ### Prisma Extension Chaining
 
-Use tenancy **0.16.4**, audit-log **0.8.0**, and soft-delete **0.7.6** for tenant-scoped, audited deletes and restores. This recipe uses a separate set of versions because soft-delete 0.7.6 excludes both Tenancy 0.18.0 and audit-log 0.9.x from its peer ranges. Upgrade soft-delete 0.7.5 or earlier to 0.7.6 before installing audit-log 0.8.0. This combination supports NestJS 10/11 and requires Node.js `^22.23.4 || ^24.22.1`.
+Use tenancy **0.18.0**, audit-log **0.9.1**, and soft-delete **0.7.7** for tenant-scoped, audited deletes and restores. This combination requires Node.js `^22.23.4 || ^24.22.1`, NestJS 10/11 and Prisma 6/7. Soft-delete 0.7.7 excludes NestJS 12, Tenancy 0.17.x and Audit Log 0.9.0. If you use the previous combination, [upgrade in stages](/guide/prisma-extension-chaining#interactive-transactions-with-tenancy).
 
 Keep the queries in the quick start on the tenancy-extended client. Build a second client from the same base for lifecycle writes, applying audit-log first and soft-delete second. Configure audit-log with `consistency: 'atomic-required'`, `tenantRequired: true`, and a tenant resolver reading the authorized context. Configure soft-delete with `auditLifecycle: 'atomic-required'`. The [extension chaining guide](/guide/prisma-extension-chaining) shows the complete client setup and Nest provider registration.
 
@@ -355,4 +355,4 @@ await owner.withAuditTransaction(tenancyTransactionCallback(
 ));
 ```
 
-The callback binds the tenant to the same PostgreSQL transaction that owns the deletion and its audit record. Supply required tenant fields explicitly on inserts and use the callback's `tx` for model operations. Keep the application's RLS policies and restricted runtime role in place. The [release integration test](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.6/test/consumer-audit-lifecycle/verify.mjs) exercises concurrent tenants, restore, permanent deletion, and rollback after an audit insert fails, including when the callback catches that failure.
+The callback binds the tenant to the same PostgreSQL transaction that owns the deletion and its audit record. Supply required tenant fields explicitly on inserts and use the callback's `tx` for model operations. Keep the application's RLS policies and restricted runtime role in place. The [release integration test](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.7/test/consumer-audit-lifecycle/verify.mjs) exercises concurrent tenants, restore, permanent deletion, and rollback after an audit insert fails, including when the callback catches that failure.

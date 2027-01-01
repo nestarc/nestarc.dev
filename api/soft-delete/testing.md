@@ -6,7 +6,7 @@
 
 ### TestSoftDeleteModule
 
-Defined in: [src/testing/test-soft-delete.module.ts:9](https://github.com/nestarc/nestjs-soft-delete/blob/9e2b784c04e797df3a93c676e5b590889ffa500f/src/testing/test-soft-delete.module.ts#L9)
+Defined in: [src/testing/test-soft-delete.module.ts:9](https://github.com/nestarc/nestjs-soft-delete/blob/1a368ced7c7ca5d841935301bcf65f62672d4d3a/src/testing/test-soft-delete.module.ts#L9)
 
 #### Constructors
 
@@ -32,7 +32,7 @@ new TestSoftDeleteModule(): TestSoftDeleteModule;
 static register(options, prisma?): DynamicModule;
 ```
 
-Defined in: [src/testing/test-soft-delete.module.ts:10](https://github.com/nestarc/nestjs-soft-delete/blob/9e2b784c04e797df3a93c676e5b590889ffa500f/src/testing/test-soft-delete.module.ts#L10)
+Defined in: [src/testing/test-soft-delete.module.ts:10](https://github.com/nestarc/nestjs-soft-delete/blob/1a368ced7c7ca5d841935301bcf65f62672d4d3a/src/testing/test-soft-delete.module.ts#L10)
 
 ###### Parameters
 
@@ -60,7 +60,7 @@ function expectCascadeSoftDeleted(
 deletedAtField?): Promise<void>;
 ```
 
-Defined in: [src/testing/expect-soft-deleted.ts:42](https://github.com/nestarc/nestjs-soft-delete/blob/9e2b784c04e797df3a93c676e5b590889ffa500f/src/testing/expect-soft-deleted.ts#L42)
+Defined in: [src/testing/expect-soft-deleted.ts:42](https://github.com/nestarc/nestjs-soft-delete/blob/1a368ced7c7ca5d841935301bcf65f62672d4d3a/src/testing/expect-soft-deleted.ts#L42)
 
 #### Parameters
 
@@ -89,7 +89,7 @@ function expectNotSoftDeleted(
 deletedAtField?): Promise<void>;
 ```
 
-Defined in: [src/testing/expect-soft-deleted.ts:24](https://github.com/nestarc/nestjs-soft-delete/blob/9e2b784c04e797df3a93c676e5b590889ffa500f/src/testing/expect-soft-deleted.ts#L24)
+Defined in: [src/testing/expect-soft-deleted.ts:24](https://github.com/nestarc/nestjs-soft-delete/blob/1a368ced7c7ca5d841935301bcf65f62672d4d3a/src/testing/expect-soft-deleted.ts#L24)
 
 #### Parameters
 
@@ -116,7 +116,7 @@ function expectSoftDeleted(
 deletedAtField?): Promise<void>;
 ```
 
-Defined in: [src/testing/expect-soft-deleted.ts:3](https://github.com/nestarc/nestjs-soft-delete/blob/9e2b784c04e797df3a93c676e5b590889ffa500f/src/testing/expect-soft-deleted.ts#L3)
+Defined in: [src/testing/expect-soft-deleted.ts:3](https://github.com/nestarc/nestjs-soft-delete/blob/1a368ced7c7ca5d841935301bcf65f62672d4d3a/src/testing/expect-soft-deleted.ts#L3)
 
 #### Parameters
 

@@ -4,7 +4,8 @@ description: "Upgrade @nestarc/audit-log to 0.9.1 with optional atomic Outbox de
 
 # Migrating to 0.9.1
 
-Install the published package and update the lockfile:
+If you use soft-delete 0.7.6, [upgrade soft-delete first](#upgrade-audited-deletes-and-restores).
+For standalone audit logging, install the published package and update the lockfile.
 
 ```bash
 npm install --save-exact @nestarc/audit-log@0.9.1
@@ -64,18 +65,24 @@ Use Node.js `^22.23.4 || ^24.22.1`, NestJS 10/11/12.0.1+, and compatible Prisma 
 The Node.js minimum was raised in 0.7.1. Update deployment runtimes and rebuild/restart applications;
 changing the npm package does not update a running Node process.
 
-**Do not upgrade the existing soft-delete lifecycle tuple to audit-log 0.9.1.** Soft-delete 0.7.6
-accepts audit-log through `^0.8.0` and excludes 0.9.x. Retain tenancy **0.16.4**, audit-log
-**0.8.0**, and soft-delete **0.7.6** for the verified PostgreSQL composition, with NestJS 10/11
-and Prisma 6/7. If starting from soft-delete 0.7.5 or earlier, upgrade it before adding audit-log
-0.8.0. Audit-log's standalone NestJS 12 support does not widen this shared range.
+### Upgrade audited deletes and restores
 
-```bash
-npm install --save-exact --strict-peer-deps @nestarc/tenancy@0.16.4 @nestarc/audit-log@0.8.0 @nestarc/soft-delete@0.7.6
-```
+The [PostgreSQL lifecycle example](./auto-tracking#atomic-soft-delete-lifecycle) uses
+soft-delete **0.7.7**, tenancy **0.18.0** and audit-log **0.9.1** with Node.js
+`^22.23.4 || ^24.22.1`, NestJS 10/11 and Prisma 6/7. Soft-delete 0.7.7 excludes
+NestJS 12, tenancy 0.17.x and audit-log 0.9.0.
 
-Pass `tenancyTransactionCallback()` to `withAuditTransaction()` to bind the authorized tenant
-inside audit-log's own transaction. See the [pinned integration example](./auto-tracking#atomic-soft-delete-lifecycle).
+1. Upgrade soft-delete from 0.7.6 to 0.7.7 first. Keep tenancy 0.16.4 and audit-log 0.8.0
+   installed during this step. No soft-delete schema migration is needed.
+2. Pass `tenancyTransactionCallback(tenancyService, work)` to `withAuditTransaction()` to bind
+   the authorized tenant inside audit-log's transaction. [Migrate interactive transactions](/packages/tenancy/migration#upgrade-to-0-17-0)
+   before removing `interactiveTransactionSupport`.
+3. Upgrade tenancy to 0.18.0 and audit-log to 0.9.1. You can upgrade either package first.
+   After each step, check that a cross-tenant delete leaves the row and audit history unchanged
+   and that an audit insert failure rolls back the deletion.
+
+For a new integration, [install all three exact versions](./installation#optional-atomic-soft-delete-lifecycle)
+with strict peer checks.
 
 ## From 0.7.x: managed manual transactions
 

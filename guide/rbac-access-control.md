@@ -160,7 +160,7 @@ The adapter records role, permission, and binding changes as successes and denie
 
 The adapter calls `AuditService.log()`. Using the [manual transaction helper](/packages/audit-log/manual-logging) elsewhere does not automatically put RBAC mutations and adapter logging in one transaction.
 
-For automatic audited deletes and restores, use the separate [tenant-scoped lifecycle recipe](/guide/prisma-extension-chaining) with Tenancy 0.16.4, Audit Log 0.8.0 and soft-delete 0.7.6. Soft-delete 0.7.6 excludes both Tenancy 0.18.0 and Audit Log 0.9.x. On that recipe's dedicated client, pass `tenancyTransactionCallback()` to `withAuditTransaction()` so the mutation and its audit record share the same RLS tenant and transaction.
+On NestJS 10/11, you can add soft-delete 0.7.7 to Tenancy 0.18.0 and Audit Log 0.9.1 for [audited deletes and restores](/guide/prisma-extension-chaining). Soft-delete 0.7.7 excludes NestJS 12. On the dedicated lifecycle client, pass `tenancyTransactionCallback()` to `withAuditTransaction()` so the mutation and its audit record share the same RLS tenant and transaction.
 
 ## 7. Seed roles and verify boundaries
 

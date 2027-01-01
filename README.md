@@ -75,16 +75,19 @@ for PostgreSQL, using the same managed transaction for business, audit, and deli
 
 The downloadable example is maintained in `examples/audit-log-quick-start/` and pins the npm
 0.9.1 package. Keep its archive and lockfile synchronized when updating the quickstart.
-Audit-log 0.9.1 requires Node.js `^22.23.4 || ^24.22.1`. The combined lifecycle recipe uses
-tenancy 0.16.4, audit-log 0.8.0, and soft-delete 0.7.6. Upgrade soft-delete to 0.7.6 before
-adding audit-log 0.8.0; earlier soft-delete releases exclude it from their peer range.
-Soft-delete 0.7.6 does not declare audit-log 0.9.x support; keep that lifecycle tuple pinned
-to 0.8.0 instead of bypassing peer validation.
 
-The soft-delete 0.7.6 API is generated from its immutable published tag. Its candidate
-workflow verifies the latest composition on Node.js 22.23.4/24.22.1 and Prisma 6.19.3/7.10.1,
-including strict peer installation, PostgreSQL RLS isolation, and transaction rollback.
-Standalone soft-delete and the earlier supported companion ranges remain unchanged.
+The [PostgreSQL lifecycle recipe](./guide/prisma-extension-chaining.md) uses tenancy 0.18.0,
+audit-log 0.9.1 and soft-delete 0.7.7 with Node.js `^22.23.4 || ^24.22.1`, NestJS 10/11
+and Prisma 6/7. [Upgrade soft-delete first](./packages/soft-delete/installation.md#upgrade-to-0-7-7).
+Use `tenancyTransactionCallback()` with `withAuditTransaction()`. Keep NestJS 12, Tenancy 0.17.x
+and Audit Log 0.9.0 out of this recipe.
+
+The soft-delete 0.7.7 API is generated from its immutable published tag. The
+[verification workflow](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.7/.github/workflows/tenancy-candidate.yml)
+checks 16 combinations of Tenancy 0.16.4/0.18.0, Audit Log 0.8.0/0.9.1,
+Node.js 22.23.4/24.22.1 and Prisma 6.19.3/7.10.1 with NestJS 11.2.1. Checks cover strict
+peer installation, generated transaction types, PostgreSQL tenant isolation and rollback.
+Standalone soft-delete keeps its runtime requirements and previous optional peer ranges.
 
 ## Customer API keys adoption example
 
@@ -123,8 +126,11 @@ Keep the [English](./packages/soft-delete/agent-guide.md) and
 [decision data](./data/adoption/soft-delete.json) and the released npm
 snapshot in `data/adoption/releases/`. The trial archive in `public/examples/`
 contains the package license and the tracked files under `examples/trash-bin/`
-from the soft-delete repository. Test the unpacked archive on disposable
-PostgreSQL with its published pin before updating the recorded SHA-256.
+from the soft-delete release tag. The repository fixture keeps the previous
+release for CI. In the download copy, update the README and pin the new
+published version in both the manifest and lockfile. Run `npm ci --strict-peer-deps`
+and `npm test` from the unpacked example against disposable PostgreSQL.
+Verify the lockfile integrity against npm and record the archive's SHA-256.
 
 Run `npm run adoption:render` to write the versioned JSON, then
 `npm run adoption:release` and `npm run docs:check` to verify metadata,

@@ -967,7 +967,7 @@ This guide covered the core loop: schema, RLS, tenancy module, Prisma extension,
 - **[Delegated worker transactions](/packages/tenancy/installation#delegated-worker-transactions)** — verify the task tenant against the current grant and bind it on the connection performing the write
 - **[Adding Audit Trail](/guide/audit-trail)** -- track who created, updated, and deleted records with `@nestarc/audit-log`
 - **[Feature Flags for Gradual Rollout](/guide/feature-flags-rollout)** -- gate new features per tenant with `@nestarc/feature-flag`
-- **[Prisma Extension Chaining](/guide/prisma-extension-chaining)** — the separate lifecycle example pins Tenancy 0.16.4 because soft-delete 0.7.6 excludes 0.18.0
+- **[Prisma Extension Chaining](/guide/prisma-extension-chaining)** — on NestJS 10/11, use Tenancy 0.18.0, Audit Log 0.9.1 and Soft-delete 0.7.7 to commit deletes and restores with their audit records
 - **Soft Delete** -- replace hard deletes with `@nestarc/soft-delete` for recoverable data
 - **Pagination** -- add cursor-based pagination with `@nestarc/pagination` for large datasets
 

@@ -3,8 +3,8 @@ title: "Prisma Soft Delete in NestJS: Patterns and Pitfalls"
 date: 2026-04-06
 description: "Implement Prisma soft delete in NestJS with an extended client, active-row uniqueness, cascade, restore, purge, and atomic lifecycle evidence."
 author: nestarc
-reviewed: 2026-11-15
-versionScope: "@nestarc/soft-delete 0.7.6; audit-log 0.8.0 + tenancy 0.16.4 lifecycle; NestJS 10/11 and PostgreSQL"
+reviewed: 2027-01-01
+versionScope: "@nestarc/soft-delete 0.7.7, audit-log 0.9.1 + tenancy 0.18.0 lifecycle, NestJS 10/11, Prisma 6/7 and PostgreSQL"
 ---
 
 # Prisma Soft Delete in NestJS: Correct Patterns and Pitfalls
@@ -16,12 +16,12 @@ This guide uses `@nestarc/soft-delete` to build that boundary without hiding the
 [Compare a custom repository with the package](/packages/soft-delete/agent-guide#compare) or [run the PostgreSQL trash bin example](/packages/soft-delete/agent-guide#try-it) to check admin restore and the purge cutoff.
 
 ::: info Published lifecycle composition
-The audit examples use **soft-delete 0.7.6, audit-log 0.8.0, and tenancy 0.16.4**.
-This composition requires Node.js `^22.23.4 || ^24.22.1` and shares NestJS 10/11.
-Its PostgreSQL lifecycle checks cover Node 22/24 with Prisma 6/7 consumers.
+The audit examples use **soft-delete 0.7.7, audit-log 0.9.1, and tenancy 0.18.0**.
+Use Node.js `^22.23.4 || ^24.22.1`, NestJS 10/11 and Prisma 6/7 for this combination.
+NestJS 12, Tenancy 0.17.x and Audit Log 0.9.0 fall outside the supported ranges.
 Standalone soft-delete retains Prisma 5/6/7 and its existing Node.js range.
 See the [compatibility guide](/packages/soft-delete/installation#compatibility)
-and [release verification fixture](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.6/test/consumer-audit-lifecycle/verify.mjs).
+and [release verification fixture](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.7/test/consumer-audit-lifecycle/verify.mjs).
 :::
 
 ## Problem 1: A Normal Unique Constraint Blocks Reuse
@@ -218,10 +218,10 @@ The package fails early with `CascadeDmmfMissingError` when cascade is configure
 and notifications. They are notification-only: a listener can run before an outer transaction
 commits, and event delivery is not a durable proof that the mutation committed.
 
-For authoritative lifecycle evidence, soft-delete 0.7.6 adds audit-log 0.8 to its optional peer range while retaining the existing atomic capability handshake and older supported lines. Install the published composition with strict peer validation:
+For an audit trail that commits with each deletion, install the three packages with strict peer validation. If your app uses soft-delete 0.7.6, [upgrade soft-delete first](/packages/soft-delete/installation#upgrade-to-0-7-7). Version 0.7.7 accepts the new Tenancy and Audit Log releases and keeps the previous optional peer ranges.
 
 ```bash
-npm install --save-exact --strict-peer-deps @nestarc/soft-delete@0.7.6 @nestarc/audit-log@0.8.0 @nestarc/tenancy@0.16.4
+npm install --save-exact --strict-peer-deps @nestarc/soft-delete@0.7.7 @nestarc/audit-log@0.9.1 @nestarc/tenancy@0.18.0
 ```
 
 Derive a dedicated lifecycle client from the base client with **audit-log → soft-delete**. Keep the per-query tenancy extension on a separate client for ordinary queries. Pass `tenancyTransactionCallback()` to audit-log's transaction owner so the tenant is bound on the same PostgreSQL connection as the lifecycle mutation.
@@ -345,7 +345,7 @@ await prisma.transact(() =>
 );
 ```
 
-The [PostgreSQL release fixture](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.6/test/consumer-audit-lifecycle/verify.mjs) verifies concurrent tenant isolation under FORCE RLS, restore and permanent deletion, and rollback after user or audit-insert failures. See the [full NestJS integration guide](/guide/prisma-extension-chaining) for tenancy registration and provider wiring.
+The [PostgreSQL release fixture](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.7/test/consumer-audit-lifecycle/verify.mjs) verifies concurrent tenant isolation under FORCE RLS, restore and permanent deletion, and rollback after user or audit-insert failures. It also attempts to delete another tenant’s row and checks that the row and its audit history stay unchanged. See the [full NestJS integration guide](/guide/prisma-extension-chaining) for tenancy registration and provider wiring.
 
 The business rows and deterministic record actions (`Model.softDeleted`, `Model.restored`, and
 `Model.purged`) commit or roll back together. Calls outside the helper, an incorrect extension

@@ -600,10 +600,10 @@ The member update, audit row, queued audit and domain events, and execution rece
 
 ### Tenant-scoped deletes and restores
 
-The PostgreSQL lifecycle integration uses **tenancy 0.16.4, audit-log 0.8.0, and soft-delete 0.7.6**.
-Upgrade soft-delete 0.7.5 or earlier to 0.7.6 to use audit-log 0.8.0 in this composition.
-Soft-delete 0.7.6 excludes Audit Log 0.9.x from its peer range. Keep this lifecycle
-recipe on 0.8.0 with peer validation enabled.
+The PostgreSQL lifecycle integration uses **tenancy 0.18.0, audit-log 0.9.1, and soft-delete 0.7.7**.
+Use NestJS 10/11, Prisma 6/7 and Node.js `^22.23.4 || ^24.22.1` for this combination.
+If you use soft-delete 0.7.6, [upgrade it first](/guide/prisma-extension-chaining#interactive-transactions-with-tenancy).
+
 Build a dedicated Prisma client with audit-log first and soft-delete second. Keep the per-query
 tenancy extension on the ordinary client. Inside an authorized request, pass
 `tenancyTransactionCallback(tenancy, work)` to the lifecycle client's `withAuditTransaction()`.
@@ -613,7 +613,7 @@ Use the same tenant resolver for audit rows and inject the dedicated client into
 `SoftDeleteService`. With RLS enforced on the business and audit tables, delete and restore
 commit with their audit records. The release fixture verifies rollback by failing an audit insert
 after an earlier successful deletion in the same transaction, including when the callback catches
-the audit failure. [Integration guide](/guide/prisma-extension-chaining) · [PostgreSQL regression test](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.6/test/consumer-audit-lifecycle/verify.mjs)
+the audit failure. [Integration guide](/guide/prisma-extension-chaining) · [PostgreSQL regression test](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.7/test/consumer-audit-lifecycle/verify.mjs)
 
 ## Before Expanding Coverage
 

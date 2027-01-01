@@ -269,7 +269,7 @@ Array `$transaction([...])` and tracked `createMany`, `updateMany`, `createManyA
 
 Use the [runnable checks](/packages/audit-log/quickstart) to verify the actor, tenant, changed values, and recursive redaction. Then throw after a write and confirm that both the business change and audit row rolled back. Verify an automatic audit failure as well; since 0.6.0, catching it inside the helper cannot turn the transaction into a success.
 
-For audited deletes and restores, the [extension composition recipe](/guide/prisma-extension-chaining) uses tenancy 0.16.4, audit-log 0.8.0, and soft-delete 0.7.6. Upgrade soft-delete 0.7.5 or earlier before adding audit-log 0.8.0. Keep that recipe on 0.8.0: soft-delete 0.7.6 excludes audit-log 0.9.x from its peer range. The three-package composition retains NestJS 10/11 support and has strict-peer and PostgreSQL lifecycle verification on Prisma 6/7.
+For audited deletes and restores, the [extension composition recipe](/guide/prisma-extension-chaining) uses tenancy 0.18.0, audit-log 0.9.1 and soft-delete 0.7.7 on NestJS 10/11 and Prisma 6/7. Pass `tenancyTransactionCallback(tenancyService, work)` to `withAuditTransaction()` so the delete and its audit record share the authorized tenant's connection. Verify that a cross-tenant delete leaves both the row and its audit history unchanged.
 
 ## 7. Control and Query the Trail
 

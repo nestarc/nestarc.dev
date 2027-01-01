@@ -562,7 +562,7 @@ npm install --save-exact @nestarc/tenancy@0.16.4
 
 Applications using `tenancyTransaction()` continue to open tenant-scoped transactions on the base Prisma client. If `audit-log` opens the transaction for your soft-delete integration, migrate that path as follows:
 
-1. Pin `audit-log@0.8.0` and `soft-delete@0.7.6` for the verified Tenancy 0.16.4 combination. Upgrade soft-delete from 0.7.5 or earlier before adding audit-log 0.8.0. Build the lifecycle client by applying the audit extension and then soft-delete to the **base** Prisma client. Keep the per-query tenancy extension on a separate client for ordinary model operations.
+1. The earlier Tenancy 0.16.4 example used `audit-log@0.8.0` and `soft-delete@0.7.6`. For the [current integration](#check-optional-integrations), you can upgrade soft-delete to 0.7.7 while keeping those tenancy and audit-log versions. Build the lifecycle client by applying the audit extension and then soft-delete to the **base** Prisma client. Keep the per-query tenancy extension on a separate client for ordinary model operations.
 2. Inside the authorized tenant context, pass `tenancyTransactionCallback(tenancyService, work)` directly to `lifecycle.withAuditTransaction()`. The callback initializes RLS on the owner's transaction before running `work`. Configure the same tenant resolver on audit-log and use the transaction client for business writes.
 3. With your restricted application role, verify concurrent tenant A/B deletes, a rejected cross-tenant restore, a successful same-tenant restore, and rollback of both the business write and the audit record when an audit insert fails. The new path uses public Prisma APIs and needs no transparent transaction detection.
 
@@ -619,12 +619,17 @@ Tenancy runs independently. If your application installs other Nestarc packages,
 npm ls @nestarc/tenancy @nestarc/soft-delete @nestarc/inbox
 ```
 
-| Installed package | Accepted Tenancy versions | Accepts 0.17.0 or 0.18.0? |
+| Installed package | Accepted Tenancy versions | Tenancy 0.17.x or 0.18.0 |
 | --- | --- | --- |
+| [Soft-delete 0.7.7](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.7/package.json) | `^0.15.0 \|\| ^0.16.0 \|\| ^0.18.0` | 0.18.0 only |
 | [Soft-delete 0.7.5](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.5/package.json) or [0.7.6](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.6/package.json) | `^0.15.0 \|\| ^0.16.0` | No |
 | [Inbox 0.2.0](https://github.com/nestarc/inbox/blob/v0.2.0/package.json) | `^0.16.2` | No |
 
-If either range applies, keep your tested combination temporarily and leave strict peer checks enabled. The [audit and soft-delete example](./installation#use-a-transaction-opened-by-audit-log) is scoped to Tenancy 0.16.x. Plan the move to a compatible release because the [Tenancy security policy](https://github.com/nestarc/nestjs-tenancy/blob/v0.18.0/SECURITY.md#supported-versions) covers only the latest published minor line, now 0.18.x.
+The [audit and soft-delete example](./installation#use-a-transaction-opened-by-audit-log) uses Tenancy 0.18.0, audit-log 0.9.1 and soft-delete 0.7.7 on NestJS 10/11 and Prisma 6/7. Soft-delete 0.7.7 excludes Tenancy 0.17.x, audit-log 0.9.0 and NestJS 12.
+
+If you use soft-delete 0.7.6, [upgrade soft-delete first](/packages/audit-log/migration#upgrade-audited-deletes-and-restores). Pass `tenancyTransactionCallback(tenancyService, work)` to `withAuditTransaction()` and follow the transaction migration below. Once all peers accept Tenancy 0.18.0, skip the 0.17.0 install command and [install 0.18.0](./installation) directly.
+
+If Inbox 0.2.0 or an older soft-delete version blocks the upgrade, keep the tested versions temporarily with strict peer checks enabled. Plan the move to a compatible release because the [Tenancy security policy](https://github.com/nestarc/nestjs-tenancy/blob/v0.18.0/SECURITY.md#supported-versions) covers only the latest published minor line, now 0.18.x.
 
 ### Migrate interactive transactions on 0.16.7
 

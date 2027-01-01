@@ -14,10 +14,10 @@ Use this path when a newly recorded audit event must leave a durable delivery re
 its checkpoint. Atomic Outbox delivery stages the request at the producer transaction; it does
 not change existing stream behavior or backfill historical audit rows.
 
-::: info Existing soft-delete composition
-Soft-delete 0.7.6 excludes audit-log 0.9.x from its optional peer range. Keep the verified
-tenancy 0.16.4 / audit-log 0.8.0 / soft-delete 0.7.6 [lifecycle recipe](./auto-tracking#atomic-soft-delete-lifecycle)
-on its pinned versions. This delivery guide does not establish a new soft-delete combination.
+::: info Audited deletes and restores
+The [lifecycle example](./auto-tracking#atomic-soft-delete-lifecycle) uses tenancy 0.18.0,
+audit-log 0.9.1 and soft-delete 0.7.7. It verifies PostgreSQL isolation and rollback separately
+from this Outbox delivery example. Neither example tests all four packages together.
 :::
 
 ## Install and prepare storage

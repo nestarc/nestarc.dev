@@ -62,7 +62,7 @@ await tenancyPrisma.task.findMany();
 
 [Tenancy 0.17.0 removes automatic interactive transaction detection](/packages/tenancy/migration#upgrade-to-0-17-0). To group several operations, use `tenancyTransaction(basePrisma, tenancyService, work)` on the raw client. When another component opens the transaction, pass it `tenancyTransactionCallback(tenancyService, work)`. In both cases, run every query on the supplied `tx` and set required tenant fields on writes.
 
-The [audit and soft-delete example](/guide/prisma-extension-chaining) uses the callback so a failed audit insert also rolls back the deletion. That example stays on Tenancy 0.16.4 because soft-delete 0.7.6 excludes 0.17.0.
+The [audit and soft-delete example](/guide/prisma-extension-chaining) passes the callback to `withAuditTransaction()` so a failed audit insert also rolls back the deletion. That example uses Tenancy 0.18.0, audit-log 0.9.1 and soft-delete 0.7.7 on NestJS 10/11 and Prisma 6/7. Soft-delete 0.7.7 excludes Tenancy 0.17.x, including the version used in this article.
 
 ## 3. Not Validating the Tenant ID
 

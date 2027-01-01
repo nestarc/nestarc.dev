@@ -5,16 +5,16 @@ description: "Choose a trash bin for a NestJS API. Compare deletedAt with @nesta
 
 # NestJS soft delete with Prisma
 
-Use `@nestarc/soft-delete@0.7.6` when several models need the same trash bin, restore and retention rules. If a restored post must never bring back a previously deleted comment, **leave cascade off**. Its ±1 second window can include an independent deletion.
+Use `@nestarc/soft-delete@0.7.7` when several models need the same trash bin, restore and retention rules. If a restored post must never bring back a previously deleted comment, **leave cascade off**. Its ±1 second window can include an independent deletion.
 
-[Versioned decision data (JSON)](/adoption/v1/soft-delete/0.7.6.json) · [Release manifest](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.6/package.json) · [한국어](/ko/packages/soft-delete/agent-guide)
+[Versioned decision data (JSON)](/adoption/v1/soft-delete/0.7.7.json) · [Release manifest](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.7/package.json) · [한국어](/ko/packages/soft-delete/agent-guide)
 
 ## Try the trash bin {#try-it}
 
-[Download the trash bin example](/examples/soft-delete-0.7.6.zip) and open a terminal in the download directory. We tested it with Node.js 24.23.0 and npm 11.21.3. Replace the sample URL with a disposable PostgreSQL database on `localhost` or `127.0.0.1`. Use a role with permission to create schemas and omit URL query parameters.
+[Download the trash bin example](/examples/soft-delete-0.7.7.zip) and open a terminal in the download directory. Use Node.js 24.23.0 and npm 11.21.3 for this trial. Replace the sample URL with a disposable PostgreSQL database on `localhost` or `127.0.0.1`. Use a role with permission to create schemas and omit URL query parameters.
 
 ```sh
-unzip soft-delete-0.7.6.zip
+unzip soft-delete-0.7.7.zip
 cd examples/trash-bin
 export DATABASE_URL='postgresql://test:test@127.0.0.1:5432/soft_delete_test'
 npm ci --strict-peer-deps
@@ -39,12 +39,14 @@ node --version
 npm ls @nestjs/common @nestjs/core @prisma/client prisma
 ```
 
-The package declares NestJS 10/11 and Prisma 5/6/7. Check the runtime requirements of every selected dependency. Stop on NestJS 12, Tenancy 0.18.0 or Audit Log 0.9.x. Soft-delete 0.7.6 excludes these versions. Preserve the lockfile and keep peer checks enabled.
+Soft-delete 0.7.7 supports NestJS 10/11 and Prisma 5/6/7. Stop on NestJS 12, Tenancy 0.17.x or Audit Log 0.9.0. Preserve the lockfile and keep peer checks enabled.
+
+For [tenant-scoped audit records](./installation#atomic-audit-lifecycle), use Tenancy 0.18.0 and Audit Log 0.9.1 with Node.js `^22.23.4 || ^24.22.1`, NestJS 10/11 and Prisma 6/7. Both packages are optional. [Upgrade soft-delete first](./installation#upgrade-to-0-7-7) if you already use these integrations.
 
 In a compatible existing app, add only the package. In a fresh project, [install the pinned NestJS 11 and Prisma 7 stack](./installation#new-project) instead.
 
 ```sh
-npm install --save-exact --strict-peer-deps @nestarc/soft-delete@0.7.6
+npm install --save-exact --strict-peer-deps @nestarc/soft-delete@0.7.7
 npm ls @nestarc/soft-delete @nestjs/common @nestjs/core @prisma/client
 ```
 
@@ -69,6 +71,8 @@ expect(await softDelete.onlyDeleted(count)).toBe(0)
 ```
 
 Test non-admin denial through HTTP and inspect `deletedBy` before restore. For relations, seed comments deleted 500 ms and 3 seconds before their parent. Inspect the stored rows after restore and check nested reads separately. Before scheduling [purge](./restore-purge), test both sides of the retention cutoff and inspect foreign keys.
+
+If you enable tenant-scoped auditing, pass `tenancyTransactionCallback()` to `withAuditTransaction()` on the lifecycle client. In a test database, try to delete a row owned by another tenant. Verify that the row and its audit history stay unchanged.
 
 ## Decide and roll back {#rollback}
 

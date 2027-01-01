@@ -18,15 +18,19 @@ test('the trash bin trial stays tied to its reviewed release and archive', async
   const manifest = { ...source.release, dist: { integrity: source.release.integrity } }
   const registry = async () => ({ ok: true, json: async () => manifest })
   assert.equal((await verifyRelease(source, registry)).gitHead, card.api.commit)
-  assert.equal(card.forVersion, '0.7.6')
-  assert.equal(card.install, 'npm install --save-exact --strict-peer-deps @nestarc/soft-delete@0.7.6')
-  assert.equal(card.example.url, 'https://nestarc.dev/examples/soft-delete-0.7.6.zip')
+  assert.equal(card.forVersion, '0.7.7')
+  assert.equal(card.install, 'npm install --save-exact --strict-peer-deps @nestarc/soft-delete@0.7.7')
+  assert.equal(card.example.url, 'https://nestarc.dev/examples/soft-delete-0.7.7.zip')
   assert.equal(card.example.sha256, source.example.sha256)
   assert.equal(card.release.peerDependencies['@nestjs/core'], '^10.0.0 || ^11.0.0')
-  assert.equal(card.release.peerDependencies['@nestarc/tenancy'], '^0.15.0 || ^0.16.0')
+  assert.equal(card.release.peerDependencies['@nestarc/tenancy'], '^0.15.0 || ^0.16.0 || ^0.18.0')
+  assert.ok(card.release.peerDependencies['@nestarc/audit-log'].endsWith(' || ^0.9.1'))
+  for (const peer of ['@nestarc/tenancy', '@nestarc/audit-log']) {
+    assert.equal(card.release.peerDependenciesMeta[peer].optional, true)
+  }
   assert.equal(card.unlistedCombinations, 'unknown')
   for (const change of [
-    x => { x.release.version = '0.7.7' },
+    x => { x.release.version = '0.7.6' },
     x => { x.api.commit = 'a'.repeat(40) },
     x => { x.example.sha256 = '0'.repeat(64) },
     x => { delete x.card.conditionalVerification.cascadeRestore },

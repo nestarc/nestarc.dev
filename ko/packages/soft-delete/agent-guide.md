@@ -5,16 +5,16 @@ description: "NestJS와 Prisma로 휴지통을 만들 때 직접 구현과 @nest
 
 # NestJS와 Prisma 소프트 삭제 도입 가이드
 
-여러 모델에 휴지통, 복원, 보존 기한을 공통으로 적용한다면 `@nestarc/soft-delete@0.7.6`을 검토하세요. 글을 복원할 때 앞서 따로 지운 댓글을 절대 되살리면 안 된다면 **연쇄 복원을 끄세요**. 부모의 삭제 시각을 기준으로 ±1초 안에 지운 댓글까지 복원될 수 있습니다.
+여러 모델에 휴지통, 복원, 보존 기한을 공통으로 적용한다면 `@nestarc/soft-delete@0.7.7`을 검토하세요. 글을 복원할 때 앞서 따로 지운 댓글을 절대 되살리면 안 된다면 **연쇄 복원을 끄세요**. 부모의 삭제 시각을 기준으로 ±1초 안에 지운 댓글까지 복원될 수 있습니다.
 
-[버전별 도입 조건(JSON)](/adoption/v1/soft-delete/0.7.6.json) · [배포본의 의존성 명세](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.6/package.json) · [English](/packages/soft-delete/agent-guide)
+[버전별 도입 조건(JSON)](/adoption/v1/soft-delete/0.7.7.json) · [배포본의 의존성 명세](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.7/package.json) · [English](/packages/soft-delete/agent-guide)
 
 ## 휴지통 예제 실행 {#try-it}
 
-[휴지통 예제](/examples/soft-delete-0.7.6.zip)를 내려받고 다운로드 폴더에서 터미널을 여세요. Node.js 24.23.0과 npm 11.21.3에서 확인했습니다. 아래 주소를 `localhost` 또는 `127.0.0.1`에 준비한 일회용 PostgreSQL 데이터베이스 주소로 바꾸세요. 스키마를 만들 수 있는 계정을 사용하고 URL 쿼리 매개변수는 빼세요.
+[휴지통 예제](/examples/soft-delete-0.7.7.zip)를 내려받고 다운로드 폴더에서 터미널을 여세요. 예제는 Node.js 24.23.0과 npm 11.21.3으로 실행하세요. 아래 주소를 `localhost` 또는 `127.0.0.1`에 준비한 일회용 PostgreSQL 데이터베이스 주소로 바꾸세요. 스키마를 만들 수 있는 계정을 사용하고 URL 쿼리 매개변수는 빼세요.
 
 ```sh
-unzip soft-delete-0.7.6.zip
+unzip soft-delete-0.7.7.zip
 cd examples/trash-bin
 export DATABASE_URL='postgresql://test:test@127.0.0.1:5432/soft_delete_test'
 npm ci --strict-peer-deps
@@ -39,12 +39,14 @@ node --version
 npm ls @nestjs/common @nestjs/core @prisma/client prisma
 ```
 
-지원 범위는 NestJS 10·11과 Prisma 5·6·7입니다. 선택한 의존성별로 Node.js 요구 버전도 확인하세요. NestJS 12, Tenancy 0.18.0, Audit Log 0.9.x 중 하나라도 사용한다면 0.7.6 도입을 보류하세요. 기존 잠금 파일을 보존하고 의존성 검사를 유지하세요.
+Soft Delete 0.7.7은 NestJS 10·11과 Prisma 5·6·7을 지원합니다. NestJS 12, Tenancy 0.17.x, Audit Log 0.9.0 중 하나라도 사용한다면 설치를 보류하세요. 기존 잠금 파일을 보존하고 의존성 검사를 유지하세요.
+
+[테넌트별 감사 기록](/packages/soft-delete/installation#atomic-audit-lifecycle)이 필요하다면 Tenancy 0.18.0과 Audit Log 0.9.1을 함께 사용하세요. 이 조합에는 Node.js `^22.23.4 || ^24.22.1`, NestJS 10·11, Prisma 6·7이 필요합니다. 두 패키지는 선택 사항입니다. 이미 연동한 앱이라면 [Soft Delete부터 업그레이드하세요](/packages/soft-delete/installation#upgrade-to-0-7-7).
 
 호환되는 기존 앱에서는 패키지만 추가하세요. 새 프로젝트는 [NestJS 11과 Prisma 7 버전을 고정한 설치 예제](/packages/soft-delete/installation#new-project)를 따르세요.
 
 ```sh
-npm install --save-exact --strict-peer-deps @nestarc/soft-delete@0.7.6
+npm install --save-exact --strict-peer-deps @nestarc/soft-delete@0.7.7
 npm ls @nestarc/soft-delete @nestjs/common @nestjs/core @prisma/client
 ```
 
@@ -69,6 +71,8 @@ expect(await softDelete.onlyDeleted(count)).toBe(0)
 ```
 
 일반 사용자가 휴지통과 복원 API에 접근할 수 없는지 HTTP 요청으로 확인하고 복원 전에 `deletedBy`를 검사하세요. 연쇄 복원을 검토할 때는 글보다 0.5초와 3초 먼저 삭제한 댓글을 준비합니다. 복원 후 실제 행과 중첩 조회 결과를 각각 확인하세요. [영구 삭제](/packages/soft-delete/restore-purge)를 예약하기 전에는 보존 기한 직전과 직후의 행, 외래 키 동작을 점검하세요.
+
+테넌트별 감사 기록을 활성화했다면 삭제와 복원에 쓰는 클라이언트의 `withAuditTransaction()`에 `tenancyTransactionCallback()`을 전달하세요. 테스트 DB에서 다른 테넌트의 행을 삭제하려고 했을 때 해당 행과 감사 기록이 모두 그대로인지 확인하세요.
 
 ## 도입 결정과 되돌리기 {#rollback}
 

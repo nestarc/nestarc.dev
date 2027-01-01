@@ -62,7 +62,7 @@ Start a new service with the [multi-tenant API quickstart](/getting-started#saas
 Each command below installs a group of related packages. For individual setup and required peers, follow the package links or browse the [SaaS guides](/guide/#saas-guides).
 
 ::: warning Check Tenancy before combining stages
-Step 1 installs Tenancy 0.18.0. Soft-delete 0.7.6 in Step 2 and Inbox 0.2.0 in Step 4 both exclude that version from their optional peer ranges. If you need either in the same app, choose a compatible Tenancy 0.16.x release that satisfies all peers before installing. See the [pinned lifecycle recipe](#prisma-extension-order) and [Inbox tenant setup](/packages/inbox/operations#tenant-context-and-postgresql-rls).
+On NestJS 10/11, [combine Tenancy 0.18.0, Soft-delete 0.7.7 and Audit Log 0.9.1](#prisma-extension-order) from Steps 1–3. If you also need Inbox 0.2.0 in Step 4, its optional Tenancy peer requires `^0.16.2`. Check the [Inbox tenant setup](/packages/inbox/operations#tenant-context-and-postgresql-rls) before choosing your Tenancy version.
 :::
 
 ### 1. SaaS API foundation {#step-1-saas-api-foundation}
@@ -117,10 +117,7 @@ Add these when real users, operators, support workflows, or external clients ent
 **Time to integrate:** 30–60 minutes
 
 ::: info Upgrade an existing soft-delete installation
-If Step 2 was installed with soft-delete 0.7.5 or earlier, upgrade it to 0.7.6 before
-adding audit-log 0.8.0. The [version-pinned lifecycle recipe](#prisma-extension-order) uses
-tenancy 0.16.4, audit-log 0.8.0, and soft-delete 0.7.6 with strict peer validation.
-Soft-delete 0.7.6 excludes audit-log 0.9.x. Keep the lifecycle recipe on 0.8.0.
+If Step 2 uses soft-delete 0.7.6, upgrade it to 0.7.7 before adding audit-log 0.9.1. You can keep Tenancy 0.16.4 and Audit Log 0.8.0 while you [migrate existing transactions](/guide/prisma-extension-chaining#interactive-transactions-with-tenancy). No soft-delete schema change is required.
 :::
 
 <AdoptionStagePackages :step="3" />
@@ -209,10 +206,10 @@ Run the two-tenant example to check your first integration. The same refund ques
 
 ## Prisma Extension Order
 
-For tenant-scoped deletion and audit evidence, use tenancy 0.16.4, audit-log 0.8.0, and soft-delete 0.7.6. This combination requires Node.js `^22.23.4 || ^24.22.1` and NestJS 10/11. Soft-delete 0.7.6 adds audit-log 0.8.0 compatibility while preserving earlier supported versions.
+For tenant-scoped deletes and restores, use tenancy 0.18.0, audit-log 0.9.1, and soft-delete 0.7.7. This combination requires Node.js `^22.23.4 || ^24.22.1`, NestJS 10/11 and Prisma 6/7. Soft-delete 0.7.7 excludes NestJS 12, Tenancy 0.17.x and Audit Log 0.9.0.
 
 ```bash
-npm install --save-exact --strict-peer-deps @nestarc/tenancy@0.16.4 @nestarc/audit-log@0.8.0 @nestarc/soft-delete@0.7.6
+npm install --save-exact --strict-peer-deps @nestarc/tenancy@0.18.0 @nestarc/audit-log@0.9.1 @nestarc/soft-delete@0.7.7
 ```
 
 1. Create an ordinary client with the per-query tenancy extension for tenant-scoped queries.
@@ -235,7 +232,7 @@ await owner.withAuditTransaction(tenancyTransactionCallback(
 ));
 ```
 
-Configure the audit model list, table mappings and batch caps for every soft-delete model and cascade child. The [full NestJS wiring](/guide/prisma-extension-chaining) includes those settings, the provider token, and restore and purge examples. The [0.7.6 PostgreSQL regression](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.6/test/consumer-audit-lifecycle/verify.mjs) checks tenant isolation, committed deletes and restores, permanent deletion, and rollback after user or audit failures, including caught audit failures.
+Configure the audit model list, table mappings and batch caps for every soft-delete model and cascade child. The [full NestJS wiring](/guide/prisma-extension-chaining) includes those settings, the provider token, and restore and purge examples. The [0.7.7 PostgreSQL regression test](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.7/test/consumer-audit-lifecycle/verify.mjs) checks tenant isolation, committed deletes and restores, permanent deletion, and rollback after user or audit failures, including caught audit failures.
 
 ## All Packages at a Glance
 
