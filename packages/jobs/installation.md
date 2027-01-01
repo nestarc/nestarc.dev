@@ -10,19 +10,19 @@ Use the in-memory backend to run a handler in one Nest process with tenant-weigh
 ## 1. Install
 
 ```bash
-npm install @nestarc/jobs@0.4.2
+npm install --save-exact --strict-peer-deps @nestarc/jobs@0.4.2
 ```
 
-If you use the BullMQ backend, install BullMQ too:
+If you use the BullMQ backend, review the [BullMQ dependency notes](#bullmq-dependencies) first.
 
 ```bash
-npm install bullmq@^5.76.2
+npm install --save-exact --strict-peer-deps bullmq@5.81.6
 ```
 
-If you use the first-party outbox publisher, install `@nestarc/outbox` too:
+If you use the first-party outbox publisher, follow the [Outbox bridge setup](./outbox-bridge) for the matching Schedule and Prisma peers.
 
 ```bash
-npm install @nestarc/outbox@0.4.1
+npm install --save-exact --strict-peer-deps @nestarc/outbox@0.4.1
 ```
 
 Jobs 0.4.2 declares Outbox `^0.2.1 || ^0.3.0 || ^0.4.0`. The bridge examples use Outbox 0.4.1 for its public drain API. Keep periodic polling enabled and follow [coordinated shutdown](./outbox-bridge#coordinated-shutdown) when both modules share a process.
@@ -35,6 +35,20 @@ Peer expectations:
 - `@nestarc/outbox ^0.2.1 || ^0.3.0 || ^0.4.0` when using `createOutboxJobsPublisher()`
 - `reflect-metadata`
 - `rxjs`
+
+### BullMQ dependencies {#bullmq-dependencies}
+
+For BullMQ 5.81.6, merge this entry into your root `package.json` before installing with npm. It selects the [patched semver release](https://github.com/advisories/GHSA-rfgr-cjwv-66j6). Check the resolved versions with `npm ls bullmq semver cron-parser`.
+
+```json
+{
+  "overrides": {
+    "bullmq@5.81.6": { "semver": "7.8.6" }
+  }
+}
+```
+
+The [cron-parser advisory](https://github.com/advisories/GHSA-r9w7-75q6-r884) remains open for this version of BullMQ. Keep repeat patterns in trusted application configuration. Avoid accepting cron expressions from request payloads. Forcing cron-parser 5 breaks the scheduler because BullMQ 5 uses the older `parseExpression` API. Review the Jobs peer range and repeat scheduling when upgrading BullMQ.
 
 ## 2. Declare a handler
 

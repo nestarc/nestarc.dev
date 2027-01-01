@@ -20,12 +20,56 @@ For [Actions 0.2.0 with Tenancy, Idempotency, Audit Log and Outbox](/packages/ac
 
 ## Install the PostgreSQL Adapter
 
-Prisma 7 direct PostgreSQL connections use a driver adapter:
+The current PostgreSQL examples use Prisma 7.10.1. Before installing with npm,
+merge these entries into the root `package.json` of your app, keeping any
+existing overrides. They select patched versions of dependencies used by the
+Prisma CLI and its configuration loader. Installing a Nestarc package does
+not apply its repository's overrides to your project.
+
+```json
+{
+  "overrides": {
+    "prisma@7.10.1": { "mysql2": "3.27.0" },
+    "@prisma/config@7.10.1": { "effect": "3.22.6" }
+  }
+}
+```
+
+Install the CLI, client and PostgreSQL adapter together. Check the resolved
+versions and audit the lockfile including development dependencies.
 
 ```bash
-npm install @prisma/client @prisma/adapter-pg pg dotenv
-npm install --save-dev prisma
+npm install --save-exact --strict-peer-deps @prisma/client@7.10.1 @prisma/adapter-pg@7.10.1 pg@8.23.1 dotenv@17.4.1
+npm install --save-dev --save-exact --strict-peer-deps prisma@7.10.1
+npm ls prisma @prisma/client @prisma/adapter-pg mysql2 effect
+npm audit --include=dev
 ```
+
+Commit `package-lock.json` with the manifest. Recheck the two version-specific
+overrides when upgrading Prisma. If you use a different release, review its
+own dependency tree before deciding which pins to keep.
+
+### Existing Prisma 6 projects {#existing-prisma-6-projects}
+
+The [asynchronous delivery example](/guide/async-delivery-workflow) uses the
+Prisma 6 client. If you need to keep **6.19.3**, merge this entry into the
+root npm overrides before installing the CLI. It addresses the advisories
+for [deepmerge-ts](https://github.com/advisories/GHSA-ggr8-5vv4-36mx)
+and [effect](https://github.com/advisories/GHSA-7589-6fvf-x4pw).
+
+```json
+{
+  "overrides": {
+    "@prisma/config@6.19.3": { "deepmerge-ts": "8.0.0", "effect": "3.22.6" }
+  }
+}
+```
+
+`deepmerge-ts` crosses a major version here. The reference schema passed
+validation, generation and PostgreSQL writes on Node 22 and 24. Run
+`npx prisma validate`, `npx prisma generate` and your migration checks against
+a disposable database using your own config. Keep the CLI and client on
+6.19.3 until you can review and test their next upgrade together.
 
 ## Generate the Client
 

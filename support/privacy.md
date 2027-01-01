@@ -11,6 +11,8 @@ You and Nestarc support staff can read your cases and attachments. Before sendin
 
 We use your numeric GitHub account ID and username to connect you to your cases. Your support session lasts up to 12 hours. We use your GitHub access token during sign-in and do not keep it afterward.
 
+Unsent case drafts and selected files stay in memory while you switch cases on this page. Leaving the page, signing out or losing your session clears them. To avoid duplicate submissions, we keep hashed request and content identifiers with the submitted message until it is removed. Interrupted file uploads become eligible for cleanup after 24 hours.
+
 We store your account details, case subject, product, category, status, messages and timestamps in Cloudflare D1. We also keep a minimal record of actions on each case, such as closing or reopening it. You can attach one file of up to **5 MiB per message**. We store the file in Cloudflare R2 and its name and size in D1.
 
 ## Optional support by email

@@ -105,7 +105,8 @@ Defined in: [src/backend/bullmq-backend.ts:560](https://github.com/nestarc/jobs/
 enqueue(
    jobType,
    envelope,
-opts): Promise<string>;
+   opts
+): Promise<string>;
 ```
 
 Defined in: [src/backend/bullmq-backend.ts:163](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/backend/bullmq-backend.ts#L163)
@@ -135,7 +136,8 @@ enqueueDetailed(
    jobType,
    envelope,
    opts,
-onCommit?): Promise<EnqueueResult>;
+   onCommit?
+): Promise<EnqueueResult>;
 ```
 
 Defined in: [src/backend/bullmq-backend.ts:171](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/backend/bullmq-backend.ts#L171)
@@ -165,7 +167,8 @@ Defined in: [src/backend/bullmq-backend.ts:171](https://github.com/nestarc/jobs/
 fail(
    _jobType?,
    _jobId?,
-_reason?): Promise<void>;
+   _reason?
+): Promise<void>;
 ```
 
 Defined in: [src/backend/bullmq-backend.ts:433](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/backend/bullmq-backend.ts#L433)
@@ -248,7 +251,7 @@ Defined in: [src/backend/bullmq-backend.ts:572](https://github.com/nestarc/jobs/
 
 | Type Parameter | Default type |
 | ------ | ------ |
-| `TQueue` | [`BullMQRawQueue`](#api-bullmqrawqueue) |
+| <a id="api-type-parameter-tqueue"></a> `TQueue` | [`BullMQRawQueue`](#api-bullmqrawqueue) |
 
 ###### Parameters
 
@@ -484,7 +487,7 @@ Defined in: [src/fake-clock.ts:4](https://github.com/nestarc/jobs/blob/db39daa9e
 
 | Parameter | Type |
 | ------ | ------ |
-| `now` | `string` \| `number` \| `Date` |
+| `now?` | `string` \| `number` \| `Date` |
 
 ###### Returns
 
@@ -644,7 +647,7 @@ Defined in: [src/fake-jobs.service.ts:61](https://github.com/nestarc/jobs/blob/d
 
 | Parameter | Type | Default value |
 | ------ | ------ | ------ |
-| `maxIterations` | `number` | `1000` |
+| `maxIterations?` | `number` | `1000` |
 
 ###### Returns
 
@@ -664,7 +667,7 @@ Defined in: [src/fake-jobs.service.ts:65](https://github.com/nestarc/jobs/blob/d
 
 | Parameter | Type | Default value |
 | ------ | ------ | ------ |
-| `maxIterations` | `number` | `1000` |
+| `maxIterations?` | `number` | `1000` |
 
 ###### Returns
 
@@ -702,7 +705,8 @@ new HandlerRegistry(): HandlerRegistry;
 invoke(
    jobType,
    payload,
-context): Promise<unknown>;
+   context
+): Promise<unknown>;
 ```
 
 Defined in: [src/handler-registry.ts:16](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/handler-registry.ts#L16)
@@ -782,7 +786,7 @@ Defined in: [src/backend/in-memory-backend.ts:67](https://github.com/nestarc/job
 
 | Parameter | Type |
 | ------ | ------ |
-| `opts` | [`InMemoryBackendOptions`](#api-inmemorybackendoptions) |
+| `opts?` | [`InMemoryBackendOptions`](#api-inmemorybackendoptions) |
 
 ###### Returns
 
@@ -816,7 +820,8 @@ Defined in: [src/backend/in-memory-backend.ts:425](https://github.com/nestarc/jo
 ack(
    jobType,
    jobId,
-activationId): Promise<JobRecord<unknown, unknown>>;
+   activationId
+): Promise<JobRecord<unknown, unknown>>;
 ```
 
 Defined in: [src/backend/in-memory-backend.ts:207](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/backend/in-memory-backend.ts#L207)
@@ -902,7 +907,7 @@ Defined in: [src/backend/in-memory-backend.ts:376](https://github.com/nestarc/jo
 | Parameter | Type | Default value |
 | ------ | ------ | ------ |
 | `jobId` | `string` | `undefined` |
-| `reason` | `string` | `'discarded'` |
+| `reason?` | `string` | `'discarded'` |
 
 ###### Returns
 
@@ -920,7 +925,8 @@ Defined in: [src/backend/in-memory-backend.ts:376](https://github.com/nestarc/jo
 enqueue(
    jobType,
    envelope,
-opts): Promise<string>;
+   opts
+): Promise<string>;
 ```
 
 Defined in: [src/backend/in-memory-backend.ts:90](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/backend/in-memory-backend.ts#L90)
@@ -950,7 +956,8 @@ enqueueDetailed(
    jobType,
    envelope,
    opts,
-onCommit?): Promise<EnqueueResult>;
+   onCommit?
+): Promise<EnqueueResult>;
 ```
 
 Defined in: [src/backend/in-memory-backend.ts:98](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/backend/in-memory-backend.ts#L98)
@@ -981,7 +988,8 @@ fail(
    jobType,
    jobId,
    reason,
-activationId): Promise<void | JobRecord<unknown, unknown>>;
+   activationId
+): Promise<void | JobRecord<unknown, unknown>>;
 ```
 
 Defined in: [src/backend/in-memory-backend.ts:222](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/backend/in-memory-backend.ts#L222)
@@ -1065,7 +1073,7 @@ Defined in: [src/backend/in-memory-backend.ts:295](https://github.com/nestarc/jo
 
 | Parameter | Type |
 | ------ | ------ |
-| `filter` | [`DeadLetterFilter`](#api-deadletterfilter) |
+| `filter?` | [`DeadLetterFilter`](#api-deadletterfilter) |
 
 ###### Returns
 
@@ -1083,7 +1091,8 @@ Defined in: [src/backend/in-memory-backend.ts:295](https://github.com/nestarc/jo
 markCancelled(
    jobType,
    jobId,
-reason?): Promise<JobRecord<unknown, unknown> | null>;
+   reason?
+): Promise<JobRecord<unknown, unknown> | null>;
 ```
 
 Defined in: [src/backend/in-memory-backend.ts:267](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/backend/in-memory-backend.ts#L267)
@@ -1094,7 +1103,7 @@ Defined in: [src/backend/in-memory-backend.ts:267](https://github.com/nestarc/jo
 | ------ | ------ | ------ |
 | `jobType` | `string` | `undefined` |
 | `jobId` | `string` | `undefined` |
-| `reason` | `string` | `'cancelled'` |
+| `reason?` | `string` | `'cancelled'` |
 
 ###### Returns
 
@@ -1110,7 +1119,8 @@ markFailed(
    jobId,
    reason,
    activationId,
-error?): Promise<JobRecord<unknown, unknown> | null>;
+   error?
+): Promise<JobRecord<unknown, unknown> | null>;
 ```
 
 Defined in: [src/backend/in-memory-backend.ts:232](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/backend/in-memory-backend.ts#L232)
@@ -1137,7 +1147,8 @@ Defined in: [src/backend/in-memory-backend.ts:232](https://github.com/nestarc/jo
 moveToActive(
    jobType,
    jobId,
-activationId?): Promise<JobEnvelope<unknown> | null>;
+   activationId?
+): Promise<JobEnvelope<unknown> | null>;
 ```
 
 Defined in: [src/backend/in-memory-backend.ts:187](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/backend/in-memory-backend.ts#L187)
@@ -1233,7 +1244,7 @@ Defined in: [src/backend/in-memory-backend.ts:310](https://github.com/nestarc/jo
 | Parameter | Type |
 | ------ | ------ |
 | `jobId` | `string` |
-| `options` | [`ReplayOptions`](#api-replayoptions) |
+| `options?` | [`ReplayOptions`](#api-replayoptions) |
 
 ###### Returns
 
@@ -1284,9 +1295,7 @@ Defined in: [src/errors.ts:21](https://github.com/nestarc/jobs/blob/db39daa9ec91
 
 ###### Overrides
 
-```ts
-Error.constructor
-```
+`Error.constructor`
 
 #### Properties
 
@@ -1295,16 +1304,14 @@ Error.constructor
 ##### cause?
 
 ```ts
-optional cause?: unknown;
+cause?: unknown;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
+Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:24
 
 ###### Inherited from
 
-```ts
-Error.cause
-```
+`Error.cause`
 
 <a id="api-code-1"></a>
 
@@ -1324,13 +1331,11 @@ Defined in: [src/errors.ts:19](https://github.com/nestarc/jobs/blob/db39daa9ec91
 message: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 ###### Inherited from
 
-```ts
-Error.message
-```
+`Error.message`
 
 <a id="api-name-1"></a>
 
@@ -1340,29 +1345,25 @@ Error.message
 name: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1074
 
 ###### Inherited from
 
-```ts
-Error.name
-```
+`Error.name`
 
 <a id="api-stack"></a>
 
 ##### stack?
 
 ```ts
-optional stack?: string;
+stack?: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 ###### Inherited from
 
-```ts
-Error.stack
-```
+`Error.stack`
 
 <a id="api-stacktracelimit"></a>
 
@@ -1386,9 +1387,7 @@ not capture any frames.
 
 ###### Inherited from
 
-```ts
-Error.stackTraceLimit
-```
+`Error.stackTraceLimit`
 
 #### Methods
 
@@ -1459,9 +1458,7 @@ a();
 
 ###### Inherited from
 
-```ts
-Error.captureStackTrace
-```
+`Error.captureStackTrace`
 
 <a id="api-preparestacktrace"></a>
 
@@ -1490,9 +1487,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 ###### Inherited from
 
-```ts
-Error.prepareStackTrace
-```
+`Error.prepareStackTrace`
 
 ***
 
@@ -1667,7 +1662,8 @@ Defined in: [src/jobs.service.ts:248](https://github.com/nestarc/jobs/blob/db39d
 enqueue(
    jobType,
    payload,
-opts?): Promise<string>;
+   opts?
+): Promise<string>;
 ```
 
 Defined in: [src/jobs.service.ts:48](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/jobs.service.ts#L48)
@@ -1678,7 +1674,7 @@ Defined in: [src/jobs.service.ts:48](https://github.com/nestarc/jobs/blob/db39da
 | ------ | ------ |
 | `jobType` | `string` |
 | `payload` | `object` |
-| `opts` | [`EnqueueOptions`](#api-enqueueoptions)\<`object`, `object`\> |
+| `opts?` | [`EnqueueOptions`](#api-enqueueoptions)\<`object`, `object`\> |
 
 ###### Returns
 
@@ -1692,7 +1688,8 @@ Defined in: [src/jobs.service.ts:48](https://github.com/nestarc/jobs/blob/db39da
 enqueueDetailed(
    jobType,
    payload,
-opts?): Promise<EnqueueResult>;
+   opts?
+): Promise<EnqueueResult>;
 ```
 
 Defined in: [src/jobs.service.ts:56](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/jobs.service.ts#L56)
@@ -1703,7 +1700,7 @@ Defined in: [src/jobs.service.ts:56](https://github.com/nestarc/jobs/blob/db39da
 | ------ | ------ |
 | `jobType` | `string` |
 | `payload` | `object` |
-| `opts` | [`EnqueueOptions`](#api-enqueueoptions)\<`object`, `object`\> |
+| `opts?` | [`EnqueueOptions`](#api-enqueueoptions)\<`object`, `object`\> |
 
 ###### Returns
 
@@ -1723,8 +1720,8 @@ Defined in: [src/jobs.service.ts:137](https://github.com/nestarc/jobs/blob/db39d
 
 | Type Parameter | Default type |
 | ------ | ------ |
-| `TPayload` | `unknown` |
-| `TContext` | `unknown` |
+| <a id="api-type-parameter-tpayload-4"></a> `TPayload` | `unknown` |
+| <a id="api-type-parameter-tcontext-4"></a> `TContext` | `unknown` |
 
 ###### Parameters
 
@@ -1848,7 +1845,8 @@ Defined in: [src/jobs.service.ts:273](https://github.com/nestarc/jobs/blob/db39d
 setTenantWeight(
    jobType,
    tenantId,
-   weight): void;
+   weight
+): void;
 ```
 
 Defined in: [src/jobs.service.ts:269](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/jobs.service.ts#L269)
@@ -1889,7 +1887,8 @@ Shutdown did not complete; admission remains closed and records are retained.
 new JobsShutdownError(
    reason,
    jobIds,
-   cause?): JobsShutdownError;
+   cause?
+): JobsShutdownError;
 ```
 
 Defined in: [src/errors.ts:33](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/errors.ts#L33)
@@ -1917,10 +1916,10 @@ Defined in: [src/errors.ts:33](https://github.com/nestarc/jobs/blob/db39daa9ec91
 ##### cause?
 
 ```ts
-optional cause?: unknown;
+cause?: unknown;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
+Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:24
 
 ###### Inherited from
 
@@ -1948,7 +1947,7 @@ Defined in: [src/errors.ts:19](https://github.com/nestarc/jobs/blob/db39daa9ec91
 message: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 ###### Inherited from
 
@@ -1962,7 +1961,7 @@ Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
 name: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1074
 
 ###### Inherited from
 
@@ -2003,10 +2002,10 @@ Defined in: [src/errors.ts:30](https://github.com/nestarc/jobs/blob/db39daa9ec91
 ##### stack?
 
 ```ts
-optional stack?: string;
+stack?: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 ###### Inherited from
 
@@ -2210,7 +2209,8 @@ Defined in: [src/scheduler.ts:106](https://github.com/nestarc/jobs/blob/db39daa9
 onEnqueue(
    jobId,
    tenantId,
-   timing?): void;
+   timing?
+): void;
 ```
 
 Defined in: [src/scheduler.ts:84](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/scheduler.ts#L84)
@@ -2303,7 +2303,7 @@ Defined in: [src/lifecycle.ts:48](https://github.com/nestarc/jobs/blob/db39daa9e
 ##### activationFencing?
 
 ```ts
-optional activationFencing?: boolean;
+activationFencing?: boolean;
 ```
 
 Defined in: [src/lifecycle.ts:62](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/lifecycle.ts#L62)
@@ -2457,7 +2457,7 @@ BullMQ/ioredis connection object. Kept structural so BullMQ remains an optional 
 ##### namespace?
 
 ```ts
-optional namespace?: string;
+namespace?: string;
 ```
 
 Defined in: [src/backend/bullmq-backend.ts:97](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/backend/bullmq-backend.ts#L97)
@@ -2467,7 +2467,7 @@ Defined in: [src/backend/bullmq-backend.ts:97](https://github.com/nestarc/jobs/b
 ##### retention?
 
 ```ts
-optional retention?: RetentionOptions;
+retention?: RetentionOptions;
 ```
 
 Defined in: [src/backend/bullmq-backend.ts:96](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/backend/bullmq-backend.ts#L96)
@@ -2477,7 +2477,7 @@ Defined in: [src/backend/bullmq-backend.ts:96](https://github.com/nestarc/jobs/b
 ##### workerConcurrency?
 
 ```ts
-optional workerConcurrency?: number;
+workerConcurrency?: number;
 ```
 
 Defined in: [src/backend/bullmq-backend.ts:100](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/backend/bullmq-backend.ts#L100)
@@ -2518,7 +2518,7 @@ Defined in: [src/backend/bullmq-backend.ts:111](https://github.com/nestarc/jobs/
 ##### events?
 
 ```ts
-optional events?: JobEventsOptions;
+events?: JobEventsOptions;
 ```
 
 Defined in: [src/backend/bullmq-backend.ts:115](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/backend/bullmq-backend.ts#L115)
@@ -2528,7 +2528,7 @@ Defined in: [src/backend/bullmq-backend.ts:115](https://github.com/nestarc/jobs/
 ##### onFail?
 
 ```ts
-optional onFail?: (e, err) => void;
+onFail?: (e, err) => void;
 ```
 
 Defined in: [src/backend/bullmq-backend.ts:114](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/backend/bullmq-backend.ts#L114)
@@ -2549,7 +2549,7 @@ Defined in: [src/backend/bullmq-backend.ts:114](https://github.com/nestarc/jobs/
 ##### onFinish?
 
 ```ts
-optional onFinish?: (e) => void;
+onFinish?: (e) => void;
 ```
 
 Defined in: [src/backend/bullmq-backend.ts:113](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/backend/bullmq-backend.ts#L113)
@@ -2569,7 +2569,7 @@ Defined in: [src/backend/bullmq-backend.ts:113](https://github.com/nestarc/jobs/
 ##### onStart?
 
 ```ts
-optional onStart?: (e) => void;
+onStart?: (e) => void;
 ```
 
 Defined in: [src/backend/bullmq-backend.ts:112](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/backend/bullmq-backend.ts#L112)
@@ -2619,7 +2619,7 @@ Defined in: [src/jobs.module.ts:273](https://github.com/nestarc/jobs/blob/db39da
 ##### contextExtractor?
 
 ```ts
-optional contextExtractor?: () => JobContext;
+contextExtractor?: () => JobContext;
 ```
 
 Defined in: [src/jobs.module.ts:279](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/jobs.module.ts#L279)
@@ -2633,7 +2633,7 @@ Defined in: [src/jobs.module.ts:279](https://github.com/nestarc/jobs/blob/db39da
 ##### contextRunner?
 
 ```ts
-optional contextRunner?: (ctx, fn) => Promise<unknown>;
+contextRunner?: (ctx, fn) => Promise<unknown>;
 ```
 
 Defined in: [src/jobs.module.ts:280](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/jobs.module.ts#L280)
@@ -2654,7 +2654,7 @@ Defined in: [src/jobs.module.ts:280](https://github.com/nestarc/jobs/blob/db39da
 ##### dynamicRegistration?
 
 ```ts
-optional dynamicRegistration?: boolean;
+dynamicRegistration?: boolean;
 ```
 
 Defined in: [src/jobs.module.ts:272](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/jobs.module.ts#L272)
@@ -2666,7 +2666,7 @@ Opt out of bootstrap handler checks when registration is intentionally deferred.
 ##### events?
 
 ```ts
-optional events?: JobEventsOptions;
+events?: JobEventsOptions;
 ```
 
 Defined in: [src/jobs.module.ts:278](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/jobs.module.ts#L278)
@@ -2676,7 +2676,7 @@ Defined in: [src/jobs.module.ts:278](https://github.com/nestarc/jobs/blob/db39da
 ##### global?
 
 ```ts
-optional global?: boolean;
+global?: boolean;
 ```
 
 Defined in: [src/jobs.module.ts:276](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/jobs.module.ts#L276)
@@ -2686,7 +2686,7 @@ Defined in: [src/jobs.module.ts:276](https://github.com/nestarc/jobs/blob/db39da
 ##### jobs?
 
 ```ts
-optional jobs?: JobDefinitions;
+jobs?: JobDefinitions;
 ```
 
 Defined in: [src/jobs.module.ts:275](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/jobs.module.ts#L275)
@@ -2706,7 +2706,7 @@ Defined in: [src/jobs.module.ts:274](https://github.com/nestarc/jobs/blob/db39da
 ##### onJobFail?
 
 ```ts
-optional onJobFail?: (e, err) => void;
+onJobFail?: (e, err) => void;
 ```
 
 Defined in: [src/jobs.module.ts:283](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/jobs.module.ts#L283)
@@ -2727,7 +2727,7 @@ Defined in: [src/jobs.module.ts:283](https://github.com/nestarc/jobs/blob/db39da
 ##### onJobFinish?
 
 ```ts
-optional onJobFinish?: (e) => void;
+onJobFinish?: (e) => void;
 ```
 
 Defined in: [src/jobs.module.ts:282](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/jobs.module.ts#L282)
@@ -2747,7 +2747,7 @@ Defined in: [src/jobs.module.ts:282](https://github.com/nestarc/jobs/blob/db39da
 ##### onJobStart?
 
 ```ts
-optional onJobStart?: (e) => void;
+onJobStart?: (e) => void;
 ```
 
 Defined in: [src/jobs.module.ts:281](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/jobs.module.ts#L281)
@@ -2767,7 +2767,7 @@ Defined in: [src/jobs.module.ts:281](https://github.com/nestarc/jobs/blob/db39da
 ##### role?
 
 ```ts
-optional role?: "producer" | "worker" | "both";
+role?: "producer" | "worker" | "both";
 ```
 
 Defined in: [src/jobs.module.ts:270](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/jobs.module.ts#L270)
@@ -2779,7 +2779,7 @@ Default both. Worker role rejects JobsService enqueue. Producer never consumes.
 ##### strictCapabilities?
 
 ```ts
-optional strictCapabilities?: boolean;
+strictCapabilities?: boolean;
 ```
 
 Defined in: [src/jobs.module.ts:277](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/jobs.module.ts#L277)
@@ -2802,7 +2802,8 @@ Defined in: [src/backend/bullmq-backend.ts:103](https://github.com/nestarc/jobs/
 add(
    name,
    data,
-   options?): Promise<{
+   options?
+): Promise<{
   id?: string | number;
 }>;
 ```
@@ -2872,7 +2873,7 @@ Defined in: [src/lifecycle.ts:99](https://github.com/nestarc/jobs/blob/db39daa9e
 ##### tenantId?
 
 ```ts
-optional tenantId?: string;
+tenantId?: string;
 ```
 
 Defined in: [src/lifecycle.ts:101](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/lifecycle.ts#L101)
@@ -2882,7 +2883,7 @@ Defined in: [src/lifecycle.ts:101](https://github.com/nestarc/jobs/blob/db39daa9
 ##### type?
 
 ```ts
-optional type?: string;
+type?: string;
 ```
 
 Defined in: [src/lifecycle.ts:100](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/lifecycle.ts#L100)
@@ -2912,7 +2913,7 @@ Defined in: [src/types.ts:46](https://github.com/nestarc/jobs/blob/db39daa9ec914
 ##### mode?
 
 ```ts
-optional mode?: "while_active" | "until_completed";
+mode?: "while_active" | "until_completed";
 ```
 
 Defined in: [src/types.ts:49](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/types.ts#L49)
@@ -2922,7 +2923,7 @@ Defined in: [src/types.ts:49](https://github.com/nestarc/jobs/blob/db39daa9ec914
 ##### scope?
 
 ```ts
-optional scope?: "global" | "tenant";
+scope?: "global" | "tenant";
 ```
 
 Defined in: [src/types.ts:47](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/types.ts#L47)
@@ -2932,7 +2933,7 @@ Defined in: [src/types.ts:47](https://github.com/nestarc/jobs/blob/db39daa9ec914
 ##### ttlMs?
 
 ```ts
-optional ttlMs?: number;
+ttlMs?: number;
 ```
 
 Defined in: [src/types.ts:48](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/types.ts#L48)
@@ -2949,8 +2950,8 @@ Defined in: [src/types.ts:52](https://github.com/nestarc/jobs/blob/db39daa9ec914
 
 | Type Parameter | Default type |
 | ------ | ------ |
-| `TContext` | [`JobContext`](#api-jobcontext) |
-| `TMetadata` *extends* `object` | `Record`\<`string`, `unknown`\> |
+| <a id="api-type-parameter-tcontext"></a> `TContext` | [`JobContext`](#api-jobcontext) |
+| <a id="api-type-parameter-tmetadata"></a> `TMetadata` *extends* `object` | `Record`\<`string`, `unknown`\> |
 
 #### Properties
 
@@ -2959,7 +2960,7 @@ Defined in: [src/types.ts:52](https://github.com/nestarc/jobs/blob/db39daa9ec914
 ##### attempts?
 
 ```ts
-optional attempts?: number;
+attempts?: number;
 ```
 
 Defined in: [src/types.ts:61](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/types.ts#L61)
@@ -2969,7 +2970,7 @@ Defined in: [src/types.ts:61](https://github.com/nestarc/jobs/blob/db39daa9ec914
 ##### backoff?
 
 ```ts
-optional backoff?: BackoffPolicy;
+backoff?: BackoffPolicy;
 ```
 
 Defined in: [src/types.ts:62](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/types.ts#L62)
@@ -2979,7 +2980,7 @@ Defined in: [src/types.ts:62](https://github.com/nestarc/jobs/blob/db39daa9ec914
 ##### context?
 
 ```ts
-optional context?: TContext;
+context?: TContext;
 ```
 
 Defined in: [src/types.ts:57](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/types.ts#L57)
@@ -2989,7 +2990,7 @@ Defined in: [src/types.ts:57](https://github.com/nestarc/jobs/blob/db39daa9ec914
 ##### dedupe?
 
 ```ts
-optional dedupe?: DedupeOptions;
+dedupe?: DedupeOptions;
 ```
 
 Defined in: [src/types.ts:65](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/types.ts#L65)
@@ -2999,7 +3000,7 @@ Defined in: [src/types.ts:65](https://github.com/nestarc/jobs/blob/db39daa9ec914
 ##### delay?
 
 ```ts
-optional delay?: number;
+delay?: number;
 ```
 
 Defined in: [src/types.ts:58](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/types.ts#L58)
@@ -3009,7 +3010,7 @@ Defined in: [src/types.ts:58](https://github.com/nestarc/jobs/blob/db39daa9ec914
 ##### delayMs?
 
 ```ts
-optional delayMs?: number;
+delayMs?: number;
 ```
 
 Defined in: [src/types.ts:59](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/types.ts#L59)
@@ -3019,7 +3020,7 @@ Defined in: [src/types.ts:59](https://github.com/nestarc/jobs/blob/db39daa9ec914
 ##### idempotencyKey?
 
 ```ts
-optional idempotencyKey?: string;
+idempotencyKey?: string;
 ```
 
 Defined in: [src/types.ts:64](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/types.ts#L64)
@@ -3029,7 +3030,7 @@ Defined in: [src/types.ts:64](https://github.com/nestarc/jobs/blob/db39daa9ec914
 ##### jobId?
 
 ```ts
-optional jobId?: string;
+jobId?: string;
 ```
 
 Defined in: [src/types.ts:56](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/types.ts#L56)
@@ -3039,7 +3040,7 @@ Defined in: [src/types.ts:56](https://github.com/nestarc/jobs/blob/db39daa9ec914
 ##### metadata?
 
 ```ts
-optional metadata?: TMetadata;
+metadata?: TMetadata;
 ```
 
 Defined in: [src/types.ts:66](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/types.ts#L66)
@@ -3049,7 +3050,7 @@ Defined in: [src/types.ts:66](https://github.com/nestarc/jobs/blob/db39daa9ec914
 ##### scheduledFor?
 
 ```ts
-optional scheduledFor?: Date;
+scheduledFor?: Date;
 ```
 
 Defined in: [src/types.ts:60](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/types.ts#L60)
@@ -3059,7 +3060,7 @@ Defined in: [src/types.ts:60](https://github.com/nestarc/jobs/blob/db39daa9ec914
 ##### timeoutMs?
 
 ```ts
-optional timeoutMs?: number;
+timeoutMs?: number;
 ```
 
 Defined in: [src/types.ts:63](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/types.ts#L63)
@@ -3079,7 +3080,7 @@ Defined in: [src/lifecycle.ts:93](https://github.com/nestarc/jobs/blob/db39daa9e
 ##### existingJobId?
 
 ```ts
-optional existingJobId?: string;
+existingJobId?: string;
 ```
 
 Defined in: [src/lifecycle.ts:96](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/lifecycle.ts#L96)
@@ -3150,7 +3151,7 @@ Defined in: [src/fair-worker.ts:22](https://github.com/nestarc/jobs/blob/db39daa
 ##### events?
 
 ```ts
-optional events?: JobEventsOptions;
+events?: JobEventsOptions;
 ```
 
 Defined in: [src/fair-worker.ts:26](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/fair-worker.ts#L26)
@@ -3170,7 +3171,7 @@ Defined in: [src/fair-worker.ts:18](https://github.com/nestarc/jobs/blob/db39daa
 ##### onFail?
 
 ```ts
-optional onFail?: (e, err) => void;
+onFail?: (e, err) => void;
 ```
 
 Defined in: [src/fair-worker.ts:25](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/fair-worker.ts#L25)
@@ -3191,7 +3192,7 @@ Defined in: [src/fair-worker.ts:25](https://github.com/nestarc/jobs/blob/db39daa
 ##### onFinish?
 
 ```ts
-optional onFinish?: (e) => void;
+onFinish?: (e) => void;
 ```
 
 Defined in: [src/fair-worker.ts:24](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/fair-worker.ts#L24)
@@ -3211,7 +3212,7 @@ Defined in: [src/fair-worker.ts:24](https://github.com/nestarc/jobs/blob/db39daa
 ##### onStart?
 
 ```ts
-optional onStart?: (e) => void;
+onStart?: (e) => void;
 ```
 
 Defined in: [src/fair-worker.ts:23](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/fair-worker.ts#L23)
@@ -3265,7 +3266,7 @@ Defined in: [src/fake-jobs.service.ts:12](https://github.com/nestarc/jobs/blob/d
 ##### budget?
 
 ```ts
-optional budget?: ExecutionBudget;
+budget?: ExecutionBudget;
 ```
 
 Defined in: [src/scheduler.ts:11](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/scheduler.ts#L11)
@@ -3279,7 +3280,7 @@ Defined in: [src/scheduler.ts:11](https://github.com/nestarc/jobs/blob/db39daa9e
 ##### contextExtractor?
 
 ```ts
-optional contextExtractor?: () => JobContext;
+contextExtractor?: () => JobContext;
 ```
 
 Defined in: [src/fake-jobs.service.ts:16](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/fake-jobs.service.ts#L16)
@@ -3293,7 +3294,7 @@ Defined in: [src/fake-jobs.service.ts:16](https://github.com/nestarc/jobs/blob/d
 ##### contextRunner?
 
 ```ts
-optional contextRunner?: (ctx, fn) => Promise<unknown>;
+contextRunner?: (ctx, fn) => Promise<unknown>;
 ```
 
 Defined in: [src/fake-jobs.service.ts:17](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/fake-jobs.service.ts#L17)
@@ -3314,7 +3315,7 @@ Defined in: [src/fake-jobs.service.ts:17](https://github.com/nestarc/jobs/blob/d
 ##### defaultWeight?
 
 ```ts
-optional defaultWeight?: number;
+defaultWeight?: number;
 ```
 
 Defined in: [src/scheduler.ts:6](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/scheduler.ts#L6)
@@ -3328,7 +3329,7 @@ Defined in: [src/scheduler.ts:6](https://github.com/nestarc/jobs/blob/db39daa9ec
 ##### jobs?
 
 ```ts
-optional jobs?: JobDefinitions;
+jobs?: JobDefinitions;
 ```
 
 Defined in: [src/fake-jobs.service.ts:14](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/fake-jobs.service.ts#L14)
@@ -3348,7 +3349,7 @@ Defined in: [src/fake-jobs.service.ts:13](https://github.com/nestarc/jobs/blob/d
 ##### minSharePct?
 
 ```ts
-optional minSharePct?: number;
+minSharePct?: number;
 ```
 
 Defined in: [src/scheduler.ts:7](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/scheduler.ts#L7)
@@ -3362,7 +3363,7 @@ Defined in: [src/scheduler.ts:7](https://github.com/nestarc/jobs/blob/db39daa9ec
 ##### now?
 
 ```ts
-optional now?: string | number | Date;
+now?: string | number | Date;
 ```
 
 Defined in: [src/fake-jobs.service.ts:15](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/fake-jobs.service.ts#L15)
@@ -3372,7 +3373,7 @@ Defined in: [src/fake-jobs.service.ts:15](https://github.com/nestarc/jobs/blob/d
 ##### tenantCap?
 
 ```ts
-optional tenantCap?: number;
+tenantCap?: number;
 ```
 
 Defined in: [src/scheduler.ts:8](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/scheduler.ts#L8)
@@ -3386,7 +3387,7 @@ Defined in: [src/scheduler.ts:8](https://github.com/nestarc/jobs/blob/db39daa9ec
 ##### typeCap?
 
 ```ts
-optional typeCap?: number;
+typeCap?: number;
 ```
 
 Defined in: [src/scheduler.ts:10](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/scheduler.ts#L10)
@@ -3410,7 +3411,7 @@ Defined in: [src/backend/in-memory-backend.ts:52](https://github.com/nestarc/job
 ##### deadLetter?
 
 ```ts
-optional deadLetter?: {
+deadLetter?: {
   enabled?: boolean;
 };
 ```
@@ -3420,7 +3421,7 @@ Defined in: [src/backend/in-memory-backend.ts:55](https://github.com/nestarc/job
 ###### enabled?
 
 ```ts
-optional enabled?: boolean;
+enabled?: boolean;
 ```
 
 <a id="api-now-2"></a>
@@ -3428,7 +3429,7 @@ optional enabled?: boolean;
 ##### now?
 
 ```ts
-optional now?: () => Date;
+now?: () => Date;
 ```
 
 Defined in: [src/backend/in-memory-backend.ts:54](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/backend/in-memory-backend.ts#L54)
@@ -3442,7 +3443,7 @@ Defined in: [src/backend/in-memory-backend.ts:54](https://github.com/nestarc/job
 ##### retention?
 
 ```ts
-optional retention?: RetentionOptions;
+retention?: RetentionOptions;
 ```
 
 Defined in: [src/backend/in-memory-backend.ts:53](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/backend/in-memory-backend.ts#L53)
@@ -3462,7 +3463,7 @@ Defined in: [src/jobs.module.ts:247](https://github.com/nestarc/jobs/blob/db39da
 ##### concurrency?
 
 ```ts
-optional concurrency?: {
+concurrency?: {
   poolSize?: number;
   tenantCap?: number;
   typeCap?: number;
@@ -3476,19 +3477,19 @@ Local module-wide invocation limits. Defaults: pool 10, tenant 10, type = pool.
 ###### poolSize?
 
 ```ts
-optional poolSize?: number;
+poolSize?: number;
 ```
 
 ###### tenantCap?
 
 ```ts
-optional tenantCap?: number;
+tenantCap?: number;
 ```
 
 ###### typeCap?
 
 ```ts
-optional typeCap?: number;
+typeCap?: number;
 ```
 
 <a id="api-contextextractor-2"></a>
@@ -3496,7 +3497,7 @@ optional typeCap?: number;
 ##### contextExtractor?
 
 ```ts
-optional contextExtractor?: () => JobContext;
+contextExtractor?: () => JobContext;
 ```
 
 Defined in: [src/jobs.module.ts:261](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/jobs.module.ts#L261)
@@ -3510,7 +3511,7 @@ Defined in: [src/jobs.module.ts:261](https://github.com/nestarc/jobs/blob/db39da
 ##### contextRunner?
 
 ```ts
-optional contextRunner?: (ctx, fn) => Promise<unknown>;
+contextRunner?: (ctx, fn) => Promise<unknown>;
 ```
 
 Defined in: [src/jobs.module.ts:262](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/jobs.module.ts#L262)
@@ -3531,7 +3532,7 @@ Defined in: [src/jobs.module.ts:262](https://github.com/nestarc/jobs/blob/db39da
 ##### events?
 
 ```ts
-optional events?: JobEventsOptions;
+events?: JobEventsOptions;
 ```
 
 Defined in: [src/jobs.module.ts:257](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/jobs.module.ts#L257)
@@ -3541,7 +3542,7 @@ Defined in: [src/jobs.module.ts:257](https://github.com/nestarc/jobs/blob/db39da
 ##### fairness?
 
 ```ts
-optional fairness?: {
+fairness?: {
   defaultWeight?: number;
   minSharePct?: number;
 };
@@ -3552,13 +3553,13 @@ Defined in: [src/jobs.module.ts:260](https://github.com/nestarc/jobs/blob/db39da
 ###### defaultWeight?
 
 ```ts
-optional defaultWeight?: number;
+defaultWeight?: number;
 ```
 
 ###### minSharePct?
 
 ```ts
-optional minSharePct?: number;
+minSharePct?: number;
 ```
 
 <a id="api-global-1"></a>
@@ -3566,7 +3567,7 @@ optional minSharePct?: number;
 ##### global?
 
 ```ts
-optional global?: boolean;
+global?: boolean;
 ```
 
 Defined in: [src/jobs.module.ts:255](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/jobs.module.ts#L255)
@@ -3576,7 +3577,7 @@ Defined in: [src/jobs.module.ts:255](https://github.com/nestarc/jobs/blob/db39da
 ##### jobs?
 
 ```ts
-optional jobs?: JobDefinitions;
+jobs?: JobDefinitions;
 ```
 
 Defined in: [src/jobs.module.ts:254](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/jobs.module.ts#L254)
@@ -3596,7 +3597,7 @@ Defined in: [src/jobs.module.ts:253](https://github.com/nestarc/jobs/blob/db39da
 ##### onJobFail?
 
 ```ts
-optional onJobFail?: (e, err) => void;
+onJobFail?: (e, err) => void;
 ```
 
 Defined in: [src/jobs.module.ts:265](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/jobs.module.ts#L265)
@@ -3617,7 +3618,7 @@ Defined in: [src/jobs.module.ts:265](https://github.com/nestarc/jobs/blob/db39da
 ##### onJobFinish?
 
 ```ts
-optional onJobFinish?: (e) => void;
+onJobFinish?: (e) => void;
 ```
 
 Defined in: [src/jobs.module.ts:264](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/jobs.module.ts#L264)
@@ -3637,7 +3638,7 @@ Defined in: [src/jobs.module.ts:264](https://github.com/nestarc/jobs/blob/db39da
 ##### onJobStart?
 
 ```ts
-optional onJobStart?: (e) => void;
+onJobStart?: (e) => void;
 ```
 
 Defined in: [src/jobs.module.ts:263](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/jobs.module.ts#L263)
@@ -3657,7 +3658,7 @@ Defined in: [src/jobs.module.ts:263](https://github.com/nestarc/jobs/blob/db39da
 ##### onWorkerError?
 
 ```ts
-optional onWorkerError?: (error) => void;
+onWorkerError?: (error) => void;
 ```
 
 Defined in: [src/jobs.module.ts:250](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/jobs.module.ts#L250)
@@ -3679,7 +3680,7 @@ Best-effort observer. Backend operation retries use a 50ms backoff.
 ##### retention?
 
 ```ts
-optional retention?: RetentionOptions;
+retention?: RetentionOptions;
 ```
 
 Defined in: [src/jobs.module.ts:248](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/jobs.module.ts#L248)
@@ -3689,7 +3690,7 @@ Defined in: [src/jobs.module.ts:248](https://github.com/nestarc/jobs/blob/db39da
 ##### shutdown?
 
 ```ts
-optional shutdown?: {
+shutdown?: {
   timeoutMs?: number;
 };
 ```
@@ -3701,7 +3702,7 @@ Graceful drain deadline (default 30 seconds). Timeout rejects; draining continue
 ###### timeoutMs?
 
 ```ts
-optional timeoutMs?: number;
+timeoutMs?: number;
 ```
 
 <a id="api-strictcapabilities-1"></a>
@@ -3709,7 +3710,7 @@ optional timeoutMs?: number;
 ##### strictCapabilities?
 
 ```ts
-optional strictCapabilities?: boolean;
+strictCapabilities?: boolean;
 ```
 
 Defined in: [src/jobs.module.ts:256](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/jobs.module.ts#L256)
@@ -3726,9 +3727,9 @@ Defined in: [src/contracts.ts:29](https://github.com/nestarc/jobs/blob/db39daa9e
 
 | Type Parameter |
 | ------ |
-| `TPayload` |
-| `TContext` |
-| `TResult` |
+| <a id="api-type-parameter-tpayload-1"></a> `TPayload` |
+| <a id="api-type-parameter-tcontext-1"></a> `TContext` |
+| <a id="api-type-parameter-tresult"></a> `TResult` |
 
 #### Properties
 
@@ -3737,7 +3738,7 @@ Defined in: [src/contracts.ts:29](https://github.com/nestarc/jobs/blob/db39daa9e
 ##### \_\_context?
 
 ```ts
-readonly optional __context?: TContext;
+readonly __context?: TContext;
 ```
 
 Defined in: [src/contracts.ts:31](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/contracts.ts#L31)
@@ -3747,7 +3748,7 @@ Defined in: [src/contracts.ts:31](https://github.com/nestarc/jobs/blob/db39daa9e
 ##### \_\_payload?
 
 ```ts
-readonly optional __payload?: TPayload;
+readonly __payload?: TPayload;
 ```
 
 Defined in: [src/contracts.ts:30](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/contracts.ts#L30)
@@ -3757,7 +3758,7 @@ Defined in: [src/contracts.ts:30](https://github.com/nestarc/jobs/blob/db39daa9e
 ##### \_\_result?
 
 ```ts
-readonly optional __result?: TResult;
+readonly __result?: TResult;
 ```
 
 Defined in: [src/contracts.ts:32](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/contracts.ts#L32)
@@ -3778,7 +3779,7 @@ Defined in: [src/contracts.ts:33](https://github.com/nestarc/jobs/blob/db39daa9e
 
 | Type Parameter |
 | ------ |
-| `TNextContext` *extends* `object` |
+| <a id="api-type-parameter-tnextcontext"></a> `TNextContext` *extends* `object` |
 
 ###### Parameters
 
@@ -3824,7 +3825,7 @@ Defined in: [src/contracts.ts:36](https://github.com/nestarc/jobs/blob/db39daa9e
 
 | Type Parameter |
 | ------ |
-| `TNextResult` |
+| <a id="api-type-parameter-tnextresult"></a> `TNextResult` |
 
 ###### Returns
 
@@ -3851,7 +3852,7 @@ Defined in: [src/types.ts:3](https://github.com/nestarc/jobs/blob/db39daa9ec9141
 ##### signal?
 
 ```ts
-optional signal?: AbortSignal;
+signal?: AbortSignal;
 ```
 
 Defined in: [src/types.ts:5](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/types.ts#L5)
@@ -3861,7 +3862,7 @@ Defined in: [src/types.ts:5](https://github.com/nestarc/jobs/blob/db39daa9ec9141
 ##### tenantId?
 
 ```ts
-optional tenantId?: string;
+tenantId?: string;
 ```
 
 Defined in: [src/types.ts:4](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/types.ts#L4)
@@ -3881,7 +3882,7 @@ Defined in: [src/contracts.ts:40](https://github.com/nestarc/jobs/blob/db39daa9e
 ##### attempts?
 
 ```ts
-optional attempts?: number;
+attempts?: number;
 ```
 
 Defined in: [src/contracts.ts:41](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/contracts.ts#L41)
@@ -3891,7 +3892,7 @@ Defined in: [src/contracts.ts:41](https://github.com/nestarc/jobs/blob/db39daa9e
 ##### backoff?
 
 ```ts
-optional backoff?: BackoffPolicy;
+backoff?: BackoffPolicy;
 ```
 
 Defined in: [src/contracts.ts:43](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/contracts.ts#L43)
@@ -3901,7 +3902,7 @@ Defined in: [src/contracts.ts:43](https://github.com/nestarc/jobs/blob/db39daa9e
 ##### timeoutMs?
 
 ```ts
-optional timeoutMs?: number;
+timeoutMs?: number;
 ```
 
 Defined in: [src/contracts.ts:42](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/contracts.ts#L42)
@@ -3918,9 +3919,9 @@ Defined in: [src/contracts.ts:22](https://github.com/nestarc/jobs/blob/db39daa9e
 
 | Type Parameter |
 | ------ |
-| `TPayload` |
-| `TContext` |
-| `TResult` |
+| <a id="api-type-parameter-tpayload-2"></a> `TPayload` |
+| <a id="api-type-parameter-tcontext-2"></a> `TContext` |
+| <a id="api-type-parameter-tresult-1"></a> `TResult` |
 
 #### Properties
 
@@ -3929,7 +3930,7 @@ Defined in: [src/contracts.ts:22](https://github.com/nestarc/jobs/blob/db39daa9e
 ##### \_\_context?
 
 ```ts
-readonly optional __context?: TContext;
+readonly __context?: TContext;
 ```
 
 Defined in: [src/contracts.ts:24](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/contracts.ts#L24)
@@ -3939,7 +3940,7 @@ Defined in: [src/contracts.ts:24](https://github.com/nestarc/jobs/blob/db39daa9e
 ##### \_\_payload?
 
 ```ts
-readonly optional __payload?: TPayload;
+readonly __payload?: TPayload;
 ```
 
 Defined in: [src/contracts.ts:23](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/contracts.ts#L23)
@@ -3949,7 +3950,7 @@ Defined in: [src/contracts.ts:23](https://github.com/nestarc/jobs/blob/db39daa9e
 ##### \_\_result?
 
 ```ts
-readonly optional __result?: TResult;
+readonly __result?: TResult;
 ```
 
 Defined in: [src/contracts.ts:25](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/contracts.ts#L25)
@@ -3976,7 +3977,7 @@ Defined in: [src/types.ts:9](https://github.com/nestarc/jobs/blob/db39daa9ec9141
 
 | Type Parameter | Default type |
 | ------ | ------ |
-| `T` | `unknown` |
+| <a id="api-type-parameter-t-2"></a> `T` | `unknown` |
 
 #### Properties
 
@@ -3985,7 +3986,7 @@ Defined in: [src/types.ts:9](https://github.com/nestarc/jobs/blob/db39daa9ec9141
 ##### activationId?
 
 ```ts
-optional activationId?: string;
+activationId?: string;
 ```
 
 Defined in: [src/types.ts:17](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/types.ts#L17)
@@ -4007,7 +4008,7 @@ Defined in: [src/types.ts:15](https://github.com/nestarc/jobs/blob/db39daa9ec914
 ##### backoff?
 
 ```ts
-optional backoff?: BackoffPolicy;
+backoff?: BackoffPolicy;
 ```
 
 Defined in: [src/types.ts:21](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/types.ts#L21)
@@ -4027,7 +4028,7 @@ Defined in: [src/types.ts:13](https://github.com/nestarc/jobs/blob/db39daa9ec914
 ##### dedupeKey?
 
 ```ts
-optional dedupeKey?: string;
+dedupeKey?: string;
 ```
 
 Defined in: [src/types.ts:24](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/types.ts#L24)
@@ -4057,7 +4058,7 @@ Defined in: [src/types.ts:10](https://github.com/nestarc/jobs/blob/db39daa9ec914
 ##### idempotencyKey?
 
 ```ts
-optional idempotencyKey?: string;
+idempotencyKey?: string;
 ```
 
 Defined in: [src/types.ts:23](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/types.ts#L23)
@@ -4107,7 +4108,7 @@ Defined in: [src/types.ts:12](https://github.com/nestarc/jobs/blob/db39daa9ec914
 ##### scheduledFor?
 
 ```ts
-optional scheduledFor?: Date;
+scheduledFor?: Date;
 ```
 
 Defined in: [src/types.ts:19](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/types.ts#L19)
@@ -4117,7 +4118,7 @@ Defined in: [src/types.ts:19](https://github.com/nestarc/jobs/blob/db39daa9ec914
 ##### timeoutMs?
 
 ```ts
-optional timeoutMs?: number;
+timeoutMs?: number;
 ```
 
 Defined in: [src/types.ts:20](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/types.ts#L20)
@@ -4137,7 +4138,7 @@ Defined in: [src/lifecycle.ts:11](https://github.com/nestarc/jobs/blob/db39daa9e
 ##### code?
 
 ```ts
-optional code?: string;
+code?: string;
 ```
 
 Defined in: [src/lifecycle.ts:14](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/lifecycle.ts#L14)
@@ -4157,7 +4158,7 @@ Defined in: [src/lifecycle.ts:13](https://github.com/nestarc/jobs/blob/db39daa9e
 ##### name?
 
 ```ts
-optional name?: string;
+name?: string;
 ```
 
 Defined in: [src/lifecycle.ts:12](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/lifecycle.ts#L12)
@@ -4167,7 +4168,7 @@ Defined in: [src/lifecycle.ts:12](https://github.com/nestarc/jobs/blob/db39daa9e
 ##### reason?
 
 ```ts
-optional reason?: string;
+reason?: string;
 ```
 
 Defined in: [src/lifecycle.ts:15](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/lifecycle.ts#L15)
@@ -4187,7 +4188,7 @@ Defined in: [src/types.ts:35](https://github.com/nestarc/jobs/blob/db39daa9ec914
 ##### attempt?
 
 ```ts
-optional attempt?: number;
+attempt?: number;
 ```
 
 Defined in: [src/types.ts:39](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/types.ts#L39)
@@ -4197,7 +4198,7 @@ Defined in: [src/types.ts:39](https://github.com/nestarc/jobs/blob/db39daa9ec914
 ##### durationMs?
 
 ```ts
-optional durationMs?: number;
+durationMs?: number;
 ```
 
 Defined in: [src/types.ts:42](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/types.ts#L42)
@@ -4207,7 +4208,7 @@ Defined in: [src/types.ts:42](https://github.com/nestarc/jobs/blob/db39daa9ec914
 ##### finishedAt?
 
 ```ts
-optional finishedAt?: Date;
+finishedAt?: Date;
 ```
 
 Defined in: [src/types.ts:41](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/types.ts#L41)
@@ -4237,7 +4238,7 @@ Defined in: [src/types.ts:37](https://github.com/nestarc/jobs/blob/db39daa9ec914
 ##### startedAt?
 
 ```ts
-optional startedAt?: Date;
+startedAt?: Date;
 ```
 
 Defined in: [src/types.ts:40](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/types.ts#L40)
@@ -4267,7 +4268,7 @@ Defined in: [src/lifecycle.ts:89](https://github.com/nestarc/jobs/blob/db39daa9e
 ##### onEvent?
 
 ```ts
-optional onEvent?: (event) => void;
+onEvent?: (event) => void;
 ```
 
 Defined in: [src/lifecycle.ts:90](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/lifecycle.ts#L90)
@@ -4317,7 +4318,7 @@ Defined in: [src/lifecycle.ts:41](https://github.com/nestarc/jobs/blob/db39daa9e
 ##### error?
 
 ```ts
-optional error?: JobErrorSummary;
+error?: JobErrorSummary;
 ```
 
 Defined in: [src/lifecycle.ts:44](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/lifecycle.ts#L44)
@@ -4337,7 +4338,7 @@ Defined in: [src/lifecycle.ts:39](https://github.com/nestarc/jobs/blob/db39daa9e
 ##### metadata?
 
 ```ts
-optional metadata?: Record<string, unknown>;
+metadata?: Record<string, unknown>;
 ```
 
 Defined in: [src/lifecycle.ts:45](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/lifecycle.ts#L45)
@@ -4347,7 +4348,7 @@ Defined in: [src/lifecycle.ts:45](https://github.com/nestarc/jobs/blob/db39daa9e
 ##### reason?
 
 ```ts
-optional reason?: string;
+reason?: string;
 ```
 
 Defined in: [src/lifecycle.ts:43](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/lifecycle.ts#L43)
@@ -4374,8 +4375,8 @@ Defined in: [src/contracts.ts:70](https://github.com/nestarc/jobs/blob/db39daa9e
 
 | Type Parameter |
 | ------ |
-| `TJobs` *extends* [`JobDefinitions`](#api-jobdefinitions) |
-| `TType` *extends* [`JobType`](#api-jobtype-4)\<`TJobs`\> |
+| <a id="api-type-parameter-tjobs-2"></a> `TJobs` *extends* [`JobDefinitions`](#api-jobdefinitions) |
+| <a id="api-type-parameter-ttype-1"></a> `TType` *extends* [`JobType`](#api-jobtype-4)\<`TJobs`\> |
 
 #### Properties
 
@@ -4494,7 +4495,7 @@ Defined in: [src/lifecycle.ts:82](https://github.com/nestarc/jobs/blob/db39daa9e
 ##### durationMs?
 
 ```ts
-optional durationMs?: number;
+durationMs?: number;
 ```
 
 Defined in: [src/lifecycle.ts:84](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/lifecycle.ts#L84)
@@ -4504,7 +4505,7 @@ Defined in: [src/lifecycle.ts:84](https://github.com/nestarc/jobs/blob/db39daa9e
 ##### error?
 
 ```ts
-optional error?: JobErrorSummary;
+error?: JobErrorSummary;
 ```
 
 Defined in: [src/lifecycle.ts:85](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/lifecycle.ts#L85)
@@ -4534,7 +4535,7 @@ Defined in: [src/lifecycle.ts:80](https://github.com/nestarc/jobs/blob/db39daa9e
 ##### metadata?
 
 ```ts
-optional metadata?: Record<string, unknown>;
+metadata?: Record<string, unknown>;
 ```
 
 Defined in: [src/lifecycle.ts:86](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/lifecycle.ts#L86)
@@ -4544,7 +4545,7 @@ Defined in: [src/lifecycle.ts:86](https://github.com/nestarc/jobs/blob/db39daa9e
 ##### tenantId?
 
 ```ts
-optional tenantId?: string;
+tenantId?: string;
 ```
 
 Defined in: [src/lifecycle.ts:81](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/lifecycle.ts#L81)
@@ -4571,8 +4572,8 @@ Defined in: [src/lifecycle.ts:18](https://github.com/nestarc/jobs/blob/db39daa9e
 
 | Type Parameter | Default type |
 | ------ | ------ |
-| `TPayload` | `unknown` |
-| `TContext` | `unknown` |
+| <a id="api-type-parameter-tpayload-3"></a> `TPayload` | `unknown` |
+| <a id="api-type-parameter-tcontext-3"></a> `TContext` | `unknown` |
 
 #### Properties
 
@@ -4591,7 +4592,7 @@ Defined in: [src/lifecycle.ts:24](https://github.com/nestarc/jobs/blob/db39daa9e
 ##### completedAt?
 
 ```ts
-optional completedAt?: Date;
+completedAt?: Date;
 ```
 
 Defined in: [src/lifecycle.ts:29](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/lifecycle.ts#L29)
@@ -4601,7 +4602,7 @@ Defined in: [src/lifecycle.ts:29](https://github.com/nestarc/jobs/blob/db39daa9e
 ##### context?
 
 ```ts
-optional context?: TContext;
+context?: TContext;
 ```
 
 Defined in: [src/lifecycle.ts:23](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/lifecycle.ts#L23)
@@ -4611,7 +4612,7 @@ Defined in: [src/lifecycle.ts:23](https://github.com/nestarc/jobs/blob/db39daa9e
 ##### dedupeKey?
 
 ```ts
-optional dedupeKey?: string;
+dedupeKey?: string;
 ```
 
 Defined in: [src/lifecycle.ts:34](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/lifecycle.ts#L34)
@@ -4631,7 +4632,7 @@ Defined in: [src/lifecycle.ts:26](https://github.com/nestarc/jobs/blob/db39daa9e
 ##### error?
 
 ```ts
-optional error?: JobErrorSummary;
+error?: JobErrorSummary;
 ```
 
 Defined in: [src/lifecycle.ts:32](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/lifecycle.ts#L32)
@@ -4641,7 +4642,7 @@ Defined in: [src/lifecycle.ts:32](https://github.com/nestarc/jobs/blob/db39daa9e
 ##### failedAt?
 
 ```ts
-optional failedAt?: Date;
+failedAt?: Date;
 ```
 
 Defined in: [src/lifecycle.ts:30](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/lifecycle.ts#L30)
@@ -4661,7 +4662,7 @@ Defined in: [src/lifecycle.ts:19](https://github.com/nestarc/jobs/blob/db39daa9e
 ##### idempotencyKey?
 
 ```ts
-optional idempotencyKey?: string;
+idempotencyKey?: string;
 ```
 
 Defined in: [src/lifecycle.ts:33](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/lifecycle.ts#L33)
@@ -4691,7 +4692,7 @@ Defined in: [src/lifecycle.ts:35](https://github.com/nestarc/jobs/blob/db39daa9e
 ##### nextAttemptAt?
 
 ```ts
-optional nextAttemptAt?: Date;
+nextAttemptAt?: Date;
 ```
 
 Defined in: [src/lifecycle.ts:31](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/lifecycle.ts#L31)
@@ -4701,7 +4702,7 @@ Defined in: [src/lifecycle.ts:31](https://github.com/nestarc/jobs/blob/db39daa9e
 ##### payload?
 
 ```ts
-optional payload?: TPayload;
+payload?: TPayload;
 ```
 
 Defined in: [src/lifecycle.ts:22](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/lifecycle.ts#L22)
@@ -4711,7 +4712,7 @@ Defined in: [src/lifecycle.ts:22](https://github.com/nestarc/jobs/blob/db39daa9e
 ##### scheduledFor?
 
 ```ts
-optional scheduledFor?: Date;
+scheduledFor?: Date;
 ```
 
 Defined in: [src/lifecycle.ts:27](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/lifecycle.ts#L27)
@@ -4721,7 +4722,7 @@ Defined in: [src/lifecycle.ts:27](https://github.com/nestarc/jobs/blob/db39daa9e
 ##### startedAt?
 
 ```ts
-optional startedAt?: Date;
+startedAt?: Date;
 ```
 
 Defined in: [src/lifecycle.ts:28](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/lifecycle.ts#L28)
@@ -4764,7 +4765,8 @@ Defined in: [src/backend/jobs-backend.interface.ts:13](https://github.com/nestar
 ack(
    jobType,
    jobId,
-activationId): Promise<void | JobRecord<unknown, unknown>>;
+   activationId
+): Promise<void | JobRecord<unknown, unknown>>;
 ```
 
 Defined in: [src/backend/jobs-backend.interface.ts:28](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/backend/jobs-backend.interface.ts#L28)
@@ -4814,7 +4816,7 @@ Defined in: [src/backend/jobs-backend.interface.ts:40](https://github.com/nestar
 ##### discardDeadLetter()?
 
 ```ts
-optional discardDeadLetter(jobId, reason?): Promise<void | JobRecord<unknown, unknown>>;
+discardDeadLetter?(jobId, reason?): Promise<void | JobRecord<unknown, unknown>>;
 ```
 
 Defined in: [src/backend/jobs-backend.interface.ts:39](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/backend/jobs-backend.interface.ts#L39)
@@ -4838,7 +4840,8 @@ Defined in: [src/backend/jobs-backend.interface.ts:39](https://github.com/nestar
 enqueue(
    jobType,
    envelope,
-opts): Promise<string>;
+   opts
+): Promise<string>;
 ```
 
 Defined in: [src/backend/jobs-backend.interface.ts:15](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/backend/jobs-backend.interface.ts#L15)
@@ -4860,11 +4863,12 @@ Defined in: [src/backend/jobs-backend.interface.ts:15](https://github.com/nestar
 ##### enqueueDetailed()?
 
 ```ts
-optional enqueueDetailed(
+enqueueDetailed?(
    jobType,
    envelope,
    opts,
-onCommit?): Promise<EnqueueResult>;
+   onCommit?
+): Promise<EnqueueResult>;
 ```
 
 Defined in: [src/backend/jobs-backend.interface.ts:20](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/backend/jobs-backend.interface.ts#L20)
@@ -4891,7 +4895,8 @@ fail(
    jobType,
    jobId,
    reason,
-activationId): Promise<void | JobRecord<unknown, unknown>>;
+   activationId
+): Promise<void | JobRecord<unknown, unknown>>;
 ```
 
 Defined in: [src/backend/jobs-backend.interface.ts:29](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/backend/jobs-backend.interface.ts#L29)
@@ -4954,7 +4959,7 @@ Defined in: [src/backend/jobs-backend.interface.ts:36](https://github.com/nestar
 ##### listDeadLetters()?
 
 ```ts
-optional listDeadLetters(filter?): Promise<JobRecord<unknown, unknown>[]>;
+listDeadLetters?(filter?): Promise<JobRecord<unknown, unknown>[]>;
 ```
 
 Defined in: [src/backend/jobs-backend.interface.ts:37](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/backend/jobs-backend.interface.ts#L37)
@@ -4977,7 +4982,8 @@ Defined in: [src/backend/jobs-backend.interface.ts:37](https://github.com/nestar
 moveToActive(
    jobType,
    jobId,
-activationId?): Promise<JobEnvelope<unknown> | null>;
+   activationId?
+): Promise<JobEnvelope<unknown> | null>;
 ```
 
 Defined in: [src/backend/jobs-backend.interface.ts:27](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/backend/jobs-backend.interface.ts#L27)
@@ -5019,7 +5025,7 @@ Defined in: [src/backend/jobs-backend.interface.ts:26](https://github.com/nestar
 ##### replayDeadLetter()?
 
 ```ts
-optional replayDeadLetter(jobId, options?): Promise<string>;
+replayDeadLetter?(jobId, options?): Promise<string>;
 ```
 
 Defined in: [src/backend/jobs-backend.interface.ts:38](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/backend/jobs-backend.interface.ts#L38)
@@ -5080,7 +5086,7 @@ Defined in: [src/outbox/outbox-bridge.module.ts:15](https://github.com/nestarc/j
 ##### tenantFrom?
 
 ```ts
-optional tenantFrom?: (event) => string;
+tenantFrom?: (event) => string;
 ```
 
 Defined in: [src/outbox/outbox-bridge.module.ts:17](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/outbox/outbox-bridge.module.ts#L17)
@@ -5120,7 +5126,7 @@ Defined in: [src/jobs.service.ts:27](https://github.com/nestarc/jobs/blob/db39da
 ##### contextExtractor?
 
 ```ts
-optional contextExtractor?: () => JobContext;
+contextExtractor?: () => JobContext;
 ```
 
 Defined in: [src/jobs.service.ts:31](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/jobs.service.ts#L31)
@@ -5134,7 +5140,7 @@ Defined in: [src/jobs.service.ts:31](https://github.com/nestarc/jobs/blob/db39da
 ##### contextRunner?
 
 ```ts
-optional contextRunner?: (ctx, fn) => Promise<unknown>;
+contextRunner?: (ctx, fn) => Promise<unknown>;
 ```
 
 Defined in: [src/jobs.service.ts:32](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/jobs.service.ts#L32)
@@ -5155,7 +5161,7 @@ Defined in: [src/jobs.service.ts:32](https://github.com/nestarc/jobs/blob/db39da
 ##### events?
 
 ```ts
-optional events?: JobEventsOptions;
+events?: JobEventsOptions;
 ```
 
 Defined in: [src/jobs.service.ts:33](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/jobs.service.ts#L33)
@@ -5165,7 +5171,7 @@ Defined in: [src/jobs.service.ts:33](https://github.com/nestarc/jobs/blob/db39da
 ##### jobs?
 
 ```ts
-optional jobs?: JobDefinitions;
+jobs?: JobDefinitions;
 ```
 
 Defined in: [src/jobs.service.ts:34](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/jobs.service.ts#L34)
@@ -5175,7 +5181,7 @@ Defined in: [src/jobs.service.ts:34](https://github.com/nestarc/jobs/blob/db39da
 ##### jobTypes?
 
 ```ts
-optional jobTypes?: Iterable<string, any, any>;
+jobTypes?: Iterable<string, any, any>;
 ```
 
 Defined in: [src/jobs.service.ts:30](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/jobs.service.ts#L30)
@@ -5185,7 +5191,7 @@ Defined in: [src/jobs.service.ts:30](https://github.com/nestarc/jobs/blob/db39da
 ##### producerEnabled?
 
 ```ts
-optional producerEnabled?: boolean;
+producerEnabled?: boolean;
 ```
 
 Defined in: [src/jobs.service.ts:26](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/jobs.service.ts#L26)
@@ -5205,7 +5211,7 @@ Defined in: [src/jobs.service.ts:28](https://github.com/nestarc/jobs/blob/db39da
 ##### schedulers?
 
 ```ts
-optional schedulers?: Map<string, Scheduler>;
+schedulers?: Map<string, Scheduler>;
 ```
 
 Defined in: [src/jobs.service.ts:29](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/jobs.service.ts#L29)
@@ -5275,7 +5281,7 @@ Defined in: [src/outbox/outbox-jobs-publisher.ts:42](https://github.com/nestarc/
 ##### unmapped?
 
 ```ts
-optional unmapped?: "error" | "ignore";
+unmapped?: "error" | "ignore";
 ```
 
 Defined in: [src/outbox/outbox-jobs-publisher.ts:43](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/outbox/outbox-jobs-publisher.ts#L43)
@@ -5305,7 +5311,7 @@ Defined in: [src/outbox/outbox-jobs-publisher.ts:35](https://github.com/nestarc/
 ##### options?
 
 ```ts
-optional options?:
+options?:
   | EnqueueOptions<JobContext, Record<string, unknown>>
   | ((record) => EnqueueOptions);
 ```
@@ -5317,7 +5323,7 @@ Defined in: [src/outbox/outbox-jobs-publisher.ts:37](https://github.com/nestarc/
 ##### payload?
 
 ```ts
-optional payload?: (record) => Record<string, unknown>;
+payload?: (record) => Record<string, unknown>;
 ```
 
 Defined in: [src/outbox/outbox-jobs-publisher.ts:36](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/outbox/outbox-jobs-publisher.ts#L36)
@@ -5337,7 +5343,7 @@ Defined in: [src/outbox/outbox-jobs-publisher.ts:36](https://github.com/nestarc/
 ##### tenant?
 
 ```ts
-optional tenant?: "required" | "optional" | ((record) => string | undefined);
+tenant?: "required" | "optional" | ((record) => string | undefined);
 ```
 
 Defined in: [src/outbox/outbox-jobs-publisher.ts:38](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/outbox/outbox-jobs-publisher.ts#L38)
@@ -5387,7 +5393,7 @@ Defined in: [src/outbox/outbox-jobs-publisher.ts:7](https://github.com/nestarc/j
 ##### aggregateId?
 
 ```ts
-optional aggregateId?: string | null;
+aggregateId?: string | null;
 ```
 
 Defined in: [src/outbox/outbox-jobs-publisher.ts:21](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/outbox/outbox-jobs-publisher.ts#L21)
@@ -5397,7 +5403,7 @@ Defined in: [src/outbox/outbox-jobs-publisher.ts:21](https://github.com/nestarc/
 ##### aggregateType?
 
 ```ts
-optional aggregateType?: string | null;
+aggregateType?: string | null;
 ```
 
 Defined in: [src/outbox/outbox-jobs-publisher.ts:20](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/outbox/outbox-jobs-publisher.ts#L20)
@@ -5407,7 +5413,7 @@ Defined in: [src/outbox/outbox-jobs-publisher.ts:20](https://github.com/nestarc/
 ##### causationId?
 
 ```ts
-optional causationId?: string | null;
+causationId?: string | null;
 ```
 
 Defined in: [src/outbox/outbox-jobs-publisher.ts:25](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/outbox/outbox-jobs-publisher.ts#L25)
@@ -5417,7 +5423,7 @@ Defined in: [src/outbox/outbox-jobs-publisher.ts:25](https://github.com/nestarc/
 ##### correlationId?
 
 ```ts
-optional correlationId?: string | null;
+correlationId?: string | null;
 ```
 
 Defined in: [src/outbox/outbox-jobs-publisher.ts:24](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/outbox/outbox-jobs-publisher.ts#L24)
@@ -5427,7 +5433,7 @@ Defined in: [src/outbox/outbox-jobs-publisher.ts:24](https://github.com/nestarc/
 ##### createdAt?
 
 ```ts
-optional createdAt?: Date;
+createdAt?: Date;
 ```
 
 Defined in: [src/outbox/outbox-jobs-publisher.ts:12](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/outbox/outbox-jobs-publisher.ts#L12)
@@ -5447,7 +5453,7 @@ Defined in: [src/outbox/outbox-jobs-publisher.ts:9](https://github.com/nestarc/j
 ##### headers?
 
 ```ts
-optional headers?: Record<string, unknown> | null;
+headers?: Record<string, unknown> | null;
 ```
 
 Defined in: [src/outbox/outbox-jobs-publisher.ts:26](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/outbox/outbox-jobs-publisher.ts#L26)
@@ -5467,7 +5473,7 @@ Defined in: [src/outbox/outbox-jobs-publisher.ts:8](https://github.com/nestarc/j
 ##### idempotencyKey?
 
 ```ts
-optional idempotencyKey?: string | null;
+idempotencyKey?: string | null;
 ```
 
 Defined in: [src/outbox/outbox-jobs-publisher.ts:23](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/outbox/outbox-jobs-publisher.ts#L23)
@@ -5477,7 +5483,7 @@ Defined in: [src/outbox/outbox-jobs-publisher.ts:23](https://github.com/nestarc/
 ##### lastError?
 
 ```ts
-optional lastError?: string | null;
+lastError?: string | null;
 ```
 
 Defined in: [src/outbox/outbox-jobs-publisher.ts:18](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/outbox/outbox-jobs-publisher.ts#L18)
@@ -5487,7 +5493,7 @@ Defined in: [src/outbox/outbox-jobs-publisher.ts:18](https://github.com/nestarc/
 ##### maxRetries?
 
 ```ts
-optional maxRetries?: number;
+maxRetries?: number;
 ```
 
 Defined in: [src/outbox/outbox-jobs-publisher.ts:17](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/outbox/outbox-jobs-publisher.ts#L17)
@@ -5497,7 +5503,7 @@ Defined in: [src/outbox/outbox-jobs-publisher.ts:17](https://github.com/nestarc/
 ##### nextAttemptAt?
 
 ```ts
-optional nextAttemptAt?: Date | null;
+nextAttemptAt?: Date | null;
 ```
 
 Defined in: [src/outbox/outbox-jobs-publisher.ts:15](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/outbox/outbox-jobs-publisher.ts#L15)
@@ -5507,7 +5513,7 @@ Defined in: [src/outbox/outbox-jobs-publisher.ts:15](https://github.com/nestarc/
 ##### occurredAt?
 
 ```ts
-optional occurredAt?: string | Date | null;
+occurredAt?: string | Date | null;
 ```
 
 Defined in: [src/outbox/outbox-jobs-publisher.ts:27](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/outbox/outbox-jobs-publisher.ts#L27)
@@ -5517,7 +5523,7 @@ Defined in: [src/outbox/outbox-jobs-publisher.ts:27](https://github.com/nestarc/
 ##### partitionKey?
 
 ```ts
-optional partitionKey?: string | null;
+partitionKey?: string | null;
 ```
 
 Defined in: [src/outbox/outbox-jobs-publisher.ts:22](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/outbox/outbox-jobs-publisher.ts#L22)
@@ -5537,7 +5543,7 @@ Defined in: [src/outbox/outbox-jobs-publisher.ts:10](https://github.com/nestarc/
 ##### processedAt?
 
 ```ts
-optional processedAt?: Date | null;
+processedAt?: Date | null;
 ```
 
 Defined in: [src/outbox/outbox-jobs-publisher.ts:14](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/outbox/outbox-jobs-publisher.ts#L14)
@@ -5547,7 +5553,7 @@ Defined in: [src/outbox/outbox-jobs-publisher.ts:14](https://github.com/nestarc/
 ##### retryCount?
 
 ```ts
-optional retryCount?: number;
+retryCount?: number;
 ```
 
 Defined in: [src/outbox/outbox-jobs-publisher.ts:16](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/outbox/outbox-jobs-publisher.ts#L16)
@@ -5557,7 +5563,7 @@ Defined in: [src/outbox/outbox-jobs-publisher.ts:16](https://github.com/nestarc/
 ##### status?
 
 ```ts
-optional status?: "PENDING" | "PROCESSING" | "SENT" | "FAILED";
+status?: "PENDING" | "PROCESSING" | "SENT" | "FAILED";
 ```
 
 Defined in: [src/outbox/outbox-jobs-publisher.ts:11](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/outbox/outbox-jobs-publisher.ts#L11)
@@ -5567,7 +5573,7 @@ Defined in: [src/outbox/outbox-jobs-publisher.ts:11](https://github.com/nestarc/
 ##### tenantId?
 
 ```ts
-optional tenantId?: string | null;
+tenantId?: string | null;
 ```
 
 Defined in: [src/outbox/outbox-jobs-publisher.ts:19](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/outbox/outbox-jobs-publisher.ts#L19)
@@ -5577,7 +5583,7 @@ Defined in: [src/outbox/outbox-jobs-publisher.ts:19](https://github.com/nestarc/
 ##### updatedAt?
 
 ```ts
-optional updatedAt?: Date;
+updatedAt?: Date;
 ```
 
 Defined in: [src/outbox/outbox-jobs-publisher.ts:13](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/outbox/outbox-jobs-publisher.ts#L13)
@@ -5657,7 +5663,7 @@ Defined in: [src/lifecycle.ts:104](https://github.com/nestarc/jobs/blob/db39daa9
 ##### metadata?
 
 ```ts
-optional metadata?: Record<string, unknown>;
+metadata?: Record<string, unknown>;
 ```
 
 Defined in: [src/lifecycle.ts:107](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/lifecycle.ts#L107)
@@ -5667,7 +5673,7 @@ Defined in: [src/lifecycle.ts:107](https://github.com/nestarc/jobs/blob/db39daa9
 ##### preserveOriginalId?
 
 ```ts
-optional preserveOriginalId?: boolean;
+preserveOriginalId?: boolean;
 ```
 
 Defined in: [src/lifecycle.ts:105](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/lifecycle.ts#L105)
@@ -5677,7 +5683,7 @@ Defined in: [src/lifecycle.ts:105](https://github.com/nestarc/jobs/blob/db39daa9
 ##### resetAttempts?
 
 ```ts
-optional resetAttempts?: boolean;
+resetAttempts?: boolean;
 ```
 
 Defined in: [src/lifecycle.ts:106](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/lifecycle.ts#L106)
@@ -5721,7 +5727,7 @@ Opt-in, operator-driven cleanup. The age is a safety floor even under count pres
 ##### batchSize?
 
 ```ts
-optional batchSize?: number;
+batchSize?: number;
 ```
 
 Defined in: [src/retention.ts:7](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/retention.ts#L7)
@@ -5765,7 +5771,7 @@ Defined in: [src/retry.ts:6](https://github.com/nestarc/jobs/blob/db39daa9ec9141
 ##### attempts?
 
 ```ts
-optional attempts?: number;
+attempts?: number;
 ```
 
 Defined in: [src/retry.ts:7](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/retry.ts#L7)
@@ -5775,7 +5781,7 @@ Defined in: [src/retry.ts:7](https://github.com/nestarc/jobs/blob/db39daa9ec9141
 ##### backoff?
 
 ```ts
-optional backoff?: BackoffPolicy;
+backoff?: BackoffPolicy;
 ```
 
 Defined in: [src/retry.ts:8](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/retry.ts#L8)
@@ -5795,7 +5801,7 @@ Defined in: [src/scheduler.ts:14](https://github.com/nestarc/jobs/blob/db39daa9e
 ##### delayMs?
 
 ```ts
-optional delayMs?: number;
+delayMs?: number;
 ```
 
 Defined in: [src/scheduler.ts:16](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/scheduler.ts#L16)
@@ -5805,7 +5811,7 @@ Defined in: [src/scheduler.ts:16](https://github.com/nestarc/jobs/blob/db39daa9e
 ##### scheduledFor?
 
 ```ts
-optional scheduledFor?: Date;
+scheduledFor?: Date;
 ```
 
 Defined in: [src/scheduler.ts:15](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/scheduler.ts#L15)
@@ -5825,7 +5831,7 @@ Defined in: [src/scheduler.ts:5](https://github.com/nestarc/jobs/blob/db39daa9ec
 ##### budget?
 
 ```ts
-optional budget?: ExecutionBudget;
+budget?: ExecutionBudget;
 ```
 
 Defined in: [src/scheduler.ts:11](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/scheduler.ts#L11)
@@ -5835,7 +5841,7 @@ Defined in: [src/scheduler.ts:11](https://github.com/nestarc/jobs/blob/db39daa9e
 ##### clock?
 
 ```ts
-optional clock?: () => Date;
+clock?: () => Date;
 ```
 
 Defined in: [src/scheduler.ts:9](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/scheduler.ts#L9)
@@ -5879,7 +5885,7 @@ Defined in: [src/scheduler.ts:8](https://github.com/nestarc/jobs/blob/db39daa9ec
 ##### typeCap?
 
 ```ts
-optional typeCap?: number;
+typeCap?: number;
 ```
 
 Defined in: [src/scheduler.ts:10](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/scheduler.ts#L10)
@@ -5956,8 +5962,8 @@ Defined in: [src/contracts.ts:81](https://github.com/nestarc/jobs/blob/db39daa9e
 
 | Type Parameter |
 | ------ |
-| `TJobs` *extends* [`JobDefinitions`](#api-jobdefinitions) |
-| `TType` *extends* [`JobType`](#api-jobtype-4)\<`TJobs`\> |
+| <a id="api-type-parameter-tjobs-6"></a> `TJobs` *extends* [`JobDefinitions`](#api-jobdefinitions) |
+| <a id="api-type-parameter-ttype-4"></a> `TType` *extends* [`JobType`](#api-jobtype-4)\<`TJobs`\> |
 
 #### Methods
 
@@ -5994,7 +6000,7 @@ Defined in: [src/contracts.ts:88](https://github.com/nestarc/jobs/blob/db39daa9e
 
 | Type Parameter |
 | ------ |
-| `TJobs` *extends* [`JobDefinitions`](#api-jobdefinitions) |
+| <a id="api-type-parameter-tjobs-7"></a> `TJobs` *extends* [`JobDefinitions`](#api-jobdefinitions) |
 
 #### Methods
 
@@ -6041,7 +6047,8 @@ Defined in: [src/contracts.ts:109](https://github.com/nestarc/jobs/blob/db39daa9
 enqueue<TType>(
    type,
    payload,
-options?): Promise<string>;
+   options?
+): Promise<string>;
 ```
 
 Defined in: [src/contracts.ts:89](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/contracts.ts#L89)
@@ -6050,7 +6057,7 @@ Defined in: [src/contracts.ts:89](https://github.com/nestarc/jobs/blob/db39daa9e
 
 | Type Parameter |
 | ------ |
-| `TType` *extends* `string` |
+| <a id="api-type-parameter-ttype-5"></a> `TType` *extends* `string` |
 
 ###### Parameters
 
@@ -6072,7 +6079,8 @@ Defined in: [src/contracts.ts:89](https://github.com/nestarc/jobs/blob/db39daa9e
 enqueueDetailed<TType>(
    type,
    payload,
-options?): Promise<EnqueueResult>;
+   options?
+): Promise<EnqueueResult>;
 ```
 
 Defined in: [src/contracts.ts:95](https://github.com/nestarc/jobs/blob/db39daa9ec9141f0acfe832f6222ac268ba0ea59/src/contracts.ts#L95)
@@ -6081,7 +6089,7 @@ Defined in: [src/contracts.ts:95](https://github.com/nestarc/jobs/blob/db39daa9e
 
 | Type Parameter |
 | ------ |
-| `TType` *extends* `string` |
+| <a id="api-type-parameter-ttype-6"></a> `TType` *extends* `string` |
 
 ###### Parameters
 
@@ -6111,7 +6119,7 @@ Defined in: [src/contracts.ts:101](https://github.com/nestarc/jobs/blob/db39daa9
 
 | Type Parameter | Default type |
 | ------ | ------ |
-| `TType` *extends* `string` | `Extract`\<keyof `TJobs`, `string`\> |
+| <a id="api-type-parameter-ttype-7"></a> `TType` *extends* `string` | `Extract`\<keyof `TJobs`, `string`\> |
 
 ###### Parameters
 
@@ -6298,8 +6306,8 @@ Defined in: [src/contracts.ts:53](https://github.com/nestarc/jobs/blob/db39daa9e
 
 | Type Parameter |
 | ------ |
-| `TJobs` *extends* [`JobDefinitions`](#api-jobdefinitions) |
-| `TType` *extends* [`JobType`](#api-jobtype-4)\<`TJobs`\> |
+| <a id="api-type-parameter-tjobs-1"></a> `TJobs` *extends* [`JobDefinitions`](#api-jobdefinitions) |
+| <a id="api-type-parameter-ttype"></a> `TType` *extends* [`JobType`](#api-jobtype-4)\<`TJobs`\> |
 
 ***
 
@@ -6353,8 +6361,8 @@ Defined in: [src/contracts.ts:48](https://github.com/nestarc/jobs/blob/db39daa9e
 
 | Type Parameter |
 | ------ |
-| `TJobs` *extends* [`JobDefinitions`](#api-jobdefinitions) |
-| `TType` *extends* [`JobType`](#api-jobtype-4)\<`TJobs`\> |
+| <a id="api-type-parameter-tjobs-3"></a> `TJobs` *extends* [`JobDefinitions`](#api-jobdefinitions) |
+| <a id="api-type-parameter-ttype-2"></a> `TType` *extends* [`JobType`](#api-jobtype-4)\<`TJobs`\> |
 
 ***
 
@@ -6374,8 +6382,8 @@ Defined in: [src/contracts.ts:65](https://github.com/nestarc/jobs/blob/db39daa9e
 
 | Type Parameter |
 | ------ |
-| `TJobs` *extends* [`JobDefinitions`](#api-jobdefinitions) |
-| `TType` *extends* [`JobType`](#api-jobtype-4)\<`TJobs`\> |
+| <a id="api-type-parameter-tjobs-4"></a> `TJobs` *extends* [`JobDefinitions`](#api-jobdefinitions) |
+| <a id="api-type-parameter-ttype-3"></a> `TType` *extends* [`JobType`](#api-jobtype-4)\<`TJobs`\> |
 
 ***
 
@@ -6425,7 +6433,7 @@ Defined in: [src/contracts.ts:46](https://github.com/nestarc/jobs/blob/db39daa9e
 
 | Type Parameter |
 | ------ |
-| `TJobs` *extends* [`JobDefinitions`](#api-jobdefinitions) |
+| <a id="api-type-parameter-tjobs-5"></a> `TJobs` *extends* [`JobDefinitions`](#api-jobdefinitions) |
 
 ## Variables
 
@@ -6559,7 +6567,7 @@ Defined in: [src/context-serializer.ts:9](https://github.com/nestarc/jobs/blob/d
 
 | Type Parameter |
 | ------ |
-| `T` *extends* `Record`\<`string`, `unknown`\> |
+| <a id="api-type-parameter-t"></a> `T` *extends* `Record`\<`string`, `unknown`\> |
 
 #### Parameters
 
@@ -6661,7 +6669,7 @@ Defined in: [src/contracts.ts:141](https://github.com/nestarc/jobs/blob/db39daa9
 
 | Type Parameter |
 | ------ |
-| `TJobs` *extends* [`JobDefinitions`](#api-jobdefinitions) |
+| <a id="api-type-parameter-tjobs"></a> `TJobs` *extends* [`JobDefinitions`](#api-jobdefinitions) |
 
 #### Parameters
 
@@ -6692,7 +6700,7 @@ Defined in: [src/context-serializer.ts:29](https://github.com/nestarc/jobs/blob/
 
 | Type Parameter |
 | ------ |
-| `T` *extends* `Record`\<`string`, `unknown`\> |
+| <a id="api-type-parameter-t-1"></a> `T` *extends* `Record`\<`string`, `unknown`\> |
 
 #### Parameters
 
@@ -6746,7 +6754,7 @@ Defined in: [src/contracts.ts:135](https://github.com/nestarc/jobs/blob/db39daa9
 
 | Type Parameter |
 | ------ |
-| `TPayload` *extends* `object` |
+| <a id="api-type-parameter-tpayload"></a> `TPayload` *extends* `object` |
 
 #### Parameters
 

@@ -36,7 +36,7 @@ Defined in: [src/integrations/tenancy.ts:9](https://github.com/nestarc/rbac/blob
 
 #### Returns
 
-[`RbacTenantResolver`](../index.md#rbactenantresolver)
+[`RbacTenantResolver`](../index.md#api-rbactenantresolver)
 
 ## Functions
 
@@ -58,4 +58,4 @@ Defined in: [src/integrations/tenancy.ts:5](https://github.com/nestarc/rbac/blob
 
 #### Returns
 
-[`RbacTenantResolver`](../index.md#rbactenantresolver)
+[`RbacTenantResolver`](../index.md#api-rbactenantresolver)

@@ -1,18 +1,19 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, toRefs, watch } from 'vue'
 import { supportProducts } from '../../../data/support-products.mjs'
 import { useData } from 'vitepress'
 
-const props = defineProps({ creating: Boolean, busy: Boolean, sending: Boolean, emailReply: Boolean, emailOnly: Boolean, product: String, error: String })
+const props = defineProps({ creating: Boolean, busy: Boolean, sending: Boolean, emailReply: Boolean, emailOnly: Boolean, draft: { type: Object, required: true }, error: String })
 const emit = defineEmits(['submit', 'cancel'])
 const { lang } = useData()
 const t = (en, ko) => lang.value === 'ko' ? ko : en
-const file = ref(null)
-const sendEmail = ref(true)
-const selectedProduct = ref(props.product || '')
+const { file, sendEmail, selectedProduct, category, body, subject } = toRefs(props.draft)
 const validation = ref('')
-const body = ref('')
-const subject = ref('')
+
+// Keep the same key on a network retry, even after switching between cases.
+watch([file, sendEmail, selectedProduct, category, body, subject], () => {
+  props.draft.requestId = ''
+}, { flush: 'sync' })
 
 function pick(event) {
   const input = event.target
@@ -37,6 +38,12 @@ function submit(event) {
   const fields = new FormData(event.target)
   if (props.emailOnly) fields.set('sendEmail', 'yes')
   else if (file.value) fields.set('file', file.value)
+  const email = fields.get('sendEmail') === 'yes'
+  if (!props.draft.requestId || props.draft.email !== email) {
+    props.draft.requestId = crypto.randomUUID()
+    props.draft.email = email
+  }
+  fields.set('requestId', props.draft.requestId)
   validation.value = ''
   emit('submit', fields)
 }
@@ -48,14 +55,14 @@ function submit(event) {
       <h2>{{ t('New case', '새 문의') }}</h2>
       <div class="sc-choices">
         <label>{{ t('Product', '제품') }}
-          <select v-model="selectedProduct" name="product" required>
+          <select v-model="selectedProduct" name="product" required :disabled="busy">
             <option disabled value="">{{ t('Select a product', '제품을 선택하세요') }}</option>
             <option v-for="[key, label] of supportProducts" :key="key" :value="key">{{ label }}</option>
             <option value="other">{{ t('Other Nestarc products', '기타 Nestarc 제품') }}</option>
           </select>
         </label>
         <label>{{ t('Category', '문의 유형') }}
-          <select name="category" required>
+          <select v-model="category" name="category" required :disabled="busy">
             <option value="technical">{{ t('Technical support', '기술 지원') }}</option>
             <option value="purchase">{{ t('Purchase & billing', '구매 및 결제') }}</option>
             <option value="license">{{ t('License & downloads', '라이선스 및 다운로드') }}</option>
@@ -64,13 +71,13 @@ function submit(event) {
         </label>
       </div>
       <label>{{ t('Subject', '제목') }}
-        <input v-model="subject" name="subject" maxlength="120" required
+        <input v-model="subject" name="subject" maxlength="120" required :readonly="busy"
           :placeholder="t('Summarize the issue', '문의 제목을 입력하세요')">
       </label>
     </template>
     <label>
       <span :class="{ 'sc-visually-hidden': !creating }">{{ creating ? t('Description', '문의 내용') : t('Reply', '답변') }}</span>
-      <textarea v-model="body" name="body" :rows="creating ? 6 : 3" maxlength="5000" required
+      <textarea v-model="body" name="body" :rows="creating ? 6 : 3" maxlength="5000" required :readonly="busy"
         :placeholder="creating ? t('What happened? Include versions and steps to reproduce.', '발생한 문제와 사용 버전, 재현 방법을 알려주세요.')
           : t('Write a reply', '답변을 입력하세요')" />
     </label>

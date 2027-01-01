@@ -6,22 +6,43 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   build:
+    name: Build (Node ${{ matrix.node }})
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - node: 24
+            version_file: .node-version
+          - node: 22
+            version: 22.x
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 22
+          node-version-file: ${{ matrix.version_file }}
+          node-version: ${{ matrix.version }}
           cache: npm
 
-      - run: npm ci
+      - run: npm ci --ignore-scripts --strict-peer-deps --no-audit
 
       - run: npm run docs:check
-      - run: npm exec -- playwright install --with-deps chromium
+      - run: npm run support:check:local
+        if: matrix.node == 24
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+      - run: npm exec -- playwright install --with-deps --only-shell chromium
+        if: matrix.node == 24
       - run: npm run test:browser
+        if: matrix.node == 24

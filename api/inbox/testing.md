@@ -22,7 +22,8 @@ Defined in: [src/testing/index.ts:36](https://github.com/nestarc/inbox/blob/9296
 new InboxTestError(
    code,
    message,
-   records?): InboxTestError;
+   records?
+): InboxTestError;
 ```
 
 Defined in: [src/testing/index.ts:39](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/testing/index.ts#L39)
@@ -33,7 +34,7 @@ Defined in: [src/testing/index.ts:39](https://github.com/nestarc/inbox/blob/9296
 | ------ | ------ | ------ |
 | `code` | [`InboxTestErrorCode`](#api-inboxtesterrorcode-1) | `undefined` |
 | `message` | `string` | `undefined` |
-| `records` | readonly [`InboxTestSnapshot`](#api-inboxtestsnapshot)[] | `[]` |
+| `records?` | readonly [`InboxTestSnapshot`](#api-inboxtestsnapshot)[] | `[]` |
 
 ###### Returns
 
@@ -41,9 +42,7 @@ Defined in: [src/testing/index.ts:39](https://github.com/nestarc/inbox/blob/9296
 
 ###### Overrides
 
-```ts
-Error.constructor
-```
+`Error.constructor`
 
 #### Properties
 
@@ -52,16 +51,14 @@ Error.constructor
 ##### cause?
 
 ```ts
-optional cause?: unknown;
+cause?: unknown;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
+Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:24
 
 ###### Inherited from
 
-```ts
-Error.cause
-```
+`Error.cause`
 
 <a id="api-code"></a>
 
@@ -81,13 +78,11 @@ Defined in: [src/testing/index.ts:40](https://github.com/nestarc/inbox/blob/9296
 message: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 ###### Inherited from
 
-```ts
-Error.message
-```
+`Error.message`
 
 <a id="api-name"></a>
 
@@ -97,13 +92,11 @@ Error.message
 name: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1074
 
 ###### Inherited from
 
-```ts
-Error.name
-```
+`Error.name`
 
 <a id="api-records"></a>
 
@@ -120,16 +113,14 @@ Defined in: [src/testing/index.ts:37](https://github.com/nestarc/inbox/blob/9296
 ##### stack?
 
 ```ts
-optional stack?: string;
+stack?: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 ###### Inherited from
 
-```ts
-Error.stack
-```
+`Error.stack`
 
 <a id="api-stacktracelimit"></a>
 
@@ -153,9 +144,7 @@ not capture any frames.
 
 ###### Inherited from
 
-```ts
-Error.stackTraceLimit
-```
+`Error.stackTraceLimit`
 
 #### Methods
 
@@ -226,9 +215,7 @@ a();
 
 ###### Inherited from
 
-```ts
-Error.captureStackTrace
-```
+`Error.captureStackTrace`
 
 <a id="api-preparestacktrace"></a>
 
@@ -257,9 +244,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 ###### Inherited from
 
-```ts
-Error.prepareStackTrace
-```
+`Error.prepareStackTrace`
 
 ## Interfaces
 
@@ -280,7 +265,7 @@ Defined in: [src/testing/index.ts:6](https://github.com/nestarc/inbox/blob/92963
 ##### maxPasses?
 
 ```ts
-optional maxPasses?: number;
+maxPasses?: number;
 ```
 
 Defined in: [src/testing/index.ts:12](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/testing/index.ts#L12)
@@ -292,7 +277,7 @@ Maximum state-check passes. Default: 1,000.
 ##### pollIntervalMs?
 
 ```ts
-optional pollIntervalMs?: number;
+pollIntervalMs?: number;
 ```
 
 Defined in: [src/testing/index.ts:10](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/testing/index.ts#L10)
@@ -304,7 +289,7 @@ Delay between state checks. Default: 10.
 ##### signal?
 
 ```ts
-optional signal?: AbortSignal;
+signal?: AbortSignal;
 ```
 
 Defined in: [src/testing/index.ts:13](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/testing/index.ts#L13)
@@ -314,7 +299,7 @@ Defined in: [src/testing/index.ts:13](https://github.com/nestarc/inbox/blob/9296
 ##### timeoutMs?
 
 ```ts
-optional timeoutMs?: number;
+timeoutMs?: number;
 ```
 
 Defined in: [src/testing/index.ts:8](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/testing/index.ts#L8)
@@ -392,7 +377,7 @@ Defined in: [src/testing/index.ts:16](https://github.com/nestarc/inbox/blob/9296
 ##### maxPasses?
 
 ```ts
-optional maxPasses?: number;
+maxPasses?: number;
 ```
 
 Defined in: [src/testing/index.ts:12](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/testing/index.ts#L12)
@@ -408,7 +393,7 @@ Maximum state-check passes. Default: 1,000.
 ##### pollIntervalMs?
 
 ```ts
-optional pollIntervalMs?: number;
+pollIntervalMs?: number;
 ```
 
 Defined in: [src/testing/index.ts:10](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/testing/index.ts#L10)
@@ -424,7 +409,7 @@ Delay between state checks. Default: 10.
 ##### signal?
 
 ```ts
-optional signal?: AbortSignal;
+signal?: AbortSignal;
 ```
 
 Defined in: [src/testing/index.ts:13](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/testing/index.ts#L13)
@@ -438,7 +423,7 @@ Defined in: [src/testing/index.ts:13](https://github.com/nestarc/inbox/blob/9296
 ##### status?
 
 ```ts
-optional status?: "COMPLETED" | "DEAD";
+status?: "COMPLETED" | "DEAD";
 ```
 
 Defined in: [src/testing/index.ts:18](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/testing/index.ts#L18)
@@ -450,7 +435,7 @@ The terminal state to wait for. Default: COMPLETED.
 ##### timeoutMs?
 
 ```ts
-optional timeoutMs?: number;
+timeoutMs?: number;
 ```
 
 Defined in: [src/testing/index.ts:8](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/testing/index.ts#L8)
@@ -489,7 +474,8 @@ function drainInbox(
    inbox,
    admin,
    ids,
-options?): Promise<InboxRecord[]>;
+   options?
+): Promise<InboxRecord[]>;
 ```
 
 Defined in: [src/testing/index.ts:189](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/testing/index.ts#L189)
@@ -505,11 +491,11 @@ Timeout/cancellation stops waiting and new polls; it cannot cancel an in-flight 
 | `inbox` | `Runner` |
 | `admin` | `Reader` |
 | `ids` | readonly `string`[] |
-| `options` | [`InboxTestOptions`](#api-inboxtestoptions) |
+| `options?` | [`InboxTestOptions`](#api-inboxtestoptions) |
 
 #### Returns
 
-`Promise`\<[`InboxRecord`](index.md#inboxrecord)[]\>
+`Promise`\<[`InboxRecord`](index.md#api-inboxrecord)[]\>
 
 ***
 
@@ -521,7 +507,8 @@ Timeout/cancellation stops waiting and new polls; it cannot cancel an in-flight 
 function waitForInboxRecord(
    admin,
    id,
-options?): Promise<InboxRecord>;
+   options?
+): Promise<InboxRecord>;
 ```
 
 Defined in: [src/testing/index.ts:204](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/testing/index.ts#L204)
@@ -534,8 +521,8 @@ Observe an existing worker without starting processing or changing the receipt.
 | ------ | ------ |
 | `admin` | `Reader` |
 | `id` | `string` |
-| `options` | [`InboxWaitOptions`](#api-inboxwaitoptions) |
+| `options?` | [`InboxWaitOptions`](#api-inboxwaitoptions) |
 
 #### Returns
 
-`Promise`\<[`InboxRecord`](index.md#inboxrecord)\>
+`Promise`\<[`InboxRecord`](index.md#api-inboxrecord)\>

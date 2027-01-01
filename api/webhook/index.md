@@ -38,7 +38,8 @@ post(
    headers,
    body,
    timeout,
-options?): Promise<DeliveryResult>;
+   options?
+): Promise<DeliveryResult>;
 ```
 
 Defined in: [src/adapters/fetch-http-client.ts:22](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/adapters/fetch-http-client.ts#L22)
@@ -164,7 +165,8 @@ Defined in: [src/adapters/prisma-delivery.repository.ts:100](https://github.com/
 new PrismaDeliveryRepository(
    prisma,
    vault?,
-   redaction?): PrismaDeliveryRepository;
+   redaction?
+): PrismaDeliveryRepository;
 ```
 
 Defined in: [src/adapters/prisma-delivery.repository.ts:101](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/adapters/prisma-delivery.repository.ts#L101)
@@ -218,7 +220,8 @@ createDeliveriesInTransaction(
    tx,
    eventId,
    endpointIds,
-maxAttempts): Promise<void>;
+   maxAttempts
+): Promise<void>;
 ```
 
 Defined in: [src/adapters/prisma-delivery.repository.ts:107](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/adapters/prisma-delivery.repository.ts#L107)
@@ -371,7 +374,8 @@ Defined in: [src/adapters/prisma-delivery.repository.ts:406](https://github.com/
 markFailed(
    deliveryId,
    attempts,
-result): Promise<void>;
+   result
+): Promise<void>;
 ```
 
 Defined in: [src/adapters/prisma-delivery.repository.ts:237](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/adapters/prisma-delivery.repository.ts#L237)
@@ -401,7 +405,8 @@ markRetry(
    deliveryId,
    attempts,
    nextAt,
-result): Promise<void>;
+   result
+): Promise<void>;
 ```
 
 Defined in: [src/adapters/prisma-delivery.repository.ts:254](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/adapters/prisma-delivery.repository.ts#L254)
@@ -431,7 +436,8 @@ Defined in: [src/adapters/prisma-delivery.repository.ts:254](https://github.com/
 markSent(
    deliveryId,
    attempts,
-result): Promise<void>;
+   result
+): Promise<void>;
 ```
 
 Defined in: [src/adapters/prisma-delivery.repository.ts:222](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/adapters/prisma-delivery.repository.ts#L222)
@@ -467,7 +473,7 @@ Defined in: [src/adapters/prisma-delivery.repository.ts:688](https://github.com/
 | Parameter | Type |
 | ------ | ------ |
 | `options` | [`WebhookRetentionOptions`](#api-webhookretentionoptions) |
-| `now` | `Date` |
+| `now?` | `Date` |
 
 ###### Returns
 
@@ -511,7 +517,8 @@ number of stale SENDING deliveries recovered or failed.
 replayEvent(
    eventId,
    options?,
-maxAttempts?): Promise<ReplayEventResult>;
+   maxAttempts?
+): Promise<ReplayEventResult>;
 ```
 
 Defined in: [src/adapters/prisma-delivery.repository.ts:597](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/adapters/prisma-delivery.repository.ts#L597)
@@ -604,7 +611,7 @@ Runs the callback in one repository transaction. Pass the tx only to other *InTr
 
 | Type Parameter |
 | ------ |
-| `T` |
+| <a id="api-type-parameter-t"></a> `T` |
 
 ###### Parameters
 
@@ -770,7 +777,8 @@ Defined in: [src/adapters/prisma-endpoint.repository.ts:44](https://github.com/n
 findMatchingEndpointsInTransaction(
    tx,
    eventType,
-tenantId): Promise<EndpointRecord[]>;
+   tenantId
+): Promise<EndpointRecord[]>;
 ```
 
 Defined in: [src/adapters/prisma-endpoint.repository.ts:67](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/adapters/prisma-endpoint.repository.ts#L67)
@@ -1012,7 +1020,8 @@ saveEvent(
    eventType,
    payload,
    tenantId,
-options?): Promise<string>;
+   options?
+): Promise<string>;
 ```
 
 Defined in: [src/adapters/prisma-event.repository.ts:12](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/adapters/prisma-event.repository.ts#L12)
@@ -1046,7 +1055,8 @@ saveEventInTransaction(
    eventType,
    payload,
    tenantId,
-options?): Promise<string>;
+   options?
+): Promise<string>;
 ```
 
 Defined in: [src/adapters/prisma-event.repository.ts:25](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/adapters/prisma-event.repository.ts#L25)
@@ -1082,7 +1092,8 @@ saveEventOnceInTransaction(
    eventType,
    payload,
    tenantId,
-options): Promise<SavedWebhookEvent>;
+   options
+): Promise<SavedWebhookEvent>;
 ```
 
 Defined in: [src/adapters/prisma-event.repository.ts:39](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/adapters/prisma-event.repository.ts#L39)
@@ -1546,7 +1557,8 @@ new WebhookEndpointAdminService(
    eventRepo,
    deliveryRepo,
    signer,
-   options): WebhookEndpointAdminService;
+   options
+): WebhookEndpointAdminService;
 ```
 
 Defined in: [src/webhook.endpoint-admin.service.ts:27](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/webhook.endpoint-admin.service.ts#L27)
@@ -1800,7 +1812,8 @@ Defined in: [src/webhook.module.ts:139](https://github.com/nestarc/webhook/blob/
 new WebhookModule(
    schedulerRegistry,
    deliveryWorker,
-   options): WebhookModule;
+   options
+): WebhookModule;
 ```
 
 Defined in: [src/webhook.module.ts:140](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/webhook.module.ts#L140)
@@ -1875,9 +1888,7 @@ Defined in: [src/webhook.module.ts:209](https://github.com/nestarc/webhook/blob/
 
 ###### Implementation of
 
-```ts
-OnModuleDestroy.onModuleDestroy
-```
+`OnModuleDestroy.onModuleDestroy`
 
 <a id="api-onmoduleinit"></a>
 
@@ -1895,9 +1906,7 @@ Defined in: [src/webhook.module.ts:200](https://github.com/nestarc/webhook/blob/
 
 ###### Implementation of
 
-```ts
-OnModuleInit.onModuleInit
-```
+`OnModuleInit.onModuleInit`
 
 ***
 
@@ -1971,7 +1980,8 @@ new WebhookService(
    eventRepo,
    endpointRepo,
    deliveryRepo,
-   options): WebhookService;
+   options
+): WebhookService;
 ```
 
 Defined in: [src/webhook.service.ts:27](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/webhook.service.ts#L27)
@@ -2026,7 +2036,8 @@ sendToEndpoints(
    endpointIds,
    event,
    tenantIdOrOptions?,
-options?): Promise<string>;
+   options?
+): Promise<string>;
 ```
 
 Defined in: [src/webhook.service.ts:66](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/webhook.service.ts#L66)
@@ -2057,7 +2068,8 @@ Pass publish options as the third argument when no tenant ID is needed.
 sendToTenant(
    tenantId,
    event,
-options?): Promise<string>;
+   options?
+): Promise<string>;
 ```
 
 Defined in: [src/webhook.service.ts:52](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/webhook.service.ts#L52)
@@ -2123,7 +2135,8 @@ sign(
    eventId,
    timestamp,
    body,
-   secret): SignatureHeaders;
+   secret
+): SignatureHeaders;
 ```
 
 Defined in: [src/webhook.signer.ts:39](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/webhook.signer.ts#L39)
@@ -2150,7 +2163,8 @@ signAll(
    eventId,
    timestamp,
    body,
-   secrets): SignatureHeaders;
+   secrets
+): SignatureHeaders;
 ```
 
 Defined in: [src/webhook.signer.ts:18](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/webhook.signer.ts#L18)
@@ -2178,7 +2192,8 @@ verify(
    timestamp,
    body,
    secret,
-   signature): boolean;
+   signature
+): boolean;
 ```
 
 Defined in: [src/webhook.signer.ts:48](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/webhook.signer.ts#L48)
@@ -2208,7 +2223,8 @@ verifyWithTolerance(
    body,
    secret,
    signature,
-   options): boolean;
+   options
+): boolean;
 ```
 
 Defined in: [src/webhook.signer.ts:68](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/webhook.signer.ts#L68)
@@ -2251,7 +2267,8 @@ new WebhookUrlValidationError(
    message,
    reason,
    url?,
-   resolvedIp?): WebhookUrlValidationError;
+   resolvedIp?
+): WebhookUrlValidationError;
 ```
 
 Defined in: [src/webhook.url-validator.ts:65](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/webhook.url-validator.ts#L65)
@@ -2271,9 +2288,7 @@ Defined in: [src/webhook.url-validator.ts:65](https://github.com/nestarc/webhook
 
 ###### Overrides
 
-```ts
-Error.constructor
-```
+`Error.constructor`
 
 #### Properties
 
@@ -2282,16 +2297,14 @@ Error.constructor
 ##### cause?
 
 ```ts
-optional cause?: unknown;
+cause?: unknown;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
+Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:24
 
 ###### Inherited from
 
-```ts
-Error.cause
-```
+`Error.cause`
 
 <a id="api-message"></a>
 
@@ -2301,13 +2314,11 @@ Error.cause
 message: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 ###### Inherited from
 
-```ts
-Error.message
-```
+`Error.message`
 
 <a id="api-name"></a>
 
@@ -2321,9 +2332,7 @@ Defined in: [src/webhook.url-validator.ts:60](https://github.com/nestarc/webhook
 
 ###### Overrides
 
-```ts
-Error.name
-```
+`Error.name`
 
 <a id="api-reason-4"></a>
 
@@ -2340,7 +2349,7 @@ Defined in: [src/webhook.url-validator.ts:61](https://github.com/nestarc/webhook
 ##### resolvedIp?
 
 ```ts
-readonly optional resolvedIp?: string;
+readonly resolvedIp?: string;
 ```
 
 Defined in: [src/webhook.url-validator.ts:63](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/webhook.url-validator.ts#L63)
@@ -2350,16 +2359,14 @@ Defined in: [src/webhook.url-validator.ts:63](https://github.com/nestarc/webhook
 ##### stack?
 
 ```ts
-optional stack?: string;
+stack?: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 ###### Inherited from
 
-```ts
-Error.stack
-```
+`Error.stack`
 
 <a id="api-stacktracelimit"></a>
 
@@ -2383,16 +2390,14 @@ not capture any frames.
 
 ###### Inherited from
 
-```ts
-Error.stackTraceLimit
-```
+`Error.stackTraceLimit`
 
 <a id="api-url-8"></a>
 
 ##### url?
 
 ```ts
-readonly optional url?: string;
+readonly url?: string;
 ```
 
 Defined in: [src/webhook.url-validator.ts:62](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/webhook.url-validator.ts#L62)
@@ -2466,9 +2471,7 @@ a();
 
 ###### Inherited from
 
-```ts
-Error.captureStackTrace
-```
+`Error.captureStackTrace`
 
 <a id="api-preparestacktrace"></a>
 
@@ -2497,9 +2500,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 ###### Inherited from
 
-```ts
-Error.prepareStackTrace
-```
+`Error.prepareStackTrace`
 
 ## Interfaces
 
@@ -2516,7 +2517,7 @@ Defined in: [src/interfaces/webhook-options.interface.ts:53](https://github.com/
 ##### cooldownMinutes?
 
 ```ts
-optional cooldownMinutes?: number;
+cooldownMinutes?: number;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:56](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L56)
@@ -2526,7 +2527,7 @@ Defined in: [src/interfaces/webhook-options.interface.ts:56](https://github.com/
 ##### degradedThreshold?
 
 ```ts
-optional degradedThreshold?: number;
+degradedThreshold?: number;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:55](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L55)
@@ -2536,7 +2537,7 @@ Defined in: [src/interfaces/webhook-options.interface.ts:55](https://github.com/
 ##### failureThreshold?
 
 ```ts
-optional failureThreshold?: number;
+failureThreshold?: number;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:54](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L54)
@@ -2622,7 +2623,7 @@ Defined in: [src/interfaces/webhook-endpoint.interface.ts:22](https://github.com
 ##### description?
 
 ```ts
-optional description?: string;
+description?: string;
 ```
 
 Defined in: [src/interfaces/webhook-endpoint.interface.ts:27](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-endpoint.interface.ts#L27)
@@ -2642,7 +2643,7 @@ Defined in: [src/interfaces/webhook-endpoint.interface.ts:24](https://github.com
 ##### metadata?
 
 ```ts
-optional metadata?: Record<string, unknown>;
+metadata?: Record<string, unknown>;
 ```
 
 Defined in: [src/interfaces/webhook-endpoint.interface.ts:29](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-endpoint.interface.ts#L29)
@@ -2654,7 +2655,7 @@ JSON-serializable metadata stored as jsonb. Dates become strings; BigInt is not 
 ##### secret?
 
 ```ts
-optional secret?: string;
+secret?: string;
 ```
 
 Defined in: [src/interfaces/webhook-endpoint.interface.ts:26](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-endpoint.interface.ts#L26)
@@ -2666,7 +2667,7 @@ Pass `'auto'` or omit the field to generate a secure base64 signing secret.
 ##### tenantId?
 
 ```ts
-optional tenantId?: string;
+tenantId?: string;
 ```
 
 Defined in: [src/interfaces/webhook-endpoint.interface.ts:30](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-endpoint.interface.ts#L30)
@@ -2906,7 +2907,7 @@ Defined in: [src/interfaces/webhook-options.interface.ts:135](https://github.com
 ##### failureKind?
 
 ```ts
-optional failureKind?: DeliveryFailureKind;
+failureKind?: DeliveryFailureKind;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:144](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L144)
@@ -2938,7 +2939,7 @@ Defined in: [src/interfaces/webhook-options.interface.ts:139](https://github.com
 ##### resolvedIp?
 
 ```ts
-optional resolvedIp?: string;
+resolvedIp?: string;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:150](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L150)
@@ -2972,7 +2973,7 @@ Null when the endpoint is not scoped to a tenant.
 ##### validationReason?
 
 ```ts
-optional validationReason?: WebhookUrlValidationReason;
+validationReason?: WebhookUrlValidationReason;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:146](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L146)
@@ -2984,7 +2985,7 @@ Set only when `failureKind === 'url_validation'` — structured reason from `Web
 ##### validationUrl?
 
 ```ts
-optional validationUrl?: string;
+validationUrl?: string;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:148](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L148)
@@ -3010,7 +3011,7 @@ Defined in: [src/interfaces/webhook-delivery.interface.ts:53](https://github.com
 ##### eventType?
 
 ```ts
-optional eventType?: string;
+eventType?: string;
 ```
 
 Defined in: [src/interfaces/webhook-delivery.interface.ts:55](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-delivery.interface.ts#L55)
@@ -3020,7 +3021,7 @@ Defined in: [src/interfaces/webhook-delivery.interface.ts:55](https://github.com
 ##### limit?
 
 ```ts
-optional limit?: number;
+limit?: number;
 ```
 
 Defined in: [src/interfaces/webhook-delivery.interface.ts:58](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-delivery.interface.ts#L58)
@@ -3030,7 +3031,7 @@ Defined in: [src/interfaces/webhook-delivery.interface.ts:58](https://github.com
 ##### offset?
 
 ```ts
-optional offset?: number;
+offset?: number;
 ```
 
 Defined in: [src/interfaces/webhook-delivery.interface.ts:59](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-delivery.interface.ts#L59)
@@ -3040,7 +3041,7 @@ Defined in: [src/interfaces/webhook-delivery.interface.ts:59](https://github.com
 ##### since?
 
 ```ts
-optional since?: Date;
+since?: Date;
 ```
 
 Defined in: [src/interfaces/webhook-delivery.interface.ts:56](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-delivery.interface.ts#L56)
@@ -3050,7 +3051,7 @@ Defined in: [src/interfaces/webhook-delivery.interface.ts:56](https://github.com
 ##### status?
 
 ```ts
-optional status?: DeliveryStatus;
+status?: DeliveryStatus;
 ```
 
 Defined in: [src/interfaces/webhook-delivery.interface.ts:54](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-delivery.interface.ts#L54)
@@ -3060,7 +3061,7 @@ Defined in: [src/interfaces/webhook-delivery.interface.ts:54](https://github.com
 ##### until?
 
 ```ts
-optional until?: Date;
+until?: Date;
 ```
 
 Defined in: [src/interfaces/webhook-delivery.interface.ts:57](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-delivery.interface.ts#L57)
@@ -3080,7 +3081,7 @@ Defined in: [src/interfaces/webhook-options.interface.ts:15](https://github.com/
 ##### ~~backoff?~~
 
 ```ts
-optional backoff?: "exponential";
+backoff?: "exponential";
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:20](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L20)
@@ -3094,7 +3095,7 @@ Retry backoff is currently fixed to the default exponential schedule.
 ##### jitter?
 
 ```ts
-optional jitter?: boolean;
+jitter?: boolean;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:21](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L21)
@@ -3104,7 +3105,7 @@ Defined in: [src/interfaces/webhook-options.interface.ts:21](https://github.com/
 ##### maxRetries?
 
 ```ts
-optional maxRetries?: number;
+maxRetries?: number;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:18](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L18)
@@ -3116,7 +3117,7 @@ Total delivery attempts, including the first request. Default: 5 (four retries).
 ##### timeout?
 
 ```ts
-optional timeout?: number;
+timeout?: number;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:16](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L16)
@@ -3300,7 +3301,7 @@ Defined in: [src/interfaces/webhook-delivery.interface.ts:45](https://github.com
 ##### body?
 
 ```ts
-optional body?: string;
+body?: string;
 ```
 
 Defined in: [src/interfaces/webhook-delivery.interface.ts:48](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-delivery.interface.ts#L48)
@@ -3310,7 +3311,7 @@ Defined in: [src/interfaces/webhook-delivery.interface.ts:48](https://github.com
 ##### error?
 
 ```ts
-optional error?: string;
+error?: string;
 ```
 
 Defined in: [src/interfaces/webhook-delivery.interface.ts:50](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-delivery.interface.ts#L50)
@@ -3330,7 +3331,7 @@ Defined in: [src/interfaces/webhook-delivery.interface.ts:49](https://github.com
 ##### statusCode?
 
 ```ts
-optional statusCode?: number;
+statusCode?: number;
 ```
 
 Defined in: [src/interfaces/webhook-delivery.interface.ts:47](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-delivery.interface.ts#L47)
@@ -3400,7 +3401,7 @@ Defined in: [src/interfaces/webhook-options.interface.ts:156](https://github.com
 ##### failureKind?
 
 ```ts
-optional failureKind?: DeliveryFailureKind;
+failureKind?: DeliveryFailureKind;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:166](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L166)
@@ -3442,7 +3443,7 @@ Defined in: [src/interfaces/webhook-options.interface.ts:161](https://github.com
 ##### resolvedIp?
 
 ```ts
-optional resolvedIp?: string;
+resolvedIp?: string;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:172](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L172)
@@ -3476,7 +3477,7 @@ Null when the endpoint is not scoped to a tenant.
 ##### validationReason?
 
 ```ts
-optional validationReason?: WebhookUrlValidationReason;
+validationReason?: WebhookUrlValidationReason;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:168](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L168)
@@ -3488,7 +3489,7 @@ Set only when `failureKind === 'url_validation'` — structured reason from `Web
 ##### validationUrl?
 
 ```ts
-optional validationUrl?: string;
+validationUrl?: string;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:170](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L170)
@@ -4212,7 +4213,7 @@ Defined in: [src/interfaces/webhook-options.interface.ts:59](https://github.com/
 ##### batchSize?
 
 ```ts
-optional batchSize?: number;
+batchSize?: number;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:63](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L63)
@@ -4222,7 +4223,7 @@ Defined in: [src/interfaces/webhook-options.interface.ts:63](https://github.com/
 ##### drainLoopDelayMs?
 
 ```ts
-optional drainLoopDelayMs?: number;
+drainLoopDelayMs?: number;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:73](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L73)
@@ -4234,7 +4235,7 @@ Optional sleep between continuous drain loops. Default: 0
 ##### drainWhileBacklogged?
 
 ```ts
-optional drainWhileBacklogged?: boolean;
+drainWhileBacklogged?: boolean;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:69](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L69)
@@ -4246,7 +4247,7 @@ When true, one poll cycle keeps claiming while backlog and capacity remain. Defa
 ##### enabled?
 
 ```ts
-optional enabled?: boolean;
+enabled?: boolean;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:61](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L61)
@@ -4258,7 +4259,7 @@ Set to false to disable the polling loop. Useful for API-only processes where a 
 ##### interval?
 
 ```ts
-optional interval?: number;
+interval?: number;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:62](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L62)
@@ -4268,7 +4269,7 @@ Defined in: [src/interfaces/webhook-options.interface.ts:62](https://github.com/
 ##### maxConcurrency?
 
 ```ts
-optional maxConcurrency?: number;
+maxConcurrency?: number;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:67](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L67)
@@ -4280,7 +4281,7 @@ Maximum delivery dispatches in flight per worker process. Default: batchSize
 ##### maxDrainLoopsPerPoll?
 
 ```ts
-optional maxDrainLoopsPerPoll?: number;
+maxDrainLoopsPerPoll?: number;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:71](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L71)
@@ -4292,7 +4293,7 @@ Maximum claim/drain loops inside one poll cycle. Default: 1, or 10 when drainWhi
 ##### staleSendingMinutes?
 
 ```ts
-optional staleSendingMinutes?: number;
+staleSendingMinutes?: number;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:65](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L65)
@@ -4314,7 +4315,7 @@ Defined in: [src/interfaces/webhook-delivery.interface.ts:79](https://github.com
 ##### endpointIds?
 
 ```ts
-optional endpointIds?: string[];
+endpointIds?: string[];
 ```
 
 Defined in: [src/interfaces/webhook-delivery.interface.ts:80](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-delivery.interface.ts#L80)
@@ -4324,7 +4325,7 @@ Defined in: [src/interfaces/webhook-delivery.interface.ts:80](https://github.com
 ##### reason?
 
 ```ts
-optional reason?: string;
+reason?: string;
 ```
 
 Defined in: [src/interfaces/webhook-delivery.interface.ts:83](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-delivery.interface.ts#L83)
@@ -4336,7 +4337,7 @@ Metadata for custom repositories. The built-in Prisma adapter does not persist t
 ##### tenantId?
 
 ```ts
-optional tenantId?: string;
+tenantId?: string;
 ```
 
 Defined in: [src/interfaces/webhook-delivery.interface.ts:81](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-delivery.interface.ts#L81)
@@ -4512,7 +4513,7 @@ Defined in: [src/interfaces/webhook-delivery.interface.ts:62](https://github.com
 ##### reason?
 
 ```ts
-optional reason?: string;
+reason?: string;
 ```
 
 Defined in: [src/interfaces/webhook-delivery.interface.ts:64](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-delivery.interface.ts#L64)
@@ -4538,7 +4539,7 @@ Defined in: [src/interfaces/webhook-delivery.interface.ts:67](https://github.com
 ##### endpointId?
 
 ```ts
-optional endpointId?: string;
+endpointId?: string;
 ```
 
 Defined in: [src/interfaces/webhook-delivery.interface.ts:68](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-delivery.interface.ts#L68)
@@ -4548,7 +4549,7 @@ Defined in: [src/interfaces/webhook-delivery.interface.ts:68](https://github.com
 ##### eventType?
 
 ```ts
-optional eventType?: string;
+eventType?: string;
 ```
 
 Defined in: [src/interfaces/webhook-delivery.interface.ts:55](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-delivery.interface.ts#L55)
@@ -4562,7 +4563,7 @@ Defined in: [src/interfaces/webhook-delivery.interface.ts:55](https://github.com
 ##### limit?
 
 ```ts
-optional limit?: number;
+limit?: number;
 ```
 
 Defined in: [src/interfaces/webhook-delivery.interface.ts:58](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-delivery.interface.ts#L58)
@@ -4576,7 +4577,7 @@ Defined in: [src/interfaces/webhook-delivery.interface.ts:58](https://github.com
 ##### offset?
 
 ```ts
-optional offset?: number;
+offset?: number;
 ```
 
 Defined in: [src/interfaces/webhook-delivery.interface.ts:59](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-delivery.interface.ts#L59)
@@ -4590,7 +4591,7 @@ Defined in: [src/interfaces/webhook-delivery.interface.ts:59](https://github.com
 ##### since?
 
 ```ts
-optional since?: Date;
+since?: Date;
 ```
 
 Defined in: [src/interfaces/webhook-delivery.interface.ts:56](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-delivery.interface.ts#L56)
@@ -4604,7 +4605,7 @@ Defined in: [src/interfaces/webhook-delivery.interface.ts:56](https://github.com
 ##### status?
 
 ```ts
-optional status?: DeliveryStatus;
+status?: DeliveryStatus;
 ```
 
 Defined in: [src/interfaces/webhook-delivery.interface.ts:54](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-delivery.interface.ts#L54)
@@ -4618,7 +4619,7 @@ Defined in: [src/interfaces/webhook-delivery.interface.ts:54](https://github.com
 ##### until?
 
 ```ts
-optional until?: Date;
+until?: Date;
 ```
 
 Defined in: [src/interfaces/webhook-delivery.interface.ts:57](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-delivery.interface.ts#L57)
@@ -4698,7 +4699,7 @@ Include the previous secret in deliveries queued before this future timestamp. E
 ##### secret?
 
 ```ts
-optional secret?: string;
+secret?: string;
 ```
 
 Defined in: [src/interfaces/webhook-endpoint.interface.ts:44](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-endpoint.interface.ts#L44)
@@ -4756,7 +4757,7 @@ Defined in: [src/webhook.signer.ts:4](https://github.com/nestarc/webhook/blob/d3
 ##### webhook-id
 
 ```ts
-webhook-id: string;
+"webhook-id": string;
 ```
 
 Defined in: [src/webhook.signer.ts:6](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/webhook.signer.ts#L6)
@@ -4766,7 +4767,7 @@ Defined in: [src/webhook.signer.ts:6](https://github.com/nestarc/webhook/blob/d3
 ##### webhook-signature
 
 ```ts
-webhook-signature: string;
+"webhook-signature": string;
 ```
 
 Defined in: [src/webhook.signer.ts:8](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/webhook.signer.ts#L8)
@@ -4776,7 +4777,7 @@ Defined in: [src/webhook.signer.ts:8](https://github.com/nestarc/webhook/blob/d3
 ##### webhook-timestamp
 
 ```ts
-webhook-timestamp: string;
+"webhook-timestamp": string;
 ```
 
 Defined in: [src/webhook.signer.ts:7](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/webhook.signer.ts#L7)
@@ -4796,7 +4797,7 @@ Defined in: [src/interfaces/webhook-endpoint.interface.ts:33](https://github.com
 ##### active?
 
 ```ts
-optional active?: boolean;
+active?: boolean;
 ```
 
 Defined in: [src/interfaces/webhook-endpoint.interface.ts:39](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-endpoint.interface.ts#L39)
@@ -4806,7 +4807,7 @@ Defined in: [src/interfaces/webhook-endpoint.interface.ts:39](https://github.com
 ##### description?
 
 ```ts
-optional description?: string;
+description?: string;
 ```
 
 Defined in: [src/interfaces/webhook-endpoint.interface.ts:36](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-endpoint.interface.ts#L36)
@@ -4816,7 +4817,7 @@ Defined in: [src/interfaces/webhook-endpoint.interface.ts:36](https://github.com
 ##### events?
 
 ```ts
-optional events?: string[];
+events?: string[];
 ```
 
 Defined in: [src/interfaces/webhook-endpoint.interface.ts:35](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-endpoint.interface.ts#L35)
@@ -4826,7 +4827,7 @@ Defined in: [src/interfaces/webhook-endpoint.interface.ts:35](https://github.com
 ##### metadata?
 
 ```ts
-optional metadata?: Record<string, unknown>;
+metadata?: Record<string, unknown>;
 ```
 
 Defined in: [src/interfaces/webhook-endpoint.interface.ts:38](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-endpoint.interface.ts#L38)
@@ -4838,7 +4839,7 @@ JSON-serializable metadata stored as jsonb. Dates become strings; BigInt is not 
 ##### url?
 
 ```ts
-optional url?: string;
+url?: string;
 ```
 
 Defined in: [src/interfaces/webhook-endpoint.interface.ts:34](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-endpoint.interface.ts#L34)
@@ -4898,7 +4899,7 @@ Defined in: [src/interfaces/webhook-options.interface.ts:101](https://github.com
 ##### failureKind?
 
 ```ts
-optional failureKind?: DeliveryFailureKind;
+failureKind?: DeliveryFailureKind;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:110](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L110)
@@ -4938,7 +4939,7 @@ Defined in: [src/interfaces/webhook-options.interface.ts:104](https://github.com
 ##### nextAttemptAt?
 
 ```ts
-optional nextAttemptAt?: Date;
+nextAttemptAt?: Date;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:109](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L109)
@@ -4948,7 +4949,7 @@ Defined in: [src/interfaces/webhook-options.interface.ts:109](https://github.com
 ##### resolvedIp?
 
 ```ts
-optional resolvedIp?: string;
+resolvedIp?: string;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:113](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L113)
@@ -4988,7 +4989,7 @@ Defined in: [src/interfaces/webhook-options.interface.ts:102](https://github.com
 ##### validationReason?
 
 ```ts
-optional validationReason?: WebhookUrlValidationReason;
+validationReason?: WebhookUrlValidationReason;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:111](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L111)
@@ -4998,7 +4999,7 @@ Defined in: [src/interfaces/webhook-options.interface.ts:111](https://github.com
 ##### validationUrl?
 
 ```ts
-optional validationUrl?: string;
+validationUrl?: string;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:112](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L112)
@@ -5044,7 +5045,8 @@ createDeliveriesInTransaction(
    tx,
    eventId,
    endpointIds,
-maxAttempts): Promise<void>;
+   maxAttempts
+): Promise<void>;
 ```
 
 Defined in: [src/ports/webhook-delivery.repository.ts:56](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/ports/webhook-delivery.repository.ts#L56)
@@ -5113,7 +5115,7 @@ Defined in: [src/ports/webhook-delivery.repository.ts:68](https://github.com/nes
 ##### getBacklogSummary()?
 
 ```ts
-optional getBacklogSummary(): Promise<DeliveryBacklogSummary>;
+getBacklogSummary?(): Promise<DeliveryBacklogSummary>;
 ```
 
 Defined in: [src/ports/webhook-delivery.repository.ts:76](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/ports/webhook-delivery.repository.ts#L76)
@@ -5173,7 +5175,8 @@ Defined in: [src/ports/webhook-delivery.repository.ts:77](https://github.com/nes
 markFailed(
    deliveryId,
    attempts,
-result): Promise<void>;
+   result
+): Promise<void>;
 ```
 
 Defined in: [src/ports/webhook-delivery.repository.ts:71](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/ports/webhook-delivery.repository.ts#L71)
@@ -5199,7 +5202,8 @@ markRetry(
    deliveryId,
    attempts,
    nextAt,
-result): Promise<void>;
+   result
+): Promise<void>;
 ```
 
 Defined in: [src/ports/webhook-delivery.repository.ts:72](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/ports/webhook-delivery.repository.ts#L72)
@@ -5225,7 +5229,8 @@ Defined in: [src/ports/webhook-delivery.repository.ts:72](https://github.com/nes
 markSent(
    deliveryId,
    attempts,
-result): Promise<void>;
+   result
+): Promise<void>;
 ```
 
 Defined in: [src/ports/webhook-delivery.repository.ts:70](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/ports/webhook-delivery.repository.ts#L70)
@@ -5247,7 +5252,7 @@ Defined in: [src/ports/webhook-delivery.repository.ts:70](https://github.com/nes
 ##### purgeExpiredData()?
 
 ```ts
-optional purgeExpiredData(options, now?): Promise<WebhookRetentionPurgeResult>;
+purgeExpiredData?(options, now?): Promise<WebhookRetentionPurgeResult>;
 ```
 
 Defined in: [src/ports/webhook-delivery.repository.ts:96](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/ports/webhook-delivery.repository.ts#L96)
@@ -5290,10 +5295,11 @@ number of stale SENDING deliveries recovered or failed.
 ##### replayEvent()?
 
 ```ts
-optional replayEvent(
+replayEvent?(
    eventId,
    options?,
-maxAttempts?): Promise<ReplayEventResult>;
+   maxAttempts?
+): Promise<ReplayEventResult>;
 ```
 
 Defined in: [src/ports/webhook-delivery.repository.ts:91](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/ports/webhook-delivery.repository.ts#L91)
@@ -5342,7 +5348,7 @@ Requeues a failed delivery only while its event payload is retained.
 ##### retryFailedDeliveries()?
 
 ```ts
-optional retryFailedDeliveries(filters, options?): Promise<RetryFailedDeliveriesResult>;
+retryFailedDeliveries?(filters, options?): Promise<RetryFailedDeliveriesResult>;
 ```
 
 Defined in: [src/ports/webhook-delivery.repository.ts:82](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/ports/webhook-delivery.repository.ts#L82)
@@ -5374,7 +5380,7 @@ Runs the callback in one repository transaction. Pass the tx only to other *InTr
 
 | Type Parameter |
 | ------ |
-| `T` |
+| <a id="api-type-parameter-t-1"></a> `T` |
 
 ###### Parameters
 
@@ -5493,7 +5499,8 @@ Defined in: [src/ports/webhook-endpoint.repository.ts:22](https://github.com/nes
 findMatchingEndpointsInTransaction(
    tx,
    eventType,
-tenantId): Promise<EndpointRecord[]>;
+   tenantId
+): Promise<EndpointRecord[]>;
 ```
 
 Defined in: [src/ports/webhook-endpoint.repository.ts:28](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/ports/webhook-endpoint.repository.ts#L28)
@@ -5677,7 +5684,8 @@ saveEvent(
    eventType,
    payload,
    tenantId,
-options?): Promise<string>;
+   options?
+): Promise<string>;
 ```
 
 Defined in: [src/ports/webhook-event.repository.ts:11](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/ports/webhook-event.repository.ts#L11)
@@ -5707,7 +5715,8 @@ saveEventInTransaction(
    eventType,
    payload,
    tenantId,
-options?): Promise<string>;
+   options?
+): Promise<string>;
 ```
 
 Defined in: [src/ports/webhook-event.repository.ts:22](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/ports/webhook-event.repository.ts#L22)
@@ -5734,12 +5743,13 @@ Persist options.correlationId when present, independently of idempotent publishi
 ##### saveEventOnceInTransaction()?
 
 ```ts
-optional saveEventOnceInTransaction(
+saveEventOnceInTransaction?(
    tx,
    eventType,
    payload,
    tenantId,
-options): Promise<SavedWebhookEvent>;
+   options
+): Promise<SavedWebhookEvent>;
 ```
 
 Defined in: [src/ports/webhook-event.repository.ts:30](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/ports/webhook-event.repository.ts#L30)
@@ -5778,7 +5788,8 @@ post(
    headers,
    body,
    timeout,
-options?): Promise<DeliveryResult>;
+   options?
+): Promise<DeliveryResult>;
 ```
 
 Defined in: [src/ports/webhook-http-client.ts:16](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/ports/webhook-http-client.ts#L16)
@@ -5814,7 +5825,7 @@ Defined in: [src/ports/webhook-http-client.ts:3](https://github.com/nestarc/webh
 ##### resolvedIpAddresses?
 
 ```ts
-optional resolvedIpAddresses?: string[];
+resolvedIpAddresses?: string[];
 ```
 
 Defined in: [src/ports/webhook-http-client.ts:8](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/ports/webhook-http-client.ts#L8)
@@ -5841,11 +5852,11 @@ Defined in: [src/interfaces/webhook-options.interface.ts:236](https://github.com
 ##### imports?
 
 ```ts
-optional imports?: (
-  | DynamicModule
+imports?: (
   | Type<any>
-  | Promise<DynamicModule>
-  | ForwardReference<any>)[];
+  | ForwardReference<any>
+  | DynamicModule
+  | Promise<DynamicModule>)[];
 ```
 
 Defined in: node\_modules/@nestjs/common/interfaces/modules/module-metadata.interface.d.ts:18
@@ -5855,16 +5866,14 @@ required in this module.
 
 ###### Inherited from
 
-```ts
-Pick.imports
-```
+`Pick.imports`
 
 <a id="api-inject"></a>
 
 ##### inject?
 
 ```ts
-optional inject?: (InjectionToken | OptionalFactoryDependency)[];
+inject?: (InjectionToken | OptionalFactoryDependency)[];
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:238](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L238)
@@ -5874,7 +5883,7 @@ Defined in: [src/interfaces/webhook-options.interface.ts:238](https://github.com
 ##### useClass?
 
 ```ts
-optional useClass?: Type<WebhookOptionsFactory>;
+useClass?: Type<WebhookOptionsFactory>;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:239](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L239)
@@ -5884,7 +5893,7 @@ Defined in: [src/interfaces/webhook-options.interface.ts:239](https://github.com
 ##### useExisting?
 
 ```ts
-optional useExisting?: Type<WebhookOptionsFactory>;
+useExisting?: Type<WebhookOptionsFactory>;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:240](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L240)
@@ -5894,7 +5903,7 @@ Defined in: [src/interfaces/webhook-options.interface.ts:240](https://github.com
 ##### useFactory?
 
 ```ts
-optional useFactory?: (...args) =>
+useFactory?: (...args) =>
   | WebhookModuleOptions<unknown>
 | Promise<WebhookModuleOptions<unknown>>;
 ```
@@ -5924,7 +5933,7 @@ Defined in: [src/interfaces/webhook-options.interface.ts:195](https://github.com
 
 | Type Parameter | Default type |
 | ------ | ------ |
-| `TPrisma` | `unknown` |
+| <a id="api-type-parameter-tprisma"></a> `TPrisma` | `unknown` |
 
 #### Properties
 
@@ -5933,7 +5942,7 @@ Defined in: [src/interfaces/webhook-options.interface.ts:195](https://github.com
 ##### allowPrivateUrls?
 
 ```ts
-optional allowPrivateUrls?: boolean;
+allowPrivateUrls?: boolean;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:204](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L204)
@@ -5945,7 +5954,7 @@ Allow private/internal URLs for endpoints. Only enable in development/testing. D
 ##### circuitBreaker?
 
 ```ts
-optional circuitBreaker?: CircuitBreakerOptions;
+circuitBreaker?: CircuitBreakerOptions;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:199](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L199)
@@ -5955,7 +5964,7 @@ Defined in: [src/interfaces/webhook-options.interface.ts:199](https://github.com
 ##### delivery?
 
 ```ts
-optional delivery?: DeliveryOptions;
+delivery?: DeliveryOptions;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:198](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L198)
@@ -5965,7 +5974,7 @@ Defined in: [src/interfaces/webhook-options.interface.ts:198](https://github.com
 ##### deliveryRepository?
 
 ```ts
-optional deliveryRepository?: WebhookDeliveryRepository;
+deliveryRepository?: WebhookDeliveryRepository;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:208](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L208)
@@ -5975,7 +5984,7 @@ Defined in: [src/interfaces/webhook-options.interface.ts:208](https://github.com
 ##### endpointRepository?
 
 ```ts
-optional endpointRepository?: WebhookEndpointRepository;
+endpointRepository?: WebhookEndpointRepository;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:207](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L207)
@@ -5985,7 +5994,7 @@ Defined in: [src/interfaces/webhook-options.interface.ts:207](https://github.com
 ##### eventRepository?
 
 ```ts
-optional eventRepository?: WebhookEventRepository;
+eventRepository?: WebhookEventRepository;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:206](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L206)
@@ -5997,7 +6006,7 @@ Custom port overrides — provide these to replace default Prisma/fetch adapters
 ##### httpClient?
 
 ```ts
-optional httpClient?: WebhookHttpClient;
+httpClient?: WebhookHttpClient;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:209](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L209)
@@ -6007,7 +6016,7 @@ Defined in: [src/interfaces/webhook-options.interface.ts:209](https://github.com
 ##### onDeliveryFailed?
 
 ```ts
-optional onDeliveryFailed?: (context) => void | Promise<void>;
+onDeliveryFailed?: (context) => void | Promise<void>;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:218](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L218)
@@ -6029,7 +6038,7 @@ Called when a delivery exhausts retry attempts or receives a non-retryable respo
 ##### onDeliveryRetryScheduled?
 
 ```ts
-optional onDeliveryRetryScheduled?: (context) => void | Promise<void>;
+onDeliveryRetryScheduled?: (context) => void | Promise<void>;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:221](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L221)
@@ -6051,7 +6060,7 @@ Called after a retriable failed attempt is persisted with a next attempt time. F
 ##### onEndpointDegraded?
 
 ```ts
-optional onEndpointDegraded?: (context) => void | Promise<void>;
+onEndpointDegraded?: (context) => void | Promise<void>;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:226](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L226)
@@ -6073,7 +6082,7 @@ Called when consecutive failures reach the configured degraded threshold before 
 ##### onEndpointDisabled?
 
 ```ts
-optional onEndpointDisabled?: (context) => void | Promise<void>;
+onEndpointDisabled?: (context) => void | Promise<void>;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:229](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L229)
@@ -6095,7 +6104,7 @@ Called when the circuit breaker disables an endpoint. Fire-and-forget — errors
 ##### polling?
 
 ```ts
-optional polling?: PollingOptions;
+polling?: PollingOptions;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:200](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L200)
@@ -6105,7 +6114,7 @@ Defined in: [src/interfaces/webhook-options.interface.ts:200](https://github.com
 ##### prisma?
 
 ```ts
-optional prisma?: TPrisma;
+prisma?: TPrisma;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:197](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L197)
@@ -6117,7 +6126,7 @@ PrismaClient instance — used by default Prisma adapters. Not needed if all cus
 ##### redaction?
 
 ```ts
-optional redaction?: WebhookRedactionOptions;
+redaction?: WebhookRedactionOptions;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:215](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L215)
@@ -6129,7 +6138,7 @@ Optional minimization hooks applied before webhook data is persisted.
 ##### retention?
 
 ```ts
-optional retention?: WebhookRetentionOptions;
+retention?: WebhookRetentionOptions;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:213](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L213)
@@ -6141,7 +6150,7 @@ Optional retention purge policy. Disabled when omitted.
 ##### secretVault?
 
 ```ts
-optional secretVault?: WebhookSecretVault;
+secretVault?: WebhookSecretVault;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:211](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L211)
@@ -6153,7 +6162,7 @@ Custom secret vault for encrypting/decrypting endpoint signing secrets at rest. 
 ##### workerObserver?
 
 ```ts
-optional workerObserver?: WebhookWorkerObserver;
+workerObserver?: WebhookWorkerObserver;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:202](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L202)
@@ -6362,7 +6371,7 @@ Defined in: [src/interfaces/webhook-options.interface.ts:24](https://github.com/
 ##### correlationId?
 
 ```ts
-optional correlationId?: string;
+correlationId?: string;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:28](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L28)
@@ -6374,7 +6383,7 @@ Optional caller correlation ID stored with the event for diagnostics.
 ##### idempotencyKey?
 
 ```ts
-optional idempotencyKey?: string;
+idempotencyKey?: string;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:26](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L26)
@@ -6396,7 +6405,7 @@ Defined in: [src/interfaces/webhook-options.interface.ts:37](https://github.com/
 ##### sanitizePayload?
 
 ```ts
-optional sanitizePayload?: (payload, context) => Record<string, unknown>;
+sanitizePayload?: (payload, context) => Record<string, unknown>;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:38](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L38)
@@ -6419,7 +6428,7 @@ Defined in: [src/interfaces/webhook-options.interface.ts:38](https://github.com/
 ##### sanitizeResponseBody?
 
 ```ts
-optional sanitizeResponseBody?: (body, context) => string | null;
+sanitizeResponseBody?: (body, context) => string | null;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:42](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L42)
@@ -6454,7 +6463,7 @@ Defined in: [src/interfaces/webhook-options.interface.ts:31](https://github.com/
 ##### attemptResponseBodyRetentionDays?
 
 ```ts
-optional attemptResponseBodyRetentionDays?: number;
+attemptResponseBodyRetentionDays?: number;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:34](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L34)
@@ -6464,7 +6473,7 @@ Defined in: [src/interfaces/webhook-options.interface.ts:34](https://github.com/
 ##### deliveryResponseBodyRetentionDays?
 
 ```ts
-optional deliveryResponseBodyRetentionDays?: number;
+deliveryResponseBodyRetentionDays?: number;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:33](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L33)
@@ -6474,7 +6483,7 @@ Defined in: [src/interfaces/webhook-options.interface.ts:33](https://github.com/
 ##### eventPayloadRetentionDays?
 
 ```ts
-optional eventPayloadRetentionDays?: number;
+eventPayloadRetentionDays?: number;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:32](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L32)
@@ -6589,7 +6598,7 @@ Defined in: [src/webhook.signer.ts:11](https://github.com/nestarc/webhook/blob/d
 ##### now?
 
 ```ts
-optional now?: Date;
+now?: Date;
 ```
 
 Defined in: [src/webhook.signer.ts:13](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/webhook.signer.ts#L13)
@@ -6619,7 +6628,7 @@ Defined in: [src/interfaces/webhook-options.interface.ts:116](https://github.com
 ##### onDeliveryComplete()?
 
 ```ts
-optional onDeliveryComplete(result): void;
+onDeliveryComplete?(result): void;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:119](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L119)
@@ -6639,7 +6648,7 @@ Defined in: [src/interfaces/webhook-options.interface.ts:119](https://github.com
 ##### onPollComplete()?
 
 ```ts
-optional onPollComplete(result): void;
+onPollComplete?(result): void;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:118](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L118)
@@ -6659,7 +6668,7 @@ Defined in: [src/interfaces/webhook-options.interface.ts:118](https://github.com
 ##### onPollError()?
 
 ```ts
-optional onPollError(error): void;
+onPollError?(error): void;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:120](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L120)
@@ -6679,7 +6688,7 @@ Defined in: [src/interfaces/webhook-options.interface.ts:120](https://github.com
 ##### onPollStart()?
 
 ```ts
-optional onPollStart(context): void;
+onPollStart?(context): void;
 ```
 
 Defined in: [src/interfaces/webhook-options.interface.ts:117](https://github.com/nestarc/webhook/blob/d35c1e83b9874896511373022d3e563fe917d014/src/interfaces/webhook-options.interface.ts#L117)

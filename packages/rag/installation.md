@@ -9,8 +9,10 @@ description: "Configure PostgreSQL, embeddings, and a BullMQ indexing worker for
 
 This example uses an existing NestJS 11 application, a PostgreSQL server with pgvector installed, and Redis for the BullMQ worker. The published Node.js engine range is `^24.22.3 || >=26.13.1`. [Release manifest](https://github.com/nestarc/nestjs-rag/blob/v0.1.1/package.json)
 
+Before installing, review the [BullMQ npm override and repeat scheduling notes](/packages/jobs/installation#bullmq-dependencies).
+
 ```bash
-npm install @nestarc/rag@0.1.1 pg@8 'bullmq@^5.76.2'
+npm install @nestarc/rag@0.1.1 pg@8.23.1 bullmq@5.81.6 --save-exact --strict-peer-deps
 ```
 
 Call `migrateRag` from your deployment migration using a pool whose role can enable the `vector` extension and create the RAG tables. If your application uses a dedicated schema, put it first in the migration and runtime pools’ search paths, followed by the extension schema (usually `public`).

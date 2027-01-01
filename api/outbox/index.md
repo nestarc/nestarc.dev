@@ -44,7 +44,8 @@ Defined in: [src/transports/local.transport.ts:11](https://github.com/nestarc/ou
 dispatch(
    record,
    handlers,
-context?): Promise<void>;
+   context?
+): Promise<void>;
 ```
 
 Defined in: [src/transports/local.transport.ts:17](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/transports/local.transport.ts#L17)
@@ -55,7 +56,7 @@ Defined in: [src/transports/local.transport.ts:17](https://github.com/nestarc/ou
 | ------ | ------ |
 | `record` | [`OutboxRecord`](#api-outboxrecord) |
 | `handlers` | [`OutboxHandler`](#api-outboxhandler)[] |
-| `context` | [`OutboxHandlerContext`](#api-outboxhandlercontext) |
+| `context?` | [`OutboxHandlerContext`](#api-outboxhandlercontext) |
 
 ###### Returns
 
@@ -104,9 +105,7 @@ Defined in: [src/outbox.admin.service.ts:638](https://github.com/nestarc/outbox/
 
 ###### Overrides
 
-```ts
-OutboxAdminBase<OutboxListOptions>.constructor
-```
+`OutboxAdminBase<OutboxListOptions>.constructor`
 
 #### Methods
 
@@ -132,9 +131,7 @@ Defined in: [src/outbox.admin.service.ts:271](https://github.com/nestarc/outbox/
 
 ###### Inherited from
 
-```ts
-OutboxAdminBase.getById
-```
+`OutboxAdminBase.getById`
 
 <a id="api-gethealth"></a>
 
@@ -150,7 +147,7 @@ Defined in: [src/outbox.admin.service.ts:479](https://github.com/nestarc/outbox/
 
 | Parameter | Type |
 | ------ | ------ |
-| `options` | [`OutboxHealthOptions`](#api-outboxhealthoptions) |
+| `options?` | [`OutboxHealthOptions`](#api-outboxhealthoptions) |
 
 ###### Returns
 
@@ -158,9 +155,7 @@ Defined in: [src/outbox.admin.service.ts:479](https://github.com/nestarc/outbox/
 
 ###### Inherited from
 
-```ts
-OutboxAdminBase.getHealth
-```
+`OutboxAdminBase.getHealth`
 
 <a id="api-getstats"></a>
 
@@ -178,9 +173,7 @@ Defined in: [src/outbox.admin.service.ts:82](https://github.com/nestarc/outbox/b
 
 ###### Inherited from
 
-```ts
-OutboxAdminBase.getStats
-```
+`OutboxAdminBase.getStats`
 
 <a id="api-list"></a>
 
@@ -196,7 +189,7 @@ Defined in: [src/outbox.admin.service.ts:137](https://github.com/nestarc/outbox/
 
 | Parameter | Type |
 | ------ | ------ |
-| `options` | [`OutboxListOptions`](#api-outboxlistoptions) |
+| `options?` | [`OutboxListOptions`](#api-outboxlistoptions) |
 
 ###### Returns
 
@@ -204,9 +197,7 @@ Defined in: [src/outbox.admin.service.ts:137](https://github.com/nestarc/outbox/
 
 ###### Inherited from
 
-```ts
-OutboxAdminBase.list
-```
+`OutboxAdminBase.list`
 
 <a id="api-listpage"></a>
 
@@ -226,7 +217,7 @@ precision. Version 1 cursors must be restarted from the first page.
 
 | Parameter | Type |
 | ------ | ------ |
-| `options` | [`OutboxListOptions`](#api-outboxlistoptions) & \{ `cursor?`: `string`; \} |
+| `options?` | [`OutboxListOptions`](#api-outboxlistoptions) & \{ `cursor?`: `string`; \} |
 
 ###### Returns
 
@@ -234,9 +225,7 @@ precision. Version 1 cursors must be restarted from the first page.
 
 ###### Inherited from
 
-```ts
-OutboxAdminBase.listPage
-```
+`OutboxAdminBase.listPage`
 
 <a id="api-markfailed"></a>
 
@@ -261,9 +250,7 @@ Defined in: [src/outbox.admin.service.ts:391](https://github.com/nestarc/outbox/
 
 ###### Inherited from
 
-```ts
-OutboxAdminBase.markFailed
-```
+`OutboxAdminBase.markFailed`
 
 <a id="api-purgesent"></a>
 
@@ -289,9 +276,7 @@ Defined in: [src/outbox.admin.service.ts:448](https://github.com/nestarc/outbox/
 
 ###### Inherited from
 
-```ts
-OutboxAdminBase.purgeSent
-```
+`OutboxAdminBase.purgeSent`
 
 <a id="api-retry"></a>
 
@@ -315,9 +300,7 @@ Defined in: [src/outbox.admin.service.ts:292](https://github.com/nestarc/outbox/
 
 ###### Inherited from
 
-```ts
-OutboxAdminBase.retry
-```
+`OutboxAdminBase.retry`
 
 <a id="api-retrymany"></a>
 
@@ -341,9 +324,7 @@ Defined in: [src/outbox.admin.service.ts:346](https://github.com/nestarc/outbox/
 
 ###### Inherited from
 
-```ts
-OutboxAdminBase.retryMany
-```
+`OutboxAdminBase.retryMany`
 
 ***
 
@@ -382,9 +363,7 @@ Defined in: [src/errors/outbox-configuration.error.ts:6](https://github.com/nest
 
 ###### Overrides
 
-```ts
-Error.constructor
-```
+`Error.constructor`
 
 #### Properties
 
@@ -393,16 +372,14 @@ Error.constructor
 ##### cause?
 
 ```ts
-optional cause?: unknown;
+cause?: unknown;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
+Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:24
 
 ###### Inherited from
 
-```ts
-Error.cause
-```
+`Error.cause`
 
 <a id="api-code"></a>
 
@@ -422,13 +399,11 @@ Defined in: [src/errors/outbox-configuration.error.ts:4](https://github.com/nest
 message: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 ###### Inherited from
 
-```ts
-Error.message
-```
+`Error.message`
 
 <a id="api-name"></a>
 
@@ -438,13 +413,11 @@ Error.message
 name: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1074
 
 ###### Inherited from
 
-```ts
-Error.name
-```
+`Error.name`
 
 <a id="api-option"></a>
 
@@ -461,16 +434,14 @@ Defined in: [src/errors/outbox-configuration.error.ts:7](https://github.com/nest
 ##### stack?
 
 ```ts
-optional stack?: string;
+stack?: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 ###### Inherited from
 
-```ts
-Error.stack
-```
+`Error.stack`
 
 <a id="api-stacktracelimit"></a>
 
@@ -494,9 +465,7 @@ not capture any frames.
 
 ###### Inherited from
 
-```ts
-Error.stackTraceLimit
-```
+`Error.stackTraceLimit`
 
 #### Methods
 
@@ -567,9 +536,7 @@ a();
 
 ###### Inherited from
 
-```ts
-Error.captureStackTrace
-```
+`Error.captureStackTrace`
 
 <a id="api-preparestacktrace"></a>
 
@@ -598,9 +565,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 ###### Inherited from
 
-```ts
-Error.prepareStackTrace
-```
+`Error.prepareStackTrace`
 
 ***
 
@@ -632,7 +597,7 @@ Defined in: [src/errors/outbox-cursor.error.ts:7](https://github.com/nestarc/out
 
 | Parameter | Type | Default value |
 | ------ | ------ | ------ |
-| `message` | `string` | `'Outbox cursor is malformed or unsupported'` |
+| `message?` | `string` | `'Outbox cursor is malformed or unsupported'` |
 
 ###### Returns
 
@@ -640,9 +605,7 @@ Defined in: [src/errors/outbox-cursor.error.ts:7](https://github.com/nestarc/out
 
 ###### Overrides
 
-```ts
-Error.constructor
-```
+`Error.constructor`
 
 #### Properties
 
@@ -651,16 +614,14 @@ Error.constructor
 ##### cause?
 
 ```ts
-optional cause?: unknown;
+cause?: unknown;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
+Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:24
 
 ###### Inherited from
 
-```ts
-Error.cause
-```
+`Error.cause`
 
 <a id="api-code-1"></a>
 
@@ -680,13 +641,11 @@ Defined in: [src/errors/outbox-cursor.error.ts:5](https://github.com/nestarc/out
 message: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 ###### Inherited from
 
-```ts
-Error.message
-```
+`Error.message`
 
 <a id="api-name-1"></a>
 
@@ -696,29 +655,25 @@ Error.message
 name: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1074
 
 ###### Inherited from
 
-```ts
-Error.name
-```
+`Error.name`
 
 <a id="api-stack-1"></a>
 
 ##### stack?
 
 ```ts
-optional stack?: string;
+stack?: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 ###### Inherited from
 
-```ts
-Error.stack
-```
+`Error.stack`
 
 <a id="api-stacktracelimit-1"></a>
 
@@ -742,9 +697,7 @@ not capture any frames.
 
 ###### Inherited from
 
-```ts
-Error.stackTraceLimit
-```
+`Error.stackTraceLimit`
 
 #### Methods
 
@@ -815,9 +768,7 @@ a();
 
 ###### Inherited from
 
-```ts
-Error.captureStackTrace
-```
+`Error.captureStackTrace`
 
 <a id="api-preparestacktrace-1"></a>
 
@@ -846,9 +797,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 ###### Inherited from
 
-```ts
-Error.prepareStackTrace
-```
+`Error.prepareStackTrace`
 
 ***
 
@@ -891,7 +840,8 @@ Defined in: [src/outbox.emitter.ts:65](https://github.com/nestarc/outbox/blob/50
 emit(
    tx,
    event,
-options?): Promise<void>;
+   options?
+): Promise<void>;
 ```
 
 Defined in: [src/outbox.emitter.ts:74](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/outbox.emitter.ts#L74)
@@ -953,7 +903,8 @@ Stable producer-side validation error thrown before any database call.
 new OutboxEnvelopeError(
    field,
    reason,
-   message): OutboxEnvelopeError;
+   message
+): OutboxEnvelopeError;
 ```
 
 Defined in: [src/errors/outbox-envelope.error.ts:17](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/errors/outbox-envelope.error.ts#L17)
@@ -972,9 +923,7 @@ Defined in: [src/errors/outbox-envelope.error.ts:17](https://github.com/nestarc/
 
 ###### Overrides
 
-```ts
-Error.constructor
-```
+`Error.constructor`
 
 #### Properties
 
@@ -983,16 +932,14 @@ Error.constructor
 ##### cause?
 
 ```ts
-optional cause?: unknown;
+cause?: unknown;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
+Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:24
 
 ###### Inherited from
 
-```ts
-Error.cause
-```
+`Error.cause`
 
 <a id="api-code-2"></a>
 
@@ -1022,13 +969,11 @@ Defined in: [src/errors/outbox-envelope.error.ts:18](https://github.com/nestarc/
 message: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 ###### Inherited from
 
-```ts
-Error.message
-```
+`Error.message`
 
 <a id="api-name-2"></a>
 
@@ -1038,13 +983,11 @@ Error.message
 name: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1074
 
 ###### Inherited from
 
-```ts
-Error.name
-```
+`Error.name`
 
 <a id="api-reason"></a>
 
@@ -1061,16 +1004,14 @@ Defined in: [src/errors/outbox-envelope.error.ts:19](https://github.com/nestarc/
 ##### stack?
 
 ```ts
-optional stack?: string;
+stack?: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 ###### Inherited from
 
-```ts
-Error.stack
-```
+`Error.stack`
 
 <a id="api-stacktracelimit-2"></a>
 
@@ -1094,9 +1035,7 @@ not capture any frames.
 
 ###### Inherited from
 
-```ts
-Error.stackTraceLimit
-```
+`Error.stackTraceLimit`
 
 #### Methods
 
@@ -1167,9 +1106,7 @@ a();
 
 ###### Inherited from
 
-```ts
-Error.captureStackTrace
-```
+`Error.captureStackTrace`
 
 <a id="api-preparestacktrace-2"></a>
 
@@ -1198,9 +1135,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 ###### Inherited from
 
-```ts
-Error.prepareStackTrace
-```
+`Error.prepareStackTrace`
 
 ***
 
@@ -1277,7 +1212,8 @@ Defined in: [src/outbox.listener.ts:41](https://github.com/nestarc/outbox/blob/5
 new OutboxListener(
    options,
    poller,
-   schemaGuard?): OutboxListener;
+   schemaGuard?
+): OutboxListener;
 ```
 
 Defined in: [src/outbox.listener.ts:54](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/outbox.listener.ts#L54)
@@ -1312,9 +1248,7 @@ Defined in: [src/outbox.listener.ts:90](https://github.com/nestarc/outbox/blob/5
 
 ###### Implementation of
 
-```ts
-OnApplicationShutdown.onApplicationShutdown
-```
+`OnApplicationShutdown.onApplicationShutdown`
 
 <a id="api-onmoduleinit"></a>
 
@@ -1332,9 +1266,7 @@ Defined in: [src/outbox.listener.ts:61](https://github.com/nestarc/outbox/blob/5
 
 ###### Implementation of
 
-```ts
-OnModuleInit.onModuleInit
-```
+`OnModuleInit.onModuleInit`
 
 ***
 
@@ -1422,7 +1354,8 @@ Defined in: [src/errors/outbox-persisted-invariant.error.ts:4](https://github.co
 new OutboxPersistedInvariantError(
    eventId,
    field,
-   message): OutboxPersistedInvariantError;
+   message
+): OutboxPersistedInvariantError;
 ```
 
 Defined in: [src/errors/outbox-persisted-invariant.error.ts:7](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/errors/outbox-persisted-invariant.error.ts#L7)
@@ -1441,9 +1374,7 @@ Defined in: [src/errors/outbox-persisted-invariant.error.ts:7](https://github.co
 
 ###### Overrides
 
-```ts
-Error.constructor
-```
+`Error.constructor`
 
 #### Properties
 
@@ -1452,16 +1383,14 @@ Error.constructor
 ##### cause?
 
 ```ts
-optional cause?: unknown;
+cause?: unknown;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
+Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:24
 
 ###### Inherited from
 
-```ts
-Error.cause
-```
+`Error.cause`
 
 <a id="api-code-3"></a>
 
@@ -1501,13 +1430,11 @@ Defined in: [src/errors/outbox-persisted-invariant.error.ts:9](https://github.co
 message: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 ###### Inherited from
 
-```ts
-Error.message
-```
+`Error.message`
 
 <a id="api-name-3"></a>
 
@@ -1517,29 +1444,25 @@ Error.message
 name: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1074
 
 ###### Inherited from
 
-```ts
-Error.name
-```
+`Error.name`
 
 <a id="api-stack-3"></a>
 
 ##### stack?
 
 ```ts
-optional stack?: string;
+stack?: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 ###### Inherited from
 
-```ts
-Error.stack
-```
+`Error.stack`
 
 <a id="api-stacktracelimit-3"></a>
 
@@ -1563,9 +1486,7 @@ not capture any frames.
 
 ###### Inherited from
 
-```ts
-Error.stackTraceLimit
-```
+`Error.stackTraceLimit`
 
 #### Methods
 
@@ -1636,9 +1557,7 @@ a();
 
 ###### Inherited from
 
-```ts
-Error.captureStackTrace
-```
+`Error.captureStackTrace`
 
 <a id="api-preparestacktrace-3"></a>
 
@@ -1667,9 +1586,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 ###### Inherited from
 
-```ts
-Error.prepareStackTrace
-```
+`Error.prepareStackTrace`
 
 ***
 
@@ -1696,7 +1613,8 @@ new OutboxPoller(
    transport,
    explorer,
    schedulerRegistry,
-   schemaGuard?): OutboxPoller;
+   schemaGuard?
+): OutboxPoller;
 ```
 
 Defined in: [src/outbox.poller.ts:102](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/outbox.poller.ts#L102)
@@ -1706,7 +1624,7 @@ Defined in: [src/outbox.poller.ts:102](https://github.com/nestarc/outbox/blob/50
 | Parameter | Type |
 | ------ | ------ |
 | `options` | [`OutboxOptions`](#api-outboxoptions) |
-| `transport` | \| [`OutboxTransport`](#api-outboxtransport) \| [`OutboxPublisher`](#api-outboxpublisher) |
+| `transport` | \| [`OutboxPublisher`](#api-outboxpublisher) \| [`OutboxTransport`](#api-outboxtransport) |
 | `explorer` | `OutboxExplorer` |
 | `schedulerRegistry` | `SchedulerRegistry` |
 | `schemaGuard?` | `OutboxSchemaGuard` |
@@ -1733,9 +1651,7 @@ Defined in: [src/outbox.poller.ts:158](https://github.com/nestarc/outbox/blob/50
 
 ###### Implementation of
 
-```ts
-OnApplicationShutdown.onApplicationShutdown
-```
+`OnApplicationShutdown.onApplicationShutdown`
 
 <a id="api-onmoduleinit-1"></a>
 
@@ -1753,9 +1669,7 @@ Defined in: [src/outbox.poller.ts:131](https://github.com/nestarc/outbox/blob/50
 
 ###### Implementation of
 
-```ts
-OnModuleInit.onModuleInit
-```
+`OnModuleInit.onModuleInit`
 
 <a id="api-poll"></a>
 
@@ -1804,7 +1718,7 @@ and call stop() again to await settlement. Repeated/concurrent calls are safe.
 
 | Parameter | Type |
 | ------ | ------ |
-| `options` | [`OutboxStopOptions`](#api-outboxstopoptions) |
+| `options?` | [`OutboxStopOptions`](#api-outboxstopoptions) |
 
 ###### Returns
 
@@ -1832,7 +1746,8 @@ Defined in: [src/errors/outbox-schema.error.ts:4](https://github.com/nestarc/out
 new OutboxSchemaError(
    requiredVersion,
    actualVersion,
-   missing): OutboxSchemaError;
+   missing
+): OutboxSchemaError;
 ```
 
 Defined in: [src/errors/outbox-schema.error.ts:8](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/errors/outbox-schema.error.ts#L8)
@@ -1851,9 +1766,7 @@ Defined in: [src/errors/outbox-schema.error.ts:8](https://github.com/nestarc/out
 
 ###### Overrides
 
-```ts
-Error.constructor
-```
+`Error.constructor`
 
 #### Properties
 
@@ -1872,16 +1785,14 @@ Defined in: [src/errors/outbox-schema.error.ts:10](https://github.com/nestarc/ou
 ##### cause?
 
 ```ts
-optional cause?: unknown;
+cause?: unknown;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
+Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:24
 
 ###### Inherited from
 
-```ts
-Error.cause
-```
+`Error.cause`
 
 <a id="api-code-4"></a>
 
@@ -1901,13 +1812,11 @@ Defined in: [src/errors/outbox-schema.error.ts:6](https://github.com/nestarc/out
 message: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 ###### Inherited from
 
-```ts
-Error.message
-```
+`Error.message`
 
 <a id="api-missing"></a>
 
@@ -1931,9 +1840,7 @@ Defined in: [src/errors/outbox-schema.error.ts:5](https://github.com/nestarc/out
 
 ###### Overrides
 
-```ts
-Error.name
-```
+`Error.name`
 
 <a id="api-requiredversion"></a>
 
@@ -1950,16 +1857,14 @@ Defined in: [src/errors/outbox-schema.error.ts:9](https://github.com/nestarc/out
 ##### stack?
 
 ```ts
-optional stack?: string;
+stack?: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 ###### Inherited from
 
-```ts
-Error.stack
-```
+`Error.stack`
 
 <a id="api-stacktracelimit-4"></a>
 
@@ -1983,9 +1888,7 @@ not capture any frames.
 
 ###### Inherited from
 
-```ts
-Error.stackTraceLimit
-```
+`Error.stackTraceLimit`
 
 #### Methods
 
@@ -2056,9 +1959,7 @@ a();
 
 ###### Inherited from
 
-```ts
-Error.captureStackTrace
-```
+`Error.captureStackTrace`
 
 <a id="api-preparestacktrace-4"></a>
 
@@ -2087,9 +1988,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 ###### Inherited from
 
-```ts
-Error.prepareStackTrace
-```
+`Error.prepareStackTrace`
 
 ***
 
@@ -2115,7 +2014,8 @@ The deadline expired; callbacks and their backing resources still belong to the 
 new OutboxShutdownError(
    timeoutMs,
    pollsInFlight,
-   eventsInFlight): OutboxShutdownError;
+   eventsInFlight
+): OutboxShutdownError;
 ```
 
 Defined in: [src/errors/outbox-shutdown.error.ts:8](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/errors/outbox-shutdown.error.ts#L8)
@@ -2134,9 +2034,7 @@ Defined in: [src/errors/outbox-shutdown.error.ts:8](https://github.com/nestarc/o
 
 ###### Overrides
 
-```ts
-Error.constructor
-```
+`Error.constructor`
 
 #### Properties
 
@@ -2145,16 +2043,14 @@ Error.constructor
 ##### cause?
 
 ```ts
-optional cause?: unknown;
+cause?: unknown;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
+Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:24
 
 ###### Inherited from
 
-```ts
-Error.cause
-```
+`Error.cause`
 
 <a id="api-code-5"></a>
 
@@ -2184,13 +2080,11 @@ Defined in: [src/errors/outbox-shutdown.error.ts:11](https://github.com/nestarc/
 message: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 ###### Inherited from
 
-```ts
-Error.message
-```
+`Error.message`
 
 <a id="api-name-5"></a>
 
@@ -2204,9 +2098,7 @@ Defined in: [src/errors/outbox-shutdown.error.ts:5](https://github.com/nestarc/o
 
 ###### Overrides
 
-```ts
-Error.name
-```
+`Error.name`
 
 <a id="api-pollsinflight"></a>
 
@@ -2223,16 +2115,14 @@ Defined in: [src/errors/outbox-shutdown.error.ts:10](https://github.com/nestarc/
 ##### stack?
 
 ```ts
-optional stack?: string;
+stack?: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 ###### Inherited from
 
-```ts
-Error.stack
-```
+`Error.stack`
 
 <a id="api-stacktracelimit-5"></a>
 
@@ -2256,9 +2146,7 @@ not capture any frames.
 
 ###### Inherited from
 
-```ts
-Error.stackTraceLimit
-```
+`Error.stackTraceLimit`
 
 <a id="api-timeoutms"></a>
 
@@ -2339,9 +2227,7 @@ a();
 
 ###### Inherited from
 
-```ts
-Error.captureStackTrace
-```
+`Error.captureStackTrace`
 
 <a id="api-preparestacktrace-5"></a>
 
@@ -2370,9 +2256,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 ###### Inherited from
 
-```ts
-Error.prepareStackTrace
-```
+`Error.prepareStackTrace`
 
 ***
 
@@ -2468,9 +2352,7 @@ Defined in: [src/errors/outbox-wakeup-unavailable.error.ts:10](https://github.co
 
 ###### Overrides
 
-```ts
-Error.constructor
-```
+`Error.constructor`
 
 #### Properties
 
@@ -2479,16 +2361,14 @@ Error.constructor
 ##### cause?
 
 ```ts
-optional cause?: unknown;
+cause?: unknown;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
+Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:24
 
 ###### Inherited from
 
-```ts
-Error.cause
-```
+`Error.cause`
 
 <a id="api-code-6"></a>
 
@@ -2508,13 +2388,11 @@ Defined in: [src/errors/outbox-wakeup-unavailable.error.ts:8](https://github.com
 message: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 ###### Inherited from
 
-```ts
-Error.message
-```
+`Error.message`
 
 <a id="api-name-6"></a>
 
@@ -2524,29 +2402,25 @@ Error.message
 name: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1074
 
 ###### Inherited from
 
-```ts
-Error.name
-```
+`Error.name`
 
 <a id="api-stack-6"></a>
 
 ##### stack?
 
 ```ts
-optional stack?: string;
+stack?: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 ###### Inherited from
 
-```ts
-Error.stack
-```
+`Error.stack`
 
 <a id="api-stacktracelimit-6"></a>
 
@@ -2570,9 +2444,7 @@ not capture any frames.
 
 ###### Inherited from
 
-```ts
-Error.stackTraceLimit
-```
+`Error.stackTraceLimit`
 
 #### Methods
 
@@ -2643,9 +2515,7 @@ a();
 
 ###### Inherited from
 
-```ts
-Error.captureStackTrace
-```
+`Error.captureStackTrace`
 
 <a id="api-preparestacktrace-6"></a>
 
@@ -2674,9 +2544,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 ###### Inherited from
 
-```ts
-Error.prepareStackTrace
-```
+`Error.prepareStackTrace`
 
 ## Interfaces
 
@@ -2697,11 +2565,11 @@ Defined in: [src/interfaces/outbox-options.interface.ts:76](https://github.com/n
 ##### imports?
 
 ```ts
-optional imports?: (
-  | DynamicModule
+imports?: (
   | Type<any>
-  | Promise<DynamicModule>
-  | ForwardReference<any>)[];
+  | ForwardReference<any>
+  | DynamicModule
+  | Promise<DynamicModule>)[];
 ```
 
 Defined in: node\_modules/@nestjs/common/interfaces/modules/module-metadata.interface.d.ts:18
@@ -2711,16 +2579,14 @@ required in this module.
 
 ###### Inherited from
 
-```ts
-Pick.imports
-```
+`Pick.imports`
 
 <a id="api-inject"></a>
 
 ##### inject?
 
 ```ts
-optional inject?: any[];
+inject?: any[];
 ```
 
 Defined in: [src/interfaces/outbox-options.interface.ts:77](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-options.interface.ts#L77)
@@ -2730,7 +2596,7 @@ Defined in: [src/interfaces/outbox-options.interface.ts:77](https://github.com/n
 ##### isGlobal?
 
 ```ts
-optional isGlobal?: boolean;
+isGlobal?: boolean;
 ```
 
 Defined in: [src/interfaces/outbox-options.interface.ts:87](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-options.interface.ts#L87)
@@ -2740,7 +2606,7 @@ Defined in: [src/interfaces/outbox-options.interface.ts:87](https://github.com/n
 ##### tenantProvider?
 
 ```ts
-optional tenantProvider?:
+tenantProvider?:
   | OutboxTenantProvider
 | Type<OutboxTenantProvider>;
 ```
@@ -2754,9 +2620,9 @@ Nest-created tenant provider class or an already-created provider value.
 ##### transport?
 
 ```ts
-optional transport?: Type<
-  | OutboxTransport
-| OutboxPublisher>;
+transport?: Type<
+  | OutboxPublisher
+| OutboxTransport>;
 ```
 
 Defined in: [src/interfaces/outbox-options.interface.ts:84](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-options.interface.ts#L84)
@@ -2768,7 +2634,7 @@ Nest-created custom transport class. Defaults to LocalTransport.
 ##### useClass?
 
 ```ts
-optional useClass?: Type<OutboxOptionsFactory>;
+useClass?: Type<OutboxOptionsFactory>;
 ```
 
 Defined in: [src/interfaces/outbox-options.interface.ts:81](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-options.interface.ts#L81)
@@ -2778,7 +2644,7 @@ Defined in: [src/interfaces/outbox-options.interface.ts:81](https://github.com/n
 ##### useExisting?
 
 ```ts
-optional useExisting?: Type<OutboxOptionsFactory>;
+useExisting?: Type<OutboxOptionsFactory>;
 ```
 
 Defined in: [src/interfaces/outbox-options.interface.ts:82](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-options.interface.ts#L82)
@@ -2788,7 +2654,7 @@ Defined in: [src/interfaces/outbox-options.interface.ts:82](https://github.com/n
 ##### useFactory?
 
 ```ts
-optional useFactory?: (...args) =>
+useFactory?: (...args) =>
   | OutboxAsyncRuntimeOptions
 | Promise<OutboxAsyncRuntimeOptions>;
 ```
@@ -2830,7 +2696,7 @@ resolves.
 ##### delivery?
 
 ```ts
-optional delivery?: OutboxDeliveryOptions;
+delivery?: OutboxDeliveryOptions;
 ```
 
 Defined in: [src/interfaces/outbox-options.interface.ts:49](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-options.interface.ts#L49)
@@ -2844,7 +2710,7 @@ Defined in: [src/interfaces/outbox-options.interface.ts:49](https://github.com/n
 ##### events?
 
 ```ts
-optional events?: Type<any>[];
+events?: Type<any>[];
 ```
 
 Defined in: [src/interfaces/outbox-options.interface.ts:54](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-options.interface.ts#L54)
@@ -2858,7 +2724,7 @@ Defined in: [src/interfaces/outbox-options.interface.ts:54](https://github.com/n
 ##### hooks?
 
 ```ts
-optional hooks?: OutboxHooks;
+hooks?: OutboxHooks;
 ```
 
 Defined in: [src/interfaces/outbox-options.interface.ts:51](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-options.interface.ts#L51)
@@ -2872,7 +2738,7 @@ Defined in: [src/interfaces/outbox-options.interface.ts:51](https://github.com/n
 ##### isGlobal?
 
 ```ts
-optional isGlobal?: undefined;
+isGlobal?: undefined;
 ```
 
 Defined in: [src/interfaces/outbox-options.interface.ts:72](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-options.interface.ts#L72)
@@ -2882,7 +2748,7 @@ Defined in: [src/interfaces/outbox-options.interface.ts:72](https://github.com/n
 ##### lease?
 
 ```ts
-optional lease?: OutboxLeaseOptions;
+lease?: OutboxLeaseOptions;
 ```
 
 Defined in: [src/interfaces/outbox-options.interface.ts:53](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-options.interface.ts#L53)
@@ -2896,7 +2762,7 @@ Defined in: [src/interfaces/outbox-options.interface.ts:53](https://github.com/n
 ##### polling?
 
 ```ts
-optional polling?: OutboxPollingOptions;
+polling?: OutboxPollingOptions;
 ```
 
 Defined in: [src/interfaces/outbox-options.interface.ts:45](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-options.interface.ts#L45)
@@ -2932,7 +2798,7 @@ The instance must satisfy [PrismaLike](#api-prismalike) ($executeRaw, $queryRaw)
 ##### retry?
 
 ```ts
-optional retry?: OutboxRetryOptions;
+retry?: OutboxRetryOptions;
 ```
 
 Defined in: [src/interfaces/outbox-options.interface.ts:46](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-options.interface.ts#L46)
@@ -2946,7 +2812,7 @@ Defined in: [src/interfaces/outbox-options.interface.ts:46](https://github.com/n
 ##### ~~stuckThreshold?~~
 
 ```ts
-optional stuckThreshold?: number;
+stuckThreshold?: number;
 ```
 
 Defined in: [src/interfaces/outbox-options.interface.ts:57](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-options.interface.ts#L57)
@@ -2964,7 +2830,7 @@ Use lease.duration. Retained as a lease-duration compatibility alias.
 ##### tenancy?
 
 ```ts
-optional tenancy?: Omit<OutboxTenancyOptions, "provider"> & {
+tenancy?: Omit<OutboxTenancyOptions, "provider"> & {
   provider?: undefined;
 };
 ```
@@ -2976,7 +2842,7 @@ Defined in: [src/interfaces/outbox-options.interface.ts:70](https://github.com/n
 ###### provider?
 
 ```ts
-optional provider?: undefined;
+provider?: undefined;
 ```
 
 <a id="api-tenantprovider-1"></a>
@@ -2984,7 +2850,7 @@ optional provider?: undefined;
 ##### tenantProvider?
 
 ```ts
-optional tenantProvider?: undefined;
+tenantProvider?: undefined;
 ```
 
 Defined in: [src/interfaces/outbox-options.interface.ts:71](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-options.interface.ts#L71)
@@ -2994,7 +2860,7 @@ Defined in: [src/interfaces/outbox-options.interface.ts:71](https://github.com/n
 ##### transport?
 
 ```ts
-optional transport?: undefined;
+transport?: undefined;
 ```
 
 Defined in: [src/interfaces/outbox-options.interface.ts:73](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-options.interface.ts#L73)
@@ -3004,7 +2870,7 @@ Defined in: [src/interfaces/outbox-options.interface.ts:73](https://github.com/n
 ##### wakeup?
 
 ```ts
-optional wakeup?: OutboxWakeupOptions;
+wakeup?: OutboxWakeupOptions;
 ```
 
 Defined in: [src/interfaces/outbox-options.interface.ts:52](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-options.interface.ts#L52)
@@ -3028,7 +2894,7 @@ Defined in: [src/interfaces/outbox-options.interface.ts:25](https://github.com/n
 ##### mode?
 
 ```ts
-optional mode?: "local" | "publisher";
+mode?: "local" | "publisher";
 ```
 
 Defined in: [src/interfaces/outbox-options.interface.ts:26](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-options.interface.ts#L26)
@@ -3768,7 +3634,7 @@ Defined in: [src/interfaces/outbox-admin.interface.ts:60](https://github.com/nes
 ##### maxFailedCount?
 
 ```ts
-optional maxFailedCount?: number;
+maxFailedCount?: number;
 ```
 
 Defined in: [src/interfaces/outbox-admin.interface.ts:62](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-admin.interface.ts#L62)
@@ -3778,7 +3644,7 @@ Defined in: [src/interfaces/outbox-admin.interface.ts:62](https://github.com/nes
 ##### maxOldestPendingAgeMs?
 
 ```ts
-optional maxOldestPendingAgeMs?: number;
+maxOldestPendingAgeMs?: number;
 ```
 
 Defined in: [src/interfaces/outbox-admin.interface.ts:61](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-admin.interface.ts#L61)
@@ -3798,7 +3664,7 @@ Defined in: [src/interfaces/outbox-hooks.interface.ts:44](https://github.com/nes
 ##### onDeadLetter()?
 
 ```ts
-optional onDeadLetter(context): void | Promise<void>;
+onDeadLetter?(context): void | Promise<void>;
 ```
 
 Defined in: [src/interfaces/outbox-hooks.interface.ts:58](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-hooks.interface.ts#L58)
@@ -3818,7 +3684,7 @@ Defined in: [src/interfaces/outbox-hooks.interface.ts:58](https://github.com/nes
 ##### onDispatchFailure()?
 
 ```ts
-optional onDispatchFailure(context): void | Promise<void>;
+onDispatchFailure?(context): void | Promise<void>;
 ```
 
 Defined in: [src/interfaces/outbox-hooks.interface.ts:51](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-hooks.interface.ts#L51)
@@ -3838,7 +3704,7 @@ Defined in: [src/interfaces/outbox-hooks.interface.ts:51](https://github.com/nes
 ##### onDispatchStart()?
 
 ```ts
-optional onDispatchStart(context): void | Promise<void>;
+onDispatchStart?(context): void | Promise<void>;
 ```
 
 Defined in: [src/interfaces/outbox-hooks.interface.ts:47](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-hooks.interface.ts#L47)
@@ -3858,7 +3724,7 @@ Defined in: [src/interfaces/outbox-hooks.interface.ts:47](https://github.com/nes
 ##### onDispatchSuccess()?
 
 ```ts
-optional onDispatchSuccess(context): void | Promise<void>;
+onDispatchSuccess?(context): void | Promise<void>;
 ```
 
 Defined in: [src/interfaces/outbox-hooks.interface.ts:48](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-hooks.interface.ts#L48)
@@ -3878,7 +3744,7 @@ Defined in: [src/interfaces/outbox-hooks.interface.ts:48](https://github.com/nes
 ##### onEmit()?
 
 ```ts
-optional onEmit(context): void | Promise<void>;
+onEmit?(context): void | Promise<void>;
 ```
 
 Defined in: [src/interfaces/outbox-hooks.interface.ts:45](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-hooks.interface.ts#L45)
@@ -3898,7 +3764,7 @@ Defined in: [src/interfaces/outbox-hooks.interface.ts:45](https://github.com/nes
 ##### onPollStart()?
 
 ```ts
-optional onPollStart(context): void | Promise<void>;
+onPollStart?(context): void | Promise<void>;
 ```
 
 Defined in: [src/interfaces/outbox-hooks.interface.ts:46](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-hooks.interface.ts#L46)
@@ -3918,7 +3784,7 @@ Defined in: [src/interfaces/outbox-hooks.interface.ts:46](https://github.com/nes
 ##### onRetryScheduled()?
 
 ```ts
-optional onRetryScheduled(context): void | Promise<void>;
+onRetryScheduled?(context): void | Promise<void>;
 ```
 
 Defined in: [src/interfaces/outbox-hooks.interface.ts:57](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-hooks.interface.ts#L57)
@@ -3948,7 +3814,7 @@ Defined in: [src/interfaces/outbox-options.interface.ts:29](https://github.com/n
 ##### duration?
 
 ```ts
-optional duration?: number;
+duration?: number;
 ```
 
 Defined in: [src/interfaces/outbox-options.interface.ts:31](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-options.interface.ts#L31)
@@ -3960,7 +3826,7 @@ Claim lifetime in milliseconds. Defaults to stuckThreshold or 300000.
 ##### heartbeatFailureTolerance?
 
 ```ts
-optional heartbeatFailureTolerance?: number;
+heartbeatFailureTolerance?: number;
 ```
 
 Defined in: [src/interfaces/outbox-options.interface.ts:35](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-options.interface.ts#L35)
@@ -3972,7 +3838,7 @@ Consecutive heartbeat errors tolerated before abandoning the claim. Defaults to 
 ##### heartbeatInterval?
 
 ```ts
-optional heartbeatInterval?: number;
+heartbeatInterval?: number;
 ```
 
 Defined in: [src/interfaces/outbox-options.interface.ts:33](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-options.interface.ts#L33)
@@ -3998,7 +3864,7 @@ Defined in: [src/interfaces/outbox-admin.interface.ts:37](https://github.com/nes
 ##### after?
 
 ```ts
-optional after?: Date;
+after?: Date;
 ```
 
 Defined in: [src/interfaces/outbox-admin.interface.ts:43](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-admin.interface.ts#L43)
@@ -4008,7 +3874,7 @@ Defined in: [src/interfaces/outbox-admin.interface.ts:43](https://github.com/nes
 ##### before?
 
 ```ts
-optional before?: Date;
+before?: Date;
 ```
 
 Defined in: [src/interfaces/outbox-admin.interface.ts:42](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-admin.interface.ts#L42)
@@ -4018,7 +3884,7 @@ Defined in: [src/interfaces/outbox-admin.interface.ts:42](https://github.com/nes
 ##### eventType?
 
 ```ts
-optional eventType?: string;
+eventType?: string;
 ```
 
 Defined in: [src/interfaces/outbox-admin.interface.ts:39](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-admin.interface.ts#L39)
@@ -4028,7 +3894,7 @@ Defined in: [src/interfaces/outbox-admin.interface.ts:39](https://github.com/nes
 ##### limit?
 
 ```ts
-optional limit?: number;
+limit?: number;
 ```
 
 Defined in: [src/interfaces/outbox-admin.interface.ts:41](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-admin.interface.ts#L41)
@@ -4038,7 +3904,7 @@ Defined in: [src/interfaces/outbox-admin.interface.ts:41](https://github.com/nes
 ##### status?
 
 ```ts
-optional status?: "PENDING" | "PROCESSING" | "SENT" | "FAILED";
+status?: "PENDING" | "PROCESSING" | "SENT" | "FAILED";
 ```
 
 Defined in: [src/interfaces/outbox-admin.interface.ts:38](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-admin.interface.ts#L38)
@@ -4048,7 +3914,7 @@ Defined in: [src/interfaces/outbox-admin.interface.ts:38](https://github.com/nes
 ##### tenantId?
 
 ```ts
-optional tenantId?: string;
+tenantId?: string;
 ```
 
 Defined in: [src/interfaces/outbox-admin.interface.ts:40](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-admin.interface.ts#L40)
@@ -4108,7 +3974,7 @@ Defined in: [src/interfaces/outbox-wakeup.interface.ts:2](https://github.com/nes
 ##### payload?
 
 ```ts
-optional payload?: string;
+payload?: string;
 ```
 
 Defined in: [src/interfaces/outbox-wakeup.interface.ts:3](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-wakeup.interface.ts#L3)
@@ -4156,7 +4022,7 @@ Defined in: [src/interfaces/outbox-wakeup.interface.ts:9](https://github.com/nes
 ##### off()?
 
 ```ts
-optional off(event, handler): this;
+off?(event, handler): this;
 ```
 
 Defined in: [src/interfaces/outbox-wakeup.interface.ts:12](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-wakeup.interface.ts#L12)
@@ -4220,7 +4086,7 @@ Defined in: [src/interfaces/outbox-wakeup.interface.ts:8](https://github.com/nes
 ##### removeListener()?
 
 ```ts
-optional removeListener(event, handler): this;
+removeListener?(event, handler): this;
 ```
 
 Defined in: [src/interfaces/outbox-wakeup.interface.ts:14](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-wakeup.interface.ts#L14)
@@ -4253,7 +4119,7 @@ Defined in: [src/interfaces/outbox-options.interface.ts:38](https://github.com/n
 ##### delivery?
 
 ```ts
-optional delivery?: OutboxDeliveryOptions;
+delivery?: OutboxDeliveryOptions;
 ```
 
 Defined in: [src/interfaces/outbox-options.interface.ts:49](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-options.interface.ts#L49)
@@ -4263,7 +4129,7 @@ Defined in: [src/interfaces/outbox-options.interface.ts:49](https://github.com/n
 ##### events?
 
 ```ts
-optional events?: Type<any>[];
+events?: Type<any>[];
 ```
 
 Defined in: [src/interfaces/outbox-options.interface.ts:54](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-options.interface.ts#L54)
@@ -4273,7 +4139,7 @@ Defined in: [src/interfaces/outbox-options.interface.ts:54](https://github.com/n
 ##### hooks?
 
 ```ts
-optional hooks?: OutboxHooks;
+hooks?: OutboxHooks;
 ```
 
 Defined in: [src/interfaces/outbox-options.interface.ts:51](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-options.interface.ts#L51)
@@ -4283,7 +4149,7 @@ Defined in: [src/interfaces/outbox-options.interface.ts:51](https://github.com/n
 ##### isGlobal?
 
 ```ts
-optional isGlobal?: boolean;
+isGlobal?: boolean;
 ```
 
 Defined in: [src/interfaces/outbox-options.interface.ts:55](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-options.interface.ts#L55)
@@ -4293,7 +4159,7 @@ Defined in: [src/interfaces/outbox-options.interface.ts:55](https://github.com/n
 ##### lease?
 
 ```ts
-optional lease?: OutboxLeaseOptions;
+lease?: OutboxLeaseOptions;
 ```
 
 Defined in: [src/interfaces/outbox-options.interface.ts:53](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-options.interface.ts#L53)
@@ -4303,7 +4169,7 @@ Defined in: [src/interfaces/outbox-options.interface.ts:53](https://github.com/n
 ##### polling?
 
 ```ts
-optional polling?: OutboxPollingOptions;
+polling?: OutboxPollingOptions;
 ```
 
 Defined in: [src/interfaces/outbox-options.interface.ts:45](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-options.interface.ts#L45)
@@ -4331,7 +4197,7 @@ The instance must satisfy [PrismaLike](#api-prismalike) ($executeRaw, $queryRaw)
 ##### retry?
 
 ```ts
-optional retry?: OutboxRetryOptions;
+retry?: OutboxRetryOptions;
 ```
 
 Defined in: [src/interfaces/outbox-options.interface.ts:46](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-options.interface.ts#L46)
@@ -4341,7 +4207,7 @@ Defined in: [src/interfaces/outbox-options.interface.ts:46](https://github.com/n
 ##### ~~stuckThreshold?~~
 
 ```ts
-optional stuckThreshold?: number;
+stuckThreshold?: number;
 ```
 
 Defined in: [src/interfaces/outbox-options.interface.ts:57](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-options.interface.ts#L57)
@@ -4355,7 +4221,7 @@ Use lease.duration. Retained as a lease-duration compatibility alias.
 ##### tenancy?
 
 ```ts
-optional tenancy?: OutboxTenancyOptions;
+tenancy?: OutboxTenancyOptions;
 ```
 
 Defined in: [src/interfaces/outbox-options.interface.ts:50](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-options.interface.ts#L50)
@@ -4365,9 +4231,9 @@ Defined in: [src/interfaces/outbox-options.interface.ts:50](https://github.com/n
 ##### transport?
 
 ```ts
-optional transport?: Type<
-  | OutboxTransport
-| OutboxPublisher>;
+transport?: Type<
+  | OutboxPublisher
+| OutboxTransport>;
 ```
 
 Defined in: [src/interfaces/outbox-options.interface.ts:48](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-options.interface.ts#L48)
@@ -4379,7 +4245,7 @@ Custom transport class. Defaults to LocalTransport (in-process handler invocatio
 ##### wakeup?
 
 ```ts
-optional wakeup?: OutboxWakeupOptions;
+wakeup?: OutboxWakeupOptions;
 ```
 
 Defined in: [src/interfaces/outbox-options.interface.ts:52](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-options.interface.ts#L52)
@@ -4430,7 +4296,7 @@ Defined in: [src/interfaces/outbox-admin.interface.ts:48](https://github.com/nes
 ##### after?
 
 ```ts
-optional after?: Date;
+after?: Date;
 ```
 
 Defined in: [src/interfaces/outbox-admin.interface.ts:43](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-admin.interface.ts#L43)
@@ -4444,7 +4310,7 @@ Defined in: [src/interfaces/outbox-admin.interface.ts:43](https://github.com/nes
 ##### before?
 
 ```ts
-optional before?: Date;
+before?: Date;
 ```
 
 Defined in: [src/interfaces/outbox-admin.interface.ts:42](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-admin.interface.ts#L42)
@@ -4458,7 +4324,7 @@ Defined in: [src/interfaces/outbox-admin.interface.ts:42](https://github.com/nes
 ##### cursor?
 
 ```ts
-optional cursor?: string;
+cursor?: string;
 ```
 
 Defined in: [src/interfaces/outbox-admin.interface.ts:50](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-admin.interface.ts#L50)
@@ -4470,7 +4336,7 @@ Opaque exclusive continuation cursor returned by a previous page.
 ##### eventType?
 
 ```ts
-optional eventType?: string;
+eventType?: string;
 ```
 
 Defined in: [src/interfaces/outbox-admin.interface.ts:39](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-admin.interface.ts#L39)
@@ -4484,7 +4350,7 @@ Defined in: [src/interfaces/outbox-admin.interface.ts:39](https://github.com/nes
 ##### limit?
 
 ```ts
-optional limit?: number;
+limit?: number;
 ```
 
 Defined in: [src/interfaces/outbox-admin.interface.ts:41](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-admin.interface.ts#L41)
@@ -4498,7 +4364,7 @@ Defined in: [src/interfaces/outbox-admin.interface.ts:41](https://github.com/nes
 ##### status?
 
 ```ts
-optional status?: "PENDING" | "PROCESSING" | "SENT" | "FAILED";
+status?: "PENDING" | "PROCESSING" | "SENT" | "FAILED";
 ```
 
 Defined in: [src/interfaces/outbox-admin.interface.ts:38](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-admin.interface.ts#L38)
@@ -4512,7 +4378,7 @@ Defined in: [src/interfaces/outbox-admin.interface.ts:38](https://github.com/nes
 ##### tenantId?
 
 ```ts
-optional tenantId?: string;
+tenantId?: string;
 ```
 
 Defined in: [src/interfaces/outbox-admin.interface.ts:40](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-admin.interface.ts#L40)
@@ -4566,7 +4432,7 @@ Defined in: [src/interfaces/outbox-options.interface.ts:11](https://github.com/n
 ##### batchSize?
 
 ```ts
-optional batchSize?: number;
+batchSize?: number;
 ```
 
 Defined in: [src/interfaces/outbox-options.interface.ts:14](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-options.interface.ts#L14)
@@ -4576,7 +4442,7 @@ Defined in: [src/interfaces/outbox-options.interface.ts:14](https://github.com/n
 ##### enabled?
 
 ```ts
-optional enabled?: boolean;
+enabled?: boolean;
 ```
 
 Defined in: [src/interfaces/outbox-options.interface.ts:12](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-options.interface.ts#L12)
@@ -4586,7 +4452,7 @@ Defined in: [src/interfaces/outbox-options.interface.ts:12](https://github.com/n
 ##### interval?
 
 ```ts
-optional interval?: number;
+interval?: number;
 ```
 
 Defined in: [src/interfaces/outbox-options.interface.ts:13](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-options.interface.ts#L13)
@@ -5056,7 +4922,7 @@ Defined in: [src/interfaces/outbox-options.interface.ts:17](https://github.com/n
 ##### backoff?
 
 ```ts
-optional backoff?: "fixed" | "exponential";
+backoff?: "fixed" | "exponential";
 ```
 
 Defined in: [src/interfaces/outbox-options.interface.ts:19](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-options.interface.ts#L19)
@@ -5066,7 +4932,7 @@ Defined in: [src/interfaces/outbox-options.interface.ts:19](https://github.com/n
 ##### initialDelay?
 
 ```ts
-optional initialDelay?: number;
+initialDelay?: number;
 ```
 
 Defined in: [src/interfaces/outbox-options.interface.ts:20](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-options.interface.ts#L20)
@@ -5076,7 +4942,7 @@ Defined in: [src/interfaces/outbox-options.interface.ts:20](https://github.com/n
 ##### maxDelay?
 
 ```ts
-optional maxDelay?: number;
+maxDelay?: number;
 ```
 
 Defined in: [src/interfaces/outbox-options.interface.ts:22](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-options.interface.ts#L22)
@@ -5088,7 +4954,7 @@ Maximum persisted retry delay in milliseconds. Defaults to 24 hours.
 ##### maxRetries?
 
 ```ts
-optional maxRetries?: number;
+maxRetries?: number;
 ```
 
 Defined in: [src/interfaces/outbox-options.interface.ts:18](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-options.interface.ts#L18)
@@ -5178,7 +5044,7 @@ Defined in: [src/outbox.poller.ts:48](https://github.com/nestarc/outbox/blob/50a
 ##### timeoutMs?
 
 ```ts
-optional timeoutMs?: number;
+timeoutMs?: number;
 ```
 
 Defined in: [src/outbox.poller.ts:50](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/outbox.poller.ts#L50)
@@ -5200,7 +5066,7 @@ Defined in: [src/interfaces/outbox-tenancy.interface.ts:14](https://github.com/n
 ##### policy?
 
 ```ts
-optional policy?: OutboxTenantPolicy;
+policy?: OutboxTenantPolicy;
 ```
 
 Defined in: [src/interfaces/outbox-tenancy.interface.ts:20](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-tenancy.interface.ts#L20)
@@ -5213,7 +5079,7 @@ compatibility with non-tenant applications.
 ##### provider?
 
 ```ts
-optional provider?:
+provider?:
   | OutboxTenantProvider
 | Type<OutboxTenantProvider>;
 ```
@@ -5235,7 +5101,7 @@ Defined in: [src/interfaces/outbox-tenancy.interface.ts:5](https://github.com/ne
 ##### getTenantId()?
 
 ```ts
-optional getTenantId():
+getTenantId?():
   | string
   | Promise<string | null | undefined>
   | null
@@ -5256,7 +5122,7 @@ Defined in: [src/interfaces/outbox-tenancy.interface.ts:6](https://github.com/ne
 ##### runWithTenant()?
 
 ```ts
-optional runWithTenant<T>(tenantId, fn): Promise<T>;
+runWithTenant?<T>(tenantId, fn): Promise<T>;
 ```
 
 Defined in: [src/interfaces/outbox-tenancy.interface.ts:11](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-tenancy.interface.ts#L11)
@@ -5265,7 +5131,7 @@ Defined in: [src/interfaces/outbox-tenancy.interface.ts:11](https://github.com/n
 
 | Type Parameter |
 | ------ |
-| `T` |
+| <a id="api-type-parameter-t"></a> `T` |
 
 ###### Parameters
 
@@ -5296,7 +5162,8 @@ Defined in: [src/interfaces/outbox-transport.interface.ts:5](https://github.com/
 dispatch(
    record,
    handlers,
-context?): Promise<void>;
+   context?
+): Promise<void>;
 ```
 
 Defined in: [src/interfaces/outbox-transport.interface.ts:6](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-transport.interface.ts#L6)
@@ -5328,7 +5195,7 @@ Defined in: [src/interfaces/outbox-wakeup.interface.ts:17](https://github.com/ne
 ##### channel?
 
 ```ts
-optional channel?: string;
+channel?: string;
 ```
 
 Defined in: [src/interfaces/outbox-wakeup.interface.ts:19](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-wakeup.interface.ts#L19)
@@ -5338,7 +5205,7 @@ Defined in: [src/interfaces/outbox-wakeup.interface.ts:19](https://github.com/ne
 ##### clientFactory?
 
 ```ts
-optional clientFactory?: () =>
+clientFactory?: () =>
   | OutboxNotificationClient
   | Promise<OutboxNotificationClient | null>
   | null;
@@ -5357,7 +5224,7 @@ Defined in: [src/interfaces/outbox-wakeup.interface.ts:23](https://github.com/ne
 ##### connectionString?
 
 ```ts
-optional connectionString?: string;
+connectionString?: string;
 ```
 
 Defined in: [src/interfaces/outbox-wakeup.interface.ts:20](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-wakeup.interface.ts#L20)
@@ -5367,7 +5234,7 @@ Defined in: [src/interfaces/outbox-wakeup.interface.ts:20](https://github.com/ne
 ##### enabled?
 
 ```ts
-optional enabled?: boolean;
+enabled?: boolean;
 ```
 
 Defined in: [src/interfaces/outbox-wakeup.interface.ts:18](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-wakeup.interface.ts#L18)
@@ -5377,7 +5244,7 @@ Defined in: [src/interfaces/outbox-wakeup.interface.ts:18](https://github.com/ne
 ##### reconnectDelay?
 
 ```ts
-optional reconnectDelay?: number;
+reconnectDelay?: number;
 ```
 
 Defined in: [src/interfaces/outbox-wakeup.interface.ts:22](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-wakeup.interface.ts#L22)
@@ -5461,7 +5328,7 @@ Defined in: [src/interfaces/outbox-emit-options.interface.ts:28](https://github.
 ### OutboxEmitOptions
 
 ```ts
-type OutboxEmitOptions = OutboxEmitMetadata &
+type OutboxEmitOptions = OutboxEmitMetadata & (
   | {
   tenantId?: string;
   tenantScope?: never;
@@ -5469,7 +5336,7 @@ type OutboxEmitOptions = OutboxEmitMetadata &
   | {
   tenantId?: never;
   tenantScope: "global";
-};
+});
 ```
 
 Defined in: [src/interfaces/outbox-emit-options.interface.ts:14](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/outbox-emit-options.interface.ts#L14)
@@ -5503,12 +5370,12 @@ Defined in: [src/errors/outbox-envelope.error.ts:3](https://github.com/nestarc/o
 ```ts
 type OutboxRetryTransaction =
   | {
-  query: Promise<{
+  query(sql, values): Promise<{
      rows: Record<string, unknown>[];
   }>;
 }
   | {
-  $queryRawUnsafe: Promise<T>;
+  $queryRawUnsafe<T>(sql, ...values): Promise<T>;
 };
 ```
 
@@ -5560,8 +5427,8 @@ Defined in: [src/interfaces/outbox-tenancy.interface.ts:3](https://github.com/ne
 
 ```ts
 type PrismaLike = PrismaTransactionClient & {
-  $executeRawUnsafe?: Promise<number>;
-  $queryRawUnsafe?: Promise<T>;
+  $executeRawUnsafe?(query, ...values): Promise<number>;
+  $queryRawUnsafe?<T>(query, ...values): Promise<T>;
 };
 ```
 
@@ -5584,10 +5451,10 @@ Minimal type for PrismaService instance (used by OutboxPoller for polling querie
 
 ```ts
 type PrismaTransactionClient = {
-  $executeRaw: Promise<number>;
-  $executeRawUnsafe?: Promise<number>;
-  $queryRaw: Promise<T>;
-  $queryRawUnsafe?: Promise<T>;
+  $executeRaw(query, ...values): Promise<number>;
+  $executeRawUnsafe?(query, ...values): Promise<number>;
+  $queryRaw<T>(query, ...values): Promise<T>;
+  $queryRawUnsafe?<T>(query, ...values): Promise<T>;
 };
 ```
 
@@ -5623,7 +5490,7 @@ Defined in: [src/interfaces/prisma-transaction-client.interface.ts:3](https://gi
 ##### $executeRawUnsafe()?
 
 ```ts
-optional $executeRawUnsafe(query, ...values): Promise<number>;
+$executeRawUnsafe?(query, ...values): Promise<number>;
 ```
 
 Defined in: [src/interfaces/prisma-transaction-client.interface.ts:7](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/prisma-transaction-client.interface.ts#L7)
@@ -5653,7 +5520,7 @@ Defined in: [src/interfaces/prisma-transaction-client.interface.ts:8](https://gi
 
 | Type Parameter | Default type |
 | ------ | ------ |
-| `T` | `unknown` |
+| <a id="api-type-parameter-t-1"></a> `T` | `unknown` |
 
 ###### Parameters
 
@@ -5671,7 +5538,7 @@ Defined in: [src/interfaces/prisma-transaction-client.interface.ts:8](https://gi
 ##### $queryRawUnsafe()?
 
 ```ts
-optional $queryRawUnsafe<T>(query, ...values): Promise<T>;
+$queryRawUnsafe?<T>(query, ...values): Promise<T>;
 ```
 
 Defined in: [src/interfaces/prisma-transaction-client.interface.ts:12](https://github.com/nestarc/outbox/blob/50a98c5b337709bea9cf032ff252614a72fc69b0/src/interfaces/prisma-transaction-client.interface.ts#L12)
@@ -5680,7 +5547,7 @@ Defined in: [src/interfaces/prisma-transaction-client.interface.ts:12](https://g
 
 | Type Parameter | Default type |
 | ------ | ------ |
-| `T` | `unknown` |
+| <a id="api-type-parameter-t-2"></a> `T` | `unknown` |
 
 ###### Parameters
 

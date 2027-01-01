@@ -30,7 +30,8 @@ with ZipFile(buffer, 'w', compression=ZIP_DEFLATED, compresslevel=9) as archive:
         relative = path.relative_to(source)
         if path.is_symlink() or (path.name.startswith('.env') and path.name != '.env.example'):
             continue
-        if not path.is_file() or any(part in skip_dirs for part in relative.parts) or path.name in skip_files:
+        if (not path.is_file() or any(part in skip_dirs for part in relative.parts)
+                or path.name in skip_files or path.name.endswith(('.log', '.tsbuildinfo'))):
             continue
         info = ZipInfo(f'audit-log-quick-start/{relative.as_posix()}', date_time=(2026, 12, 18, 0, 0, 0))
         info.compress_type = ZIP_DEFLATED

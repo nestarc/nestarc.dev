@@ -129,7 +129,7 @@
     "en": {
       "title": "Tenant isolation in NestJS and Prisma with PostgreSQL RLS",
       "description": "Compare existing controls, direct PostgreSQL RLS and Tenancy. Test a missing Prisma filter, policy drift in CI, cross-tenant writes and connection reuse.",
-      "problem": "If a Prisma query omits the company filter, can a customer see another company’s orders? Try that query using the application role and two companies with known orders. Repeat the test for writes.",
+      "problem": "If a Prisma query omits the company filter, can a customer see another company’s orders? Test tenant isolation in Postgres with the application role and two companies with known orders. Repeat the test for writes.",
       "useWhen": [
         "You share PostgreSQL tables and need the database to enforce row-level security (RLS).",
         "You want to reuse tenant binding across Prisma model calls and explicit transactions, detect missing policies in CI and probe row visibility."
@@ -259,7 +259,8 @@
     "reversePeers": {
       "@nestarc/soft-delete": {
         "0.7.5": "^0.15.0 || ^0.16.0",
-        "0.7.6": "^0.15.0 || ^0.16.0"
+        "0.7.6": "^0.15.0 || ^0.16.0",
+        "0.7.7": "^0.15.0 || ^0.16.0 || ^0.18.0"
       },
       "@nestarc/inbox": {
         "0.2.0": "^0.16.2",

@@ -24,7 +24,7 @@ files = []
 for directory, dirs, names in os.walk(source, followlinks=False):
     dirs[:] = sorted(name for name in dirs if name not in skip_dirs)
     for name in names:
-        if name == '.DS_Store' or name.endswith(('.log', '.tsbuildinfo')):
+        if name in {'.DS_Store', '.npmrc'} or name.endswith(('.log', '.tsbuildinfo')):
             continue
         if name == '.env' or (name.startswith('.env.') and name != '.env.example'):
             continue

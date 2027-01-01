@@ -261,11 +261,11 @@ The package engine accepts Node.js `>=20.19.0`; the Prisma 7 path additionally f
 
 #### Stay on Prisma 6
 
-This is the smallest tenancy-only upgrade:
+For the historical 0.14 upgrade, keep the CLI and client on the same Prisma 6 release. See the [Prisma 6.19.3 npm overrides](/guide/prisma-7#existing-prisma-6-projects) before installing.
 
 ```bash
-npm install @nestarc/tenancy@0.14.0 @prisma/client@^6
-npm install --save-dev prisma@^6
+npm install --save-exact --strict-peer-deps @nestarc/tenancy@0.14.0 @prisma/client@6.19.3
+npm install --save-dev --save-exact --strict-peer-deps prisma@6.19.3
 ```
 
 Prisma 6 consumers can retain the existing `@prisma/client` import, generator, datasource configuration, and client construction. Apply `createPrismaTenancyExtension()` to the same base client as before.

@@ -21,16 +21,18 @@ Prefer to keep an existing transaction and record one explicit event first? [Sta
 
 ## 1. Install the Package and Prisma 7 Runtime
 
+Apply the [Prisma 7.10.1 npm overrides](/guide/prisma-7#install-the-postgresql-adapter) in the application's root manifest before installing.
+
 ```bash
 npm install --save-exact @nestarc/audit-log@0.9.1
-npm install @prisma/client@7 @prisma/adapter-pg@7 pg
-npm install --save-dev prisma@7 dotenv
+npm install --save-exact --strict-peer-deps @prisma/client@7.10.1 @prisma/adapter-pg@7.10.1 pg@8.23.1 dotenv@17.4.1
+npm install --save-dev --save-exact --strict-peer-deps prisma@7.10.1
 ```
 
 Audit-log 0.9.1 requires Node.js `^22.23.4 || ^24.22.1` and supports NestJS 10, 11, and 12.0.1+.
 NestJS 12.0.0 is excluded because its published framework peer metadata was corrected in 12.0.1.
 
-The [0.9.1 download](/examples/audit-log-0.9.1.zip) pins NestJS 12.1.1, Prisma 7.9.1 and TypeScript 5.9.3. Use `npm ci --strict-peer-deps` and `npm run check:routes` in the extracted project to verify the patched `excludeRoutes` declarations with `module` and `moduleResolution` set to `NodeNext`.
+The [0.9.1 download](/examples/audit-log-0.9.1.zip) pins NestJS 12.8.0, Prisma 7.10.1 and TypeScript 5.9.3. Use `npm ci --strict-peer-deps` and `npm run check:routes` in the extracted project to verify the patched `excludeRoutes` declarations with `module` and `moduleResolution` set to `NodeNext`.
 
 Prisma 7 uses the `prisma-client` generator with an explicit output and a driver adapter. Move the CLI datasource URL to `prisma.config.ts`:
 

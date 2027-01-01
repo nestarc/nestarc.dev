@@ -53,11 +53,11 @@ Nest core, `reflect-metadata`, `rxjs`도 peer로 선언되어 있습니다. 실�
 
 Tenancy 0.18.0을 함께 설치할 때는 [두 패키지를 동시에 설치하는 방법](#tenancy-018)을 참고하세요.
 
-기존 NestJS 11·Prisma 7 애플리케이션에서 설치합니다.
+기존 NestJS 11·Prisma 7 애플리케이션의 `package.json`에 [Prisma 7.10.1 npm 설정](/guide/prisma-7#install-the-postgresql-adapter)을 먼저 반영합니다.
 
-```sh
-npm install @nestarc/inbox@0.2.2
-npm install @prisma/adapter-pg@7.10.1
+```bash
+npm install @nestarc/inbox@0.2.2 @prisma/client@7.10.1 @prisma/adapter-pg@7.10.1 pg@8.23.1 --save-exact --strict-peer-deps
+npm install --save-dev --save-exact --strict-peer-deps prisma@7.10.1
 node -p "require.resolve('@nestarc/inbox/sql/create-inbox-table.sql')"
 ```
 

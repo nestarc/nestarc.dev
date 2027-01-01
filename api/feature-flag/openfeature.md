@@ -22,7 +22,7 @@ Defined in: [src/openfeature.ts:33](https://github.com/nestarc/nestjs-feature-fl
 ##### domainScoped?
 
 ```ts
-readonly optional domainScoped?: boolean;
+readonly domainScoped?: boolean;
 ```
 
 Defined in: node\_modules/@openfeature/core/dist/types.d.ts:495
@@ -32,16 +32,14 @@ persistent cache) and the SDK will bind it to at most one domain.
 
 ###### Inherited from
 
-```ts
-Provider.domainScoped
-```
+`Provider.domainScoped`
 
 <a id="api-events"></a>
 
 ##### events?
 
 ```ts
-optional events?: ProviderEventEmitter<AnyProviderEvent, Record<string, unknown>>;
+events?: ProviderEventEmitter<AnyProviderEvent, Record<string, unknown>>;
 ```
 
 Defined in: node\_modules/@openfeature/core/dist/types.d.ts:507
@@ -54,16 +52,14 @@ ProviderEvents
 
 ###### Inherited from
 
-```ts
-Provider.events
-```
+`Provider.events`
 
 <a id="api-hooks"></a>
 
 ##### hooks?
 
 ```ts
-readonly optional hooks?: Hook<Record<string, unknown>>[];
+readonly hooks?: Hook<Record<string, unknown>>[];
 ```
 
 Defined in: node\_modules/@openfeature/server-sdk/dist/types.d.ts:113
@@ -75,9 +71,7 @@ provider. Provider hooks are not configured or controlled by the application aut
 
 ###### Inherited from
 
-```ts
-Provider.hooks
-```
+`Provider.hooks`
 
 <a id="api-metadata"></a>
 
@@ -99,16 +93,14 @@ name: string;
 
 ###### Overrides
 
-```ts
-Provider.metadata
-```
+`Provider.metadata`
 
 <a id="api-runson"></a>
 
 ##### runsOn?
 
 ```ts
-readonly optional runsOn?: Paradigm;
+readonly runsOn?: Paradigm;
 ```
 
 Defined in: node\_modules/@openfeature/core/dist/types.d.ts:490
@@ -118,16 +110,14 @@ the SDK will enforce that the defined paradigm at runtime.
 
 ###### Inherited from
 
-```ts
-Provider.runsOn
-```
+`Provider.runsOn`
 
 <a id="api-status"></a>
 
 ##### ~~status?~~
 
 ```ts
-readonly optional status?: ServerProviderStatus;
+readonly status?: ServerProviderStatus;
 ```
 
 Defined in: node\_modules/@openfeature/core/dist/types.d.ts:502
@@ -141,9 +131,7 @@ _Providers which do not implement this method are assumed to be ready immediatel
 
 ###### Inherited from
 
-```ts
-Provider.status
-```
+`Provider.status`
 
 #### Methods
 
@@ -152,7 +140,7 @@ Provider.status
 ##### initialize()?
 
 ```ts
-optional initialize(context?, domain?): Promise<void>;
+initialize?(context?, domain?): Promise<void>;
 ```
 
 Defined in: node\_modules/@openfeature/core/dist/types.d.ts:522
@@ -176,16 +164,14 @@ Use this function to perform any context-dependent setup within the provider.
 
 ###### Inherited from
 
-```ts
-Provider.initialize
-```
+`Provider.initialize`
 
 <a id="api-onclose"></a>
 
 ##### onClose()?
 
 ```ts
-optional onClose(): Promise<void>;
+onClose?(): Promise<void>;
 ```
 
 Defined in: node\_modules/@openfeature/core/dist/types.d.ts:512
@@ -199,9 +185,7 @@ Called when this provider is replaced with a new one, or when the OpenFeature is
 
 ###### Inherited from
 
-```ts
-Provider.onClose
-```
+`Provider.onClose`
 
 <a id="api-resolvebooleanevaluation"></a>
 
@@ -211,7 +195,8 @@ Provider.onClose
 resolveBooleanEvaluation(
    flagKey,
    defaultValue,
-context): Promise<OpenFeatureBooleanResolutionDetails>;
+   context
+): Promise<OpenFeatureBooleanResolutionDetails>;
 ```
 
 Defined in: [src/openfeature.ts:35](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/openfeature.ts#L35)
@@ -232,9 +217,7 @@ Resolve a boolean flag and its evaluation details.
 
 ###### Overrides
 
-```ts
-Provider.resolveBooleanEvaluation
-```
+`Provider.resolveBooleanEvaluation`
 
 <a id="api-resolvenumberevaluation"></a>
 
@@ -245,7 +228,8 @@ resolveNumberEvaluation(
    flagKey,
    defaultValue,
    context,
-logger): Promise<ResolutionDetails<number>>;
+   logger
+): Promise<ResolutionDetails<number>>;
 ```
 
 Defined in: node\_modules/@openfeature/server-sdk/dist/types.d.ts:125
@@ -267,9 +251,7 @@ Resolve a numeric flag and its evaluation details.
 
 ###### Inherited from
 
-```ts
-Provider.resolveNumberEvaluation
-```
+`Provider.resolveNumberEvaluation`
 
 <a id="api-resolveobjectevaluation"></a>
 
@@ -280,7 +262,8 @@ resolveObjectEvaluation<T>(
    flagKey,
    defaultValue,
    context,
-logger): Promise<ResolutionDetails<T>>;
+   logger
+): Promise<ResolutionDetails<T>>;
 ```
 
 Defined in: node\_modules/@openfeature/server-sdk/dist/types.d.ts:129
@@ -291,7 +274,7 @@ Resolve and parse an object flag and its evaluation details.
 
 | Type Parameter |
 | ------ |
-| `T` *extends* `JsonValue` |
+| <a id="api-type-parameter-t"></a> `T` *extends* `JsonValue` |
 
 ###### Parameters
 
@@ -308,9 +291,7 @@ Resolve and parse an object flag and its evaluation details.
 
 ###### Inherited from
 
-```ts
-Provider.resolveObjectEvaluation
-```
+`Provider.resolveObjectEvaluation`
 
 <a id="api-resolvestringevaluation"></a>
 
@@ -321,7 +302,8 @@ resolveStringEvaluation(
    flagKey,
    defaultValue,
    context,
-logger): Promise<ResolutionDetails<string>>;
+   logger
+): Promise<ResolutionDetails<string>>;
 ```
 
 Defined in: node\_modules/@openfeature/server-sdk/dist/types.d.ts:121
@@ -343,19 +325,18 @@ Resolve a string flag and its evaluation details.
 
 ###### Inherited from
 
-```ts
-Provider.resolveStringEvaluation
-```
+`Provider.resolveStringEvaluation`
 
 <a id="api-track"></a>
 
 ##### track()?
 
 ```ts
-optional track(
+track?(
    trackingEventName,
    context,
-   trackingEventDetails): void;
+   trackingEventDetails
+): void;
 ```
 
 Defined in: node\_modules/@openfeature/core/dist/types.d.ts:529
@@ -376,9 +357,7 @@ Track a user action or application state, usually representing a business object
 
 ###### Inherited from
 
-```ts
-Provider.track
-```
+`Provider.track`
 
 ***
 
@@ -395,7 +374,7 @@ Defined in: [src/openfeature.ts:16](https://github.com/nestarc/nestjs-feature-fl
 ##### name?
 
 ```ts
-optional name?: string;
+name?: string;
 ```
 
 Defined in: [src/openfeature.ts:17](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/openfeature.ts#L17)
@@ -419,32 +398,28 @@ Defined in: [src/openfeature.ts:28](https://github.com/nestarc/nestjs-feature-fl
 ##### errorCode?
 
 ```ts
-optional errorCode?: ErrorCode;
+errorCode?: ErrorCode;
 ```
 
 Defined in: node\_modules/@openfeature/core/dist/types.d.ts:101
 
 ###### Inherited from
 
-```ts
-ResolutionDetails.errorCode
-```
+`ResolutionDetails.errorCode`
 
 <a id="api-errormessage"></a>
 
 ##### errorMessage?
 
 ```ts
-optional errorMessage?: string;
+errorMessage?: string;
 ```
 
 Defined in: node\_modules/@openfeature/core/dist/types.d.ts:102
 
 ###### Inherited from
 
-```ts
-ResolutionDetails.errorMessage
-```
+`ResolutionDetails.errorMessage`
 
 <a id="api-flagmetadata"></a>
 
@@ -458,9 +433,7 @@ Defined in: [src/openfeature.ts:30](https://github.com/nestarc/nestjs-feature-fl
 
 ###### Overrides
 
-```ts
-ResolutionDetails.flagMetadata
-```
+`ResolutionDetails.flagMetadata`
 
 <a id="api-reason"></a>
 
@@ -474,9 +447,7 @@ Defined in: [src/openfeature.ts:29](https://github.com/nestarc/nestjs-feature-fl
 
 ###### Overrides
 
-```ts
-ResolutionDetails.reason
-```
+`ResolutionDetails.reason`
 
 <a id="api-value"></a>
 
@@ -490,25 +461,21 @@ Defined in: node\_modules/@openfeature/core/dist/types.d.ts:97
 
 ###### Inherited from
 
-```ts
-ResolutionDetails.value
-```
+`ResolutionDetails.value`
 
 <a id="api-variant"></a>
 
 ##### variant?
 
 ```ts
-optional variant?: string;
+variant?: string;
 ```
 
 Defined in: node\_modules/@openfeature/core/dist/types.d.ts:98
 
 ###### Inherited from
 
-```ts
-ResolutionDetails.variant
-```
+`ResolutionDetails.variant`
 
 ***
 
@@ -531,7 +498,7 @@ Defined in: [src/openfeature.ts:20](https://github.com/nestarc/nestjs-feature-fl
 ##### environment?
 
 ```ts
-optional environment?: unknown;
+environment?: unknown;
 ```
 
 Defined in: [src/openfeature.ts:24](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/openfeature.ts#L24)
@@ -541,7 +508,7 @@ Defined in: [src/openfeature.ts:24](https://github.com/nestarc/nestjs-feature-fl
 ##### targetingKey?
 
 ```ts
-optional targetingKey?: unknown;
+targetingKey?: unknown;
 ```
 
 Defined in: [src/openfeature.ts:21](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/openfeature.ts#L21)
@@ -551,7 +518,7 @@ Defined in: [src/openfeature.ts:21](https://github.com/nestarc/nestjs-feature-fl
 ##### tenantId?
 
 ```ts
-optional tenantId?: unknown;
+tenantId?: unknown;
 ```
 
 Defined in: [src/openfeature.ts:23](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/openfeature.ts#L23)
@@ -561,7 +528,7 @@ Defined in: [src/openfeature.ts:23](https://github.com/nestarc/nestjs-feature-fl
 ##### userId?
 
 ```ts
-optional userId?: unknown;
+userId?: unknown;
 ```
 
 Defined in: [src/openfeature.ts:22](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/openfeature.ts#L22)
@@ -582,8 +549,8 @@ Defined in: [src/openfeature.ts:42](https://github.com/nestarc/nestjs-feature-fl
 
 | Parameter | Type |
 | ------ | ------ |
-| `service` | `Pick`\<[`FeatureFlagService`](index.md#featureflagservice), `"evaluateBoolean"`\> |
-| `options` | [`OpenFeatureBooleanProviderOptions`](#api-openfeaturebooleanprovideroptions) |
+| `service` | `Pick`\<[`FeatureFlagService`](index.md#api-featureflagservice), `"evaluateBoolean"`\> |
+| `options?` | [`OpenFeatureBooleanProviderOptions`](#api-openfeaturebooleanprovideroptions) |
 
 #### Returns
 

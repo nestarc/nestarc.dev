@@ -1,7 +1,8 @@
 import { supportProducts } from '../data/support-products.mjs'
 import { intakeOnly, mailConfig } from './mail-common.js'
-import { mailDetail, manageMail, queueReply, replyContact } from './mail-api.js'
+import { mailDetail, manageMail, queueReply, replyContact, reviewDelivery } from './mail-api.js'
 import { deletion } from './retention.js'
+import { abandonUpload, previousSubmission, submissionKey } from './submissions.js'
 
 const fileLimit = 5 * 1024 * 1024;
 const products = new Set([...supportProducts.keys(), "other"]);
@@ -155,7 +156,13 @@ export async function cases(request, env, user, path) {
   const email = mailConfig(env);
   const fields = email ? columns + ", c.channel" : columns;
   const emailQueue = "c.channel = 'email' AND c.status = 'open' AND c.deletion_approved_at IS NULL";
-  const emailCount = email && admin ? ", count(*) FILTER (WHERE " + emailQueue + ") AS email" : "";
+  const reviewQueue = status => `EXISTS (SELECT 1 FROM support_mail_contacts a
+    JOIN support_mail_outbox o ON o.contact_id = a.id WHERE a.case_id = c.id
+    AND o.kind = 'reply' AND o.status = '${status}' AND o.reviewed_at IS NULL)`;
+  const mailFilters = email && admin
+    ? { email: emailQueue, failed: reviewQueue('failed'), uncertain: reviewQueue('uncertain') } : {};
+  const emailCount = Object.entries(mailFilters)
+    .map(([name, where]) => `, count(*) FILTER (WHERE ${where}) AS ${name}`).join("");
   const intakeCount = admin && intakeOnly(env)
     ? ", (SELECT count(*) FROM support_mail_intake WHERE expires_at > unixepoch() * 1000) AS intake" : "";
   const counts = () => scoped(`SELECT count(*) FILTER (WHERE c.status = 'open') AS open,
@@ -169,8 +176,7 @@ export async function cases(request, env, user, path) {
     const query = new URL(request.url).searchParams;
     const status = statusValue(query.get("status") ?? "open");
     const filter = query.get("filter") || "all";
-    const filters = admin ? { awaiting, deletion: pending } : { unread };
-    if (email && admin) filters.email = emailQueue;
+    const filters = admin ? { awaiting, deletion: pending, ...mailFilters } : { unread };
     if (filter !== "all" && !Object.hasOwn(filters, filter)) reject();
     const where = filter === "all" ? "c.status = ?" : filters[filter];
     const q = (query.get("q") ?? "").trim();
@@ -184,7 +190,7 @@ export async function cases(request, env, user, path) {
     return Response.json({ cases: results.slice(0, 25).map(row => present(row, admin)), more: results.length > 25, counts: await counts() });
   }
 
-  const match = /^\/cases(?:\/([^/]+)(?:\/(replies|status|deletion|email|files\/([^/]+)))?)?$/.exec(path);
+  const match = /^\/cases(?:\/([^/]+)(?:\/(replies|status|deletion|email|delivery|files\/([^/]+)))?)?$/.exec(path);
   if (!match) reject(404);
   const [, id, action, fileId] = match;
   // Email intake may also belong to a GitHub account. Only unlinked cases require email.
@@ -193,6 +199,7 @@ export async function cases(request, env, user, path) {
 
   if (post && action === "deletion") return deletion(await actionBody(request), env, user, id);
   if (post && action === "email") return manageMail(request, env, user, id);
+  if (post && action === "delivery") return reviewDelivery(request, env, user, id);
 
   if (get && fileId) {
     const row = await scoped(`SELECT m.id, m.case_id AS caseId, m.file_name AS name, m.file_size AS size
@@ -206,8 +213,12 @@ export async function cases(request, env, user, path) {
   if (get && id && !action) {
     const record = await ticket();
     if (!record) reject(404);
+    const delivery = email && admin && !record.deletionApprovedAt;
     const { results } = await scoped(`SELECT m.seq, m.id, m.body, m.author, m.role, m.created_at AS createdAt,
-      m.file_name AS name, m.file_size AS size FROM support_messages m
+      m.file_name AS name, m.file_size AS size
+      ${delivery ? ", o.status AS delivery, o.reviewed_at AS deliveryReviewedAt" : ""}
+      FROM support_messages m
+      ${delivery ? "LEFT JOIN support_mail_outbox o ON o.message_id = m.id" : ""}
       JOIN support_cases c ON c.id = m.case_id WHERE c.id = ?${scope} ORDER BY m.seq`, id).all();
     // A navigation, crawler or cross-site link must not acknowledge a private reply.
     if (!admin && record.unread && request.headers.get("X-Nestarc-Support") === "1") {
@@ -218,8 +229,10 @@ export async function cases(request, env, user, path) {
         record.unread = false;
       }
     }
-    const messages = results.map(({ name, size, seq: _seq, ...message }) =>
-      ({ ...message, attachment: name && !record.deletionApprovedAt ? { name, size } : null }));
+    const messages = results.map(({ name, size, seq: _seq, delivery, deliveryReviewedAt, ...message }) => ({
+      ...message, ...(delivery && { delivery, deliveryReviewedAt }),
+      attachment: name && !record.deletionApprovedAt ? { name, size } : null,
+    }));
     const mail = email && !record.deletionApprovedAt ? await mailDetail(env, id) : undefined;
     const { emailOnly, ...details } = record;
     if (emailOnly) details.emailOnly = true;
@@ -252,33 +265,46 @@ export async function cases(request, env, user, path) {
   const caseId = id || crypto.randomUUID();
   const messageId = crypto.randomUUID();
   const now = Date.now();
+  const file = await attachment(form);
+  // An expired upload must not publish an empty new case or a broken link.
+  const reserved = file ? "EXISTS (SELECT 1 FROM support_file_uploads WHERE message_id = ? AND case_id = ?)" : "1";
+  const reservation = file ? [messageId, caseId] : [];
+  let target = id;
   let create;
   if (!id) {
     const subject = field(form, "subject", 120);
     const product = field(form, "product", 64);
     const category = field(form, "category", 32);
     if (/[\r\n]/.test(subject) || !products.has(product) || !categories.has(category)) reject();
+    target = [subject, product, category];
     create = db.prepare(`INSERT INTO support_cases
       (id, owner_id, author, subject, product, category, created_at, updated_at, last_role)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`)
-      .bind(caseId, user.id, user.name, subject, product, category, now, now, role);
+      SELECT ?, ?, ?, ?, ?, ?, ?, ?, ? WHERE ${reserved}`)
+      .bind(caseId, user.id, user.name, subject, product, category, now, now, role, ...reservation);
   }
   const sendEmail = form.has("sendEmail");
   if (sendEmail && (!admin || !email || form.getAll("sendEmail").length !== 1 || form.get("sendEmail") !== "yes")) reject();
   if (record?.emailOnly && (!sendEmail || form.has("file"))) reject();
+  const submission = await submissionKey(form, user, target, body, sendEmail, file);
+  const previous = await previousSubmission(db, submission);
+  if (previous) return previous;
   const contact = sendEmail ? await replyContact(env, email, caseId) : null;
-  const file = await attachment(form);
   // STOP or an address change during upload must not leave a reply without its delivery job.
   const recipient = contact ? ` AND EXISTS (SELECT 1 FROM support_mail_contacts a
     WHERE a.case_id = c.id AND a.id = ? AND a.verified_at IS NOT NULL)` : "";
   const insert = scoped(`INSERT INTO support_messages
-    (id, case_id, author, role, body, created_at, file_name, file_size)
-    SELECT ?, c.id, ?, ?, ?, ?, ?, ? FROM support_cases c WHERE c.id = ? AND c.status = 'open' AND c.deletion_approved_at IS NULL${recipient}${scope}
-    RETURNING id`, messageId, user.name, role, body, now, file?.name ?? null, file?.size ?? null, caseId,
-    ...(contact ? [contact] : []));
+    (id, case_id, author, role, body, created_at, file_name, file_size, submission_key, submission_digest)
+    SELECT ?, c.id, ?, ?, ?, ?, ?, ?, ?, ? FROM support_cases c
+    WHERE c.id = ? AND c.status = 'open' AND c.deletion_approved_at IS NULL AND ${reserved}${recipient}${scope}
+    RETURNING id`, messageId, user.name, role, body, now, file?.name ?? null, file?.size ?? null,
+    submission?.key ?? null, submission?.fingerprint ?? null, caseId, ...reservation, ...(contact ? [contact] : []));
   const key = fileKey(caseId, messageId);
-  if (file) await bucket.put(key, file.bytes);
   try {
+    if (file) {
+      await db.prepare("INSERT INTO support_file_uploads(message_id, case_id, started_at) VALUES (?, ?, ?)")
+        .bind(messageId, caseId, now).all();
+      await bucket.put(key, file.bytes);
+    }
     const statements = create ? [create, insert] : [insert];
     if (admin) statements.push(audit(db, user, caseId, "reply",
       "EXISTS (SELECT 1 FROM support_messages WHERE id = ? AND case_id = ?)", messageId, caseId));
@@ -286,14 +312,13 @@ export async function cases(request, env, user, path) {
     const results = await db.batch(statements);
     if (!results[create ? 1 : 0].results.length) reject(409);
   } catch (error) {
-    if (file) {
-      try {
-        await bucket.delete(key);
-      } catch {
-        await db.prepare("INSERT OR IGNORE INTO support_file_deletions (case_id, message_id) VALUES (?, ?)")
-          .bind(caseId, messageId).all();
-      }
-    }
+    if (file) await abandonUpload(db, bucket, key, caseId, messageId);
+    // The commit may have succeeded before a transport failure. A competing
+    // identical request can also have won the unique submission key.
+    const committed = await previousSubmission(db, submission);
+    if (committed) return committed;
+    if (!submission && await db.prepare("SELECT 1 FROM support_messages WHERE id = ? AND case_id = ?")
+      .bind(messageId, caseId).first()) return Response.json({ id: caseId });
     if (/support_(case|upload)_quota/.test(error.message || "")) reject(429);
     throw error;
   }

@@ -34,6 +34,12 @@ function fixture(t, beforeMigration) {
   const get = id => sql.prepare("SELECT * FROM support_cases WHERE id = ?").get(id);
   beforeMigration?.({ create, change });
   migrate("0003_support_retention");
+  migrate("0004_support_inbox");
+  migrate("0005_support_purchase");
+  migrate("0006_support_mail");
+  migrate("0007_support_guest_deletion");
+  migrate("0008_support_mailbox");
+  migrate("0009_support_recovery");
   const env = {
     SUPPORT_DB: {
       prepare(text) {

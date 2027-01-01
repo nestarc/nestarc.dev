@@ -33,7 +33,8 @@ Implements the IETF draft `httpapi-idempotency-key-header-07` semantics for
 new IdempotencyInterceptor(
    reflector,
    storage,
-   moduleOptions): IdempotencyInterceptor;
+   moduleOptions
+): IdempotencyInterceptor;
 ```
 
 Defined in: [src/idempotency.interceptor.ts:122](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/idempotency.interceptor.ts#L122)
@@ -77,9 +78,7 @@ Method to implement a custom interceptor.
 
 ###### Implementation of
 
-```ts
-NestInterceptor.intercept
-```
+`NestInterceptor.intercept`
 
 ***
 
@@ -113,9 +112,7 @@ Defined in: [src/idempotency-lease.ts:14](https://github.com/nestarc/idempotency
 
 ###### Overrides
 
-```ts
-ConflictException.constructor
-```
+`ConflictException.constructor`
 
 #### Properties
 
@@ -134,9 +131,7 @@ It is used when catching and re-throwing an error with a more-specific or useful
 
 ###### Inherited from
 
-```ts
-ConflictException.cause
-```
+`ConflictException.cause`
 
 <a id="api-message"></a>
 
@@ -146,13 +141,11 @@ ConflictException.cause
 message: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 ###### Inherited from
 
-```ts
-ConflictException.message
-```
+`ConflictException.message`
 
 <a id="api-name"></a>
 
@@ -162,29 +155,25 @@ ConflictException.message
 name: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1074
 
 ###### Inherited from
 
-```ts
-ConflictException.name
-```
+`ConflictException.name`
 
 <a id="api-stack"></a>
 
 ##### stack?
 
 ```ts
-optional stack?: string;
+stack?: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 ###### Inherited from
 
-```ts
-ConflictException.stack
-```
+`ConflictException.stack`
 
 <a id="api-stacktracelimit"></a>
 
@@ -208,9 +197,7 @@ not capture any frames.
 
 ###### Inherited from
 
-```ts
-ConflictException.stackTraceLimit
-```
+`ConflictException.stackTraceLimit`
 
 #### Methods
 
@@ -281,9 +268,7 @@ a();
 
 ###### Inherited from
 
-```ts
-ConflictException.captureStackTrace
-```
+`ConflictException.captureStackTrace`
 
 <a id="api-createbody"></a>
 
@@ -295,7 +280,8 @@ ConflictException.captureStackTrace
 static createBody(
    nil,
    message,
-   statusCode): HttpExceptionBody;
+   statusCode
+): HttpExceptionBody;
 ```
 
 Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:74
@@ -314,9 +300,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:74
 
 ###### Inherited from
 
-```ts
-ConflictException.createBody
-```
+`ConflictException.createBody`
 
 ###### Call Signature
 
@@ -324,7 +308,8 @@ ConflictException.createBody
 static createBody(
    message,
    error,
-   statusCode): HttpExceptionBody;
+   statusCode
+): HttpExceptionBody;
 ```
 
 Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:75
@@ -343,9 +328,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:75
 
 ###### Inherited from
 
-```ts
-ConflictException.createBody
-```
+`ConflictException.createBody`
 
 ###### Call Signature
 
@@ -359,7 +342,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:76
 
 | Type Parameter |
 | ------ |
-| `Body` *extends* `Record`\<`string`, `unknown`\> |
+| <a id="api-type-parameter-body"></a> `Body` *extends* `Record`\<`string`, `unknown`\> |
 
 ###### Parameters
 
@@ -373,9 +356,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:76
 
 ###### Inherited from
 
-```ts
-ConflictException.createBody
-```
+`ConflictException.createBody`
 
 <a id="api-extractdescriptionandoptionsfrom"></a>
 
@@ -404,9 +385,7 @@ the error description and the httpExceptionOptions as an object.
 
 ###### Inherited from
 
-```ts
-ConflictException.extractDescriptionAndOptionsFrom
-```
+`ConflictException.extractDescriptionAndOptionsFrom`
 
 <a id="api-getdescriptionfrom"></a>
 
@@ -430,9 +409,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:77
 
 ###### Inherited from
 
-```ts
-ConflictException.getDescriptionFrom
-```
+`ConflictException.getDescriptionFrom`
 
 <a id="api-gethttpexceptionoptionsfrom"></a>
 
@@ -456,9 +433,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:78
 
 ###### Inherited from
 
-```ts
-ConflictException.getHttpExceptionOptionsFrom
-```
+`ConflictException.getHttpExceptionOptionsFrom`
 
 <a id="api-getresponse"></a>
 
@@ -476,9 +451,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:72
 
 ###### Inherited from
 
-```ts
-ConflictException.getResponse
-```
+`ConflictException.getResponse`
 
 <a id="api-getstatus"></a>
 
@@ -496,9 +469,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:73
 
 ###### Inherited from
 
-```ts
-ConflictException.getStatus
-```
+`ConflictException.getStatus`
 
 <a id="api-initcause"></a>
 
@@ -523,9 +494,7 @@ Configures error chaining support
 
 ###### Inherited from
 
-```ts
-ConflictException.initCause
-```
+`ConflictException.initCause`
 
 <a id="api-initmessage"></a>
 
@@ -543,9 +512,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:70
 
 ###### Inherited from
 
-```ts
-ConflictException.initMessage
-```
+`ConflictException.initMessage`
 
 <a id="api-initname"></a>
 
@@ -563,9 +530,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:71
 
 ###### Inherited from
 
-```ts
-ConflictException.initName
-```
+`ConflictException.initName`
 
 <a id="api-preparestacktrace"></a>
 
@@ -594,9 +559,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 ###### Inherited from
 
-```ts
-ConflictException.prepareStackTrace
-```
+`ConflictException.prepareStackTrace`
 
 ***
 
@@ -721,7 +684,8 @@ complete(
    key,
    token,
    response,
-ttlSeconds): Promise<MutateResult>;
+   ttlSeconds
+): Promise<MutateResult>;
 ```
 
 Defined in: [src/storage/memory.storage.ts:61](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/storage/memory.storage.ts#L61)
@@ -763,7 +727,8 @@ RangeError if ttlSeconds is invalid, before ownership or state checks
 create(
    key,
    fingerprint,
-ttlSeconds): Promise<CreateResult>;
+   ttlSeconds
+): Promise<CreateResult>;
 ```
 
 Defined in: [src/storage/memory.storage.ts:36](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/storage/memory.storage.ts#L36)
@@ -868,9 +833,7 @@ Prevents leaked timers from keeping the Node event loop alive in long test runs.
 
 ###### Implementation of
 
-```ts
-OnModuleDestroy.onModuleDestroy
-```
+`OnModuleDestroy.onModuleDestroy`
 
 ## Interfaces
 
@@ -889,7 +852,7 @@ The response payload captured by the interceptor and persisted by storage.
 ##### body?
 
 ```ts
-optional body?: string;
+body?: string;
 ```
 
 Defined in: [src/interfaces/idempotency-storage.interface.ts:16](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/interfaces/idempotency-storage.interface.ts#L16)
@@ -904,7 +867,7 @@ callers and older records; missing/legacy payloads are not replayed.
 ##### headers?
 
 ```ts
-optional headers?: Record<string, string>;
+headers?: Record<string, string>;
 ```
 
 Defined in: [src/interfaces/idempotency-storage.interface.ts:19](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/interfaces/idempotency-storage.interface.ts#L19)
@@ -958,7 +921,7 @@ Defined in: [src/interfaces/idempotency-storage.interface.ts:34](https://github.
 ##### token?
 
 ```ts
-optional token?: string;
+token?: string;
 ```
 
 Defined in: [src/interfaces/idempotency-storage.interface.ts:35](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/interfaces/idempotency-storage.interface.ts#L35)
@@ -985,11 +948,11 @@ Mirrors the standard NestJS async-module pattern (useFactory / useClass / useExi
 ##### imports?
 
 ```ts
-optional imports?: (
-  | DynamicModule
+imports?: (
   | Type<any>
-  | Promise<DynamicModule>
-  | ForwardReference<any>)[];
+  | ForwardReference<any>
+  | DynamicModule
+  | Promise<DynamicModule>)[];
 ```
 
 Defined in: node\_modules/@nestjs/common/interfaces/modules/module-metadata.interface.d.ts:18
@@ -999,16 +962,14 @@ required in this module.
 
 ###### Inherited from
 
-```ts
-Pick.imports
-```
+`Pick.imports`
 
 <a id="api-inject"></a>
 
 ##### inject?
 
 ```ts
-optional inject?: any[];
+inject?: any[];
 ```
 
 Defined in: [src/interfaces/idempotency-options.interface.ts:221](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/interfaces/idempotency-options.interface.ts#L221)
@@ -1018,7 +979,7 @@ Defined in: [src/interfaces/idempotency-options.interface.ts:221](https://github
 ##### isGlobal?
 
 ```ts
-optional isGlobal?: boolean;
+isGlobal?: boolean;
 ```
 
 Defined in: [src/interfaces/idempotency-options.interface.ts:222](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/interfaces/idempotency-options.interface.ts#L222)
@@ -1028,7 +989,7 @@ Defined in: [src/interfaces/idempotency-options.interface.ts:222](https://github
 ##### useClass?
 
 ```ts
-optional useClass?: Type<IdempotencyOptionsFactory>;
+useClass?: Type<IdempotencyOptionsFactory>;
 ```
 
 Defined in: [src/interfaces/idempotency-options.interface.ts:217](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/interfaces/idempotency-options.interface.ts#L217)
@@ -1038,7 +999,7 @@ Defined in: [src/interfaces/idempotency-options.interface.ts:217](https://github
 ##### useExisting?
 
 ```ts
-optional useExisting?: Type<IdempotencyOptionsFactory>;
+useExisting?: Type<IdempotencyOptionsFactory>;
 ```
 
 Defined in: [src/interfaces/idempotency-options.interface.ts:216](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/interfaces/idempotency-options.interface.ts#L216)
@@ -1048,7 +1009,7 @@ Defined in: [src/interfaces/idempotency-options.interface.ts:216](https://github
 ##### useFactory?
 
 ```ts
-optional useFactory?: (...args) =>
+useFactory?: (...args) =>
   | IdempotencyOptions
 | Promise<IdempotencyOptions>;
 ```
@@ -1081,7 +1042,7 @@ Defined in: [src/interfaces/idempotency-options.interface.ts:82](https://github.
 ##### error?
 
 ```ts
-optional error?: IdempotencyEventError;
+error?: IdempotencyEventError;
 ```
 
 Defined in: [src/interfaces/idempotency-options.interface.ts:89](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/interfaces/idempotency-options.interface.ts#L89)
@@ -1125,7 +1086,7 @@ Defined in: [src/interfaces/idempotency-options.interface.ts:83](https://github.
 ##### statusCode?
 
 ```ts
-optional statusCode?: number;
+statusCode?: number;
 ```
 
 Defined in: [src/interfaces/idempotency-options.interface.ts:88](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/interfaces/idempotency-options.interface.ts#L88)
@@ -1231,7 +1192,7 @@ Defined in: [src/interfaces/idempotency-options.interface.ts:92](https://github.
 ##### exposeStatusHeaders?
 
 ```ts
-optional exposeStatusHeaders?: boolean;
+exposeStatusHeaders?: boolean;
 ```
 
 Defined in: [src/interfaces/idempotency-options.interface.ts:96](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/interfaces/idempotency-options.interface.ts#L96)
@@ -1243,7 +1204,7 @@ Defaults to true. These headers are generated afresh, never replayed.
 ##### onEvent?
 
 ```ts
-optional onEvent?: (event) => void | Promise<void>;
+onEvent?: (event) => void | Promise<void>;
 ```
 
 Defined in: [src/interfaces/idempotency-options.interface.ts:94](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/interfaces/idempotency-options.interface.ts#L94)
@@ -1277,7 +1238,7 @@ Module-level configuration passed to [IdempotencyModule.forRoot](#api-forroot).
 ##### fingerprint?
 
 ```ts
-optional fingerprint?:
+fingerprint?:
   | boolean
   | IdempotencyFingerprintResolver;
 ```
@@ -1299,7 +1260,7 @@ true
 ##### headerName?
 
 ```ts
-optional headerName?: string;
+headerName?: string;
 ```
 
 Defined in: [src/interfaces/idempotency-options.interface.ts:141](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/interfaces/idempotency-options.interface.ts#L141)
@@ -1319,7 +1280,7 @@ not a Structured Field String parser.
 ##### isGlobal?
 
 ```ts
-optional isGlobal?: boolean;
+isGlobal?: boolean;
 ```
 
 Defined in: [src/interfaces/idempotency-options.interface.ts:199](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/interfaces/idempotency-options.interface.ts#L199)
@@ -1338,7 +1299,7 @@ true
 ##### keyResolver?
 
 ```ts
-optional keyResolver?: IdempotencyKeyResolver;
+keyResolver?: IdempotencyKeyResolver;
 ```
 
 Defined in: [src/interfaces/idempotency-options.interface.ts:149](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/interfaces/idempotency-options.interface.ts#L149)
@@ -1353,7 +1314,7 @@ even when required:false. Commas are allowed in resolver keys.
 ##### maxKeyLength?
 
 ```ts
-optional maxKeyLength?: number;
+maxKeyLength?: number;
 ```
 
 Defined in: [src/interfaces/idempotency-options.interface.ts:158](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/interfaces/idempotency-options.interface.ts#L158)
@@ -1373,7 +1334,7 @@ rejected. Strings are not trimmed or Unicode-normalized by this package.
 ##### observability?
 
 ```ts
-optional observability?: IdempotencyObservabilityOptions;
+observability?: IdempotencyObservabilityOptions;
 ```
 
 Defined in: [src/interfaces/idempotency-options.interface.ts:191](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/interfaces/idempotency-options.interface.ts#L191)
@@ -1385,7 +1346,7 @@ Optional operational hooks and client-visible status headers.
 ##### processingTtl?
 
 ```ts
-optional processingTtl?: number;
+processingTtl?: number;
 ```
 
 Defined in: [src/interfaces/idempotency-options.interface.ts:132](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/interfaces/idempotency-options.interface.ts#L132)
@@ -1404,7 +1365,7 @@ processing time can allow duplicate execution.
 ##### replayHeaders?
 
 ```ts
-optional replayHeaders?: ReplayHeadersOption;
+replayHeaders?: ReplayHeadersOption;
 ```
 
 Defined in: [src/interfaces/idempotency-options.interface.ts:186](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/interfaces/idempotency-options.interface.ts#L186)
@@ -1427,7 +1388,7 @@ true
 ##### scope?
 
 ```ts
-optional scope?: IdempotencyScope;
+scope?: IdempotencyScope;
 ```
 
 Defined in: [src/interfaces/idempotency-options.interface.ts:174](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/interfaces/idempotency-options.interface.ts#L174)
@@ -1459,7 +1420,7 @@ for full type-safe control over adapter wiring.
 ##### ttl?
 
 ```ts
-optional ttl?: number;
+ttl?: number;
 ```
 
 Defined in: [src/interfaces/idempotency-options.interface.ts:120](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/interfaces/idempotency-options.interface.ts#L120)
@@ -1555,7 +1516,7 @@ adapter refreshes the TTL window to the new (typically longer) value.
 ##### fingerprint?
 
 ```ts
-optional fingerprint?: string;
+fingerprint?: string;
 ```
 
 Defined in: [src/interfaces/idempotency-record.interface.ts:31](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/interfaces/idempotency-record.interface.ts#L31)
@@ -1581,7 +1542,7 @@ The exact value of the `Idempotency-Key` header from the original request.
 ##### responseBody?
 
 ```ts
-optional responseBody?: string;
+responseBody?: string;
 ```
 
 Defined in: [src/interfaces/idempotency-record.interface.ts:40](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/interfaces/idempotency-record.interface.ts#L40)
@@ -1593,7 +1554,7 @@ Opaque versioned replay payload; storage must preserve it unchanged.
 ##### responseHeaders?
 
 ```ts
-optional responseHeaders?: Record<string, string>;
+responseHeaders?: Record<string, string>;
 ```
 
 Defined in: [src/interfaces/idempotency-record.interface.ts:43](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/interfaces/idempotency-record.interface.ts#L43)
@@ -1617,7 +1578,7 @@ Current lifecycle state.
 ##### statusCode?
 
 ```ts
-optional statusCode?: number;
+statusCode?: number;
 ```
 
 Defined in: [src/interfaces/idempotency-record.interface.ts:37](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/interfaces/idempotency-record.interface.ts#L37)
@@ -1695,7 +1656,8 @@ complete(
    key,
    token,
    response,
-ttlSeconds): Promise<MutateResult>;
+   ttlSeconds
+): Promise<MutateResult>;
 ```
 
 Defined in: [src/interfaces/idempotency-storage.interface.ts:119](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/interfaces/idempotency-storage.interface.ts#L119)
@@ -1733,7 +1695,8 @@ RangeError if ttlSeconds is invalid, before ownership or state checks
 create(
    key,
    fingerprint,
-ttlSeconds): Promise<CreateResult>;
+   ttlSeconds
+): Promise<CreateResult>;
 ```
 
 Defined in: [src/interfaces/idempotency-storage.interface.ts:106](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/interfaces/idempotency-storage.interface.ts#L106)
@@ -1840,7 +1803,7 @@ Defined in: [src/interfaces/idempotency-options.interface.ts:272](https://github
 ##### fingerprint?
 
 ```ts
-optional fingerprint?:
+fingerprint?:
   | boolean
   | IdempotencyFingerprintResolver;
 ```
@@ -1858,7 +1821,7 @@ Override the module-level fingerprint setting for this handler.
 ##### keyResolver?
 
 ```ts
-optional keyResolver?: IdempotencyKeyResolver;
+keyResolver?: IdempotencyKeyResolver;
 ```
 
 Defined in: [src/interfaces/idempotency-options.interface.ts:253](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/interfaces/idempotency-options.interface.ts#L253)
@@ -1874,7 +1837,7 @@ Override the module-level key resolver for this handler.
 ##### maxKeyLength?
 
 ```ts
-optional maxKeyLength?: number;
+maxKeyLength?: number;
 ```
 
 Defined in: [src/interfaces/idempotency-options.interface.ts:258](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/interfaces/idempotency-options.interface.ts#L258)
@@ -1890,7 +1853,7 @@ Override the module-level maximum key length for this handler.
 ##### processingTtl?
 
 ```ts
-optional processingTtl?: number;
+processingTtl?: number;
 ```
 
 Defined in: [src/interfaces/idempotency-options.interface.ts:248](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/interfaces/idempotency-options.interface.ts#L248)
@@ -1907,7 +1870,7 @@ Must be an integer from 1 through 2_147_483_647.
 ##### required?
 
 ```ts
-optional required?: boolean;
+required?: boolean;
 ```
 
 Defined in: [src/interfaces/idempotency-options.interface.ts:236](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/interfaces/idempotency-options.interface.ts#L236)
@@ -1931,7 +1894,7 @@ true
 ##### ttl?
 
 ```ts
-optional ttl?: number;
+ttl?: number;
 ```
 
 Defined in: [src/interfaces/idempotency-options.interface.ts:242](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/interfaces/idempotency-options.interface.ts#L242)
@@ -1964,7 +1927,7 @@ Per-handler overrides accepted by the [Idempotent](#api-idempotent) decorator.
 ##### fingerprint?
 
 ```ts
-optional fingerprint?:
+fingerprint?:
   | boolean
   | IdempotencyFingerprintResolver;
 ```
@@ -1978,7 +1941,7 @@ Override the module-level fingerprint setting for this handler.
 ##### keyResolver?
 
 ```ts
-optional keyResolver?: IdempotencyKeyResolver;
+keyResolver?: IdempotencyKeyResolver;
 ```
 
 Defined in: [src/interfaces/idempotency-options.interface.ts:253](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/interfaces/idempotency-options.interface.ts#L253)
@@ -1990,7 +1953,7 @@ Override the module-level key resolver for this handler.
 ##### maxKeyLength?
 
 ```ts
-optional maxKeyLength?: number;
+maxKeyLength?: number;
 ```
 
 Defined in: [src/interfaces/idempotency-options.interface.ts:258](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/interfaces/idempotency-options.interface.ts#L258)
@@ -2002,7 +1965,7 @@ Override the module-level maximum key length for this handler.
 ##### processingTtl?
 
 ```ts
-optional processingTtl?: number;
+processingTtl?: number;
 ```
 
 Defined in: [src/interfaces/idempotency-options.interface.ts:248](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/interfaces/idempotency-options.interface.ts#L248)
@@ -2015,7 +1978,7 @@ Must be an integer from 1 through 2_147_483_647.
 ##### required?
 
 ```ts
-optional required?: boolean;
+required?: boolean;
 ```
 
 Defined in: [src/interfaces/idempotency-options.interface.ts:236](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/interfaces/idempotency-options.interface.ts#L236)
@@ -2035,7 +1998,7 @@ true
 ##### ttl?
 
 ```ts
-optional ttl?: number;
+ttl?: number;
 ```
 
 Defined in: [src/interfaces/idempotency-options.interface.ts:242](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/interfaces/idempotency-options.interface.ts#L242)

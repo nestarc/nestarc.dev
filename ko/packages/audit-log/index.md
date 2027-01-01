@@ -9,9 +9,11 @@ description: "Audit Log 0.9.1로 역할 변경의 요청자와 실행자, 변경
 
 [예제 내려받기](/examples/audit-log-0.9.1.zip) · [기존 앱에 적용하기](/packages/audit-log/adoption) · [API 문서](/api/audit-log/)
 
+새로 설치할 때는 위 예제를 사용하세요. 이전 버전의 파일은 당시 의존성을 유지하므로 최신 패치가 적용되지 않습니다.
+
 ## 한 건의 역할 변경으로 검증하기
 
-Node.js 22.23.4 이상인 22.x 또는 24.22.1 이상인 24.x, npm, Docker Compose가 필요합니다. 예제는 NestJS 12.1.1과 Prisma 7.9.1을 사용합니다. 압축을 풀고 `audit-log-quick-start` 디렉터리에서 실행하세요. 테스트용 PostgreSQL이 로컬 포트 5433을 사용합니다.
+Node.js 22.23.4 이상인 22.x 또는 24.22.1 이상인 24.x, npm, Docker Compose가 필요합니다. 예제는 NestJS 12.8.0과 Prisma 7.10.1을 사용합니다. 압축을 풀고 `audit-log-quick-start` 디렉터리에서 실행하세요. 테스트용 PostgreSQL이 로컬 포트 5433을 사용합니다.
 
 ```sh
 cp .env.example .env

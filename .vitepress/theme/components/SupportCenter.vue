@@ -1,5 +1,5 @@
 <script setup>
-import { computed, nextTick, onMounted, onBeforeUnmount, ref } from 'vue'
+import { computed, inject, nextTick, onMounted, onBeforeUnmount, reactive, ref } from 'vue'
 import { useData } from 'vitepress'
 import { supportProducts, supportProduct } from '../../../data/support-products.mjs'
 import SupportComposer from './SupportComposer.vue'
@@ -11,7 +11,15 @@ import SupportGuestDeletion from './SupportGuestDeletion.vue'
 import './support.css'
 
 const { lang } = useData()
+const router = inject('supportRouter', null)
+const preview = !import.meta.env.SSR && !router
+const active = ref(false)
+const formVersion = ref(0)
 const t = (en, ko) => lang.value === 'ko' ? ko : en
+const introduction = computed(() => t(
+  'Ask about installation, configuration or integration. Sign in with the same GitHub account to read replies.',
+  '설치, 설정, 연동에 관해 문의하세요. 같은 GitHub 계정으로 로그인하면 문의 내역과 답변을 확인할 수 있습니다.',
+))
 const base = '/support-api'
 const phase = ref('loading')
 const user = ref(null)
@@ -26,7 +34,7 @@ const mailboxEnabled = ref(false)
 const mailIntakeOnly = ref(false)
 const mailAddress = ref('')
 const privacy = computed(() => lang.value === 'ko' ? '/ko/support/privacy' : '/support/privacy')
-const emptyCounts = () => ({ open: 0, awaiting: 0, unread: 0, deletion: 0, email: 0 })
+const emptyCounts = () => ({ open: 0, awaiting: 0, unread: 0, deletion: 0, email: 0, failed: 0, uncertain: 0 })
 const counts = ref(emptyCounts())
 const notice = ref('')
 const health = ref(null)
@@ -46,6 +54,25 @@ const focused = ref(false)
 const reading = ref(false)
 const messages = ref(null)
 const detail = ref(null)
+const mailbox = ref(null)
+const drafts = reactive(new Map())
+const dirty = draft => Boolean(draft && (draft.subject.trim() || draft.body.trim() || draft.file))
+const hasDrafts = computed(() => mailbox.value?.hasDrafts || [...drafts.values()].some(dirty))
+function draftFor(id) {
+  if (!drafts.has(id)) drafts.set(id, {
+    file: null, sendEmail: true, body: '', subject: '', category: 'technical',
+    selectedProduct: product.value, requestId: '', email: false,
+  })
+  return drafts.get(id)
+}
+function allowDiscard() {
+  return !hasDrafts.value || window.confirm(t('Discard unsent support drafts?', '작성 중인 문의와 답변을 삭제하고 나가시겠어요?'))
+}
+function guardDrafts(event) {
+  if (!hasDrafts.value) return
+  event.preventDefault()
+  event.returnValue = true
+}
 const selected = computed(() => thread.value?.ticket)
 const canEmailReply = computed(() => mailEnabled.value && user.value?.admin && thread.value?.mail?.state === 'verified')
 const login = computed(() => base + '/login?lang=' + (lang.value === 'ko' ? 'ko' : 'en') +
@@ -57,7 +84,11 @@ const tabs = computed(() => [
 const queues = computed(() => user.value?.admin ? [
   { key: 'awaiting', label: t('Awaiting reply', '답변 대기') },
   { key: 'deletion', label: t('Deletion requests', '삭제 요청') },
-  ...(mailEnabled.value ? [{ key: 'email', label: t('Email', '이메일') }] : []),
+  ...(mailEnabled.value ? [
+    { key: 'email', label: t('Email', '이메일') },
+    { key: 'failed', label: t('Delivery failed', '발송 실패') },
+    { key: 'uncertain', label: t('Delivery unconfirmed', '발송 결과 미확인') },
+  ] : []),
 ] : [{ key: 'unread', label: t('Unread replies', '읽지 않은 답변') }])
 const emptyLabel = computed(() => ({
   open: t('No open cases.', '진행 중인 문의가 없습니다.'),
@@ -66,6 +97,8 @@ const emptyLabel = computed(() => ({
   unread: t('All replies read.', '읽지 않은 답변이 없습니다.'),
   deletion: t('No pending deletion requests.', '대기 중인 삭제 요청이 없습니다.'),
   email: t('No open email inquiries.', '진행 중인 이메일 문의가 없습니다.'),
+  failed: t('No failed deliveries to review.', '확인할 발송 실패가 없습니다.'),
+  uncertain: t('No unconfirmed deliveries to review.', '확인할 미확정 발송이 없습니다.'),
 })[filter.value])
 let searchTimer
 let pollTimer
@@ -106,17 +139,18 @@ function problem(status) {
 
 function clearSession() {
   sessionVersion++
+  // Clear email links and any address or reference typed by the previous user.
+  formVersion.value++
   healthVersion++
   health.value = null
   countVersion++
   listVersion++
   detailVersion++
   clearTimeout(searchTimer)
+  drafts.clear()
   user.value = null
   counts.value = emptyCounts()
-  mailboxEnabled.value = mailEnabled.value = more.value = false
-  mailIntakeOnly.value = false
-  mailAddress.value = ''
+  mailboxEnabled.value = more.value = false
   filter.value = 'open'
   saving.value = notice.value = actionError.value = formError.value = ''
   thread.value = null
@@ -124,6 +158,22 @@ function clearSession() {
   query.value = ''
   creating.value = focused.value = reading.value = loading.value = false
   phase.value = 'guest'
+}
+function publicMailSettings(session) {
+  mailEnabled.value = session.mailEnabled === true
+  mailIntakeOnly.value = !mailEnabled.value && session.mailIntakeOnly === true
+  mailAddress.value = (mailEnabled.value || mailIntakeOnly.value) && typeof session.mailAddress === 'string' &&
+    /^[\w.+-]+@[\w.-]+\.[a-z]{2,}$/i.test(session.mailAddress) ? session.mailAddress : ''
+}
+async function becomeGuest() {
+  clearSession()
+  const version = sessionVersion
+  try {
+    const session = await api('/session')
+    if (version === sessionVersion) publicMailSettings(session)
+  } catch {
+    // Retain only the last known public settings until the next page load.
+  }
 }
 async function api(path, payload) {
   const session = sessionVersion
@@ -141,12 +191,14 @@ async function api(path, payload) {
   }
   const response = await fetch(base + path, options)
   if (session !== sessionVersion) throw 401
-  if (response.status === 401) {
-    clearSession()
+  if (response.status === 401 && path !== '/session') {
+    void becomeGuest()
     error.value = problem(401)
   }
   if (!response.ok) throw response.status
-  return response.status === 204 ? null : response.json()
+  const result = response.status === 204 ? null : await response.json()
+  if (session !== sessionVersion) throw 401
+  return result
 }
 async function connect() {
   const version = ++sessionVersion
@@ -159,10 +211,7 @@ async function connect() {
     if (version !== sessionVersion) return
     user.value = session.user
     mailboxEnabled.value = session.mailboxEnabled === true
-    mailEnabled.value = session.mailEnabled === true
-    mailIntakeOnly.value = !mailEnabled.value && session.mailIntakeOnly === true
-    mailAddress.value = (mailEnabled.value || mailIntakeOnly.value) && typeof session.mailAddress === 'string' &&
-      /^[\w.+-]+@[\w.-]+\.[a-z]{2,}$/i.test(session.mailAddress) ? session.mailAddress : ''
+    publicMailSettings(session)
     phase.value = user.value ? 'ready' : 'guest'
     if (user.value?.admin) checkHealth()
     if (user.value) await list()
@@ -189,10 +238,11 @@ async function confirmInquiry(token, link) {
 }
 
 async function logout() {
+  if (!allowDiscard()) return
   saving.value = 'logout'
   try {
     await api('/logout', {})
-    clearSession()
+    void becomeGuest()
     error.value = ''
   } catch (status) { error.value = problem(status) }
   finally { saving.value = '' }
@@ -266,6 +316,11 @@ function showList() {
   creating.value = false
   formError.value = ''
 }
+function cancelNewCase() {
+  if (dirty(drafts.get('new')) && !window.confirm(t('Discard this draft?', '작성 중인 새 문의를 삭제하시겠어요?'))) return
+  drafts.delete('new')
+  showList()
+}
 function newCase() {
   detailVersion++
   reading.value = false
@@ -293,7 +348,12 @@ async function readCase(id, focus = true, reset = false) {
     if (version !== detailVersion) return
     thread.value = data
     await nextTick()
-    if (messages.value) messages.value.scrollTop = messages.value.scrollHeight
+    if (messages.value) {
+      const review = messages.value.querySelector('[data-review="' + filter.value + '"]')
+      messages.value.scrollTop = review
+        ? review.getBoundingClientRect().top - messages.value.getBoundingClientRect().top + messages.value.scrollTop
+        : messages.value.scrollHeight
+    }
     return version === detailVersion
   } catch (status) {
     if (version !== detailVersion) return
@@ -316,6 +376,8 @@ async function write(fields, action = 'message') {
     const response = await api(path, fields)
     if (session !== sessionVersion) return
     const id = action === 'email' ? selected.value.id : response.id
+    if (action === 'message') drafts.delete(creating.value ? 'new' : id)
+    if (action === 'deletion' && fields.action === 'approve') drafts.delete(id)
     clearTimeout(searchTimer)
     if (action === 'message' || action === 'status') {
       query.value = ''
@@ -352,7 +414,26 @@ function onRestore(event) {
     connect()
   }
 }
-onMounted(() => {
+let previousGuard
+function guardRoute(to) {
+  if (new URL(to, location.href).pathname !== location.pathname && !allowDiscard()) return false
+  return previousGuard?.(to)
+}
+function guardHistory(event) {
+  // Back/forward within VitePress skips onBeforeRouteChange and beforeunload.
+  if (event.navigationType === 'traverse' && event.destination.sameDocument && event.cancelable &&
+    new URL(event.destination.url).pathname !== location.pathname && !allowDiscard()) event.preventDefault()
+}
+onMounted(async () => {
+  if (!router) return
+  active.value = true
+  previousGuard = router.onBeforeRouteChange
+  router.onBeforeRouteChange = guardRoute
+  window.navigation?.addEventListener('navigate', guardHistory)
+  window.addEventListener('beforeunload', guardDrafts)
+  // Consume email fragments only on the live page, before checking the session.
+  await nextTick()
+  if (!active.value) return
   connect()
   pollTimer = setInterval(pollCounts, 60_000)
   healthTimer = setInterval(checkHealth, 300_000)
@@ -361,6 +442,11 @@ onMounted(() => {
   window.addEventListener('pageshow', onRestore)
 })
 onBeforeUnmount(() => {
+  if (!active.value) return
+  active.value = false
+  if (router.onBeforeRouteChange === guardRoute) router.onBeforeRouteChange = previousGuard
+  window.navigation?.removeEventListener('navigate', guardHistory)
+  window.removeEventListener('beforeunload', guardDrafts)
   clearSession()
   clearInterval(pollTimer)
   clearInterval(healthTimer)
@@ -371,9 +457,13 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <main class="sc-root" :class="{ 'sc-focused': focused }">
+  <div v-if="preview">
+    <h1><a href="#support">{{ t('Support', '고객 지원') }}</a></h1>
+    <p>{{ introduction }}</p>
+  </div>
+  <main v-else class="sc-root" :class="{ 'sc-focused': focused }">
     <header class="sc-heading">
-      <h1>{{ t('Support', '고객 지원') }}</h1>
+      <h1 id="support">{{ t('Support', '고객 지원') }}</h1>
       <details v-if="user?.admin && health" class="sc-health" :class="{ 'sc-failure': !health.healthy }">
         <summary>
           <span v-if="health.healthy">{{ t('Services healthy', '서비스 정상') }}</span>
@@ -395,11 +485,11 @@ onBeforeUnmount(() => {
         <button type="button" :disabled="busy" @click="logout">{{ t('Sign out', '로그아웃') }}</button>
       </div>
       <button v-if="user && !user.admin && !creating" class="sc-primary" :disabled="busy" @click="newCase">
-        <span aria-hidden="true">+</span> {{ t('New case', '새 문의') }}
+        <span aria-hidden="true">+</span> {{ dirty(drafts.get('new')) ? t('Resume draft', '이어서 작성') : t('New case', '새 문의') }}
       </button>
     </header>
-    <SupportMailbox v-if="user?.admin && mailboxEnabled" :api="api" />
-    <SupportMailConfirm :enabled="mailEnabled" :user="user" :busy="busy" :confirm="confirmInquiry" />
+    <SupportMailbox v-if="user?.admin && mailboxEnabled" ref="mailbox" :api="api" />
+    <SupportMailConfirm v-if="active" :key="'confirm-' + formVersion" :enabled="mailEnabled" :user="user" :busy="busy" :confirm="confirmInquiry" />
     <div v-if="mailIntakeOnly" class="sc-intake sc-muted">
       <p>
         <strong>{{ t('Staging · Receive-only email test', '스테이징 · 이메일 수신 전용 테스트') }}</strong>
@@ -416,12 +506,14 @@ onBeforeUnmount(() => {
       {{ t('Prefer email? Write to', '이메일 문의는') }}
       <a :href="'mailto:' + mailAddress">{{ mailAddress }}</a>{{ t(' and confirm the link we send you.', '로 보내고 회신으로 받은 링크에서 문의를 확인하세요.') }}
     </p>
-    <SupportGuestDeletion :enabled="mailEnabled" :show-entry="!user?.admin && !focused" :api="api" />
+    <SupportGuestDeletion v-if="active" :key="'delete-' + formVersion" :enabled="mailEnabled" :show-entry="!user?.admin && !focused" :api="api" />
     <div v-if="user" role="status" aria-live="polite">
       <div v-if="notice" class="sc-notice">
         <span v-if="notice === 'unread'">{{ t('New replies in your inbox.', '새 답변이 도착했습니다.') }}</span>
         <span v-else-if="notice === 'awaiting'">{{ t('New cases or replies to review.', '확인할 새 문의 또는 답변이 있습니다.') }}</span>
         <span v-else-if="notice === 'email'">{{ t('New email inquiries.', '새 이메일 문의가 있습니다.') }}</span>
+        <span v-else-if="notice === 'failed'">{{ t('Email delivery failed. Review the case.', '발송에 실패한 답변을 확인하세요.') }}</span>
+        <span v-else-if="notice === 'uncertain'">{{ t('Check unconfirmed email deliveries.', '발송 결과를 확인할 답변이 있습니다.') }}</span>
         <span v-else>{{ t('New deletion requests to review.', '새로운 삭제 요청이 있습니다.') }}</span>
         <button type="button" :disabled="busy || loading || reading" @click="refresh">{{ t('Refresh', '새로고침') }}</button>
       </div>
@@ -430,7 +522,7 @@ onBeforeUnmount(() => {
     <div v-if="phase !== 'ready'" class="sc-welcome">
       <div>
         <h2>{{ t('Your private support inbox', '나만의 비공개 문의함') }}</h2>
-        <p>{{ t('Ask about installation, configuration or integration. Sign in with the same GitHub account to read replies.', '설치, 설정, 연동에 관해 문의하세요. 같은 GitHub 계정으로 로그인하면 문의 내역과 답변을 확인할 수 있습니다.') }}</p>
+        <p>{{ introduction }}</p>
         <button v-if="phase === 'guest'" class="sc-primary" :disabled="busy" @click="signIn">
           <span class="vpi-social-github" aria-hidden="true" />{{ t('Sign in with GitHub', 'GitHub로 로그인') }}
         </button>
@@ -476,6 +568,7 @@ onBeforeUnmount(() => {
           <button v-for="row in rows" :key="row.id" class="sc-row" :disabled="busy"
             :aria-current="!creating && selected?.id === row.id ? 'true' : undefined" @click="openCase(row)">
             <strong>{{ row.subject }}</strong>
+            <small v-if="dirty(drafts.get(row.id))" class="sc-staff">{{ t('Draft', '작성 중') }}</small>
             <small v-if="row.deletionApprovedAt" class="sc-muted">{{ t('Queued for deletion', '삭제 예정') }}</small>
             <small v-else-if="row.deletionRequestedAt" class="sc-muted">{{ t('Deletion requested', '삭제 요청 중') }}</small>
             <small v-if="!user.admin && row.unread" class="sc-unread">{{ t('Unread reply', '읽지 않은 답변') }}</small>
@@ -495,8 +588,8 @@ onBeforeUnmount(() => {
       </aside>
       <section ref="detail" class="sc-detail" :aria-busy="reading">
         <button v-if="focused && !creating" class="sc-back" :disabled="busy" @click="showList">← {{ t('All cases', '문의 목록') }}</button>
-        <SupportComposer v-if="creating" key="new" :product="product" :busy="busy" :error="formError"
-          creating :sending="saving === 'message'" @submit="write" @cancel="showList" />
+        <SupportComposer v-if="creating" key="new" :draft="draftFor('new')" :busy="busy" :error="formError"
+          creating :sending="saving === 'message'" @submit="write" @cancel="cancelNewCase" />
         <template v-else-if="thread">
           <div class="sc-subject">
             <h2>{{ selected.subject }}</h2>
@@ -523,12 +616,21 @@ onBeforeUnmount(() => {
             :busy="busy || reading" @change="write" />
           <p v-if="actionError" class="sc-warning" role="alert">{{ actionError }}</p>
           <div ref="messages" class="sc-messages">
-            <article v-for="message in thread.messages" :key="message.id">
+            <article v-for="message in thread.messages" :key="message.id"
+              :data-review="!message.deliveryReviewedAt && ['failed', 'uncertain'].includes(message.delivery) ? message.delivery : undefined">
               <header>
                 <strong :class="{ 'sc-staff': message.role === 'admin' }">{{ message.role === 'admin' ? t('Nestarc Support', 'Nestarc 지원팀') : selected.channel === 'email' ? t('Customer', '문의자') : '@' + message.author }}</strong>
                 <time :datetime="new Date(message.createdAt).toISOString()" :title="new Date(message.createdAt).toLocaleString()">{{ dateLabel(message.createdAt) }}</time>
               </header>
               <p>{{ message.body }}</p>
+              <div v-if="user.admin && ['failed', 'uncertain'].includes(message.delivery)" class="sc-delivery">
+                <span>{{ message.delivery === 'failed' ? t('Delivery failed', '발송 실패') :
+                  t('Delivery unconfirmed. Check before resending.', '발송 결과 미확인. 다시 보내기 전에 확인하세요.') }}</span>
+                <span v-if="message.deliveryReviewedAt">{{ t('Reviewed', '확인 완료') }} · {{ dateLabel(message.deliveryReviewedAt) }}</span>
+                <button v-else type="button" :disabled="busy || reading" @click="write({ messageId: message.id }, 'delivery')">
+                  {{ t('Mark reviewed', '확인 완료로 표시') }}
+                </button>
+              </div>
               <a v-if="message.attachment && !selected.deletionApprovedAt" :href="base + '/cases/' + selected.id + '/files/' + message.id"
                 :download="message.attachment.name" target="_blank" rel="noreferrer">
                 ↓ {{ message.attachment.name }} ({{ Math.ceil(message.attachment.size / 1024) }} KB)
@@ -540,7 +642,7 @@ onBeforeUnmount(() => {
             {{ t('This customer can only receive email replies. Email delivery is currently unavailable.', '이 고객은 이메일로만 답변을 받을 수 있습니다. 현재 이메일을 보낼 수 없습니다.') }}
           </p>
           <SupportComposer v-else-if="selected.status === 'open' && !selected.deletionApprovedAt"
-            :email-reply="canEmailReply" :email-only="selected.emailOnly"
+            :draft="draftFor(selected.id)" :email-reply="canEmailReply" :email-only="selected.emailOnly"
             :key="'reply-' + selected.id" :busy="busy || reading" :sending="saving === 'message'" :error="formError" @submit="write" />
           <p v-else-if="!selected.deletionApprovedAt" class="sc-muted">
             {{ t('Reopen this case to continue the conversation.', '답변을 추가하려면 문의를 다시 여세요.') }}

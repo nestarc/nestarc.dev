@@ -24,20 +24,88 @@ Review new public entry points before updating the allowed output files.
 Removing current files does not remove previously published commits or upstream release
 copies. Git history cleanup is a separate operation.
 
+## Local checks
+
+Use the Node.js version in [`.node-version`](.node-version) (24.23.0) with
+npm 11.21.3. The build also checks the supported 22.x line from `package.json`.
+The site type check uses TypeScript 6.0.3. Consumer examples have independent
+locks and compile against their own TypeScript versions.
+
+```sh
+npm ci --ignore-scripts --strict-peer-deps --no-audit
+npm run docs:check
+npm run support:check:local
+npm exec -- playwright install --only-shell chromium
+npm run test:browser
+```
+
+`docs:check` includes `vue-tsc --noEmit` for the site config and theme, support
+tests, publication and catalog checks, API validation, the static build,
+rendered routes, links, search coverage and adoption queries. The browser
+suite uses the built site with intercepted requests, including simulated
+customer and staff sessions. Rebuild before testing browser changes.
+`npm run docs:dev` serves icons locally and refreshes the index when existing
+pages change. Restart it after adding a page or changing whether an excluded
+page is published. Revisit [dev-assets.mts](.vitepress/dev-assets.mts) with
+VitePress upgrades. The production search index uses VitePress's build step.
+
+Use Python 3, Git, unzip and registry access for the release and example checks.
+`dependencies:check` audits the site, the guide lock and manifests **inside**
+the three current downloads. It also resolves fresh lockfiles from the
+[package installation pages and selected walkthroughs](scripts/guide-example/installs.mjs)
+using exact names and versions parsed from Markdown. Each package gets its own
+consumer on Node 24. The check covers the first installation with NestJS 11,
+the Prisma 7 examples, and the Prisma 6 and BullMQ combinations documented for
+RBAC, Jobs and asynchronous delivery. High or critical findings fail the check.
+Use Node 24 for this command because the RAG example requires it in our matrix.
+The [BullMQ 5 notes](packages/jobs/installation.md#bullmq-dependencies) explain
+the remaining cron-parser advisory.
+`guide:check` extracts the multi-tenant guide and compiles its code with strict
+consumer settings. For database tests use Docker, or set `EXAMPLE_POSTGRES=native`
+with `initdb`, `pg_ctl` and `createdb` on PATH. Each run creates a temporary
+loopback-only database server and removes it on exit.
+
+```sh
+npm run dependencies:check
+npm run guide:check
+for example in api-keys audit-log soft-delete guide actions; do
+  bash scripts/verify-example.sh "$example" || exit 1
+done
+```
+
+Review the Vite and PostCSS overrides with each VitePress upgrade, and the
+scoped `ws` override with Miniflare upgrades. Recheck the default theme controls
+in [theme-labels.mts](.vitepress/theme-labels.mts) if VitePress changes its
+templates. The TypeDoc dependency on [minimatch 10](https://github.com/advisories/GHSA-c859-jr93-m5j4)
+still needs an upstream update. Forcing minimatch 11 removes `matchOne` used
+by this generator. Recheck the full reference when updating TypeDoc.
+
 ## Package metadata
 
 [`data/package-catalog.mjs`](./data/package-catalog.mjs) is the source of truth for package names, repositories, versions, support and API status, navigation groups, adoption stages, and catalog copy. Update the catalog and generated API reference in the same change:
 
 ```bash
-npm ci
+npm ci --ignore-scripts --strict-peer-deps --no-audit
 npm run catalog:releases
+npm run adoption:release
 npm run api:generate
 npm run docs:check
 ```
 
 `catalog:releases` compares the pinned catalog versions with npm's `latest` dist-tags without changing generation inputs. `docs:check` validates the catalog schema and repository routes, verifies generated API provenance and local links, builds the site, and checks the rendered output.
 
-After building, run `npm exec -- playwright install chromium` once and `npm run test:browser` to check both homepages' SaaS links before and after Vue mounts, and verify both language versions of the product catalog. These tests serve the local build and intercept network requests.
+The generator checks each release's TypeScript source. Keep `types: ["node"]` in
+the TypeDoc base settings so inherited members remain visible. `@types/express`
+supplies the missing middleware types for Soft Delete 0.7.7. The generator
+accepts TypeScript 6 deprecations in immutable releases that use `baseUrl`
+or Node 10 module resolution. Revisit these settings before migrating to
+TypeScript 7. Check source links, heading anchors and package
+metadata after each generator update. The scheduled generation job runs on
+`main` with read-only access and checks the site and browser suite before
+uploading an API-only patch. A separate job checks the base commit and file
+paths and opens a review branch and pull request. Enable [pull request creation
+for GitHub Actions](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository)
+where permitted. Verify required checks on the proposed branch before merging.
 
 [Actions 0.2.0](./packages/actions/index.md) publishes npm SLSA provenance.
 Run `npm run api:generate -- actions` to verify the registry signature, package digest
@@ -207,7 +275,12 @@ numeric administrator allowlist takes effect on the next authenticated request.
 
 ### Local preview
 
-Use Node.js 22.13+ or 24. Create a development GitHub OAuth app with homepage
+For a credential-free integration check, run `npm run support:check:local`.
+It upgrades an isolated D1 database with a pre-existing case, submits a duplicate
+upload to local R2, verifies the retained attachment and tests cleanup. The check
+uses Wrangler's local bindings and discards the temporary state.
+
+For interactive preview use the Node.js version above. Create a development GitHub OAuth app with homepage
 `http://127.0.0.1:8788` and callback `http://127.0.0.1:8788/support-api/callback`.
 Set `SUPPORT_GITHUB_CLIENT_ID`, `SUPPORT_GITHUB_CLIENT_SECRET` and `SUPPORT_ADMIN_IDS`
 in an ignored `.dev.vars` at the repository root. Keep secrets out of `VITE_*` values.
@@ -215,7 +288,7 @@ Administrator IDs are comma-separated numeric GitHub account IDs. An empty list 
 no administrator access. Do not run a public development server with local secrets.
 
 ```sh
-npm ci
+npm ci --ignore-scripts --strict-peer-deps --no-audit
 npm run support:test
 npm run docs:build
 npm run support:migrate:local
@@ -233,8 +306,18 @@ see it in lists or be able to fetch the case or attachment by URL.
 
 ### Cloudflare Pages configuration
 
-Keep the existing build output at `.vitepress/dist`. Use a Pages Functions compatibility
-date of 2026-06-01 or newer. Configure [Pages bindings](https://developers.cloudflare.com/pages/functions/bindings/)
+Apply migrations through [0009_support_recovery.sql](migrations/0009_support_recovery.sql)
+**before deploying Pages, retention or email Workers**, including for web-only sites.
+Use the local database first. On staging, verify migration history, a file upload and
+download, a duplicated request, dry-run cleanup and email review before production.
+The new columns are nullable, and older builds can read the expanded schema. On rollback
+retain the tables and queues, inspect pending work and resume recovery with the updated
+Workers. Existing web-only sites can keep email disabled.
+
+Keep the existing build output at `.vitepress/dist`. Use Node.js 24.23.0 for builds.
+The example Workers and local checks use the compatibility date 2026-06-01.
+Test changes to this date on staging with the same bindings before production.
+Configure [Pages bindings](https://developers.cloudflare.com/pages/functions/bindings/)
 separately for each environment and allow only its intended HTTPS origin.
 
 | Name | Configuration |
@@ -249,7 +332,7 @@ separately for each environment and allow only its intended HTTPS origin.
 Register the same origin plus `/support-api/callback` as the OAuth callback.
 Use a separate stable preview hostname and preview bindings for testing. Keep production
 secrets out of untrusted preview builds. The file `wrangler.support.local.jsonc` is for
-local migrations only. For a new remote database, run the SQL files once in order in
+local testing only. For a new remote database, run the SQL files once in order in
 that database's D1 console, or use a private Wrangler configuration with the real database
 ID and D1 migration tracking. Confirm the selected target before applying any migrations.
 Check the signed-out session endpoint returns `{"user":null}` and the login flow succeeds
@@ -296,8 +379,15 @@ the clock for retained content. Staff approval of a deletion request makes the e
 its files eligible immediately, regardless of case status or age.
 
 Each run detaches up to 50 files, removes up to 50 cases with no remaining attachments and
-processes up to 50 queued R2 deletions. A backlog or a failed run can delay removal. The job
+retires up to 50 upload reservations older than 24 hours. It processes up to 50 queued R2
+deletions in total. A backlog or a failed run can delay removal. The job
 retries failed R2 deletions by opaque key and cascades case deletion to audit and purchase rows.
+Each upload reserves its own key before the R2 write. Committing its message retires the
+reservation in the same D1 transaction. Only abandoned reservations queue deletion. Never
+delete an object solely because the client lost a response. Repeating a web submission
+with the same account, request UUID and content returns the existing case while its
+message is retained. A conflicting reuse returns 409. Drafts and UUIDs live in memory
+on the support page and are cleared on sign-out, session expiry or leaving the page.
 Check queue length and schedule more frequent runs if a backlog develops. After a restore,
 reconcile deleted data and outstanding file removals before exposing the restored database.
 
@@ -366,7 +456,7 @@ node --test test/support-restore.test.mjs
 ### Optional support by email
 
 The Pages API and the separate email Worker share one D1 database per environment.
-Apply migrations through `0008_support_mailbox.sql` before enabling these Pages and Worker builds. Existing web-only sites can keep email disabled.
+Follow the [migration order](#cloudflare-pages-configuration) above.
 Use [the Worker example](wrangler.support-mail.example.jsonc) in a private deployment
 directory with the support sources and locked dependencies. Keep HTTP routes disabled. Bind private R2 as SUPPORT_FILES on the Worker when enabling the operator mailbox.
 
@@ -390,6 +480,14 @@ The original is encrypted under a separate R2 prefix (`mailbox/`). Metadata
 and replies are encrypted in D1. Only the designated operator can access this
 inbox or authorize a reply to the authenticated sender. Treat downloaded mail
 as untrusted. There is no automatic purge for operational correspondence.
+The Worker stages encrypted metadata in `support_mailbox_pending` before writing R2.
+Every scheduled run checks up to five due uploads starting after five minutes. It
+publishes metadata for stored originals and retires missing uploads after 24 hours.
+For a private inventory after migration or restore, call `reviewMailboxOriginals(env)`
+in [mailbox-storage.js](support-server/mailbox-storage.js) and pass each returned
+`cursor` into the next call until it is null. Investigate untracked IDs and unexpected
+keys against the restricted removal log. The check reads no bodies, makes no changes
+and has no HTTP route. Resolve pending work before manual removals.
 For an approved manual removal, delete the specific R2 object for the message
 ID and remove its D1 mailbox row, which also removes the reply history.
 
@@ -422,8 +520,11 @@ or re-verification before rotation. Do not add email sending to Pages.
    the subject when replying. A matching sender and opaque case tag are required.
    Replying with only `STOP` removes the contact and cancels pending deliveries.
    Approving case deletion also removes the contact.
-5. For an unlinked email case the confirmation and replies use the same
-   `[N-…]` reference. Customers enter this reference and the sender address
+5. A new inquiry keeps its initial `[N-…]` reference when confirmed with or without
+   GitHub. For previously linked inquiries whose original reference changed, use
+   the latest staff email subject or manage contact preferences while signed in.
+   Replacing or removing a contact invalidates its reply reference. For an
+   unlinked email case, customers enter the reference and the sender address
    on the support page to request a 15-minute single-use link. A separate
    confirmation POST submits or cancels the request. Only staff can approve it
    in the existing deletion queue. The same flow works on closed cases and
@@ -433,7 +534,11 @@ or re-verification before rotation. Do not add email sending to Pages.
 6. A sent status means the [Cloudflare API](https://developers.cloudflare.com/email-service/api/send-emails/workers-api/)
    accepted the message. Check actual delivery and bounce events in the Email
    Service activity log. Rate limits and service setup delays have bounded retries.
-   Review unknown outcomes before resending. The scheduled handler cleans up expired
+   The **Delivery failed** and **Delivery unconfirmed** filters count cases with
+   unreviewed replies, including closed cases and earlier attempts. Verify each
+   outcome before resending. **Mark reviewed** records the staff ID and time on
+   the attempt without sending mail or changing its outcome.
+   The scheduled handler cleans up expired
    intake, verification codes, deduplication identifiers and rate counters.
 
 For rollback, route incoming mail to the approved fallback first. Stop the delivery

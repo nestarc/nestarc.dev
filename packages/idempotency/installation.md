@@ -17,7 +17,7 @@ Use Node.js **22 or 24**. Match `@nestjs/common`, `@nestjs/core` and the Nest Ex
 | `^12.7.2` | 5.9.3 | `module` and `moduleResolution` both set to `NodeNext`. Use a current Node 22 or 24 release with synchronous ESM loading enabled. |
 
 ```bash
-npm install --save-exact @nestarc/idempotency@1.2.0
+npm install --save-exact --strict-peer-deps @nestarc/idempotency@1.2.0
 
 # Only if using Redis:
 npm install 'ioredis@^5'

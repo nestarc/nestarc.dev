@@ -409,17 +409,28 @@ test('pins TypeDoc links to prefixed HTML anchors without replacing heading IDs'
   assert.equal(config.useHTMLAnchors, true)
   assert.notEqual(config.useCustomAnchors, true)
   assert.equal(config.anchorPrefix, 'api-')
+  assert.deepEqual(config.compilerOptions.types, ['node'], 'Keep inherited Node error anchors with TypeScript 6')
+  assert.notEqual(config.skipErrorChecking, true)
+  const generator = await readFile(path.join(rootDir, 'scripts/generate-api-docs.sh'), 'utf8')
+  assert.doesNotMatch(generator, /--skipErrorChecking\b/)
 })
 
-test('API generation workflow rebases and validates against current main before push', async () => {
+test('API generation validates without write access and proposes only the checked API patch', async () => {
   const workflow = await readFile(
     path.join(rootDir, '.github', 'workflows', 'generate-api-docs.yml'),
     'utf8',
   )
-  assert.match(workflow, /ref: main/)
-  assert.match(workflow, /git rebase origin\/main/)
-  assert.match(workflow, /npm run docs:check/)
-  assert.match(workflow, /git push origin HEAD:main/)
+  const [generate, propose] = workflow.split('\n  propose:')
+  assert.match(generate, /ref: main/)
+  assert.match(generate, /contents: read/)
+  assert.doesNotMatch(generate, /contents: write/)
+  assert.match(generate, /npm run adoption:release/)
+  assert.match(generate, /npm run docs:check/)
+  assert.match(generate, /npm run test:browser/)
+  assert.match(propose, /git rev-parse HEAD\)" != "\$EXPECTED_BASE"/)
+  assert.match(propose, /git apply --index --include='api\/\*\*'/)
+  assert.match(propose, /gh pr create --base main/)
+  assert.doesNotMatch(propose, /npm (ci|run|install)|git push .+HEAD:main/)
 })
 
 test('API generation verifies trusted-publisher artifacts before reading SLSA provenance', async () => {

@@ -7,7 +7,7 @@ description: "Compare existing controls, direct PostgreSQL RLS and Tenancy. Test
 
 # Tenant isolation in NestJS and Prisma with PostgreSQL RLS
 
-If a Prisma query omits the company filter, can a customer see another company’s orders? Try that query using the application role and two companies with known orders. Repeat the test for writes.
+If a Prisma query omits the company filter, can a customer see another company’s orders? Test tenant isolation in Postgres with the application role and two companies with known orders. Repeat the test for writes.
 
 [`@nestarc/tenancy@0.18.0`](/packages/tenancy/) · Supported · 2027-01-01 · [Decision data (JSON)](/adoption/v1/tenancy/0.18.0.json)
 
@@ -45,6 +45,7 @@ Check the lockfile and optional peers in both directions. Use NodeNext for NestJ
 
 - `@nestarc/soft-delete@0.7.5` → `^0.15.0 || ^0.16.0`
 - `@nestarc/soft-delete@0.7.6` → `^0.15.0 || ^0.16.0`
+- `@nestarc/soft-delete@0.7.7` → `^0.15.0 || ^0.16.0 || ^0.18.0`
 - `@nestarc/inbox@0.2.0` → `^0.16.2`
 - `@nestarc/inbox@0.2.2` → `^0.16.2 || ^0.18.0`
 

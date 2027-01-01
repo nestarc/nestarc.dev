@@ -71,6 +71,45 @@ test('email-only inquiries require a deliverable text reply and respect STOP eve
   assert.equal(f.sql.prepare("SELECT count(*) n FROM support_audit_events WHERE action = 'reply'").get().n, 1)
 })
 
+test('staff can review failed and uncertain replies independently even after a later success', async t => {
+  const f = fixture(t)
+  const path = await inboundCase(f, true)
+  const send = t.mock.method(f.env.SUPPORT_EMAIL, 'send')
+  const answer = async body => {
+    await success(await f.request(2, path + '/replies', form({ body, sendEmail: 'yes' })))
+    await f.flush()
+  }
+  send.mock.mockImplementationOnce(async () => { throw new Error('Timeout') })
+  await answer('Unconfirmed')
+  send.mock.mockImplementationOnce(async () => { throw Object.assign(new Error(), { code: 'E_FAILURE' }) })
+  await answer('Failed')
+  await answer('Delivered')
+  const counts = async user => success(await f.request(user, '/counts'))
+  assert.equal((await counts(1)).uncertain, undefined)
+  assert.equal((await counts(2)).uncertain, 1)
+  assert.equal((await counts(2)).failed, 1)
+  for (const filter of ['failed', 'uncertain']) {
+    const list = '/cases?filter=' + filter
+    assert.equal((await f.request(1, list)).status, 400)
+    assert.equal((await success(await f.request(2, list))).cases.length, 1)
+  }
+  const thread = await success(await f.request(2, path))
+  assert.deepEqual(thread.messages.map(m => m.delivery), [undefined, 'uncertain', 'failed', 'sent'])
+  assert.ok((await success(await f.request(1, path))).messages.every(m => !('delivery' in m)))
+  const review = (user, index) => f.request(user, path + '/delivery', { messageId: thread.messages[index].id })
+  assert.equal((await review(1, 1)).status, 403)
+  assert.equal((await review(2, 3)).status, 409)
+  assert.equal((await review(2, 1)).status, 200)
+  assert.equal((await counts(2)).uncertain, 0)
+  assert.equal((await counts(2)).failed, 1)
+  const reviewed = (await success(await f.request(2, path))).messages[1]
+  assert.equal(reviewed.delivery, 'uncertain')
+  assert.ok(reviewed.deliveryReviewedAt)
+  assert.equal((await review(2, 2)).status, 200)
+  await f.flush()
+  assert.equal(send.mock.callCount(), 3)
+})
+
 test('a linked email inquiry can receive website-only replies with attachments', async t => {
   const f = fixture(t)
   const path = await inboundCase(f, true)

@@ -24,12 +24,13 @@ npm ls @nestarc/tenancy @nestjs/common @nestjs/core @prisma/client prisma
 
 No other Nestarc package is required. The root and `@nestarc/tenancy/testing` entry points compile with `skipLibCheck: false` without the optional OpenTelemetry, cache or event packages. If you import `@nestarc/tenancy/cache`, [install the cache peers](./caching) for your NestJS version.
 
-If you are adding Prisma to the application, install the versions used by the runnable example.
+If you are adding Prisma, apply the [Prisma 7.10.1 npm overrides](/guide/prisma-7#install-the-postgresql-adapter) before installing the client and CLI.
 
 ```bash
 npm install --save-exact @nestarc/tenancy@0.18.0 @prisma/client@7.10.1 @prisma/adapter-pg@7.10.1
-npm install pg dotenv
+npm install --save-exact pg@8.23.1 dotenv@17.4.1
 npm install --save-dev --save-exact prisma@7.10.1
+npm audit --include=dev
 ```
 
 The 0.16.2 security update requires upgrading the actual Node binary used by the application, containers, and workers. Installing the npm package does not patch Node's embedded decoder. Update the application's own `body-parser` dependency graph to at least **1.20.9** on the 1.x line or **2.4.0** on the 2.x line, keeping each major compatible with its caller; the source repository's overrides do not propagate to consumers. Check the resolved versions with `npm ls body-parser --all`.

@@ -55,7 +55,7 @@ Defined in: [src/integrations/audit-log.ts:8](https://github.com/nestarc/rbac/bl
 ##### source?
 
 ```ts
-optional source?: string;
+source?: string;
 ```
 
 Defined in: [src/integrations/audit-log.ts:9](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/integrations/audit-log.ts#L9)
@@ -80,4 +80,4 @@ Defined in: [src/integrations/audit-log.ts:55](https://github.com/nestarc/rbac/b
 
 #### Returns
 
-[`RbacAuditLogger`](../index.md#rbacauditlogger)
+[`RbacAuditLogger`](../index.md#api-rbacauditlogger)

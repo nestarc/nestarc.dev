@@ -10,7 +10,7 @@ These instructions cover published **0.3.0**. Existing 0.2.0 applications should
 ## Install
 
 ```bash
-npm install @nestarc/data-subject@0.3.0
+npm install --save-exact --strict-peer-deps @nestarc/data-subject@0.3.0
 ```
 
 ## Compatibility
@@ -75,9 +75,11 @@ export default defineConfig({
 });
 ```
 
+The release matrix above records 7.10.0. For a new installation, apply the [Prisma 7.10.1 npm overrides](/guide/prisma-7#install-the-postgresql-adapter) and use the matching patch versions below.
+
 ```bash
-npm install @prisma/client@7.10.0 @prisma/adapter-pg@7.10.0 pg
-npm install --save-dev prisma@7.10.0
+npm install --save-exact --strict-peer-deps @prisma/client@7.10.1 @prisma/adapter-pg@7.10.1 pg@8.23.1
+npm install --save-dev --save-exact --strict-peer-deps prisma@7.10.1
 npx prisma generate
 ```
 

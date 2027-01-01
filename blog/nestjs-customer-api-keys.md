@@ -4,7 +4,7 @@ date: 2026-11-15
 description: "Open one tenant-scoped reports endpoint with @nestarc/api-keys. Run the NestJS and Prisma example, then verify scopes, revocation, and key rotation."
 author: nestarc
 reviewed: 2026-11-15
-versionScope: "@nestarc/api-keys 0.4.0 (Preview); runnable example pins NestJS 11.2.10 and Prisma 7.10.1 with PostgreSQL; Node.js 24.x"
+versionScope: "@nestarc/api-keys 0.4.0 (Preview); runnable example pins NestJS 11.2.16 and Prisma 7.10.1 with PostgreSQL; Node.js 24.x"
 ---
 
 # Add Customer API Keys to an Existing NestJS App

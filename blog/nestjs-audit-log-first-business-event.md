@@ -4,7 +4,7 @@ date: 2026-09-29
 description: "Add a role-change event to an existing NestJS and Prisma transaction. Try audit-log 0.9.1, verify the record and rollback, then expand coverage."
 author: nestarc
 reviewed: 2026-12-18
-versionScope: "@nestarc/audit-log 0.9.1, runnable example with NestJS 12.1.1, Prisma 7.9.1, PostgreSQL and Node.js ^22.23.4 || ^24.22.1"
+versionScope: "@nestarc/audit-log 0.9.1, runnable example with NestJS 12.8.0, Prisma 7.10.1, PostgreSQL and Node.js ^22.23.4 || ^24.22.1"
 ---
 
 # Start Your NestJS Audit Trail with One Business Event
@@ -47,7 +47,7 @@ A manual event uses the metadata your application supplies. It does not compute 
 
 ## Run one event before changing your app
 
-The [downloadable example](/examples/audit-log-0.9.1.zip) pins the published **0.9.1** package, NestJS **12.1.1** and Prisma **7.9.1**. It includes source, migrations and a lockfile. You need Node.js **22.23.4+ within 22.x or 24.22.1+ within 24.x**, npm, and Docker Compose. The included disposable PostgreSQL database uses local port **5433**.
+The [downloadable example](/examples/audit-log-0.9.1.zip) pins the published **0.9.1** package, NestJS **12.8.0** and Prisma **7.10.1**. It includes source, migrations and a lockfile. You need Node.js **22.23.4+ within 22.x or 24.22.1+ within 24.x**, npm, and Docker Compose. The included disposable PostgreSQL database uses local port **5433**.
 
 Run these commands in a new directory:
 

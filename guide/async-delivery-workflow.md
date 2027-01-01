@@ -41,7 +41,9 @@ Use the common supported runtime across the whole path:
 | jobs | 0.4.2 | Node 22 or 24; NestJS 10 or 11 |
 | webhook | 0.13.3 | Node 20+, NestJS 10 or 11, Prisma 5, 6, or 7 |
 
-Deploy this reference on **Node ^22.23.4 or ^24.22.1, NestJS 10 or 11, Prisma 6, PostgreSQL, Redis, and BullMQ ^5.76.2**. This pinned package set also supports Prisma 7; follow [Prisma 7 Setup](/guide/prisma-7) to replace this guide's legacy client construction with explicit generated output and a matching PostgreSQL adapter. The BullMQ backend is used because an in-memory job can disappear after the outbox row is already marked `SENT`.
+Deploy this reference on **Node ^22.23.4 or ^24.22.1, NestJS 11, Prisma 6, PostgreSQL, Redis, and BullMQ ^5.76.2**. The table records published peer ranges. Existing NestJS 10 applications should review the [NestJS core advisory](https://github.com/advisories/GHSA-36xv-jgw5-4q75) and upgrade the application and workers together.
+
+This pinned package set also supports Prisma 7. Follow [Prisma 7 Setup](/guide/prisma-7) to replace this guide's legacy client construction with explicit generated output and a matching PostgreSQL adapter. The BullMQ backend is used because an in-memory job can disappear after the outbox row is already marked `SENT`.
 
 This recipe retains its Tenancy 0.16.1 and Idempotency 1.0.0 pins. Apply the Node and application-owned HTTP parser updates in the [0.16.2 upgrade sequence](/packages/tenancy/migration#upgrade-to-0-16-2) independently of that pin, including API processes and workers. Before adopting Tenancy 0.17.0 or Idempotency 1.2.0, review resource-key separators, [migrate interactive transactions](/packages/tenancy/migration#upgrade-to-0-17-0) and check the replay scope. The [new PostgreSQL lease helpers](/packages/idempotency/storage#guard-postgresql-writes) do not apply to this recipe's Redis adapter. Rerun the workflow checks against the resulting lockfile.
 
@@ -70,14 +72,15 @@ An adopted/deduped v0.2 BullMQ job also keeps the attempts and backoff options w
 Version 0.3 also rejects a BullMQ namespace containing `.`. A dotted-namespace deployment must drain or explicitly migrate its queues and switch to a dot-free namespace before any 0.3 process starts; changing the namespace changes both queue names and the Redis identity keyspace. Dots in job types remain supported.
 :::
 
-Install the exact workflow tuple and its runtime peers. These pins describe this recipe; the [adoption roadmap](/guide/adoption-roadmap) lists the latest standalone package releases:
+Install the workflow packages in an existing NestJS 11 app with `@nestjs/schedule@^5`. Merge the [Prisma 6.19.3 npm overrides](/guide/prisma-7#existing-prisma-6-projects) and [BullMQ npm override](/packages/jobs/installation#bullmq-dependencies) into your project first. Review the repeat scheduling limitation even if you use BullMQ only for one-off tasks. These versions apply to this recipe. See the [adoption roadmap](/guide/adoption-roadmap) for current standalone releases.
 
 ```bash
-npm install @nestarc/idempotency@1.0.0 @nestarc/tenancy@0.16.1 \
+npm install --save-exact --strict-peer-deps @nestarc/idempotency@1.0.0 @nestarc/tenancy@0.16.1 \
   @nestarc/outbox@0.4.1 @nestarc/jobs@0.4.2 @nestarc/webhook@0.13.3 \
-  @nestjs/config @nestjs/schedule@^5
-npm install @prisma/client@^6 bullmq@^5.76.2 ioredis@^5 pg dotenv
-npm install --save-dev prisma@^6
+  @nestjs/config@4.0.4 @nestjs/schedule@5.0.1 @prisma/client@6.19.3 \
+  bullmq@5.81.6 ioredis@5.11.1 pg@8.23.1 dotenv@17.4.1
+npm install --save-dev --save-exact --strict-peer-deps prisma@6.19.3
+npm audit --include=dev --audit-level=high
 ```
 
 ## What Each Success State Means
@@ -1141,7 +1144,7 @@ For a receiver using Inbox, deliver the same signed event twice and use the [han
 
 ## Production Checklist
 
-- [ ] The deployed runtime uses Node `^22.23.4 || ^24.22.1`, NestJS 10 or 11, Prisma 6; application HTTP parsers are patched even while tenancy remains pinned to 0.16.1.
+- [ ] The deployed runtime uses Node `^22.23.4 || ^24.22.1`, NestJS 11 and Prisma 6. Application HTTP parsers are patched even while tenancy remains pinned to 0.16.1.
 - [ ] Database/Redis connections authenticate over verified TLS; credentials come from a secret manager and Redis ACLs are workload-specific.
 - [ ] Migrations use a schema-owner URL; API, relay, publisher, delivery, and admin paths use separate restricted roles.
 - [ ] `orders` RLS is enabled and forced; both write and fallback read run through `tenancyTransaction()`.

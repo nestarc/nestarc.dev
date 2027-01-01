@@ -20,6 +20,9 @@ export default {
   enhanceApp({ app, router }) {
     app.component('BlogPosts', BlogPosts)
     if (!import.meta.env.SSR) {
+      // Search excerpt apps mount pages without the site router. A support
+      // preview must never open a session or process a private URL fragment.
+      app.provide('supportRouter', router)
       // VitePress intercepts clicks before its initial router.go() has loaded
       // the component. A second go() would hydrate the original HTML with
       // the wrong page. Let the browser load the destination in that gap.

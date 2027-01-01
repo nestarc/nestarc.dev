@@ -30,9 +30,7 @@ Defined in: [src/errors/cascade-dmmf-missing.error.ts:2](https://github.com/nest
 
 ###### Overrides
 
-```ts
-Error.constructor
-```
+`Error.constructor`
 
 #### Properties
 
@@ -41,16 +39,14 @@ Error.constructor
 ##### cause?
 
 ```ts
-optional cause?: unknown;
+cause?: unknown;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
+Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:24
 
 ###### Inherited from
 
-```ts
-Error.cause
-```
+`Error.cause`
 
 <a id="api-message"></a>
 
@@ -60,13 +56,11 @@ Error.cause
 message: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 ###### Inherited from
 
-```ts
-Error.message
-```
+`Error.message`
 
 <a id="api-name"></a>
 
@@ -76,29 +70,25 @@ Error.message
 name: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1074
 
 ###### Inherited from
 
-```ts
-Error.name
-```
+`Error.name`
 
 <a id="api-stack"></a>
 
 ##### stack?
 
 ```ts
-optional stack?: string;
+stack?: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 ###### Inherited from
 
-```ts
-Error.stack
-```
+`Error.stack`
 
 <a id="api-stacktracelimit"></a>
 
@@ -122,9 +112,7 @@ not capture any frames.
 
 ###### Inherited from
 
-```ts
-Error.stackTraceLimit
-```
+`Error.stackTraceLimit`
 
 #### Methods
 
@@ -195,9 +183,7 @@ a();
 
 ###### Inherited from
 
-```ts
-Error.captureStackTrace
-```
+`Error.captureStackTrace`
 
 <a id="api-preparestacktrace"></a>
 
@@ -226,9 +212,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 ###### Inherited from
 
-```ts
-Error.prepareStackTrace
-```
+`Error.prepareStackTrace`
 
 ***
 
@@ -267,9 +251,7 @@ Defined in: [src/errors/cascade-relation-not-found.error.ts:2](https://github.co
 
 ###### Overrides
 
-```ts
-Error.constructor
-```
+`Error.constructor`
 
 #### Properties
 
@@ -278,16 +260,14 @@ Error.constructor
 ##### cause?
 
 ```ts
-optional cause?: unknown;
+cause?: unknown;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
+Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:24
 
 ###### Inherited from
 
-```ts
-Error.cause
-```
+`Error.cause`
 
 <a id="api-message-1"></a>
 
@@ -297,13 +277,11 @@ Error.cause
 message: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 ###### Inherited from
 
-```ts
-Error.message
-```
+`Error.message`
 
 <a id="api-name-1"></a>
 
@@ -313,29 +291,25 @@ Error.message
 name: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1074
 
 ###### Inherited from
 
-```ts
-Error.name
-```
+`Error.name`
 
 <a id="api-stack-1"></a>
 
 ##### stack?
 
 ```ts
-optional stack?: string;
+stack?: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 ###### Inherited from
 
-```ts
-Error.stack
-```
+`Error.stack`
 
 <a id="api-stacktracelimit-1"></a>
 
@@ -359,9 +333,7 @@ not capture any frames.
 
 ###### Inherited from
 
-```ts
-Error.stackTraceLimit
-```
+`Error.stackTraceLimit`
 
 #### Methods
 
@@ -432,9 +404,7 @@ a();
 
 ###### Inherited from
 
-```ts
-Error.captureStackTrace
-```
+`Error.captureStackTrace`
 
 <a id="api-preparestacktrace-1"></a>
 
@@ -463,9 +433,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 ###### Inherited from
 
-```ts
-Error.prepareStackTrace
-```
+`Error.prepareStackTrace`
 
 ***
 
@@ -485,7 +453,8 @@ Defined in: [src/events/soft-delete.events.ts:24](https://github.com/nestarc/nes
 new PurgedEvent(
    model,
    count,
-   olderThan): PurgedEvent;
+   olderThan
+): PurgedEvent;
 ```
 
 Defined in: [src/events/soft-delete.events.ts:27](https://github.com/nestarc/nestjs-soft-delete/blob/1a368ced7c7ca5d841935301bcf65f62672d4d3a/src/events/soft-delete.events.ts#L27)
@@ -574,9 +543,7 @@ Defined in: [src/errors/relation-dmmf-missing.error.ts:2](https://github.com/nes
 
 ###### Overrides
 
-```ts
-Error.constructor
-```
+`Error.constructor`
 
 #### Properties
 
@@ -585,16 +552,14 @@ Error.constructor
 ##### cause?
 
 ```ts
-optional cause?: unknown;
+cause?: unknown;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
+Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:24
 
 ###### Inherited from
 
-```ts
-Error.cause
-```
+`Error.cause`
 
 <a id="api-message-2"></a>
 
@@ -604,13 +569,11 @@ Error.cause
 message: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 ###### Inherited from
 
-```ts
-Error.message
-```
+`Error.message`
 
 <a id="api-name-2"></a>
 
@@ -620,29 +583,25 @@ Error.message
 name: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1074
 
 ###### Inherited from
 
-```ts
-Error.name
-```
+`Error.name`
 
 <a id="api-stack-2"></a>
 
 ##### stack?
 
 ```ts
-optional stack?: string;
+stack?: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 ###### Inherited from
 
-```ts
-Error.stack
-```
+`Error.stack`
 
 <a id="api-stacktracelimit-2"></a>
 
@@ -666,9 +625,7 @@ not capture any frames.
 
 ###### Inherited from
 
-```ts
-Error.stackTraceLimit
-```
+`Error.stackTraceLimit`
 
 #### Methods
 
@@ -739,9 +696,7 @@ a();
 
 ###### Inherited from
 
-```ts
-Error.captureStackTrace
-```
+`Error.captureStackTrace`
 
 <a id="api-preparestacktrace-2"></a>
 
@@ -770,9 +725,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 ###### Inherited from
 
-```ts
-Error.prepareStackTrace
-```
+`Error.prepareStackTrace`
 
 ***
 
@@ -793,7 +746,8 @@ new RestoredEvent(
    model,
    where,
    actorId?,
-   count?): RestoredEvent;
+   count?
+): RestoredEvent;
 ```
 
 Defined in: [src/events/soft-delete.events.ts:16](https://github.com/nestarc/nestjs-soft-delete/blob/1a368ced7c7ca5d841935301bcf65f62672d4d3a/src/events/soft-delete.events.ts#L16)
@@ -804,7 +758,7 @@ Defined in: [src/events/soft-delete.events.ts:16](https://github.com/nestarc/nes
 | ------ | ------ | ------ |
 | `model` | `string` | `undefined` |
 | `where` | `Record`\<`string`, `unknown`\> | `undefined` |
-| `actorId` | `string` \| `null` | `null` |
+| `actorId?` | `string` \| `null` | `null` |
 | `count?` | `number` | `undefined` |
 
 ###### Returns
@@ -828,7 +782,7 @@ Defined in: [src/events/soft-delete.events.ts:19](https://github.com/nestarc/nes
 ##### count?
 
 ```ts
-readonly optional count?: number;
+readonly count?: number;
 ```
 
 Defined in: [src/events/soft-delete.events.ts:20](https://github.com/nestarc/nestjs-soft-delete/blob/1a368ced7c7ca5d841935301bcf65f62672d4d3a/src/events/soft-delete.events.ts#L20)
@@ -985,7 +939,7 @@ AsyncLocalStorage context on its own.
 
 | Type Parameter |
 | ------ |
-| `T` |
+| <a id="api-type-parameter-t"></a> `T` |
 
 ###### Parameters
 
@@ -1018,7 +972,8 @@ new SoftDeletedEvent(
    where,
    deletedAt,
    actorId?,
-   count?): SoftDeletedEvent;
+   count?
+): SoftDeletedEvent;
 ```
 
 Defined in: [src/events/soft-delete.events.ts:4](https://github.com/nestarc/nestjs-soft-delete/blob/1a368ced7c7ca5d841935301bcf65f62672d4d3a/src/events/soft-delete.events.ts#L4)
@@ -1030,7 +985,7 @@ Defined in: [src/events/soft-delete.events.ts:4](https://github.com/nestarc/nest
 | `model` | `string` | `undefined` |
 | `where` | `Record`\<`string`, `unknown`\> | `undefined` |
 | `deletedAt` | `Date` | `undefined` |
-| `actorId` | `string` \| `null` | `null` |
+| `actorId?` | `string` \| `null` | `null` |
 | `count?` | `number` | `undefined` |
 
 ###### Returns
@@ -1054,7 +1009,7 @@ Defined in: [src/events/soft-delete.events.ts:8](https://github.com/nestarc/nest
 ##### count?
 
 ```ts
-readonly optional count?: number;
+readonly count?: number;
 ```
 
 Defined in: [src/events/soft-delete.events.ts:9](https://github.com/nestarc/nestjs-soft-delete/blob/1a368ced7c7ca5d841935301bcf65f62672d4d3a/src/events/soft-delete.events.ts#L9)
@@ -1246,9 +1201,7 @@ Defined in: [src/errors/soft-delete-field-missing.error.ts:2](https://github.com
 
 ###### Overrides
 
-```ts
-Error.constructor
-```
+`Error.constructor`
 
 #### Properties
 
@@ -1257,16 +1210,14 @@ Error.constructor
 ##### cause?
 
 ```ts
-optional cause?: unknown;
+cause?: unknown;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
+Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:24
 
 ###### Inherited from
 
-```ts
-Error.cause
-```
+`Error.cause`
 
 <a id="api-message-3"></a>
 
@@ -1276,13 +1227,11 @@ Error.cause
 message: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 ###### Inherited from
 
-```ts
-Error.message
-```
+`Error.message`
 
 <a id="api-name-3"></a>
 
@@ -1292,29 +1241,25 @@ Error.message
 name: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1074
 
 ###### Inherited from
 
-```ts
-Error.name
-```
+`Error.name`
 
 <a id="api-stack-3"></a>
 
 ##### stack?
 
 ```ts
-optional stack?: string;
+stack?: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 ###### Inherited from
 
-```ts
-Error.stack
-```
+`Error.stack`
 
 <a id="api-stacktracelimit-3"></a>
 
@@ -1338,9 +1283,7 @@ not capture any frames.
 
 ###### Inherited from
 
-```ts
-Error.stackTraceLimit
-```
+`Error.stackTraceLimit`
 
 #### Methods
 
@@ -1411,9 +1354,7 @@ a();
 
 ###### Inherited from
 
-```ts
-Error.captureStackTrace
-```
+`Error.captureStackTrace`
 
 <a id="api-preparestacktrace-3"></a>
 
@@ -1442,9 +1383,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 ###### Inherited from
 
-```ts
-Error.prepareStackTrace
-```
+`Error.prepareStackTrace`
 
 ***
 
@@ -1507,9 +1446,7 @@ Method to implement a custom interceptor.
 
 ###### Implementation of
 
-```ts
-NestInterceptor.intercept
-```
+`NestInterceptor.intercept`
 
 ***
 
@@ -1561,9 +1498,7 @@ Defined in: [src/soft-delete.module.ts:91](https://github.com/nestarc/nestjs-sof
 
 ###### Implementation of
 
-```ts
-NestModule.configure
-```
+`NestModule.configure`
 
 <a id="api-forroot"></a>
 
@@ -1624,7 +1559,8 @@ new SoftDeleteService(
    options,
    prisma,
    cascadeHandler,
-   eventEmitter): SoftDeleteService;
+   eventEmitter
+): SoftDeleteService;
 ```
 
 Defined in: [src/services/soft-delete.service.ts:19](https://github.com/nestarc/nestjs-soft-delete/blob/1a368ced7c7ca5d841935301bcf65f62672d4d3a/src/services/soft-delete.service.ts#L19)
@@ -1660,7 +1596,7 @@ Permanently delete a record, bypassing soft-delete logic.
 
 | Type Parameter | Default type |
 | ------ | ------ |
-| `T` | `any` |
+| <a id="api-type-parameter-t-1"></a> `T` | `any` |
 
 ###### Parameters
 
@@ -1689,7 +1625,7 @@ Execute a callback where only soft-deleted records are returned.
 
 | Type Parameter |
 | ------ |
-| `T` |
+| <a id="api-type-parameter-t-2"></a> `T` |
 
 ###### Parameters
 
@@ -1748,7 +1684,7 @@ If cascade is configured, cascade-restores child records as well.
 
 | Type Parameter | Default type |
 | ------ | ------ |
-| `T` | `any` |
+| <a id="api-type-parameter-t-3"></a> `T` | `any` |
 
 ###### Parameters
 
@@ -1781,7 +1717,7 @@ If cascade is configured, cascade-restores child records for each affected paren
 | Parameter | Type |
 | ------ | ------ |
 | `model` | `string` |
-| `options` | \{ `where?`: `Record`\<`string`, `any`\>; \} |
+| `options?` | \{ `where?`: `Record`\<`string`, `any`\>; \} |
 | `options.where?` | `Record`\<`string`, `any`\> |
 
 ###### Returns
@@ -1806,7 +1742,7 @@ Execute a callback where all queries include soft-deleted records.
 
 | Type Parameter |
 | ------ |
-| `T` |
+| <a id="api-type-parameter-t-4"></a> `T` |
 
 ###### Parameters
 
@@ -1881,7 +1817,7 @@ Defined in: [src/interfaces/soft-delete-options.interface.ts:19](https://github.
 ##### enabled?
 
 ```ts
-optional enabled?: boolean;
+enabled?: boolean;
 ```
 
 Defined in: [src/interfaces/soft-delete-options.interface.ts:20](https://github.com/nestarc/nestjs-soft-delete/blob/1a368ced7c7ca5d841935301bcf65f62672d4d3a/src/interfaces/soft-delete-options.interface.ts#L20)
@@ -1891,7 +1827,7 @@ Defined in: [src/interfaces/soft-delete-options.interface.ts:20](https://github.
 ##### maxDepth?
 
 ```ts
-optional maxDepth?: number;
+maxDepth?: number;
 ```
 
 Defined in: [src/interfaces/soft-delete-options.interface.ts:21](https://github.com/nestarc/nestjs-soft-delete/blob/1a368ced7c7ca5d841935301bcf65f62672d4d3a/src/interfaces/soft-delete-options.interface.ts#L21)
@@ -1911,7 +1847,7 @@ Defined in: [src/interfaces/soft-delete-options.interface.ts:57](https://github.
 ##### auditLifecycle?
 
 ```ts
-optional auditLifecycle?: "atomic-required";
+auditLifecycle?: "atomic-required";
 ```
 
 Defined in: [src/interfaces/soft-delete-options.interface.ts:70](https://github.com/nestarc/nestjs-soft-delete/blob/1a368ced7c7ca5d841935301bcf65f62672d4d3a/src/interfaces/soft-delete-options.interface.ts#L70)
@@ -1923,7 +1859,7 @@ Require same-transaction record-level soft-delete audit integration.
 ##### auditMaxBatchRecords?
 
 ```ts
-optional auditMaxBatchRecords?: number;
+auditMaxBatchRecords?: number;
 ```
 
 Defined in: [src/interfaces/soft-delete-options.interface.ts:72](https://github.com/nestarc/nestjs-soft-delete/blob/1a368ced7c7ca5d841935301bcf65f62672d4d3a/src/interfaces/soft-delete-options.interface.ts#L72)
@@ -1935,7 +1871,7 @@ Maximum records converted to record-level lifecycle mutations. Default: 1000.
 ##### cascade?
 
 ```ts
-optional cascade?: Record<string, string[]>;
+cascade?: Record<string, string[]>;
 ```
 
 Defined in: [src/interfaces/soft-delete-options.interface.ts:61](https://github.com/nestarc/nestjs-soft-delete/blob/1a368ced7c7ca5d841935301bcf65f62672d4d3a/src/interfaces/soft-delete-options.interface.ts#L61)
@@ -1945,7 +1881,7 @@ Defined in: [src/interfaces/soft-delete-options.interface.ts:61](https://github.
 ##### deletedAtField?
 
 ```ts
-optional deletedAtField?: string;
+deletedAtField?: string;
 ```
 
 Defined in: [src/interfaces/soft-delete-options.interface.ts:59](https://github.com/nestarc/nestjs-soft-delete/blob/1a368ced7c7ca5d841935301bcf65f62672d4d3a/src/interfaces/soft-delete-options.interface.ts#L59)
@@ -1955,7 +1891,7 @@ Defined in: [src/interfaces/soft-delete-options.interface.ts:59](https://github.
 ##### deletedByField?
 
 ```ts
-optional deletedByField?: string | null;
+deletedByField?: string | null;
 ```
 
 Defined in: [src/interfaces/soft-delete-options.interface.ts:60](https://github.com/nestarc/nestjs-soft-delete/blob/1a368ced7c7ca5d841935301bcf65f62672d4d3a/src/interfaces/soft-delete-options.interface.ts#L60)
@@ -1965,7 +1901,7 @@ Defined in: [src/interfaces/soft-delete-options.interface.ts:60](https://github.
 ##### dmmf?
 
 ```ts
-optional dmmf?: PrismaDmmfLike;
+dmmf?: PrismaDmmfLike;
 ```
 
 Defined in: [src/interfaces/soft-delete-options.interface.ts:66](https://github.com/nestarc/nestjs-soft-delete/blob/1a368ced7c7ca5d841935301bcf65f62672d4d3a/src/interfaces/soft-delete-options.interface.ts#L66)
@@ -1977,7 +1913,7 @@ Prisma DMMF metadata. Required when cascade or relationFilters are enabled.
 ##### eventEmitter?
 
 ```ts
-optional eventEmitter?:
+eventEmitter?:
   | {
   emitSoftDeleted: (event) => void;
 }
@@ -1993,7 +1929,7 @@ Optional event emitter for soft-delete lifecycle events
 ##### maxCascadeDepth?
 
 ```ts
-optional maxCascadeDepth?: number;
+maxCascadeDepth?: number;
 ```
 
 Defined in: [src/interfaces/soft-delete-options.interface.ts:62](https://github.com/nestarc/nestjs-soft-delete/blob/1a368ced7c7ca5d841935301bcf65f62672d4d3a/src/interfaces/soft-delete-options.interface.ts#L62)
@@ -2003,7 +1939,7 @@ Defined in: [src/interfaces/soft-delete-options.interface.ts:62](https://github.
 ##### relationFilters?
 
 ```ts
-optional relationFilters?: boolean | RelationFilterOptions;
+relationFilters?: boolean | RelationFilterOptions;
 ```
 
 Defined in: [src/interfaces/soft-delete-options.interface.ts:68](https://github.com/nestarc/nestjs-soft-delete/blob/1a368ced7c7ca5d841935301bcf65f62672d4d3a/src/interfaces/soft-delete-options.interface.ts#L68)
@@ -2039,11 +1975,11 @@ Defined in: [src/interfaces/soft-delete-options.interface.ts:50](https://github.
 ##### imports?
 
 ```ts
-optional imports?: (
-  | DynamicModule
+imports?: (
   | Type<any>
-  | Promise<DynamicModule>
-  | ForwardReference<any>)[];
+  | ForwardReference<any>
+  | DynamicModule
+  | Promise<DynamicModule>)[];
 ```
 
 Defined in: node\_modules/@nestjs/common/interfaces/modules/module-metadata.interface.d.ts:18
@@ -2053,16 +1989,14 @@ required in this module.
 
 ###### Inherited from
 
-```ts
-Pick.imports
-```
+`Pick.imports`
 
 <a id="api-inject"></a>
 
 ##### inject?
 
 ```ts
-optional inject?: any[];
+inject?: any[];
 ```
 
 Defined in: [src/interfaces/soft-delete-options.interface.ts:52](https://github.com/nestarc/nestjs-soft-delete/blob/1a368ced7c7ca5d841935301bcf65f62672d4d3a/src/interfaces/soft-delete-options.interface.ts#L52)
@@ -2117,7 +2051,7 @@ Defined in: [src/interfaces/soft-delete-options.interface.ts:24](https://github.
 ##### actorExtractor?
 
 ```ts
-optional actorExtractor?: (req) => string | null;
+actorExtractor?: (req) => string | null;
 ```
 
 Defined in: [src/interfaces/soft-delete-options.interface.ts:28](https://github.com/nestarc/nestjs-soft-delete/blob/1a368ced7c7ca5d841935301bcf65f62672d4d3a/src/interfaces/soft-delete-options.interface.ts#L28)
@@ -2137,7 +2071,7 @@ Defined in: [src/interfaces/soft-delete-options.interface.ts:28](https://github.
 ##### auditLifecycle?
 
 ```ts
-optional auditLifecycle?: "atomic-required";
+auditLifecycle?: "atomic-required";
 ```
 
 Defined in: [src/interfaces/soft-delete-options.interface.ts:45](https://github.com/nestarc/nestjs-soft-delete/blob/1a368ced7c7ca5d841935301bcf65f62672d4d3a/src/interfaces/soft-delete-options.interface.ts#L45)
@@ -2152,7 +2086,7 @@ dedicated lifecycle client without the per-query tenancy extension.
 ##### auditMaxBatchRecords?
 
 ```ts
-optional auditMaxBatchRecords?: number;
+auditMaxBatchRecords?: number;
 ```
 
 Defined in: [src/interfaces/soft-delete-options.interface.ts:47](https://github.com/nestarc/nestjs-soft-delete/blob/1a368ced7c7ca5d841935301bcf65f62672d4d3a/src/interfaces/soft-delete-options.interface.ts#L47)
@@ -2164,7 +2098,7 @@ Maximum records converted to record-level lifecycle mutations. Default: 1000.
 ##### cascade?
 
 ```ts
-optional cascade?: Record<string, string[]>;
+cascade?: Record<string, string[]>;
 ```
 
 Defined in: [src/interfaces/soft-delete-options.interface.ts:29](https://github.com/nestarc/nestjs-soft-delete/blob/1a368ced7c7ca5d841935301bcf65f62672d4d3a/src/interfaces/soft-delete-options.interface.ts#L29)
@@ -2174,7 +2108,7 @@ Defined in: [src/interfaces/soft-delete-options.interface.ts:29](https://github.
 ##### deletedAtField?
 
 ```ts
-optional deletedAtField?: string;
+deletedAtField?: string;
 ```
 
 Defined in: [src/interfaces/soft-delete-options.interface.ts:26](https://github.com/nestarc/nestjs-soft-delete/blob/1a368ced7c7ca5d841935301bcf65f62672d4d3a/src/interfaces/soft-delete-options.interface.ts#L26)
@@ -2184,7 +2118,7 @@ Defined in: [src/interfaces/soft-delete-options.interface.ts:26](https://github.
 ##### deletedByField?
 
 ```ts
-optional deletedByField?: string | null;
+deletedByField?: string | null;
 ```
 
 Defined in: [src/interfaces/soft-delete-options.interface.ts:27](https://github.com/nestarc/nestjs-soft-delete/blob/1a368ced7c7ca5d841935301bcf65f62672d4d3a/src/interfaces/soft-delete-options.interface.ts#L27)
@@ -2194,7 +2128,7 @@ Defined in: [src/interfaces/soft-delete-options.interface.ts:27](https://github.
 ##### dmmf?
 
 ```ts
-optional dmmf?: PrismaDmmfLike;
+dmmf?: PrismaDmmfLike;
 ```
 
 Defined in: [src/interfaces/soft-delete-options.interface.ts:36](https://github.com/nestarc/nestjs-soft-delete/blob/1a368ced7c7ca5d841935301bcf65f62672d4d3a/src/interfaces/soft-delete-options.interface.ts#L36)
@@ -2206,7 +2140,7 @@ Prisma DMMF metadata. Required when cascade or relationFilters are enabled.
 ##### enableEvents?
 
 ```ts
-optional enableEvents?: boolean;
+enableEvents?: boolean;
 ```
 
 Defined in: [src/interfaces/soft-delete-options.interface.ts:34](https://github.com/nestarc/nestjs-soft-delete/blob/1a368ced7c7ca5d841935301bcf65f62672d4d3a/src/interfaces/soft-delete-options.interface.ts#L34)
@@ -2218,7 +2152,7 @@ Enable event emission. Requires @nestjs/event-emitter to be installed. Default: 
 ##### maxCascadeDepth?
 
 ```ts
-optional maxCascadeDepth?: number;
+maxCascadeDepth?: number;
 ```
 
 Defined in: [src/interfaces/soft-delete-options.interface.ts:30](https://github.com/nestarc/nestjs-soft-delete/blob/1a368ced7c7ca5d841935301bcf65f62672d4d3a/src/interfaces/soft-delete-options.interface.ts#L30)
@@ -2240,7 +2174,7 @@ DI token for the PrismaService provider in the consumer's module
 ##### relationFilters?
 
 ```ts
-optional relationFilters?: boolean | RelationFilterOptions;
+relationFilters?: boolean | RelationFilterOptions;
 ```
 
 Defined in: [src/interfaces/soft-delete-options.interface.ts:38](https://github.com/nestarc/nestjs-soft-delete/blob/1a368ced7c7ca5d841935301bcf65f62672d4d3a/src/interfaces/soft-delete-options.interface.ts#L38)
@@ -2272,7 +2206,7 @@ Defined in: [src/interfaces/soft-delete-context.interface.ts:3](https://github.c
 ##### actorId?
 
 ```ts
-optional actorId?: string | null;
+actorId?: string | null;
 ```
 
 Defined in: [src/interfaces/soft-delete-context.interface.ts:6](https://github.com/nestarc/nestjs-soft-delete/blob/1a368ced7c7ca5d841935301bcf65f62672d4d3a/src/interfaces/soft-delete-context.interface.ts#L6)
@@ -2302,7 +2236,7 @@ Defined in: [src/interfaces/soft-delete-context.interface.ts:5](https://github.c
 ##### withDeletedRelationPaths?
 
 ```ts
-optional withDeletedRelationPaths?: string[];
+withDeletedRelationPaths?: string[];
 ```
 
 Defined in: [src/interfaces/soft-delete-context.interface.ts:7](https://github.com/nestarc/nestjs-soft-delete/blob/1a368ced7c7ca5d841935301bcf65f62672d4d3a/src/interfaces/soft-delete-context.interface.ts#L7)

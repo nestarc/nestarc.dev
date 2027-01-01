@@ -38,7 +38,7 @@ Defined in: [src/testing/test-soft-delete.module.ts:10](https://github.com/nesta
 
 | Parameter | Type |
 | ------ | ------ |
-| `options` | `Partial`\<[`SoftDeleteModuleOptions`](index.md#softdeletemoduleoptions)\> & \{ `softDeleteModels`: `string`[]; \} |
+| `options` | `Partial`\<[`SoftDeleteModuleOptions`](index.md#api-softdeletemoduleoptions)\> & \{ `softDeleteModels`: `string`[]; \} |
 | `prisma?` | `any` |
 
 ###### Returns
@@ -57,7 +57,8 @@ function expectCascadeSoftDeleted(
    parentModel,
    where,
    childModels,
-deletedAtField?): Promise<void>;
+   deletedAtField?
+): Promise<void>;
 ```
 
 Defined in: [src/testing/expect-soft-deleted.ts:42](https://github.com/nestarc/nestjs-soft-delete/blob/1a368ced7c7ca5d841935301bcf65f62672d4d3a/src/testing/expect-soft-deleted.ts#L42)
@@ -70,7 +71,7 @@ Defined in: [src/testing/expect-soft-deleted.ts:42](https://github.com/nestarc/n
 | `parentModel` | `string` | `undefined` |
 | `where` | `Record`\<`string`, `any`\> | `undefined` |
 | `childModels` | `string`[] | `undefined` |
-| `deletedAtField` | `string` | `'deletedAt'` |
+| `deletedAtField?` | `string` | `'deletedAt'` |
 
 #### Returns
 
@@ -86,7 +87,8 @@ Defined in: [src/testing/expect-soft-deleted.ts:42](https://github.com/nestarc/n
 function expectNotSoftDeleted(
    modelDelegate,
    where,
-deletedAtField?): Promise<void>;
+   deletedAtField?
+): Promise<void>;
 ```
 
 Defined in: [src/testing/expect-soft-deleted.ts:24](https://github.com/nestarc/nestjs-soft-delete/blob/1a368ced7c7ca5d841935301bcf65f62672d4d3a/src/testing/expect-soft-deleted.ts#L24)
@@ -97,7 +99,7 @@ Defined in: [src/testing/expect-soft-deleted.ts:24](https://github.com/nestarc/n
 | ------ | ------ | ------ |
 | `modelDelegate` | `any` | `undefined` |
 | `where` | `Record`\<`string`, `any`\> | `undefined` |
-| `deletedAtField` | `string` | `'deletedAt'` |
+| `deletedAtField?` | `string` | `'deletedAt'` |
 
 #### Returns
 
@@ -113,7 +115,8 @@ Defined in: [src/testing/expect-soft-deleted.ts:24](https://github.com/nestarc/n
 function expectSoftDeleted(
    modelDelegate,
    where,
-deletedAtField?): Promise<void>;
+   deletedAtField?
+): Promise<void>;
 ```
 
 Defined in: [src/testing/expect-soft-deleted.ts:3](https://github.com/nestarc/nestjs-soft-delete/blob/1a368ced7c7ca5d841935301bcf65f62672d4d3a/src/testing/expect-soft-deleted.ts#L3)
@@ -124,7 +127,7 @@ Defined in: [src/testing/expect-soft-deleted.ts:3](https://github.com/nestarc/ne
 | ------ | ------ | ------ |
 | `modelDelegate` | `any` | `undefined` |
 | `where` | `Record`\<`string`, `any`\> | `undefined` |
-| `deletedAtField` | `string` | `'deletedAt'` |
+| `deletedAtField?` | `string` | `'deletedAt'` |
 
 #### Returns
 

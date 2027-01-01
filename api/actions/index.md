@@ -38,9 +38,7 @@ Defined in: [errors.ts:18](https://github.com/nestarc/actions/blob/f18df41a5d8c1
 
 ###### Overrides
 
-```ts
-Error.constructor
-```
+`Error.constructor`
 
 #### Properties
 
@@ -139,7 +137,8 @@ Defined in: [service.ts:101](https://github.com/nestarc/actions/blob/f18df41a5d8
 decide(
    human,
    actionId,
-decision): Promise<ActionStatus>;
+   decision
+): Promise<ActionStatus>;
 ```
 
 Defined in: [service.ts:304](https://github.com/nestarc/actions/blob/f18df41a5d8c127e7c62c7147374ecc56c7e7289/src/service.ts#L304)
@@ -223,7 +222,8 @@ propose(
    actor,
    name,
    businessKey,
-data): Promise<ActionStatus>;
+   data
+): Promise<ActionStatus>;
 ```
 
 Defined in: [service.ts:169](https://github.com/nestarc/actions/blob/f18df41a5d8c127e7c62c7147374ecc56c7e7289/src/service.ts#L169)
@@ -249,7 +249,8 @@ Defined in: [service.ts:169](https://github.com/nestarc/actions/blob/f18df41a5d8
 read(
    actor,
    name,
-data): Promise<JsonObject>;
+   data
+): Promise<JsonObject>;
 ```
 
 Defined in: [service.ts:154](https://github.com/nestarc/actions/blob/f18df41a5d8c127e7c62c7147374ecc56c7e7289/src/service.ts#L154)
@@ -669,7 +670,8 @@ transition(
    before,
    after,
    performedBy,
-deadlineMs): Promise<void>;
+   deadlineMs
+): Promise<void>;
 ```
 
 Defined in: [contracts.ts:115](https://github.com/nestarc/actions/blob/f18df41a5d8c127e7c62c7147374ecc56c7e7289/src/contracts.ts#L115)
@@ -716,7 +718,7 @@ Defined in: [module.ts:6](https://github.com/nestarc/actions/blob/f18df41a5d8c12
 ##### authorize?
 
 ```ts
-readonly optional authorize?: ActionPolicy;
+readonly authorize?: ActionPolicy;
 ```
 
 Defined in: [contracts.ts:131](https://github.com/nestarc/actions/blob/f18df41a5d8c127e7c62c7147374ecc56c7e7289/src/contracts.ts#L131)
@@ -730,9 +732,9 @@ Defined in: [contracts.ts:131](https://github.com/nestarc/actions/blob/f18df41a5
 ##### imports?
 
 ```ts
-readonly optional imports?: (
-  | DynamicModule
+readonly imports?: (
   | Type<any>
+  | DynamicModule
   | Promise<DynamicModule>
   | ForwardReference<any>)[];
 ```
@@ -744,7 +746,7 @@ Defined in: [module.ts:7](https://github.com/nestarc/actions/blob/f18df41a5d8c12
 ##### providers?
 
 ```ts
-readonly optional providers?: Provider[];
+readonly providers?: Provider[];
 ```
 
 Defined in: [module.ts:8](https://github.com/nestarc/actions/blob/f18df41a5d8c127e7c62c7147374ecc56c7e7289/src/module.ts#L8)
@@ -754,7 +756,7 @@ Defined in: [module.ts:8](https://github.com/nestarc/actions/blob/f18df41a5d8c12
 ##### store?
 
 ```ts
-readonly optional store?: ActionStore;
+readonly store?: ActionStore;
 ```
 
 Defined in: [contracts.ts:130](https://github.com/nestarc/actions/blob/f18df41a5d8c127e7c62c7147374ecc56c7e7289/src/contracts.ts#L130)
@@ -768,7 +770,7 @@ Defined in: [contracts.ts:130](https://github.com/nestarc/actions/blob/f18df41a5
 ##### ttlMs?
 
 ```ts
-readonly optional ttlMs?: number;
+readonly ttlMs?: number;
 ```
 
 Defined in: [contracts.ts:133](https://github.com/nestarc/actions/blob/f18df41a5d8c127e7c62c7147374ecc56c7e7289/src/contracts.ts#L133)
@@ -798,7 +800,7 @@ Defined in: [contracts.ts:129](https://github.com/nestarc/actions/blob/f18df41a5
 ##### authorize?
 
 ```ts
-readonly optional authorize?: ActionPolicy;
+readonly authorize?: ActionPolicy;
 ```
 
 Defined in: [contracts.ts:131](https://github.com/nestarc/actions/blob/f18df41a5d8c127e7c62c7147374ecc56c7e7289/src/contracts.ts#L131)
@@ -808,7 +810,7 @@ Defined in: [contracts.ts:131](https://github.com/nestarc/actions/blob/f18df41a5
 ##### store?
 
 ```ts
-readonly optional store?: ActionStore;
+readonly store?: ActionStore;
 ```
 
 Defined in: [contracts.ts:130](https://github.com/nestarc/actions/blob/f18df41a5d8c127e7c62c7147374ecc56c7e7289/src/contracts.ts#L130)
@@ -818,7 +820,7 @@ Defined in: [contracts.ts:130](https://github.com/nestarc/actions/blob/f18df41a5
 ##### ttlMs?
 
 ```ts
-readonly optional ttlMs?: number;
+readonly ttlMs?: number;
 ```
 
 Defined in: [contracts.ts:133](https://github.com/nestarc/actions/blob/f18df41a5d8c127e7c62c7147374ecc56c7e7289/src/contracts.ts#L133)
@@ -925,7 +927,8 @@ Defined in: [contracts.ts:122](https://github.com/nestarc/actions/blob/f18df41a5
 transaction<T>(
    tenantId,
    readOnly,
-work): Promise<T>;
+   work
+): Promise<T>;
 ```
 
 Defined in: [contracts.ts:123](https://github.com/nestarc/actions/blob/f18df41a5d8c127e7c62c7147374ecc56c7e7289/src/contracts.ts#L123)
@@ -934,7 +937,7 @@ Defined in: [contracts.ts:123](https://github.com/nestarc/actions/blob/f18df41a5
 
 | Type Parameter |
 | ------ |
-| `T` |
+| <a id="api-type-parameter-t"></a> `T` |
 
 ###### Parameters
 
@@ -976,7 +979,7 @@ Defined in: [contracts.ts:19](https://github.com/nestarc/actions/blob/f18df41a5d
 
 | Type Parameter | Default type |
 | ------ | ------ |
-| `Row` *extends* `Record`\<`string`, `unknown`\> | `Record`\<`string`, `unknown`\> |
+| <a id="api-type-parameter-row"></a> `Row` *extends* `Record`\<`string`, `unknown`\> | `Record`\<`string`, `unknown`\> |
 
 ###### Parameters
 
@@ -1211,7 +1214,7 @@ Defined in: [contracts.ts:64](https://github.com/nestarc/actions/blob/f18df41a5d
 ##### actionId?
 
 ```ts
-readonly optional actionId?: string;
+readonly actionId?: string;
 ```
 
 Defined in: [contracts.ts:68](https://github.com/nestarc/actions/blob/f18df41a5d8c127e7c62c7147374ecc56c7e7289/src/contracts.ts#L68)
@@ -1235,7 +1238,7 @@ Defined in: [contracts.ts:26](https://github.com/nestarc/actions/blob/f18df41a5d
 ##### approverId?
 
 ```ts
-readonly optional approverId?: string;
+readonly approverId?: string;
 ```
 
 Defined in: [contracts.ts:70](https://github.com/nestarc/actions/blob/f18df41a5d8c127e7c62c7147374ecc56c7e7289/src/contracts.ts#L70)
@@ -1495,7 +1498,7 @@ Defined in: [contracts.ts:24](https://github.com/nestarc/actions/blob/f18df41a5d
 
 | Type Parameter |
 | ------ |
-| `T` |
+| <a id="api-type-parameter-t-1"></a> `T` |
 
 ***
 

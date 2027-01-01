@@ -49,7 +49,7 @@ Defined in: [src/dto/response.dto.ts:60](https://github.com/nestarc/nestjs-safe-
 ##### links?
 
 ```ts
-optional links?: PaginationLinksDto;
+links?: PaginationLinksDto;
 ```
 
 Defined in: [src/dto/response.dto.ts:66](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/dto/response.dto.ts#L66)
@@ -79,7 +79,7 @@ Defined in: [src/dto/response.dto.ts:54](https://github.com/nestarc/nestjs-safe-
 ##### totalCount?
 
 ```ts
-optional totalCount?: number;
+totalCount?: number;
 ```
 
 Defined in: [src/dto/response.dto.ts:63](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/dto/response.dto.ts#L63)
@@ -133,7 +133,7 @@ Defined in: [src/dto/response.dto.ts:89](https://github.com/nestarc/nestjs-safe-
 ##### link?
 
 ```ts
-optional link?: string;
+link?: string;
 ```
 
 Defined in: [src/dto/response.dto.ts:101](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/dto/response.dto.ts#L101)
@@ -143,7 +143,7 @@ Defined in: [src/dto/response.dto.ts:101](https://github.com/nestarc/nestjs-safe
 ##### message?
 
 ```ts
-optional message?: string;
+message?: string;
 ```
 
 Defined in: [src/dto/response.dto.ts:98](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/dto/response.dto.ts#L98)
@@ -153,7 +153,7 @@ Defined in: [src/dto/response.dto.ts:98](https://github.com/nestarc/nestjs-safe-
 ##### since?
 
 ```ts
-optional since?: string;
+since?: string;
 ```
 
 Defined in: [src/dto/response.dto.ts:92](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/dto/response.dto.ts#L92)
@@ -163,7 +163,7 @@ Defined in: [src/dto/response.dto.ts:92](https://github.com/nestarc/nestjs-safe-
 ##### sunset?
 
 ```ts
-optional sunset?: string;
+sunset?: string;
 ```
 
 Defined in: [src/dto/response.dto.ts:95](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/dto/response.dto.ts#L95)
@@ -207,7 +207,7 @@ Defined in: [src/dto/response.dto.ts:183](https://github.com/nestarc/nestjs-safe
 ##### details?
 
 ```ts
-optional details?: unknown;
+details?: unknown;
 ```
 
 Defined in: [src/dto/response.dto.ts:192](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/dto/response.dto.ts#L192)
@@ -259,7 +259,7 @@ new ErrorResponseMetaDto(): ErrorResponseMetaDto;
 ##### apiVersion?
 
 ```ts
-optional apiVersion?: string;
+apiVersion?: string;
 ```
 
 Defined in: [src/dto/response.dto.ts:206](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/dto/response.dto.ts#L206)
@@ -269,7 +269,7 @@ Defined in: [src/dto/response.dto.ts:206](https://github.com/nestarc/nestjs-safe
 ##### deprecation?
 
 ```ts
-optional deprecation?: DeprecationMetaDto;
+deprecation?: DeprecationMetaDto;
 ```
 
 Defined in: [src/dto/response.dto.ts:200](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/dto/response.dto.ts#L200)
@@ -279,7 +279,7 @@ Defined in: [src/dto/response.dto.ts:200](https://github.com/nestarc/nestjs-safe
 ##### rateLimit?
 
 ```ts
-optional rateLimit?: RateLimitMetaDto;
+rateLimit?: RateLimitMetaDto;
 ```
 
 Defined in: [src/dto/response.dto.ts:203](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/dto/response.dto.ts#L203)
@@ -289,7 +289,7 @@ Defined in: [src/dto/response.dto.ts:203](https://github.com/nestarc/nestjs-safe
 ##### responseTime?
 
 ```ts
-optional responseTime?: number;
+responseTime?: number;
 ```
 
 Defined in: [src/dto/response.dto.ts:197](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/dto/response.dto.ts#L197)
@@ -555,7 +555,7 @@ Defined in: [src/dto/response.dto.ts:28](https://github.com/nestarc/nestjs-safe-
 ##### links?
 
 ```ts
-optional links?: PaginationLinksDto;
+links?: PaginationLinksDto;
 ```
 
 Defined in: [src/dto/response.dto.ts:43](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/dto/response.dto.ts#L43)
@@ -595,7 +595,7 @@ Defined in: [src/dto/response.dto.ts:34](https://github.com/nestarc/nestjs-safe-
 ##### type?
 
 ```ts
-optional type?: "offset";
+type?: "offset";
 ```
 
 Defined in: [src/dto/response.dto.ts:22](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/dto/response.dto.ts#L22)
@@ -629,7 +629,7 @@ new ProblemDetailsDto(): ProblemDetailsDto;
 ##### code?
 
 ```ts
-optional code?: string;
+code?: string;
 ```
 
 Defined in: [src/dto/response.dto.ts:252](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/dto/response.dto.ts#L252)
@@ -649,7 +649,7 @@ Defined in: [src/dto/response.dto.ts:246](https://github.com/nestarc/nestjs-safe
 ##### details?
 
 ```ts
-optional details?: unknown;
+details?: unknown;
 ```
 
 Defined in: [src/dto/response.dto.ts:258](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/dto/response.dto.ts#L258)
@@ -669,7 +669,7 @@ Defined in: [src/dto/response.dto.ts:249](https://github.com/nestarc/nestjs-safe
 ##### meta?
 
 ```ts
-optional meta?: ErrorResponseMetaDto;
+meta?: ErrorResponseMetaDto;
 ```
 
 Defined in: [src/dto/response.dto.ts:261](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/dto/response.dto.ts#L261)
@@ -679,7 +679,7 @@ Defined in: [src/dto/response.dto.ts:261](https://github.com/nestarc/nestjs-safe
 ##### requestId?
 
 ```ts
-optional requestId?: string;
+requestId?: string;
 ```
 
 Defined in: [src/dto/response.dto.ts:255](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/dto/response.dto.ts#L255)
@@ -773,7 +773,7 @@ Defined in: [src/dto/response.dto.ts:112](https://github.com/nestarc/nestjs-safe
 ##### retryAfter?
 
 ```ts
-optional retryAfter?: number;
+retryAfter?: number;
 ```
 
 Defined in: [src/dto/response.dto.ts:115](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/dto/response.dto.ts#L115)
@@ -807,7 +807,7 @@ new ResponseMetaDto(): ResponseMetaDto;
 ##### apiVersion?
 
 ```ts
-optional apiVersion?: string;
+apiVersion?: string;
 ```
 
 Defined in: [src/dto/response.dto.ts:147](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/dto/response.dto.ts#L147)
@@ -817,7 +817,7 @@ Defined in: [src/dto/response.dto.ts:147](https://github.com/nestarc/nestjs-safe
 ##### deprecation?
 
 ```ts
-optional deprecation?: DeprecationMetaDto;
+deprecation?: DeprecationMetaDto;
 ```
 
 Defined in: [src/dto/response.dto.ts:141](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/dto/response.dto.ts#L141)
@@ -827,7 +827,7 @@ Defined in: [src/dto/response.dto.ts:141](https://github.com/nestarc/nestjs-safe
 ##### fields?
 
 ```ts
-optional fields?: string[];
+fields?: string[];
 ```
 
 Defined in: [src/dto/response.dto.ts:150](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/dto/response.dto.ts#L150)
@@ -837,7 +837,7 @@ Defined in: [src/dto/response.dto.ts:150](https://github.com/nestarc/nestjs-safe
 ##### filters?
 
 ```ts
-optional filters?: Record<string, unknown>;
+filters?: Record<string, unknown>;
 ```
 
 Defined in: [src/dto/response.dto.ts:138](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/dto/response.dto.ts#L138)
@@ -847,7 +847,7 @@ Defined in: [src/dto/response.dto.ts:138](https://github.com/nestarc/nestjs-safe
 ##### message?
 
 ```ts
-optional message?: string;
+message?: string;
 ```
 
 Defined in: [src/dto/response.dto.ts:129](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/dto/response.dto.ts#L129)
@@ -857,7 +857,7 @@ Defined in: [src/dto/response.dto.ts:129](https://github.com/nestarc/nestjs-safe
 ##### pagination?
 
 ```ts
-optional pagination?:
+pagination?:
   | PaginationMetaDto
   | CursorPaginationMetaDto;
 ```
@@ -869,7 +869,7 @@ Defined in: [src/dto/response.dto.ts:126](https://github.com/nestarc/nestjs-safe
 ##### rateLimit?
 
 ```ts
-optional rateLimit?: RateLimitMetaDto;
+rateLimit?: RateLimitMetaDto;
 ```
 
 Defined in: [src/dto/response.dto.ts:144](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/dto/response.dto.ts#L144)
@@ -879,7 +879,7 @@ Defined in: [src/dto/response.dto.ts:144](https://github.com/nestarc/nestjs-safe
 ##### responseTime?
 
 ```ts
-optional responseTime?: number;
+responseTime?: number;
 ```
 
 Defined in: [src/dto/response.dto.ts:132](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/dto/response.dto.ts#L132)
@@ -889,7 +889,7 @@ Defined in: [src/dto/response.dto.ts:132](https://github.com/nestarc/nestjs-safe
 ##### sort?
 
 ```ts
-optional sort?: SortMetaDto;
+sort?: SortMetaDto;
 ```
 
 Defined in: [src/dto/response.dto.ts:135](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/dto/response.dto.ts#L135)
@@ -933,7 +933,7 @@ Defined in: [src/dto/response.dto.ts:223](https://github.com/nestarc/nestjs-safe
 ##### meta?
 
 ```ts
-optional meta?: ErrorResponseMetaDto;
+meta?: ErrorResponseMetaDto;
 ```
 
 Defined in: [src/dto/response.dto.ts:226](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/dto/response.dto.ts#L226)
@@ -943,7 +943,7 @@ Defined in: [src/dto/response.dto.ts:226](https://github.com/nestarc/nestjs-safe
 ##### path?
 
 ```ts
-optional path?: string;
+path?: string;
 ```
 
 Defined in: [src/dto/response.dto.ts:232](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/dto/response.dto.ts#L232)
@@ -953,7 +953,7 @@ Defined in: [src/dto/response.dto.ts:232](https://github.com/nestarc/nestjs-safe
 ##### requestId?
 
 ```ts
-optional requestId?: string;
+requestId?: string;
 ```
 
 Defined in: [src/dto/response.dto.ts:220](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/dto/response.dto.ts#L220)
@@ -983,7 +983,7 @@ Defined in: [src/dto/response.dto.ts:214](https://github.com/nestarc/nestjs-safe
 ##### timestamp?
 
 ```ts
-optional timestamp?: string;
+timestamp?: string;
 ```
 
 Defined in: [src/dto/response.dto.ts:229](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/dto/response.dto.ts#L229)
@@ -1043,9 +1043,7 @@ Defined in: [src/errors/index.ts:58](https://github.com/nestarc/nestjs-safe-resp
 
 ###### Overrides
 
-```ts
-HttpException.constructor
-```
+`HttpException.constructor`
 
 #### Properties
 
@@ -1064,9 +1062,7 @@ It is used when catching and re-throwing an error with a more-specific or useful
 
 ###### Inherited from
 
-```ts
-HttpException.cause
-```
+`HttpException.cause`
 
 <a id="api-errorkey"></a>
 
@@ -1086,13 +1082,11 @@ Defined in: [src/errors/index.ts:54](https://github.com/nestarc/nestjs-safe-resp
 message: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 ###### Inherited from
 
-```ts
-HttpException.message
-```
+`HttpException.message`
 
 <a id="api-name"></a>
 
@@ -1102,20 +1096,18 @@ HttpException.message
 name: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1074
 
 ###### Inherited from
 
-```ts
-HttpException.name
-```
+`HttpException.name`
 
 <a id="api-overridedetails"></a>
 
 ##### overrideDetails?
 
 ```ts
-readonly optional overrideDetails?: unknown;
+readonly overrideDetails?: unknown;
 ```
 
 Defined in: [src/errors/index.ts:56](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/errors/index.ts#L56)
@@ -1125,7 +1117,7 @@ Defined in: [src/errors/index.ts:56](https://github.com/nestarc/nestjs-safe-resp
 ##### overrideMessage?
 
 ```ts
-readonly optional overrideMessage?: string;
+readonly overrideMessage?: string;
 ```
 
 Defined in: [src/errors/index.ts:55](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/errors/index.ts#L55)
@@ -1135,16 +1127,14 @@ Defined in: [src/errors/index.ts:55](https://github.com/nestarc/nestjs-safe-resp
 ##### stack?
 
 ```ts
-optional stack?: string;
+stack?: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 ###### Inherited from
 
-```ts
-HttpException.stack
-```
+`HttpException.stack`
 
 <a id="api-stacktracelimit"></a>
 
@@ -1168,9 +1158,7 @@ not capture any frames.
 
 ###### Inherited from
 
-```ts
-HttpException.stackTraceLimit
-```
+`HttpException.stackTraceLimit`
 
 #### Methods
 
@@ -1241,9 +1229,7 @@ a();
 
 ###### Inherited from
 
-```ts
-HttpException.captureStackTrace
-```
+`HttpException.captureStackTrace`
 
 <a id="api-createbody"></a>
 
@@ -1255,7 +1241,8 @@ HttpException.captureStackTrace
 static createBody(
    nil,
    message,
-   statusCode): HttpExceptionBody;
+   statusCode
+): HttpExceptionBody;
 ```
 
 Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:74
@@ -1274,9 +1261,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:74
 
 ###### Inherited from
 
-```ts
-HttpException.createBody
-```
+`HttpException.createBody`
 
 ###### Call Signature
 
@@ -1284,7 +1269,8 @@ HttpException.createBody
 static createBody(
    message,
    error,
-   statusCode): HttpExceptionBody;
+   statusCode
+): HttpExceptionBody;
 ```
 
 Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:75
@@ -1303,9 +1289,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:75
 
 ###### Inherited from
 
-```ts
-HttpException.createBody
-```
+`HttpException.createBody`
 
 ###### Call Signature
 
@@ -1319,7 +1303,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:76
 
 | Type Parameter |
 | ------ |
-| `Body` *extends* `Record`\<`string`, `unknown`\> |
+| <a id="api-type-parameter-body"></a> `Body` *extends* `Record`\<`string`, `unknown`\> |
 
 ###### Parameters
 
@@ -1333,9 +1317,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:76
 
 ###### Inherited from
 
-```ts
-HttpException.createBody
-```
+`HttpException.createBody`
 
 <a id="api-extractdescriptionandoptionsfrom"></a>
 
@@ -1364,9 +1346,7 @@ the error description and the httpExceptionOptions as an object.
 
 ###### Inherited from
 
-```ts
-HttpException.extractDescriptionAndOptionsFrom
-```
+`HttpException.extractDescriptionAndOptionsFrom`
 
 <a id="api-getdescriptionfrom"></a>
 
@@ -1390,9 +1370,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:77
 
 ###### Inherited from
 
-```ts
-HttpException.getDescriptionFrom
-```
+`HttpException.getDescriptionFrom`
 
 <a id="api-gethttpexceptionoptionsfrom"></a>
 
@@ -1416,9 +1394,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:78
 
 ###### Inherited from
 
-```ts
-HttpException.getHttpExceptionOptionsFrom
-```
+`HttpException.getHttpExceptionOptionsFrom`
 
 <a id="api-getresponse"></a>
 
@@ -1436,9 +1412,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:72
 
 ###### Inherited from
 
-```ts
-HttpException.getResponse
-```
+`HttpException.getResponse`
 
 <a id="api-getstatus"></a>
 
@@ -1456,9 +1430,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:73
 
 ###### Inherited from
 
-```ts
-HttpException.getStatus
-```
+`HttpException.getStatus`
 
 <a id="api-initcause"></a>
 
@@ -1483,9 +1455,7 @@ Configures error chaining support
 
 ###### Inherited from
 
-```ts
-HttpException.initCause
-```
+`HttpException.initCause`
 
 <a id="api-initmessage"></a>
 
@@ -1503,9 +1473,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:70
 
 ###### Inherited from
 
-```ts
-HttpException.initMessage
-```
+`HttpException.initMessage`
 
 <a id="api-initname"></a>
 
@@ -1523,9 +1491,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:71
 
 ###### Inherited from
 
-```ts
-HttpException.initName
-```
+`HttpException.initName`
 
 <a id="api-preparestacktrace"></a>
 
@@ -1554,9 +1520,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 ###### Inherited from
 
-```ts
-HttpException.prepareStackTrace
-```
+`HttpException.prepareStackTrace`
 
 ***
 
@@ -1598,7 +1562,8 @@ expose `getHandler()` for reflector-based metadata reads.
 new SafeExceptionFilter(
    httpAdapterHost,
    options?,
-   moduleRef?): SafeExceptionFilter;
+   moduleRef?
+): SafeExceptionFilter;
 ```
 
 Defined in: [src/filters/safe-exception.filter.ts:70](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/filters/safe-exception.filter.ts#L70)
@@ -1608,7 +1573,7 @@ Defined in: [src/filters/safe-exception.filter.ts:70](https://github.com/nestarc
 | Parameter | Type |
 | ------ | ------ |
 | `httpAdapterHost` | `HttpAdapterHost` |
-| `options` | [`SafeResponseModuleOptions`](#api-saferesponsemoduleoptions) |
+| `options?` | [`SafeResponseModuleOptions`](#api-saferesponsemoduleoptions) |
 | `moduleRef?` | `ModuleRef` |
 
 ###### Returns
@@ -1642,9 +1607,7 @@ Method to implement a custom exception filter.
 
 ###### Implementation of
 
-```ts
-ExceptionFilter.catch
-```
+`ExceptionFilter.catch`
 
 ***
 
@@ -1668,7 +1631,8 @@ Defined in: [src/interceptors/safe-response.interceptor.ts:65](https://github.co
 new SafeResponseInterceptor(
    reflector,
    options?,
-   moduleRef?): SafeResponseInterceptor;
+   moduleRef?
+): SafeResponseInterceptor;
 ```
 
 Defined in: [src/interceptors/safe-response.interceptor.ts:70](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interceptors/safe-response.interceptor.ts#L70)
@@ -1678,7 +1642,7 @@ Defined in: [src/interceptors/safe-response.interceptor.ts:70](https://github.co
 | Parameter | Type |
 | ------ | ------ |
 | `reflector` | `Reflector` |
-| `options` | [`SafeResponseModuleOptions`](#api-saferesponsemoduleoptions) |
+| `options?` | [`SafeResponseModuleOptions`](#api-saferesponsemoduleoptions) |
 | `moduleRef?` | `ModuleRef` |
 
 ###### Returns
@@ -1712,9 +1676,7 @@ Method to implement a custom interceptor.
 
 ###### Implementation of
 
-```ts
-NestInterceptor.intercept
-```
+`NestInterceptor.intercept`
 
 ***
 
@@ -1760,9 +1722,7 @@ Defined in: [src/safe-response.module.ts:16](https://github.com/nestarc/nestjs-s
 
 ###### Implementation of
 
-```ts
-OnModuleInit.onModuleInit
-```
+`OnModuleInit.onModuleInit`
 
 <a id="api-register"></a>
 
@@ -1778,7 +1738,7 @@ Defined in: [src/safe-response.module.ts:27](https://github.com/nestarc/nestjs-s
 
 | Parameter | Type |
 | ------ | ------ |
-| `options` | [`SafeResponseModuleOptions`](#api-saferesponsemoduleoptions) |
+| `options?` | [`SafeResponseModuleOptions`](#api-saferesponsemoduleoptions) |
 
 ###### Returns
 
@@ -1833,7 +1793,7 @@ new SafeSuccessResponseDto(): SafeSuccessResponseDto;
 ##### code?
 
 ```ts
-optional code?: string;
+code?: string;
 ```
 
 Defined in: [src/dto/response.dto.ts:161](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/dto/response.dto.ts#L161)
@@ -1843,7 +1803,7 @@ Defined in: [src/dto/response.dto.ts:161](https://github.com/nestarc/nestjs-safe
 ##### data?
 
 ```ts
-optional data?: unknown;
+data?: unknown;
 ```
 
 Defined in: [src/dto/response.dto.ts:169](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/dto/response.dto.ts#L169)
@@ -1853,7 +1813,7 @@ Defined in: [src/dto/response.dto.ts:169](https://github.com/nestarc/nestjs-safe
 ##### meta?
 
 ```ts
-optional meta?: ResponseMetaDto;
+meta?: ResponseMetaDto;
 ```
 
 Defined in: [src/dto/response.dto.ts:172](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/dto/response.dto.ts#L172)
@@ -1863,7 +1823,7 @@ Defined in: [src/dto/response.dto.ts:172](https://github.com/nestarc/nestjs-safe
 ##### path?
 
 ```ts
-optional path?: string;
+path?: string;
 ```
 
 Defined in: [src/dto/response.dto.ts:178](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/dto/response.dto.ts#L178)
@@ -1873,7 +1833,7 @@ Defined in: [src/dto/response.dto.ts:178](https://github.com/nestarc/nestjs-safe
 ##### requestId?
 
 ```ts
-optional requestId?: string;
+requestId?: string;
 ```
 
 Defined in: [src/dto/response.dto.ts:164](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/dto/response.dto.ts#L164)
@@ -1903,7 +1863,7 @@ Defined in: [src/dto/response.dto.ts:155](https://github.com/nestarc/nestjs-safe
 ##### timestamp?
 
 ```ts
-optional timestamp?: string;
+timestamp?: string;
 ```
 
 Defined in: [src/dto/response.dto.ts:175](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/dto/response.dto.ts#L175)
@@ -1967,7 +1927,7 @@ Defined in: [src/interfaces/index.ts:252](https://github.com/nestarc/nestjs-safe
 ##### code?
 
 ```ts
-optional code?: string;
+code?: string;
 ```
 
 Defined in: [src/interfaces/index.ts:256](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L256)
@@ -1979,7 +1939,7 @@ Override the auto-resolved error code from DEFAULT_ERROR_CODE_MAP
 ##### description?
 
 ```ts
-optional description?: string;
+description?: string;
 ```
 
 Defined in: [src/interfaces/index.ts:254](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L254)
@@ -1991,7 +1951,7 @@ Description shown in Swagger UI
 ##### details?
 
 ```ts
-optional details?: unknown;
+details?: unknown;
 ```
 
 Defined in: [src/interfaces/index.ts:260](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L260)
@@ -2003,7 +1963,7 @@ Example details value (type is inferred: array → array schema, object → obje
 ##### message?
 
 ```ts
-optional message?: string;
+message?: string;
 ```
 
 Defined in: [src/interfaces/index.ts:258](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L258)
@@ -2025,7 +1985,7 @@ Defined in: [src/interfaces/index.ts:10](https://github.com/nestarc/nestjs-safe-
 ##### fields?
 
 ```ts
-optional fields?: Record<string, string>;
+fields?: Record<string, string>;
 ```
 
 Defined in: [src/interfaces/index.ts:12](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L12)
@@ -2037,7 +1997,7 @@ Map CLS store keys to response meta fields. Key = meta field name, Value = CLS s
 ##### resolver?
 
 ```ts
-optional resolver?: (store) => Record<string, unknown>;
+resolver?: (store) => Record<string, unknown>;
 ```
 
 Defined in: [src/interfaces/index.ts:14](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L14)
@@ -2069,7 +2029,7 @@ Defined in: [src/interfaces/index.ts:237](https://github.com/nestarc/nestjs-safe
 ##### links?
 
 ```ts
-optional links?: boolean;
+links?: boolean;
 ```
 
 Defined in: [src/interfaces/index.ts:240](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L240)
@@ -2081,7 +2041,7 @@ Generate HATEOAS navigation links in pagination meta. Default: false
 ##### maxLimit?
 
 ```ts
-optional maxLimit?: number;
+maxLimit?: number;
 ```
 
 Defined in: [src/interfaces/index.ts:238](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L238)
@@ -2098,7 +2058,7 @@ Defined in: [src/interfaces/index.ts:243](https://github.com/nestarc/nestjs-safe
 
 | Type Parameter | Default type |
 | ------ | ------ |
-| `T` | `unknown` |
+| <a id="api-type-parameter-t-4"></a> `T` | `unknown` |
 
 #### Properties
 
@@ -2147,7 +2107,7 @@ Defined in: [src/interfaces/index.ts:245](https://github.com/nestarc/nestjs-safe
 ##### previousCursor?
 
 ```ts
-optional previousCursor?: string | null;
+previousCursor?: string | null;
 ```
 
 Defined in: [src/interfaces/index.ts:246](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L246)
@@ -2157,7 +2117,7 @@ Defined in: [src/interfaces/index.ts:246](https://github.com/nestarc/nestjs-safe
 ##### totalCount?
 
 ```ts
-optional totalCount?: number;
+totalCount?: number;
 ```
 
 Defined in: [src/interfaces/index.ts:249](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L249)
@@ -2197,7 +2157,7 @@ Defined in: [src/interfaces/index.ts:155](https://github.com/nestarc/nestjs-safe
 ##### links?
 
 ```ts
-optional links?: PaginationLinks;
+links?: PaginationLinks;
 ```
 
 Defined in: [src/interfaces/index.ts:157](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L157)
@@ -2227,7 +2187,7 @@ Defined in: [src/interfaces/index.ts:153](https://github.com/nestarc/nestjs-safe
 ##### totalCount?
 
 ```ts
-optional totalCount?: number;
+totalCount?: number;
 ```
 
 Defined in: [src/interfaces/index.ts:156](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L156)
@@ -2257,7 +2217,7 @@ Defined in: [src/interfaces/index.ts:19](https://github.com/nestarc/nestjs-safe-
 ##### link?
 
 ```ts
-optional link?: string;
+link?: string;
 ```
 
 Defined in: [src/interfaces/index.ts:27](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L27)
@@ -2269,7 +2229,7 @@ URL of the successor endpoint or migration guide
 ##### message?
 
 ```ts
-optional message?: string;
+message?: string;
 ```
 
 Defined in: [src/interfaces/index.ts:25](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L25)
@@ -2281,7 +2241,7 @@ Human-readable deprecation message for API consumers
 ##### since?
 
 ```ts
-optional since?: string | Date;
+since?: string | Date;
 ```
 
 Defined in: [src/interfaces/index.ts:21](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L21)
@@ -2293,7 +2253,7 @@ Date when the endpoint was deprecated (ISO string or Date object)
 ##### sunset?
 
 ```ts
-optional sunset?: string | Date;
+sunset?: string | Date;
 ```
 
 Defined in: [src/interfaces/index.ts:23](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L23)
@@ -2325,7 +2285,7 @@ Defined in: [src/interfaces/index.ts:31](https://github.com/nestarc/nestjs-safe-
 ##### link?
 
 ```ts
-optional link?: string;
+link?: string;
 ```
 
 Defined in: [src/interfaces/index.ts:35](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L35)
@@ -2335,7 +2295,7 @@ Defined in: [src/interfaces/index.ts:35](https://github.com/nestarc/nestjs-safe-
 ##### message?
 
 ```ts
-optional message?: string;
+message?: string;
 ```
 
 Defined in: [src/interfaces/index.ts:34](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L34)
@@ -2345,7 +2305,7 @@ Defined in: [src/interfaces/index.ts:34](https://github.com/nestarc/nestjs-safe-
 ##### since?
 
 ```ts
-optional since?: string;
+since?: string;
 ```
 
 Defined in: [src/interfaces/index.ts:32](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L32)
@@ -2355,7 +2315,7 @@ Defined in: [src/interfaces/index.ts:32](https://github.com/nestarc/nestjs-safe-
 ##### sunset?
 
 ```ts
-optional sunset?: string;
+sunset?: string;
 ```
 
 Defined in: [src/interfaces/index.ts:33](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L33)
@@ -2409,7 +2369,7 @@ Defined in: [src/errors/index.ts:5](https://github.com/nestarc/nestjs-safe-respo
 ##### description?
 
 ```ts
-optional description?: string;
+description?: string;
 ```
 
 Defined in: [src/errors/index.ts:11](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/errors/index.ts#L11)
@@ -2421,7 +2381,7 @@ Swagger description (used in @ApiSafeErrorResponse)
 ##### details?
 
 ```ts
-optional details?: unknown;
+details?: unknown;
 ```
 
 Defined in: [src/errors/index.ts:13](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/errors/index.ts#L13)
@@ -2472,7 +2432,7 @@ for selecting specific fields from the response data.
 ##### maxDepth?
 
 ```ts
-optional maxDepth?: number;
+maxDepth?: number;
 ```
 
 Defined in: [src/shared/field-selection.ts:14](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/shared/field-selection.ts#L14)
@@ -2484,7 +2444,7 @@ Maximum nesting depth for dot-notation fields (default: 3)
 ##### maxFieldLength?
 
 ```ts
-optional maxFieldLength?: number;
+maxFieldLength?: number;
 ```
 
 Defined in: [src/shared/field-selection.ts:18](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/shared/field-selection.ts#L18)
@@ -2496,7 +2456,7 @@ Maximum length of each requested field path
 ##### maxFields?
 
 ```ts
-optional maxFields?: number;
+maxFields?: number;
 ```
 
 Defined in: [src/shared/field-selection.ts:16](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/shared/field-selection.ts#L16)
@@ -2508,7 +2468,7 @@ Maximum number of requested field paths to honor
 ##### queryParam?
 
 ```ts
-optional queryParam?: string;
+queryParam?: string;
 ```
 
 Defined in: [src/shared/field-selection.ts:10](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/shared/field-selection.ts#L10)
@@ -2520,7 +2480,7 @@ Query parameter name (default: 'fields')
 ##### separator?
 
 ```ts
-optional separator?: string;
+separator?: string;
 ```
 
 Defined in: [src/shared/field-selection.ts:12](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/shared/field-selection.ts#L12)
@@ -2639,7 +2599,7 @@ Defined in: [src/interfaces/index.ts:224](https://github.com/nestarc/nestjs-safe
 ##### links?
 
 ```ts
-optional links?: boolean;
+links?: boolean;
 ```
 
 Defined in: [src/interfaces/index.ts:227](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L227)
@@ -2651,7 +2611,7 @@ Generate HATEOAS navigation links in pagination meta. Default: false
 ##### maxLimit?
 
 ```ts
-optional maxLimit?: number;
+maxLimit?: number;
 ```
 
 Defined in: [src/interfaces/index.ts:225](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L225)
@@ -2668,7 +2628,7 @@ Defined in: [src/interfaces/index.ts:230](https://github.com/nestarc/nestjs-safe
 
 | Type Parameter | Default type |
 | ------ | ------ |
-| `T` | `unknown` |
+| <a id="api-type-parameter-t-5"></a> `T` | `unknown` |
 
 #### Properties
 
@@ -2817,7 +2777,7 @@ Defined in: [src/interfaces/index.ts:142](https://github.com/nestarc/nestjs-safe
 ##### links?
 
 ```ts
-optional links?: PaginationLinks;
+links?: PaginationLinks;
 ```
 
 Defined in: [src/interfaces/index.ts:147](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L147)
@@ -2857,7 +2817,7 @@ Defined in: [src/interfaces/index.ts:144](https://github.com/nestarc/nestjs-safe
 ##### type?
 
 ```ts
-optional type?: "offset";
+type?: "offset";
 ```
 
 Defined in: [src/interfaces/index.ts:140](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L140)
@@ -2877,7 +2837,7 @@ Defined in: [src/interfaces/index.ts:101](https://github.com/nestarc/nestjs-safe
 ##### baseUrl?
 
 ```ts
-optional baseUrl?: string;
+baseUrl?: string;
 ```
 
 Defined in: [src/interfaces/index.ts:103](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L103)
@@ -2929,7 +2889,7 @@ Defined in: [src/interfaces/index.ts:46](https://github.com/nestarc/nestjs-safe-
 ##### retryAfter?
 
 ```ts
-optional retryAfter?: number;
+retryAfter?: number;
 ```
 
 Defined in: [src/interfaces/index.ts:47](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L47)
@@ -2949,7 +2909,7 @@ Defined in: [src/interfaces/index.ts:38](https://github.com/nestarc/nestjs-safe-
 ##### headerPrefix?
 
 ```ts
-optional headerPrefix?: string;
+headerPrefix?: string;
 ```
 
 Defined in: [src/interfaces/index.ts:40](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L40)
@@ -2971,7 +2931,7 @@ Defined in: [src/interfaces/index.ts:3](https://github.com/nestarc/nestjs-safe-r
 ##### generator?
 
 ```ts
-optional generator?: () => string;
+generator?: () => string;
 ```
 
 Defined in: [src/interfaces/index.ts:7](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L7)
@@ -2987,7 +2947,7 @@ Custom ID generator (default: crypto.randomUUID())
 ##### headerName?
 
 ```ts
-optional headerName?: string;
+headerName?: string;
 ```
 
 Defined in: [src/interfaces/index.ts:5](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L5)
@@ -3017,7 +2977,7 @@ Additional context fields (e.g., traceId, correlationId)
 ##### apiVersion?
 
 ```ts
-optional apiVersion?: string;
+apiVersion?: string;
 ```
 
 Defined in: [src/interfaces/index.ts:173](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L173)
@@ -3027,7 +2987,7 @@ Defined in: [src/interfaces/index.ts:173](https://github.com/nestarc/nestjs-safe
 ##### deprecation?
 
 ```ts
-optional deprecation?: DeprecationMeta;
+deprecation?: DeprecationMeta;
 ```
 
 Defined in: [src/interfaces/index.ts:171](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L171)
@@ -3037,7 +2997,7 @@ Defined in: [src/interfaces/index.ts:171](https://github.com/nestarc/nestjs-safe
 ##### fields?
 
 ```ts
-optional fields?: string[];
+fields?: string[];
 ```
 
 Defined in: [src/interfaces/index.ts:174](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L174)
@@ -3047,7 +3007,7 @@ Defined in: [src/interfaces/index.ts:174](https://github.com/nestarc/nestjs-safe
 ##### filters?
 
 ```ts
-optional filters?: Record<string, unknown>;
+filters?: Record<string, unknown>;
 ```
 
 Defined in: [src/interfaces/index.ts:170](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L170)
@@ -3057,7 +3017,7 @@ Defined in: [src/interfaces/index.ts:170](https://github.com/nestarc/nestjs-safe
 ##### message?
 
 ```ts
-optional message?: string;
+message?: string;
 ```
 
 Defined in: [src/interfaces/index.ts:167](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L167)
@@ -3067,7 +3027,7 @@ Defined in: [src/interfaces/index.ts:167](https://github.com/nestarc/nestjs-safe
 ##### pagination?
 
 ```ts
-optional pagination?:
+pagination?:
   | PaginationMeta
   | CursorPaginationMeta;
 ```
@@ -3079,7 +3039,7 @@ Defined in: [src/interfaces/index.ts:166](https://github.com/nestarc/nestjs-safe
 ##### rateLimit?
 
 ```ts
-optional rateLimit?: RateLimitMeta;
+rateLimit?: RateLimitMeta;
 ```
 
 Defined in: [src/interfaces/index.ts:172](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L172)
@@ -3089,7 +3049,7 @@ Defined in: [src/interfaces/index.ts:172](https://github.com/nestarc/nestjs-safe
 ##### responseTime?
 
 ```ts
-optional responseTime?: number;
+responseTime?: number;
 ```
 
 Defined in: [src/interfaces/index.ts:168](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L168)
@@ -3099,7 +3059,7 @@ Defined in: [src/interfaces/index.ts:168](https://github.com/nestarc/nestjs-safe
 ##### sort?
 
 ```ts
-optional sort?: SortInfo;
+sort?: SortInfo;
 ```
 
 Defined in: [src/interfaces/index.ts:169](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L169)
@@ -3119,7 +3079,7 @@ Defined in: [src/interfaces/index.ts:331](https://github.com/nestarc/nestjs-safe
 ##### code?
 
 ```ts
-optional code?: string;
+code?: string;
 ```
 
 Defined in: [src/interfaces/index.ts:345](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L345)
@@ -3131,7 +3091,7 @@ Custom success code
 ##### deprecated?
 
 ```ts
-optional deprecated?: DeprecatedOptions;
+deprecated?: DeprecatedOptions;
 ```
 
 Defined in: [src/interfaces/index.ts:349](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L349)
@@ -3143,7 +3103,7 @@ Mark endpoint as deprecated with RFC headers
 ##### description?
 
 ```ts
-optional description?: string;
+description?: string;
 ```
 
 Defined in: [src/interfaces/index.ts:341](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L341)
@@ -3155,7 +3115,7 @@ Swagger response description
 ##### errorFormat?
 
 ```ts
-optional errorFormat?: ErrorDocumentationFormat;
+errorFormat?: ErrorDocumentationFormat;
 ```
 
 Defined in: [src/interfaces/index.ts:353](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L353)
@@ -3167,7 +3127,7 @@ Error response documentation format for composite decorators. Runtime format is 
 ##### errors?
 
 ```ts
-optional errors?: ApiSafeErrorResponseConfig[];
+errors?: ApiSafeErrorResponseConfig[];
 ```
 
 Defined in: [src/interfaces/index.ts:347](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L347)
@@ -3179,7 +3139,7 @@ Error responses to document in Swagger
 ##### fieldSelection?
 
 ```ts
-optional fieldSelection?: boolean | FieldSelectionOptions;
+fieldSelection?: boolean | FieldSelectionOptions;
 ```
 
 Defined in: [src/interfaces/index.ts:351](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L351)
@@ -3191,7 +3151,7 @@ Enable or disable field selection for this route. Overrides module-level fieldSe
 ##### filter?
 
 ```ts
-optional filter?: boolean;
+filter?: boolean;
 ```
 
 Defined in: [src/interfaces/index.ts:339](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L339)
@@ -3203,7 +3163,7 @@ Include filter metadata (default: false)
 ##### links?
 
 ```ts
-optional links?: boolean;
+links?: boolean;
 ```
 
 Defined in: [src/interfaces/index.ts:335](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L335)
@@ -3215,7 +3175,7 @@ Generate HATEOAS navigation links (default: false)
 ##### maxLimit?
 
 ```ts
-optional maxLimit?: number;
+maxLimit?: number;
 ```
 
 Defined in: [src/interfaces/index.ts:333](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L333)
@@ -3227,7 +3187,7 @@ Maximum items per page
 ##### message?
 
 ```ts
-optional message?: string;
+message?: string;
 ```
 
 Defined in: [src/interfaces/index.ts:343](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L343)
@@ -3239,7 +3199,7 @@ Custom response message in meta
 ##### problemDetails?
 
 ```ts
-optional problemDetails?: boolean;
+problemDetails?: boolean;
 ```
 
 Defined in: [src/interfaces/index.ts:359](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L359)
@@ -3253,7 +3213,7 @@ is determined by the module-level `problemDetails` option. Keep both in sync.
 ##### sort?
 
 ```ts
-optional sort?: boolean;
+sort?: boolean;
 ```
 
 Defined in: [src/interfaces/index.ts:337](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L337)
@@ -3275,7 +3235,7 @@ Defined in: [src/interfaces/index.ts:269](https://github.com/nestarc/nestjs-safe
 ##### code?
 
 ```ts
-optional code?: string;
+code?: string;
 ```
 
 Defined in: [src/interfaces/index.ts:283](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L283)
@@ -3287,7 +3247,7 @@ Custom success code
 ##### deprecated?
 
 ```ts
-optional deprecated?: DeprecatedOptions;
+deprecated?: DeprecatedOptions;
 ```
 
 Defined in: [src/interfaces/index.ts:287](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L287)
@@ -3299,7 +3259,7 @@ Mark endpoint as deprecated with RFC headers
 ##### description?
 
 ```ts
-optional description?: string;
+description?: string;
 ```
 
 Defined in: [src/interfaces/index.ts:275](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L275)
@@ -3311,7 +3271,7 @@ Swagger response description
 ##### errorFormat?
 
 ```ts
-optional errorFormat?: ErrorDocumentationFormat;
+errorFormat?: ErrorDocumentationFormat;
 ```
 
 Defined in: [src/interfaces/index.ts:291](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L291)
@@ -3323,7 +3283,7 @@ Error response documentation format for composite decorators. Runtime format is 
 ##### errors?
 
 ```ts
-optional errors?: ApiSafeErrorResponseConfig[];
+errors?: ApiSafeErrorResponseConfig[];
 ```
 
 Defined in: [src/interfaces/index.ts:285](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L285)
@@ -3335,7 +3295,7 @@ Error responses to document in Swagger
 ##### fieldSelection?
 
 ```ts
-optional fieldSelection?: boolean | FieldSelectionOptions;
+fieldSelection?: boolean | FieldSelectionOptions;
 ```
 
 Defined in: [src/interfaces/index.ts:289](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L289)
@@ -3347,7 +3307,7 @@ Enable or disable field selection for this route. Overrides module-level fieldSe
 ##### filter?
 
 ```ts
-optional filter?: boolean;
+filter?: boolean;
 ```
 
 Defined in: [src/interfaces/index.ts:279](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L279)
@@ -3359,7 +3319,7 @@ Include filter metadata from handler return value (default: false)
 ##### isArray?
 
 ```ts
-optional isArray?: boolean;
+isArray?: boolean;
 ```
 
 Defined in: [src/interfaces/index.ts:273](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L273)
@@ -3371,7 +3331,7 @@ Whether data is an array (default: false)
 ##### message?
 
 ```ts
-optional message?: string;
+message?: string;
 ```
 
 Defined in: [src/interfaces/index.ts:281](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L281)
@@ -3383,7 +3343,7 @@ Custom response message in meta
 ##### problemDetails?
 
 ```ts
-optional problemDetails?: boolean;
+problemDetails?: boolean;
 ```
 
 Defined in: [src/interfaces/index.ts:297](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L297)
@@ -3397,7 +3357,7 @@ is determined by the module-level `problemDetails` option. Keep both in sync.
 ##### sort?
 
 ```ts
-optional sort?: boolean;
+sort?: boolean;
 ```
 
 Defined in: [src/interfaces/index.ts:277](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L277)
@@ -3409,7 +3369,7 @@ Include sort metadata from handler return value (default: false)
 ##### statusCode?
 
 ```ts
-optional statusCode?: number;
+statusCode?: number;
 ```
 
 Defined in: [src/interfaces/index.ts:271](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L271)
@@ -3449,7 +3409,7 @@ code: string;
 ###### details?
 
 ```ts
-optional details?: unknown;
+details?: unknown;
 ```
 
 ###### message
@@ -3463,7 +3423,7 @@ message: string;
 ##### meta?
 
 ```ts
-optional meta?: {
+meta?: {
 [key: string]: unknown;
   apiVersion?: string;
   deprecation?: DeprecationMeta;
@@ -3485,25 +3445,25 @@ Additional context fields (e.g., traceId, correlationId)
 ###### apiVersion?
 
 ```ts
-optional apiVersion?: string;
+apiVersion?: string;
 ```
 
 ###### deprecation?
 
 ```ts
-optional deprecation?: DeprecationMeta;
+deprecation?: DeprecationMeta;
 ```
 
 ###### rateLimit?
 
 ```ts
-optional rateLimit?: RateLimitMeta;
+rateLimit?: RateLimitMeta;
 ```
 
 ###### responseTime?
 
 ```ts
-optional responseTime?: number;
+responseTime?: number;
 ```
 
 <a id="api-path"></a>
@@ -3511,7 +3471,7 @@ optional responseTime?: number;
 ##### path?
 
 ```ts
-optional path?: string;
+path?: string;
 ```
 
 Defined in: [src/interfaces/index.ts:213](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L213)
@@ -3521,7 +3481,7 @@ Defined in: [src/interfaces/index.ts:213](https://github.com/nestarc/nestjs-safe
 ##### requestId?
 
 ```ts
-optional requestId?: string;
+requestId?: string;
 ```
 
 Defined in: [src/interfaces/index.ts:198](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L198)
@@ -3551,7 +3511,7 @@ Defined in: [src/interfaces/index.ts:196](https://github.com/nestarc/nestjs-safe
 ##### timestamp?
 
 ```ts
-optional timestamp?: string;
+timestamp?: string;
 ```
 
 Defined in: [src/interfaces/index.ts:212](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L212)
@@ -3571,7 +3531,7 @@ Defined in: [src/interfaces/index.ts:300](https://github.com/nestarc/nestjs-safe
 ##### code?
 
 ```ts
-optional code?: string;
+code?: string;
 ```
 
 Defined in: [src/interfaces/index.ts:314](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L314)
@@ -3583,7 +3543,7 @@ Custom success code
 ##### deprecated?
 
 ```ts
-optional deprecated?: DeprecatedOptions;
+deprecated?: DeprecatedOptions;
 ```
 
 Defined in: [src/interfaces/index.ts:318](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L318)
@@ -3595,7 +3555,7 @@ Mark endpoint as deprecated with RFC headers
 ##### description?
 
 ```ts
-optional description?: string;
+description?: string;
 ```
 
 Defined in: [src/interfaces/index.ts:310](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L310)
@@ -3607,7 +3567,7 @@ Swagger response description
 ##### errorFormat?
 
 ```ts
-optional errorFormat?: ErrorDocumentationFormat;
+errorFormat?: ErrorDocumentationFormat;
 ```
 
 Defined in: [src/interfaces/index.ts:322](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L322)
@@ -3619,7 +3579,7 @@ Error response documentation format for composite decorators. Runtime format is 
 ##### errors?
 
 ```ts
-optional errors?: ApiSafeErrorResponseConfig[];
+errors?: ApiSafeErrorResponseConfig[];
 ```
 
 Defined in: [src/interfaces/index.ts:316](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L316)
@@ -3631,7 +3591,7 @@ Error responses to document in Swagger
 ##### fieldSelection?
 
 ```ts
-optional fieldSelection?: boolean | FieldSelectionOptions;
+fieldSelection?: boolean | FieldSelectionOptions;
 ```
 
 Defined in: [src/interfaces/index.ts:320](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L320)
@@ -3643,7 +3603,7 @@ Enable or disable field selection for this route. Overrides module-level fieldSe
 ##### filter?
 
 ```ts
-optional filter?: boolean;
+filter?: boolean;
 ```
 
 Defined in: [src/interfaces/index.ts:308](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L308)
@@ -3655,7 +3615,7 @@ Include filter metadata from handler return value (default: false)
 ##### links?
 
 ```ts
-optional links?: boolean;
+links?: boolean;
 ```
 
 Defined in: [src/interfaces/index.ts:304](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L304)
@@ -3667,7 +3627,7 @@ Generate HATEOAS navigation links (default: false)
 ##### maxLimit?
 
 ```ts
-optional maxLimit?: number;
+maxLimit?: number;
 ```
 
 Defined in: [src/interfaces/index.ts:302](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L302)
@@ -3679,7 +3639,7 @@ Maximum items per page (clamped via PaginatedOptions.maxLimit)
 ##### message?
 
 ```ts
-optional message?: string;
+message?: string;
 ```
 
 Defined in: [src/interfaces/index.ts:312](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L312)
@@ -3691,7 +3651,7 @@ Custom response message in meta
 ##### problemDetails?
 
 ```ts
-optional problemDetails?: boolean;
+problemDetails?: boolean;
 ```
 
 Defined in: [src/interfaces/index.ts:328](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L328)
@@ -3705,7 +3665,7 @@ is determined by the module-level `problemDetails` option. Keep both in sync.
 ##### sort?
 
 ```ts
-optional sort?: boolean;
+sort?: boolean;
 ```
 
 Defined in: [src/interfaces/index.ts:306](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L306)
@@ -3727,7 +3687,7 @@ Defined in: [src/interfaces/index.ts:106](https://github.com/nestarc/nestjs-safe
 ##### code?
 
 ```ts
-optional code?: string;
+code?: string;
 ```
 
 Defined in: [src/interfaces/index.ts:113](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L113)
@@ -3749,7 +3709,7 @@ Defined in: [src/interfaces/index.ts:110](https://github.com/nestarc/nestjs-safe
 ##### details?
 
 ```ts
-optional details?: unknown;
+details?: unknown;
 ```
 
 Defined in: [src/interfaces/index.ts:117](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L117)
@@ -3771,7 +3731,7 @@ Defined in: [src/interfaces/index.ts:111](https://github.com/nestarc/nestjs-safe
 ##### meta?
 
 ```ts
-optional meta?: {
+meta?: {
 [key: string]: unknown;
   apiVersion?: string;
   deprecation?: DeprecationMeta;
@@ -3795,25 +3755,25 @@ Additional context fields (e.g., traceId, correlationId)
 ###### apiVersion?
 
 ```ts
-optional apiVersion?: string;
+apiVersion?: string;
 ```
 
 ###### deprecation?
 
 ```ts
-optional deprecation?: DeprecationMeta;
+deprecation?: DeprecationMeta;
 ```
 
 ###### rateLimit?
 
 ```ts
-optional rateLimit?: RateLimitMeta;
+rateLimit?: RateLimitMeta;
 ```
 
 ###### responseTime?
 
 ```ts
-optional responseTime?: number;
+responseTime?: number;
 ```
 
 <a id="api-requestid-3"></a>
@@ -3821,7 +3781,7 @@ optional responseTime?: number;
 ##### requestId?
 
 ```ts
-optional requestId?: string;
+requestId?: string;
 ```
 
 Defined in: [src/interfaces/index.ts:115](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L115)
@@ -3877,11 +3837,11 @@ Defined in: [src/interfaces/index.ts:129](https://github.com/nestarc/nestjs-safe
 ##### imports?
 
 ```ts
-optional imports?: (
-  | DynamicModule
+imports?: (
   | Type<any>
-  | Promise<DynamicModule>
-  | ForwardReference<any>)[];
+  | ForwardReference<any>
+  | DynamicModule
+  | Promise<DynamicModule>)[];
 ```
 
 Defined in: node\_modules/@nestjs/common/interfaces/modules/module-metadata.interface.d.ts:18
@@ -3891,16 +3851,14 @@ required in this module.
 
 ###### Inherited from
 
-```ts
-Pick.imports
-```
+`Pick.imports`
 
 <a id="api-inject"></a>
 
 ##### inject?
 
 ```ts
-optional inject?: any[];
+inject?: any[];
 ```
 
 Defined in: [src/interfaces/index.ts:136](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L136)
@@ -3943,7 +3901,7 @@ Defined in: [src/interfaces/index.ts:62](https://github.com/nestarc/nestjs-safe-
 ##### context?
 
 ```ts
-optional context?: ContextOptions;
+context?: ContextOptions;
 ```
 
 Defined in: [src/interfaces/index.ts:84](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L84)
@@ -3955,7 +3913,7 @@ Inject request context values (e.g., traceId) into response meta. Requires nestj
 ##### dateFormatter?
 
 ```ts
-optional dateFormatter?: () => string;
+dateFormatter?: () => string;
 ```
 
 Defined in: [src/interfaces/index.ts:70](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L70)
@@ -3971,7 +3929,7 @@ Custom date formatter function (default: ISO 8601)
 ##### errorCatalog?
 
 ```ts
-optional errorCatalog?: ErrorCatalog<string>;
+errorCatalog?: ErrorCatalog<string>;
 ```
 
 Defined in: [src/interfaces/index.ts:96](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L96)
@@ -3983,7 +3941,7 @@ Error catalog for centralized error definitions. Created via defineErrors().
 ##### errorCodeMapper?
 
 ```ts
-optional errorCodeMapper?: (exception, context?) => string | undefined;
+errorCodeMapper?: (exception, context?) => string | undefined;
 ```
 
 Defined in: [src/interfaces/index.ts:68](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L68)
@@ -4006,7 +3964,7 @@ Custom error code mapper function. Optional second arg provides statusCode and d
 ##### errorCodes?
 
 ```ts
-optional errorCodes?: Record<number, string>;
+errorCodes?: Record<number, string>;
 ```
 
 Defined in: [src/interfaces/index.ts:92](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L92)
@@ -4018,7 +3976,7 @@ Declarative error code map. Merged on top of DEFAULT_ERROR_CODE_MAP. Use for sim
 ##### fieldSelection?
 
 ```ts
-optional fieldSelection?: boolean | FieldSelectionOptions;
+fieldSelection?: boolean | FieldSelectionOptions;
 ```
 
 Defined in: [src/interfaces/index.ts:98](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L98)
@@ -4030,7 +3988,7 @@ Enable partial response via field selection query parameter. true uses defaults,
 ##### i18n?
 
 ```ts
-optional i18n?: boolean | I18nAdapter;
+i18n?: boolean | I18nAdapter;
 ```
 
 Defined in: [src/interfaces/index.ts:86](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L86)
@@ -4042,7 +4000,7 @@ Enable i18n for error/success messages. true = auto-detect nestjs-i18n, or pass 
 ##### path?
 
 ```ts
-optional path?: boolean;
+path?: boolean;
 ```
 
 Defined in: [src/interfaces/index.ts:66](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L66)
@@ -4054,7 +4012,7 @@ Include path field in responses (default: true)
 ##### problemDetails?
 
 ```ts
-optional problemDetails?: boolean | ProblemDetailsOptions;
+problemDetails?: boolean | ProblemDetailsOptions;
 ```
 
 Defined in: [src/interfaces/index.ts:80](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L80)
@@ -4066,7 +4024,7 @@ Enable RFC 9457 Problem Details format for error responses. Default: false
 ##### rateLimit?
 
 ```ts
-optional rateLimit?: boolean | RateLimitOptions;
+rateLimit?: boolean | RateLimitOptions;
 ```
 
 Defined in: [src/interfaces/index.ts:88](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L88)
@@ -4078,7 +4036,7 @@ Mirror rate limit response headers into meta.rateLimit. true uses defaults, or p
 ##### requestId?
 
 ```ts
-optional requestId?: boolean | RequestIdOptions;
+requestId?: boolean | RequestIdOptions;
 ```
 
 Defined in: [src/interfaces/index.ts:76](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L76)
@@ -4090,7 +4048,7 @@ Enable request ID tracking. true uses defaults, or pass options object.
 ##### responseTime?
 
 ```ts
-optional responseTime?: boolean;
+responseTime?: boolean;
 ```
 
 Defined in: [src/interfaces/index.ts:78](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L78)
@@ -4102,7 +4060,7 @@ Include response time in meta (milliseconds). Default: false
 ##### successCodeMapper?
 
 ```ts
-optional successCodeMapper?: (statusCode) => string | undefined;
+successCodeMapper?: (statusCode) => string | undefined;
 ```
 
 Defined in: [src/interfaces/index.ts:72](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L72)
@@ -4124,7 +4082,7 @@ Custom success code mapper function (statusCode → code string)
 ##### suppressWarnings?
 
 ```ts
-optional suppressWarnings?: boolean;
+suppressWarnings?: boolean;
 ```
 
 Defined in: [src/interfaces/index.ts:90](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L90)
@@ -4136,7 +4094,7 @@ Suppress shape-mismatch warnings for @Paginated, @CursorPaginated, @SortMeta, @F
 ##### swagger?
 
 ```ts
-optional swagger?: SwaggerOptions;
+swagger?: SwaggerOptions;
 ```
 
 Defined in: [src/interfaces/index.ts:82](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L82)
@@ -4148,7 +4106,7 @@ Swagger documentation options
 ##### timestamp?
 
 ```ts
-optional timestamp?: boolean;
+timestamp?: boolean;
 ```
 
 Defined in: [src/interfaces/index.ts:64](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L64)
@@ -4160,7 +4118,7 @@ Include timestamp field in responses (default: true)
 ##### transformResponse?
 
 ```ts
-optional transformResponse?: (data) => unknown;
+transformResponse?: (data) => unknown;
 ```
 
 Defined in: [src/interfaces/index.ts:74](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L74)
@@ -4182,7 +4140,7 @@ Transform data before wrapping (sync only, runs before pagination check)
 ##### version?
 
 ```ts
-optional version?: string;
+version?: string;
 ```
 
 Defined in: [src/interfaces/index.ts:94](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L94)
@@ -4234,7 +4192,7 @@ Defined in: [src/interfaces/index.ts:57](https://github.com/nestarc/nestjs-safe-
 ##### globalErrors?
 
 ```ts
-optional globalErrors?: ApiSafeErrorResponseConfig[];
+globalErrors?: ApiSafeErrorResponseConfig[];
 ```
 
 Defined in: [src/interfaces/index.ts:59](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L59)
@@ -4273,7 +4231,7 @@ Defined in: [src/errors/index.ts:16](https://github.com/nestarc/nestjs-safe-resp
 
 | Type Parameter | Default type |
 | ------ | ------ |
-| `K` *extends* `string` | `string` |
+| <a id="api-type-parameter-k-4"></a> `K` *extends* `string` | `string` |
 
 ***
 
@@ -4294,13 +4252,13 @@ Defined in: [src/interfaces/index.ts:267](https://github.com/nestarc/nestjs-safe
 ### SafeSuccessResponse
 
 ```ts
-type SafeSuccessResponse<T> = SafeSuccessResponseEnvelope &
+type SafeSuccessResponse<T> = SafeSuccessResponseEnvelope & (
   | {
   data: T;
 }
   | undefined extends T ? {
   data?: T;
-} : never;
+} : never);
 ```
 
 Defined in: [src/interfaces/index.ts:190](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/interfaces/index.ts#L190)
@@ -4311,7 +4269,7 @@ JSON omits the payload when a handler returns undefined.
 
 | Type Parameter | Default type |
 | ------ | ------ |
-| `T` | `unknown` |
+| <a id="api-type-parameter-t-9"></a> `T` | `unknown` |
 
 ## Variables
 
@@ -4415,7 +4373,7 @@ Document a cursor-paginated response with Swagger schema.
 
 | Type Parameter |
 | ------ |
-| `T` *extends* `Type`\<`any`\> |
+| <a id="api-type-parameter-t"></a> `T` *extends* `Type`\<`any`\> |
 
 #### Parameters
 
@@ -4447,7 +4405,7 @@ Document a paginated response with Swagger schema.
 
 | Type Parameter |
 | ------ |
-| `T` *extends* `Type`\<`any`\> |
+| <a id="api-type-parameter-t-1"></a> `T` *extends* `Type`\<`any`\> |
 
 #### Parameters
 
@@ -4471,7 +4429,8 @@ Document a paginated response with Swagger schema.
 function ApiSafeCatalogError<K>(
    catalog,
    key,
-   options?): MethodDecorator;
+   options?
+): MethodDecorator;
 ```
 
 Defined in: [src/decorators/index.ts:217](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/decorators/index.ts#L217)
@@ -4480,7 +4439,7 @@ Defined in: [src/decorators/index.ts:217](https://github.com/nestarc/nestjs-safe
 
 | Type Parameter |
 | ------ |
-| `K` *extends* `string` |
+| <a id="api-type-parameter-k"></a> `K` *extends* `string` |
 
 #### Parameters
 
@@ -4510,7 +4469,7 @@ Defined in: [src/decorators/index.ts:231](https://github.com/nestarc/nestjs-safe
 
 | Type Parameter |
 | ------ |
-| `K` *extends* `string` |
+| <a id="api-type-parameter-k-1"></a> `K` *extends* `string` |
 
 #### Parameters
 
@@ -4643,7 +4602,7 @@ Document the Swagger `data` field with a specific DTO type.
 
 | Type Parameter |
 | ------ |
-| `T` *extends* `Type`\<`any`\> |
+| <a id="api-type-parameter-t-2"></a> `T` *extends* `Type`\<`any`\> |
 
 #### Parameters
 
@@ -4691,7 +4650,7 @@ Route-level error responses take priority over global ones (no overwriting).
 
 | Type Parameter |
 | ------ |
-| `T` *extends* `object` |
+| <a id="api-type-parameter-t-3"></a> `T` *extends* `object` |
 
 #### Parameters
 
@@ -4711,7 +4670,7 @@ Route-level error responses take priority over global ones (no overwriting).
 ### createSafeException()
 
 ```ts
-function createSafeException<K>(catalog): (key, options?) => SafeException;
+function createSafeException<K>(catalog): new (key, options?) => SafeException;
 ```
 
 Defined in: [src/errors/index.ts:67](https://github.com/nestarc/nestjs-safe-response/blob/da906dbed39f90e7d0a3cf51d0e4775059e1db58/src/errors/index.ts#L67)
@@ -4720,7 +4679,7 @@ Defined in: [src/errors/index.ts:67](https://github.com/nestarc/nestjs-safe-resp
 
 | Type Parameter |
 | ------ |
-| `K` *extends* `string` |
+| <a id="api-type-parameter-k-2"></a> `K` *extends* `string` |
 
 #### Parameters
 
@@ -4730,7 +4689,7 @@ Defined in: [src/errors/index.ts:67](https://github.com/nestarc/nestjs-safe-resp
 
 #### Returns
 
-(`key`, `options?`) => [`SafeException`](#api-safeexception)
+new (`key`, `options?`) => [`SafeException`](#api-safeexception)
 
 ***
 
@@ -4774,7 +4733,7 @@ Define a typed error catalog. Returns the catalog with literal key types preserv
 
 | Type Parameter |
 | ------ |
-| `K` *extends* `string` |
+| <a id="api-type-parameter-k-3"></a> `K` *extends* `string` |
 
 #### Parameters
 
@@ -5031,14 +4990,14 @@ Combines Swagger cursor-paginated response, @CursorPaginated(), sort/filter meta
 
 | Type Parameter |
 | ------ |
-| `T` *extends* `Type`\<`any`\> |
+| <a id="api-type-parameter-t-6"></a> `T` *extends* `Type`\<`any`\> |
 
 #### Parameters
 
 | Parameter | Type |
 | ------ | ------ |
 | `model` | `T` |
-| `options` | [`SafeCursorPaginatedEndpointOptions`](#api-safecursorpaginatedendpointoptions) |
+| `options?` | [`SafeCursorPaginatedEndpointOptions`](#api-safecursorpaginatedendpointoptions) |
 
 #### Returns
 
@@ -5063,14 +5022,14 @@ Combines Swagger response, success code, message, error responses, and deprecati
 
 | Type Parameter |
 | ------ |
-| `T` *extends* `Type`\<`any`\> |
+| <a id="api-type-parameter-t-7"></a> `T` *extends* `Type`\<`any`\> |
 
 #### Parameters
 
 | Parameter | Type |
 | ------ | ------ |
 | `model` | `T` |
-| `options` | [`SafeEndpointOptions`](#api-safeendpointoptions) |
+| `options?` | [`SafeEndpointOptions`](#api-safeendpointoptions) |
 
 #### Returns
 
@@ -5095,14 +5054,14 @@ Combines Swagger paginated response, @Paginated(), sort/filter meta, and more.
 
 | Type Parameter |
 | ------ |
-| `T` *extends* `Type`\<`any`\> |
+| <a id="api-type-parameter-t-8"></a> `T` *extends* `Type`\<`any`\> |
 
 #### Parameters
 
 | Parameter | Type |
 | ------ | ------ |
 | `model` | `T` |
-| `options` | [`SafePaginatedEndpointOptions`](#api-safepaginatedendpointoptions) |
+| `options?` | [`SafePaginatedEndpointOptions`](#api-safepaginatedendpointoptions) |
 
 #### Returns
 

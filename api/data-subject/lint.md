@@ -15,7 +15,7 @@ Defined in: [src/lint/types.ts:42](https://github.com/nestarc/data-subject/blob/
 ##### checkRelations?
 
 ```ts
-optional checkRelations?: boolean;
+checkRelations?: boolean;
 ```
 
 Defined in: [src/lint/types.ts:53](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/lint/types.ts#L53)
@@ -27,7 +27,7 @@ Validate declared relations and child-before-parent dependencies. Defaults true 
 ##### definitions?
 
 ```ts
-optional definitions?: EntityDefinition[];
+definitions?: EntityDefinition[];
 ```
 
 Defined in: [src/lint/types.ts:44](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/lint/types.ts#L44)
@@ -39,7 +39,7 @@ The same JSON-compatible definitions passed to Registry.registerDefinition.
 ##### piiFieldPatterns?
 
 ```ts
-optional piiFieldPatterns?: string[];
+piiFieldPatterns?: string[];
 ```
 
 Defined in: [src/lint/types.ts:47](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/lint/types.ts#L47)
@@ -49,7 +49,7 @@ Defined in: [src/lint/types.ts:47](https://github.com/nestarc/data-subject/blob/
 ##### registry?
 
 ```ts
-optional registry?: DataSubjectLintRegistryEntry[];
+registry?: DataSubjectLintRegistryEntry[];
 ```
 
 Defined in: [src/lint/types.ts:46](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/lint/types.ts#L46)
@@ -61,7 +61,7 @@ Legacy configuration. Prefer definitions for a shared runtime/lint source.
 ##### requireTenantField?
 
 ```ts
-optional requireTenantField?: boolean;
+requireTenantField?: boolean;
 ```
 
 Defined in: [src/lint/types.ts:49](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/lint/types.ts#L49)
@@ -71,7 +71,7 @@ Defined in: [src/lint/types.ts:49](https://github.com/nestarc/data-subject/blob/
 ##### strictCoverage?
 
 ```ts
-optional strictCoverage?: boolean;
+strictCoverage?: boolean;
 ```
 
 Defined in: [src/lint/types.ts:51](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/lint/types.ts#L51)
@@ -83,7 +83,7 @@ Check every scalar, including newly added fields without PII-like names. Default
 ##### suppressions?
 
 ```ts
-optional suppressions?: DataSubjectLintSuppression[];
+suppressions?: DataSubjectLintSuppression[];
 ```
 
 Defined in: [src/lint/types.ts:48](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/lint/types.ts#L48)
@@ -113,7 +113,7 @@ Defined in: [src/lint/types.ts:23](https://github.com/nestarc/data-subject/blob/
 ##### field?
 
 ```ts
-optional field?: string;
+field?: string;
 ```
 
 Defined in: [src/lint/types.ts:25](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/lint/types.ts#L25)
@@ -158,7 +158,7 @@ Defined in: [src/lint/types.ts:29](https://github.com/nestarc/data-subject/blob/
 
 #### Extends
 
-- [`PolicySpec`](index.md#policyspec)
+- [`PolicySpec`](index.md#api-policyspec)
 
 #### Properties
 
@@ -167,7 +167,7 @@ Defined in: [src/lint/types.ts:29](https://github.com/nestarc/data-subject/blob/
 ##### dependsOn?
 
 ```ts
-optional dependsOn?: string[];
+dependsOn?: string[];
 ```
 
 Defined in: [src/policy-compiler.ts:19](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/policy-compiler.ts#L19)
@@ -176,7 +176,7 @@ Parent entities: this entity is erased before each named parent.
 
 ###### Inherited from
 
-[`PolicySpec`](index.md#policyspec).[`dependsOn`](index.md#dependson-2)
+[`PolicySpec`](index.md#api-policyspec).[`dependsOn`](index.md#api-dependson-2)
 
 <a id="api-entityname"></a>
 
@@ -190,14 +190,14 @@ Defined in: [src/policy-compiler.ts:10](https://github.com/nestarc/data-subject/
 
 ###### Inherited from
 
-[`PolicySpec`](index.md#policyspec).[`entityName`](index.md#entityname-4)
+[`PolicySpec`](index.md#api-policyspec).[`entityName`](index.md#api-entityname-4)
 
 <a id="api-exportfields"></a>
 
 ##### exportFields?
 
 ```ts
-optional exportFields?: string[];
+exportFields?: string[];
 ```
 
 Defined in: [src/policy-compiler.ts:15](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/policy-compiler.ts#L15)
@@ -206,7 +206,7 @@ Explicit top-level export allowlist. Omit for an erase-only entity.
 
 ###### Inherited from
 
-[`PolicySpec`](index.md#policyspec).[`exportFields`](index.md#exportfields-2)
+[`PolicySpec`](index.md#api-policyspec).[`exportFields`](index.md#api-exportfields-2)
 
 <a id="api-fields"></a>
 
@@ -220,14 +220,14 @@ Defined in: [src/policy-compiler.ts:13](https://github.com/nestarc/data-subject/
 
 ###### Inherited from
 
-[`PolicySpec`](index.md#policyspec).[`fields`](index.md#fields-4)
+[`PolicySpec`](index.md#api-policyspec).[`fields`](index.md#api-fields-4)
 
 <a id="api-ignoredfields"></a>
 
 ##### ignoredFields?
 
 ```ts
-optional ignoredFields?: Record<string, string>;
+ignoredFields?: Record<string, string>;
 ```
 
 Defined in: [src/lint/types.ts:32](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/lint/types.ts#L32)
@@ -237,7 +237,7 @@ Defined in: [src/lint/types.ts:32](https://github.com/nestarc/data-subject/blob/
 ##### relations?
 
 ```ts
-optional relations?: string[];
+relations?: string[];
 ```
 
 Defined in: [src/lint/types.ts:33](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/lint/types.ts#L33)
@@ -247,21 +247,21 @@ Defined in: [src/lint/types.ts:33](https://github.com/nestarc/data-subject/blob/
 ##### rowLevel?
 
 ```ts
-optional rowLevel?: "delete-row" | "delete-fields";
+rowLevel?: "delete-row" | "delete-fields";
 ```
 
 Defined in: [src/policy-compiler.ts:12](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/policy-compiler.ts#L12)
 
 ###### Inherited from
 
-[`PolicySpec`](index.md#policyspec).[`rowLevel`](index.md#rowlevel-4)
+[`PolicySpec`](index.md#api-policyspec).[`rowLevel`](index.md#api-rowlevel-4)
 
 <a id="api-singletenantid"></a>
 
 ##### singleTenantId?
 
 ```ts
-optional singleTenantId?: string;
+singleTenantId?: string;
 ```
 
 Defined in: [src/lint/types.ts:31](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/lint/types.ts#L31)
@@ -271,7 +271,7 @@ Defined in: [src/lint/types.ts:31](https://github.com/nestarc/data-subject/blob/
 ##### stableIdField?
 
 ```ts
-optional stableIdField?: string;
+stableIdField?: string;
 ```
 
 Defined in: [src/policy-compiler.ts:17](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/policy-compiler.ts#L17)
@@ -280,7 +280,7 @@ Immutable row identity used for post-write verification.
 
 ###### Inherited from
 
-[`PolicySpec`](index.md#policyspec).[`stableIdField`](index.md#stableidfield-4)
+[`PolicySpec`](index.md#api-policyspec).[`stableIdField`](index.md#api-stableidfield-4)
 
 <a id="api-subjectfield"></a>
 
@@ -294,14 +294,14 @@ Defined in: [src/policy-compiler.ts:11](https://github.com/nestarc/data-subject/
 
 ###### Inherited from
 
-[`PolicySpec`](index.md#policyspec).[`subjectField`](index.md#subjectfield-4)
+[`PolicySpec`](index.md#api-policyspec).[`subjectField`](index.md#api-subjectfield-4)
 
 <a id="api-tenantfield"></a>
 
 ##### tenantField?
 
 ```ts
-optional tenantField?: string;
+tenantField?: string;
 ```
 
 Defined in: [src/lint/types.ts:30](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/lint/types.ts#L30)
@@ -351,7 +351,7 @@ Defined in: [src/lint/types.ts:36](https://github.com/nestarc/data-subject/blob/
 ##### field?
 
 ```ts
-optional field?: string;
+field?: string;
 ```
 
 Defined in: [src/lint/types.ts:38](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/lint/types.ts#L38)
@@ -419,7 +419,7 @@ Defined in: [src/lint/types.ts:4](https://github.com/nestarc/data-subject/blob/4
 
 ### formatLintReport
 
-Re-exports [formatLintReport](index.md#formatlintreport)
+Re-exports [formatLintReport](index.md#api-formatlintreport)
 
 ***
 
@@ -427,7 +427,7 @@ Re-exports [formatLintReport](index.md#formatlintreport)
 
 ### lintPrismaSchema
 
-Re-exports [lintPrismaSchema](index.md#lintprismaschema)
+Re-exports [lintPrismaSchema](index.md#api-lintprismaschema)
 
 ***
 
@@ -435,7 +435,7 @@ Re-exports [lintPrismaSchema](index.md#lintprismaschema)
 
 ### parsePrismaSchema
 
-Re-exports [parsePrismaSchema](index.md#parseprismaschema)
+Re-exports [parsePrismaSchema](index.md#api-parseprismaschema)
 
 ***
 
@@ -443,4 +443,4 @@ Re-exports [parsePrismaSchema](index.md#parseprismaschema)
 
 ### shouldFailLint
 
-Re-exports [shouldFailLint](index.md#shouldfaillint)
+Re-exports [shouldFailLint](index.md#api-shouldfaillint)

@@ -27,15 +27,11 @@ The configuration snippets below isolate one concern at a time. Combine their `s
 The shared peer ranges for Tenancy 0.18.0, API Keys 0.4.0, RBAC 0.2.2 and Audit Log 0.9.1 cover NestJS 10, 11 and 12.0.1+ within 12.x, with Prisma 6/7. Use Node `^22.23.4 || ^24.22.1` and TypeScript 5.3+ or the higher minimum required by your Prisma version. For NestJS 12, use `NodeNext` for both TypeScript `module` and `moduleResolution`.
 :::
 
-```bash
-npm install --save-exact --strict-peer-deps @nestarc/tenancy@0.18.0 @nestarc/api-keys@0.4.0 @nestarc/rbac@0.2.2 @nestarc/audit-log@0.9.1
-```
-
-For Prisma 6, retain the client construction used below and install matching CLI/client versions. Prisma 7 is also supported: follow [Prisma 7 Setup](/guide/prisma-7) for explicit generated output, a matching PostgreSQL adapter, and audit-log's `prismaModule` option.
+For the Prisma 6 client used below, apply the [Prisma 6.19.3 npm overrides](/guide/prisma-7#existing-prisma-6-projects) before installing. If you already use Prisma 7, keep your existing client and follow [Prisma 7 Setup](/guide/prisma-7) for explicit generated output, a matching PostgreSQL adapter, and audit-log's `prismaModule` option.
 
 ```bash
-npm install @prisma/client@^6
-npm install -D prisma@^6
+npm install --save-exact --strict-peer-deps @nestarc/tenancy@0.18.0 @nestarc/api-keys@0.4.0 @nestarc/rbac@0.2.2 @nestarc/audit-log@0.9.1 @prisma/client@6.19.3
+npm install --save-dev --save-exact --strict-peer-deps prisma@6.19.3
 ```
 
 Review the [API Keys 0.4 checklist](/packages/api-keys/installation#upgrade-to-0-4) and [RBAC identity reconciliation](/packages/rbac/guards-permissions#http-identity-reconciliation-in-0-2-2) before upgrading existing credentials or middleware. Exact API-key tenant identities must agree across authentication, tenancy, and RBAC. The [tenancy 0.16.2 upgrade sequence](/packages/tenancy/migration#upgrade-to-0-16-2) also requires updating the application's Node runtime and HTTP parser graph; installing tenancy does not apply its repository overrides to this application.

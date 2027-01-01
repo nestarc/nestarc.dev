@@ -109,9 +109,7 @@ proceed.
 
 ###### Implementation of
 
-```ts
-CanActivate.canActivate
-```
+`CanActivate.canActivate`
 
 ***
 
@@ -163,9 +161,7 @@ Defined in: [src/feature-flag.module.ts:58](https://github.com/nestarc/nestjs-fe
 
 ###### Implementation of
 
-```ts
-NestModule.configure
-```
+`NestModule.configure`
 
 <a id="api-forroot"></a>
 
@@ -228,7 +224,8 @@ new FeatureFlagService(
    cacheAdapter,
    evaluator,
    contextResolver,
-   eventPublisher): FeatureFlagService;
+   eventPublisher
+): FeatureFlagService;
 ```
 
 Defined in: [src/services/feature-flag.service.ts:34](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/services/feature-flag.service.ts#L34)
@@ -265,7 +262,7 @@ Defined in: [src/services/feature-flag.service.ts:141](https://github.com/nestar
 | Parameter | Type |
 | ------ | ------ |
 | `key` | `string` |
-| `metadata` | [`FlagMutationMetadata`](#api-flagmutationmetadata) |
+| `metadata?` | [`FlagMutationMetadata`](#api-flagmutationmetadata) |
 
 ###### Returns
 
@@ -286,7 +283,7 @@ Defined in: [src/services/feature-flag.service.ts:112](https://github.com/nestar
 | Parameter | Type |
 | ------ | ------ |
 | `input` | [`CreateFeatureFlagInput`](#api-createfeatureflaginput) |
-| `metadata` | [`FlagMutationMetadata`](#api-flagmutationmetadata) |
+| `metadata?` | [`FlagMutationMetadata`](#api-flagmutationmetadata) |
 
 ###### Returns
 
@@ -320,7 +317,8 @@ Defined in: [src/services/feature-flag.service.ts:98](https://github.com/nestarc
 evaluateBoolean(
    flagKey,
    explicitContext?,
-evaluationOptions?): Promise<BooleanEvaluationDetails>;
+   evaluationOptions?
+): Promise<BooleanEvaluationDetails>;
 ```
 
 Defined in: [src/services/feature-flag.service.ts:55](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/services/feature-flag.service.ts#L55)
@@ -393,7 +391,8 @@ Defined in: [src/services/feature-flag.service.ts:194](https://github.com/nestar
 isEnabled(
    flagKey,
    explicitContext?,
-evaluationOptions?): Promise<boolean>;
+   evaluationOptions?
+): Promise<boolean>;
 ```
 
 Defined in: [src/services/feature-flag.service.ts:47](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/services/feature-flag.service.ts#L47)
@@ -418,7 +417,8 @@ Defined in: [src/services/feature-flag.service.ts:47](https://github.com/nestarc
 removeOverride(
    key,
    input,
-metadata?): Promise<void>;
+   metadata?
+): Promise<void>;
 ```
 
 Defined in: [src/services/feature-flag.service.ts:207](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/services/feature-flag.service.ts#L207)
@@ -429,7 +429,7 @@ Defined in: [src/services/feature-flag.service.ts:207](https://github.com/nestar
 | ------ | ------ |
 | `key` | `string` |
 | `input` | [`RemoveOverrideInput`](#api-removeoverrideinput) |
-| `metadata` | [`FlagMutationMetadata`](#api-flagmutationmetadata) |
+| `metadata?` | [`FlagMutationMetadata`](#api-flagmutationmetadata) |
 
 ###### Returns
 
@@ -443,7 +443,8 @@ Defined in: [src/services/feature-flag.service.ts:207](https://github.com/nestar
 setOverride(
    key,
    input,
-metadata?): Promise<void>;
+   metadata?
+): Promise<void>;
 ```
 
 Defined in: [src/services/feature-flag.service.ts:155](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/services/feature-flag.service.ts#L155)
@@ -454,7 +455,7 @@ Defined in: [src/services/feature-flag.service.ts:155](https://github.com/nestar
 | ------ | ------ |
 | `key` | `string` |
 | `input` | [`SetOverrideInput`](#api-setoverrideinput) |
-| `metadata` | [`FlagMutationMetadata`](#api-flagmutationmetadata) |
+| `metadata?` | [`FlagMutationMetadata`](#api-flagmutationmetadata) |
 
 ###### Returns
 
@@ -468,7 +469,8 @@ Defined in: [src/services/feature-flag.service.ts:155](https://github.com/nestar
 update(
    key,
    input,
-metadata?): Promise<FeatureFlagWithOverrides>;
+   metadata?
+): Promise<FeatureFlagWithOverrides>;
 ```
 
 Defined in: [src/services/feature-flag.service.ts:126](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/services/feature-flag.service.ts#L126)
@@ -479,7 +481,7 @@ Defined in: [src/services/feature-flag.service.ts:126](https://github.com/nestar
 | ------ | ------ |
 | `key` | `string` |
 | `input` | [`UpdateFeatureFlagInput`](#api-updatefeatureflaginput) |
-| `metadata` | [`FlagMutationMetadata`](#api-flagmutationmetadata) |
+| `metadata?` | [`FlagMutationMetadata`](#api-flagmutationmetadata) |
 
 ###### Returns
 
@@ -537,7 +539,7 @@ Defined in: [src/services/flag-context.ts:12](https://github.com/nestarc/nestjs-
 
 | Type Parameter |
 | ------ |
-| `T` |
+| <a id="api-type-parameter-t"></a> `T` |
 
 ###### Parameters
 
@@ -652,7 +654,8 @@ Defined in: [src/cache/memory-cache.adapter.ts:44](https://github.com/nestarc/ne
 set(
    key,
    data,
-ttlMs): Promise<void>;
+   ttlMs
+): Promise<void>;
 ```
 
 Defined in: [src/cache/memory-cache.adapter.ts:25](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/cache/memory-cache.adapter.ts#L25)
@@ -791,7 +794,8 @@ createOverride(
    flagId,
    criteria,
    enabled,
-priority): Promise<void>;
+   priority
+): Promise<void>;
 ```
 
 Defined in: [src/repositories/prisma-feature-flag.repository.ts:129](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/repositories/prisma-feature-flag.repository.ts#L129)
@@ -1114,7 +1118,8 @@ Defined in: [src/cache/redis-cache.adapter.ts:83](https://github.com/nestarc/nes
 set(
    key,
    data,
-ttlMs): Promise<void>;
+   ttlMs
+): Promise<void>;
 ```
 
 Defined in: [src/cache/redis-cache.adapter.ts:56](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/cache/redis-cache.adapter.ts#L56)
@@ -1175,7 +1180,7 @@ Defined in: [src/interfaces/evaluation-details.interface.ts:34](https://github.c
 ##### bucket?
 
 ```ts
-optional bucket?: number;
+bucket?: number;
 ```
 
 Defined in: [src/interfaces/evaluation-details.interface.ts:45](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/evaluation-details.interface.ts#L45)
@@ -1195,7 +1200,7 @@ Defined in: [src/interfaces/evaluation-details.interface.ts:41](https://github.c
 ##### errorCode?
 
 ```ts
-optional errorCode?: string;
+errorCode?: string;
 ```
 
 Defined in: [src/interfaces/evaluation-details.interface.ts:42](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/evaluation-details.interface.ts#L42)
@@ -1205,7 +1210,7 @@ Defined in: [src/interfaces/evaluation-details.interface.ts:42](https://github.c
 ##### errorMessage?
 
 ```ts
-optional errorMessage?: string;
+errorMessage?: string;
 ```
 
 Defined in: [src/interfaces/evaluation-details.interface.ts:43](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/evaluation-details.interface.ts#L43)
@@ -1215,7 +1220,7 @@ Defined in: [src/interfaces/evaluation-details.interface.ts:43](https://github.c
 ##### evaluationTimeMs?
 
 ```ts
-optional evaluationTimeMs?: number;
+evaluationTimeMs?: number;
 ```
 
 Defined in: [src/interfaces/evaluation-details.interface.ts:47](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/evaluation-details.interface.ts#L47)
@@ -1235,7 +1240,7 @@ Defined in: [src/interfaces/evaluation-details.interface.ts:35](https://github.c
 ##### matchedOverrideId?
 
 ```ts
-optional matchedOverrideId?: string;
+matchedOverrideId?: string;
 ```
 
 Defined in: [src/interfaces/evaluation-details.interface.ts:44](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/evaluation-details.interface.ts#L44)
@@ -1277,7 +1282,7 @@ Defined in: [src/interfaces/evaluation-details.interface.ts:39](https://github.c
 ##### targetingKey?
 
 ```ts
-optional targetingKey?: string;
+targetingKey?: string;
 ```
 
 Defined in: [src/interfaces/evaluation-details.interface.ts:46](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/evaluation-details.interface.ts#L46)
@@ -1361,7 +1366,7 @@ Defined in: [src/interfaces/cache-adapter.interface.ts:8](https://github.com/nes
 ##### onModuleDestroy()?
 
 ```ts
-optional onModuleDestroy(): Promise<void>;
+onModuleDestroy?(): Promise<void>;
 ```
 
 Defined in: [src/interfaces/cache-adapter.interface.ts:9](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/cache-adapter.interface.ts#L9)
@@ -1378,7 +1383,8 @@ Defined in: [src/interfaces/cache-adapter.interface.ts:9](https://github.com/nes
 set(
    key,
    data,
-ttlMs): Promise<void>;
+   ttlMs
+): Promise<void>;
 ```
 
 Defined in: [src/interfaces/cache-adapter.interface.ts:5](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/cache-adapter.interface.ts#L5)
@@ -1431,7 +1437,7 @@ Defined in: [src/interfaces/feature-flag.interface.ts:4](https://github.com/nest
 ##### description?
 
 ```ts
-optional description?: string | null;
+description?: string | null;
 ```
 
 Defined in: [src/interfaces/feature-flag.interface.ts:6](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/feature-flag.interface.ts#L6)
@@ -1441,7 +1447,7 @@ Defined in: [src/interfaces/feature-flag.interface.ts:6](https://github.com/nest
 ##### enabled?
 
 ```ts
-optional enabled?: boolean;
+enabled?: boolean;
 ```
 
 Defined in: [src/interfaces/feature-flag.interface.ts:7](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/feature-flag.interface.ts#L7)
@@ -1461,7 +1467,7 @@ Defined in: [src/interfaces/feature-flag.interface.ts:5](https://github.com/nest
 ##### metadata?
 
 ```ts
-optional metadata?: Record<string, unknown>;
+metadata?: Record<string, unknown>;
 ```
 
 Defined in: [src/interfaces/feature-flag.interface.ts:9](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/feature-flag.interface.ts#L9)
@@ -1471,7 +1477,7 @@ Defined in: [src/interfaces/feature-flag.interface.ts:9](https://github.com/nest
 ##### percentage?
 
 ```ts
-optional percentage?: number;
+percentage?: number;
 ```
 
 Defined in: [src/interfaces/feature-flag.interface.ts:8](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/feature-flag.interface.ts#L8)
@@ -1491,7 +1497,7 @@ Defined in: [src/interfaces/evaluation-details.interface.ts:20](https://github.c
 ##### bucketBy?
 
 ```ts
-optional bucketBy?: BucketBy;
+bucketBy?: BucketBy;
 ```
 
 Defined in: [src/interfaces/evaluation-details.interface.ts:25](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/evaluation-details.interface.ts#L25)
@@ -1503,7 +1509,7 @@ Percentage bucket attribute, overriding registry and flag metadata. A non-empty 
 ##### defaultValue?
 
 ```ts
-optional defaultValue?: boolean;
+defaultValue?: boolean;
 ```
 
 Defined in: [src/interfaces/evaluation-details.interface.ts:22](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/evaluation-details.interface.ts#L22)
@@ -1515,7 +1521,7 @@ Invocation-level default used when the flag is missing or evaluation fails.
 ##### includeContextInEvent?
 
 ```ts
-optional includeContextInEvent?: boolean;
+includeContextInEvent?: boolean;
 ```
 
 Defined in: [src/interfaces/evaluation-details.interface.ts:31](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/evaluation-details.interface.ts#L31)
@@ -1527,7 +1533,7 @@ Include the full resolved context in evaluation/exposure events.
 ##### trackExposure?
 
 ```ts
-optional trackExposure?: boolean;
+trackExposure?: boolean;
 ```
 
 Defined in: [src/interfaces/evaluation-details.interface.ts:28](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/evaluation-details.interface.ts#L28)
@@ -1549,7 +1555,7 @@ Defined in: [src/interfaces/evaluation-context.interface.ts:3](https://github.co
 ##### attributes?
 
 ```ts
-optional attributes?: TargetingAttributes;
+attributes?: TargetingAttributes;
 ```
 
 Defined in: [src/interfaces/evaluation-context.interface.ts:17](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/evaluation-context.interface.ts#L17)
@@ -1561,7 +1567,7 @@ Additional exact-match targeting attributes
 ##### environment?
 
 ```ts
-optional environment?: string | null;
+environment?: string | null;
 ```
 
 Defined in: [src/interfaces/evaluation-context.interface.ts:11](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/evaluation-context.interface.ts#L11)
@@ -1573,7 +1579,7 @@ Environment defaults to module options. An explicit value or null overrides that
 ##### targetingKey?
 
 ```ts
-optional targetingKey?: string | null;
+targetingKey?: string | null;
 ```
 
 Defined in: [src/interfaces/evaluation-context.interface.ts:14](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/evaluation-context.interface.ts#L14)
@@ -1585,7 +1591,7 @@ Non-empty stable key for percentage bucketing; takes precedence over bucketBy. N
 ##### tenantId?
 
 ```ts
-optional tenantId?: string | null;
+tenantId?: string | null;
 ```
 
 Defined in: [src/interfaces/evaluation-context.interface.ts:8](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/evaluation-context.interface.ts#L8)
@@ -1597,7 +1603,7 @@ Tenant ID for targeting and percentage bucketing, including without a tenancy pa
 ##### userId?
 
 ```ts
-optional userId?: string | null;
+userId?: string | null;
 ```
 
 Defined in: [src/interfaces/evaluation-context.interface.ts:5](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/evaluation-context.interface.ts#L5)
@@ -1629,7 +1635,7 @@ Defined in: [src/admin/admin-options.interface.ts:4](https://github.com/nestarc/
 ##### path?
 
 ```ts
-optional path?: string;
+path?: string;
 ```
 
 Defined in: [src/admin/admin-options.interface.ts:5](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/admin/admin-options.interface.ts#L5)
@@ -1649,7 +1655,7 @@ Defined in: [src/interfaces/feature-flag.interface.ts:25](https://github.com/nes
 ##### defaultValue?
 
 ```ts
-optional defaultValue?: boolean;
+defaultValue?: boolean;
 ```
 
 Defined in: [src/interfaces/feature-flag.interface.ts:33](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/feature-flag.interface.ts#L33)
@@ -1661,7 +1667,7 @@ Invocation-level default when the guard cannot find or evaluate the flag. Defaul
 ##### fallback?
 
 ```ts
-optional fallback?: Record<string, unknown>;
+fallback?: Record<string, unknown>;
 ```
 
 Defined in: [src/interfaces/feature-flag.interface.ts:30](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/feature-flag.interface.ts#L30)
@@ -1673,7 +1679,7 @@ Response body when flag is OFF
 ##### statusCode?
 
 ```ts
-optional statusCode?: number;
+statusCode?: number;
 ```
 
 Defined in: [src/interfaces/feature-flag.interface.ts:27](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/feature-flag.interface.ts#L27)
@@ -1700,7 +1706,7 @@ Defined in: [src/interfaces/flag-registry.interface.ts:5](https://github.com/nes
 ##### expiresAt?
 
 ```ts
-optional expiresAt?: string | Date;
+expiresAt?: string | Date;
 ```
 
 Defined in: [src/interfaces/flag-registry.interface.ts:9](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/flag-registry.interface.ts#L9)
@@ -1710,7 +1716,7 @@ Defined in: [src/interfaces/flag-registry.interface.ts:9](https://github.com/nes
 ##### owner?
 
 ```ts
-optional owner?: string;
+owner?: string;
 ```
 
 Defined in: [src/interfaces/flag-registry.interface.ts:7](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/flag-registry.interface.ts#L7)
@@ -1720,7 +1726,7 @@ Defined in: [src/interfaces/flag-registry.interface.ts:7](https://github.com/nes
 ##### staleAt?
 
 ```ts
-optional staleAt?: string | Date;
+staleAt?: string | Date;
 ```
 
 Defined in: [src/interfaces/flag-registry.interface.ts:10](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/flag-registry.interface.ts#L10)
@@ -1730,7 +1736,7 @@ Defined in: [src/interfaces/flag-registry.interface.ts:10](https://github.com/ne
 ##### tags?
 
 ```ts
-optional tags?: readonly string[];
+tags?: readonly string[];
 ```
 
 Defined in: [src/interfaces/flag-registry.interface.ts:8](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/flag-registry.interface.ts#L8)
@@ -1740,7 +1746,7 @@ Defined in: [src/interfaces/flag-registry.interface.ts:8](https://github.com/nes
 ##### type?
 
 ```ts
-optional type?: FeatureFlagType;
+type?: FeatureFlagType;
 ```
 
 Defined in: [src/interfaces/flag-registry.interface.ts:6](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/flag-registry.interface.ts#L6)
@@ -1768,11 +1774,11 @@ Defined in: [src/interfaces/feature-flag-options.interface.ts:51](https://github
 ##### imports?
 
 ```ts
-optional imports?: (
-  | DynamicModule
+imports?: (
   | Type<any>
-  | Promise<DynamicModule>
-  | ForwardReference<any>)[];
+  | ForwardReference<any>
+  | DynamicModule
+  | Promise<DynamicModule>)[];
 ```
 
 Defined in: node\_modules/@nestjs/common/interfaces/modules/module-metadata.interface.d.ts:18
@@ -1782,16 +1788,14 @@ required in this module.
 
 ###### Inherited from
 
-```ts
-Pick.imports
-```
+`Pick.imports`
 
 <a id="api-inject"></a>
 
 ##### inject?
 
 ```ts
-optional inject?: any[];
+inject?: any[];
 ```
 
 Defined in: [src/interfaces/feature-flag-options.interface.ts:52](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/feature-flag-options.interface.ts#L52)
@@ -1801,7 +1805,7 @@ Defined in: [src/interfaces/feature-flag-options.interface.ts:52](https://github
 ##### useClass?
 
 ```ts
-optional useClass?: Type<FeatureFlagModuleOptionsFactory>;
+useClass?: Type<FeatureFlagModuleOptionsFactory>;
 ```
 
 Defined in: [src/interfaces/feature-flag-options.interface.ts:54](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/feature-flag-options.interface.ts#L54)
@@ -1811,7 +1815,7 @@ Defined in: [src/interfaces/feature-flag-options.interface.ts:54](https://github
 ##### useExisting?
 
 ```ts
-optional useExisting?: Type<FeatureFlagModuleOptionsFactory>;
+useExisting?: Type<FeatureFlagModuleOptionsFactory>;
 ```
 
 Defined in: [src/interfaces/feature-flag-options.interface.ts:55](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/feature-flag-options.interface.ts#L55)
@@ -1821,7 +1825,7 @@ Defined in: [src/interfaces/feature-flag-options.interface.ts:55](https://github
 ##### useFactory?
 
 ```ts
-optional useFactory?: (...args) =>
+useFactory?: (...args) =>
   | FeatureFlagModuleOptions
 | Promise<FeatureFlagModuleOptions>;
 ```
@@ -1858,7 +1862,7 @@ Defined in: [src/interfaces/feature-flag-options.interface.ts:8](https://github.
 ##### cacheAdapter?
 
 ```ts
-optional cacheAdapter?: CacheAdapter;
+cacheAdapter?: CacheAdapter;
 ```
 
 Defined in: [src/interfaces/feature-flag-options.interface.ts:25](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/feature-flag-options.interface.ts#L25)
@@ -1870,7 +1874,7 @@ Custom cache adapter implementation. If not provided, an in-memory cache is used
 ##### cacheTtlMs?
 
 ```ts
-optional cacheTtlMs?: number;
+cacheTtlMs?: number;
 ```
 
 Defined in: [src/interfaces/feature-flag-options.interface.ts:13](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/feature-flag-options.interface.ts#L13)
@@ -1882,7 +1886,7 @@ Cache TTL in milliseconds. 0 skips cache writes; existing shared entries can sti
 ##### defaultOnMissing?
 
 ```ts
-optional defaultOnMissing?: boolean;
+defaultOnMissing?: boolean;
 ```
 
 Defined in: [src/interfaces/feature-flag-options.interface.ts:19](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/feature-flag-options.interface.ts#L19)
@@ -1894,7 +1898,7 @@ Fallback for an individual missing/error evaluation when no higher-priority defa
 ##### emitEvents?
 
 ```ts
-optional emitEvents?: boolean;
+emitEvents?: boolean;
 ```
 
 Defined in: [src/interfaces/feature-flag-options.interface.ts:22](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/feature-flag-options.interface.ts#L22)
@@ -1918,7 +1922,7 @@ Current environment (e.g., 'development', 'staging', 'production')
 ##### flags?
 
 ```ts
-optional flags?: FlagRegistry;
+flags?: FlagRegistry;
 ```
 
 Defined in: [src/interfaces/feature-flag-options.interface.ts:42](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/feature-flag-options.interface.ts#L42)
@@ -1930,7 +1934,7 @@ Optional type-safe flag registry used for defaults and evaluation metadata.
 ##### repository?
 
 ```ts
-optional repository?: FeatureFlagRepository;
+repository?: FeatureFlagRepository;
 ```
 
 Defined in: [src/interfaces/feature-flag-options.interface.ts:32](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/feature-flag-options.interface.ts#L32)
@@ -1944,7 +1948,7 @@ FEATURE_FLAG_REPOSITORY token delegates storage methods without lifecycle hooks.
 ##### tenantContextProvider?
 
 ```ts
-optional tenantContextProvider?: TenantContextProvider;
+tenantContextProvider?: TenantContextProvider;
 ```
 
 Defined in: [src/interfaces/feature-flag-options.interface.ts:39](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/feature-flag-options.interface.ts#L39)
@@ -1958,7 +1962,7 @@ TENANT_CONTEXT_PROVIDER token delegates resolution without lifecycle hooks.
 ##### userIdExtractor?
 
 ```ts
-optional userIdExtractor?: (req) => string | null;
+userIdExtractor?: (req) => string | null;
 ```
 
 Defined in: [src/interfaces/feature-flag-options.interface.ts:16](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/feature-flag-options.interface.ts#L16)
@@ -2029,11 +2033,11 @@ Defined in: [src/feature-flag.module.ts:39](https://github.com/nestarc/nestjs-fe
 ##### imports?
 
 ```ts
-optional imports?: (
-  | DynamicModule
+imports?: (
   | Type<any>
-  | Promise<DynamicModule>
-  | ForwardReference<any>)[];
+  | ForwardReference<any>
+  | DynamicModule
+  | Promise<DynamicModule>)[];
 ```
 
 Defined in: node\_modules/@nestjs/common/interfaces/modules/module-metadata.interface.d.ts:18
@@ -2050,7 +2054,7 @@ required in this module.
 ##### inject?
 
 ```ts
-optional inject?: any[];
+inject?: any[];
 ```
 
 Defined in: [src/interfaces/feature-flag-options.interface.ts:52](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/feature-flag-options.interface.ts#L52)
@@ -2064,7 +2068,7 @@ Defined in: [src/interfaces/feature-flag-options.interface.ts:52](https://github
 ##### useClass?
 
 ```ts
-optional useClass?: Type<FeatureFlagModuleOptionsFactory>;
+useClass?: Type<FeatureFlagModuleOptionsFactory>;
 ```
 
 Defined in: [src/interfaces/feature-flag-options.interface.ts:54](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/feature-flag-options.interface.ts#L54)
@@ -2078,7 +2082,7 @@ Defined in: [src/interfaces/feature-flag-options.interface.ts:54](https://github
 ##### useExisting?
 
 ```ts
-optional useExisting?: Type<FeatureFlagModuleOptionsFactory>;
+useExisting?: Type<FeatureFlagModuleOptionsFactory>;
 ```
 
 Defined in: [src/interfaces/feature-flag-options.interface.ts:55](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/feature-flag-options.interface.ts#L55)
@@ -2092,7 +2096,7 @@ Defined in: [src/interfaces/feature-flag-options.interface.ts:55](https://github
 ##### useFactory?
 
 ```ts
-optional useFactory?: (...args) =>
+useFactory?: (...args) =>
   | FeatureFlagModuleRootOptions
 | Promise<FeatureFlagModuleRootOptions>;
 ```
@@ -2133,7 +2137,7 @@ Defined in: [src/feature-flag.module.ts:34](https://github.com/nestarc/nestjs-fe
 ##### cacheAdapter?
 
 ```ts
-optional cacheAdapter?: CacheAdapter;
+cacheAdapter?: CacheAdapter;
 ```
 
 Defined in: [src/interfaces/feature-flag-options.interface.ts:25](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/feature-flag-options.interface.ts#L25)
@@ -2149,7 +2153,7 @@ Custom cache adapter implementation. If not provided, an in-memory cache is used
 ##### cacheTtlMs?
 
 ```ts
-optional cacheTtlMs?: number;
+cacheTtlMs?: number;
 ```
 
 Defined in: [src/interfaces/feature-flag-options.interface.ts:13](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/feature-flag-options.interface.ts#L13)
@@ -2165,7 +2169,7 @@ Cache TTL in milliseconds. 0 skips cache writes; existing shared entries can sti
 ##### defaultOnMissing?
 
 ```ts
-optional defaultOnMissing?: boolean;
+defaultOnMissing?: boolean;
 ```
 
 Defined in: [src/interfaces/feature-flag-options.interface.ts:19](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/feature-flag-options.interface.ts#L19)
@@ -2181,7 +2185,7 @@ Fallback for an individual missing/error evaluation when no higher-priority defa
 ##### emitEvents?
 
 ```ts
-optional emitEvents?: boolean;
+emitEvents?: boolean;
 ```
 
 Defined in: [src/interfaces/feature-flag-options.interface.ts:22](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/feature-flag-options.interface.ts#L22)
@@ -2213,7 +2217,7 @@ Current environment (e.g., 'development', 'staging', 'production')
 ##### flags?
 
 ```ts
-optional flags?: FlagRegistry;
+flags?: FlagRegistry;
 ```
 
 Defined in: [src/interfaces/feature-flag-options.interface.ts:42](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/feature-flag-options.interface.ts#L42)
@@ -2229,7 +2233,7 @@ Optional type-safe flag registry used for defaults and evaluation metadata.
 ##### prisma?
 
 ```ts
-optional prisma?: any;
+prisma?: any;
 ```
 
 Defined in: [src/feature-flag.module.ts:36](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/feature-flag.module.ts#L36)
@@ -2241,7 +2245,7 @@ Prisma client used by the default repository. Required unless repository is prov
 ##### repository?
 
 ```ts
-optional repository?: FeatureFlagRepository;
+repository?: FeatureFlagRepository;
 ```
 
 Defined in: [src/interfaces/feature-flag-options.interface.ts:32](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/feature-flag-options.interface.ts#L32)
@@ -2259,7 +2263,7 @@ FEATURE_FLAG_REPOSITORY token delegates storage methods without lifecycle hooks.
 ##### tenantContextProvider?
 
 ```ts
-optional tenantContextProvider?: TenantContextProvider;
+tenantContextProvider?: TenantContextProvider;
 ```
 
 Defined in: [src/interfaces/feature-flag-options.interface.ts:39](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/feature-flag-options.interface.ts#L39)
@@ -2277,7 +2281,7 @@ TENANT_CONTEXT_PROVIDER token delegates resolution without lifecycle hooks.
 ##### userIdExtractor?
 
 ```ts
-optional userIdExtractor?: (req) => string | null;
+userIdExtractor?: (req) => string | null;
 ```
 
 Defined in: [src/interfaces/feature-flag-options.interface.ts:16](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/feature-flag-options.interface.ts#L16)
@@ -2357,7 +2361,8 @@ createOverride(
    flagId,
    criteria,
    enabled,
-priority): Promise<void>;
+   priority
+): Promise<void>;
 ```
 
 Defined in: [src/interfaces/feature-flag-repository.interface.ts:25](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/feature-flag-repository.interface.ts#L25)
@@ -2649,7 +2654,7 @@ Defined in: [src/interfaces/flag-registry.interface.ts:13](https://github.com/ne
 ##### bucketBy?
 
 ```ts
-optional bucketBy?: BucketBy;
+bucketBy?: BucketBy;
 ```
 
 Defined in: [src/interfaces/flag-registry.interface.ts:16](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/flag-registry.interface.ts#L16)
@@ -2669,7 +2674,7 @@ Defined in: [src/interfaces/flag-registry.interface.ts:14](https://github.com/ne
 ##### description?
 
 ```ts
-optional description?: string;
+description?: string;
 ```
 
 Defined in: [src/interfaces/flag-registry.interface.ts:15](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/flag-registry.interface.ts#L15)
@@ -2679,7 +2684,7 @@ Defined in: [src/interfaces/flag-registry.interface.ts:15](https://github.com/ne
 ##### expiresAt?
 
 ```ts
-optional expiresAt?: string | Date;
+expiresAt?: string | Date;
 ```
 
 Defined in: [src/interfaces/flag-registry.interface.ts:9](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/flag-registry.interface.ts#L9)
@@ -2693,7 +2698,7 @@ Defined in: [src/interfaces/flag-registry.interface.ts:9](https://github.com/nes
 ##### owner?
 
 ```ts
-optional owner?: string;
+owner?: string;
 ```
 
 Defined in: [src/interfaces/flag-registry.interface.ts:7](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/flag-registry.interface.ts#L7)
@@ -2707,7 +2712,7 @@ Defined in: [src/interfaces/flag-registry.interface.ts:7](https://github.com/nes
 ##### staleAt?
 
 ```ts
-optional staleAt?: string | Date;
+staleAt?: string | Date;
 ```
 
 Defined in: [src/interfaces/flag-registry.interface.ts:10](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/flag-registry.interface.ts#L10)
@@ -2721,7 +2726,7 @@ Defined in: [src/interfaces/flag-registry.interface.ts:10](https://github.com/ne
 ##### tags?
 
 ```ts
-optional tags?: readonly string[];
+tags?: readonly string[];
 ```
 
 Defined in: [src/interfaces/flag-registry.interface.ts:8](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/flag-registry.interface.ts#L8)
@@ -2735,7 +2740,7 @@ Defined in: [src/interfaces/flag-registry.interface.ts:8](https://github.com/nes
 ##### trackExposure?
 
 ```ts
-optional trackExposure?: boolean;
+trackExposure?: boolean;
 ```
 
 Defined in: [src/interfaces/flag-registry.interface.ts:17](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/flag-registry.interface.ts#L17)
@@ -2745,7 +2750,7 @@ Defined in: [src/interfaces/flag-registry.interface.ts:17](https://github.com/ne
 ##### type?
 
 ```ts
-optional type?: FeatureFlagType;
+type?: FeatureFlagType;
 ```
 
 Defined in: [src/interfaces/flag-registry.interface.ts:6](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/flag-registry.interface.ts#L6)
@@ -2769,7 +2774,7 @@ Defined in: [src/events/feature-flag.events.ts:18](https://github.com/nestarc/ne
 ##### bucket?
 
 ```ts
-optional bucket?: number;
+bucket?: number;
 ```
 
 Defined in: [src/events/feature-flag.events.ts:29](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/events/feature-flag.events.ts#L29)
@@ -2779,7 +2784,7 @@ Defined in: [src/events/feature-flag.events.ts:29](https://github.com/nestarc/ne
 ##### context?
 
 ```ts
-optional context?: EvaluationContext;
+context?: EvaluationContext;
 ```
 
 Defined in: [src/events/feature-flag.events.ts:22](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/events/feature-flag.events.ts#L22)
@@ -2789,7 +2794,7 @@ Defined in: [src/events/feature-flag.events.ts:22](https://github.com/nestarc/ne
 ##### defaultUsed?
 
 ```ts
-optional defaultUsed?: boolean;
+defaultUsed?: boolean;
 ```
 
 Defined in: [src/events/feature-flag.events.ts:25](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/events/feature-flag.events.ts#L25)
@@ -2799,7 +2804,7 @@ Defined in: [src/events/feature-flag.events.ts:25](https://github.com/nestarc/ne
 ##### errorCode?
 
 ```ts
-optional errorCode?: string;
+errorCode?: string;
 ```
 
 Defined in: [src/events/feature-flag.events.ts:26](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/events/feature-flag.events.ts#L26)
@@ -2809,7 +2814,7 @@ Defined in: [src/events/feature-flag.events.ts:26](https://github.com/nestarc/ne
 ##### errorMessage?
 
 ```ts
-optional errorMessage?: string;
+errorMessage?: string;
 ```
 
 Defined in: [src/events/feature-flag.events.ts:27](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/events/feature-flag.events.ts#L27)
@@ -2839,7 +2844,7 @@ Defined in: [src/events/feature-flag.events.ts:19](https://github.com/nestarc/ne
 ##### matchedOverrideId?
 
 ```ts
-optional matchedOverrideId?: string;
+matchedOverrideId?: string;
 ```
 
 Defined in: [src/events/feature-flag.events.ts:28](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/events/feature-flag.events.ts#L28)
@@ -2849,7 +2854,7 @@ Defined in: [src/events/feature-flag.events.ts:28](https://github.com/nestarc/ne
 ##### reason?
 
 ```ts
-optional reason?: EvaluationReason;
+reason?: EvaluationReason;
 ```
 
 Defined in: [src/events/feature-flag.events.ts:24](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/events/feature-flag.events.ts#L24)
@@ -2879,7 +2884,7 @@ Defined in: [src/events/feature-flag.events.ts:23](https://github.com/nestarc/ne
 ##### targetingKey?
 
 ```ts
-optional targetingKey?: string;
+targetingKey?: string;
 ```
 
 Defined in: [src/events/feature-flag.events.ts:30](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/events/feature-flag.events.ts#L30)
@@ -2889,7 +2894,7 @@ Defined in: [src/events/feature-flag.events.ts:30](https://github.com/nestarc/ne
 ##### value?
 
 ```ts
-optional value?: boolean;
+value?: boolean;
 ```
 
 Defined in: [src/events/feature-flag.events.ts:21](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/events/feature-flag.events.ts#L21)
@@ -2909,7 +2914,7 @@ Defined in: [src/interfaces/evaluation-details.interface.ts:50](https://github.c
 ##### bucketBy?
 
 ```ts
-optional bucketBy?: BucketBy;
+bucketBy?: BucketBy;
 ```
 
 Defined in: [src/interfaces/evaluation-details.interface.ts:51](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/evaluation-details.interface.ts#L51)
@@ -2929,7 +2934,7 @@ Defined in: [src/events/feature-flag.events.ts:34](https://github.com/nestarc/ne
 ##### bucket?
 
 ```ts
-optional bucket?: number;
+bucket?: number;
 ```
 
 Defined in: [src/events/feature-flag.events.ts:43](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/events/feature-flag.events.ts#L43)
@@ -2939,7 +2944,7 @@ Defined in: [src/events/feature-flag.events.ts:43](https://github.com/nestarc/ne
 ##### context?
 
 ```ts
-optional context?: EvaluationContext;
+context?: EvaluationContext;
 ```
 
 Defined in: [src/events/feature-flag.events.ts:41](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/events/feature-flag.events.ts#L41)
@@ -2959,7 +2964,7 @@ Defined in: [src/events/feature-flag.events.ts:40](https://github.com/nestarc/ne
 ##### evaluationTimeMs?
 
 ```ts
-optional evaluationTimeMs?: number;
+evaluationTimeMs?: number;
 ```
 
 Defined in: [src/events/feature-flag.events.ts:45](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/events/feature-flag.events.ts#L45)
@@ -2979,7 +2984,7 @@ Defined in: [src/events/feature-flag.events.ts:35](https://github.com/nestarc/ne
 ##### matchedOverrideId?
 
 ```ts
-optional matchedOverrideId?: string;
+matchedOverrideId?: string;
 ```
 
 Defined in: [src/events/feature-flag.events.ts:42](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/events/feature-flag.events.ts#L42)
@@ -3019,7 +3024,7 @@ Defined in: [src/events/feature-flag.events.ts:38](https://github.com/nestarc/ne
 ##### targetingKey?
 
 ```ts
-optional targetingKey?: string;
+targetingKey?: string;
 ```
 
 Defined in: [src/events/feature-flag.events.ts:44](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/events/feature-flag.events.ts#L44)
@@ -3053,7 +3058,7 @@ Defined in: [src/flag-registry.ts:40](https://github.com/nestarc/nestjs-feature-
 ##### expiresAt?
 
 ```ts
-optional expiresAt?: Date;
+expiresAt?: Date;
 ```
 
 Defined in: [src/flag-registry.ts:44](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/flag-registry.ts#L44)
@@ -3067,7 +3072,7 @@ Defined in: [src/flag-registry.ts:44](https://github.com/nestarc/nestjs-feature-
 ##### owner?
 
 ```ts
-optional owner?: string;
+owner?: string;
 ```
 
 Defined in: [src/interfaces/flag-registry.interface.ts:7](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/flag-registry.interface.ts#L7)
@@ -3081,7 +3086,7 @@ Defined in: [src/interfaces/flag-registry.interface.ts:7](https://github.com/nes
 ##### staleAt?
 
 ```ts
-optional staleAt?: Date;
+staleAt?: Date;
 ```
 
 Defined in: [src/flag-registry.ts:43](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/flag-registry.ts#L43)
@@ -3119,7 +3124,7 @@ Defined in: [src/flag-registry.ts:42](https://github.com/nestarc/nestjs-feature-
 ##### type?
 
 ```ts
-optional type?: FeatureFlagType;
+type?: FeatureFlagType;
 ```
 
 Defined in: [src/interfaces/flag-registry.interface.ts:6](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/flag-registry.interface.ts#L6)
@@ -3153,7 +3158,7 @@ Defined in: [src/events/feature-flag.events.ts:50](https://github.com/nestarc/ne
 ##### actorId?
 
 ```ts
-optional actorId?: string;
+actorId?: string;
 ```
 
 Defined in: [src/events/feature-flag.events.ts:51](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/events/feature-flag.events.ts#L51)
@@ -3163,7 +3168,7 @@ Defined in: [src/events/feature-flag.events.ts:51](https://github.com/nestarc/ne
 ##### actorType?
 
 ```ts
-optional actorType?: string;
+actorType?: string;
 ```
 
 Defined in: [src/events/feature-flag.events.ts:52](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/events/feature-flag.events.ts#L52)
@@ -3173,7 +3178,7 @@ Defined in: [src/events/feature-flag.events.ts:52](https://github.com/nestarc/ne
 ##### correlationId?
 
 ```ts
-optional correlationId?: string;
+correlationId?: string;
 ```
 
 Defined in: [src/events/feature-flag.events.ts:55](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/events/feature-flag.events.ts#L55)
@@ -3193,7 +3198,7 @@ Defined in: [src/events/feature-flag.events.ts:49](https://github.com/nestarc/ne
 ##### reason?
 
 ```ts
-optional reason?: string;
+reason?: string;
 ```
 
 Defined in: [src/events/feature-flag.events.ts:53](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/events/feature-flag.events.ts#L53)
@@ -3203,7 +3208,7 @@ Defined in: [src/events/feature-flag.events.ts:53](https://github.com/nestarc/ne
 ##### requestId?
 
 ```ts
-optional requestId?: string;
+requestId?: string;
 ```
 
 Defined in: [src/events/feature-flag.events.ts:54](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/events/feature-flag.events.ts#L54)
@@ -3223,7 +3228,7 @@ Defined in: [src/interfaces/feature-flag.interface.ts:63](https://github.com/nes
 ##### actorId?
 
 ```ts
-optional actorId?: string;
+actorId?: string;
 ```
 
 Defined in: [src/interfaces/feature-flag.interface.ts:64](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/feature-flag.interface.ts#L64)
@@ -3233,7 +3238,7 @@ Defined in: [src/interfaces/feature-flag.interface.ts:64](https://github.com/nes
 ##### actorType?
 
 ```ts
-optional actorType?: string;
+actorType?: string;
 ```
 
 Defined in: [src/interfaces/feature-flag.interface.ts:65](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/feature-flag.interface.ts#L65)
@@ -3243,7 +3248,7 @@ Defined in: [src/interfaces/feature-flag.interface.ts:65](https://github.com/nes
 ##### correlationId?
 
 ```ts
-optional correlationId?: string;
+correlationId?: string;
 ```
 
 Defined in: [src/interfaces/feature-flag.interface.ts:68](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/feature-flag.interface.ts#L68)
@@ -3253,7 +3258,7 @@ Defined in: [src/interfaces/feature-flag.interface.ts:68](https://github.com/nes
 ##### reason?
 
 ```ts
-optional reason?: string;
+reason?: string;
 ```
 
 Defined in: [src/interfaces/feature-flag.interface.ts:66](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/feature-flag.interface.ts#L66)
@@ -3263,7 +3268,7 @@ Defined in: [src/interfaces/feature-flag.interface.ts:66](https://github.com/nes
 ##### requestId?
 
 ```ts
-optional requestId?: string;
+requestId?: string;
 ```
 
 Defined in: [src/interfaces/feature-flag.interface.ts:67](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/feature-flag.interface.ts#L67)
@@ -3373,7 +3378,7 @@ Defined in: [src/events/feature-flag.events.ts:63](https://github.com/nestarc/ne
 ##### actorId?
 
 ```ts
-optional actorId?: string;
+actorId?: string;
 ```
 
 Defined in: [src/events/feature-flag.events.ts:64](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/events/feature-flag.events.ts#L64)
@@ -3383,7 +3388,7 @@ Defined in: [src/events/feature-flag.events.ts:64](https://github.com/nestarc/ne
 ##### actorType?
 
 ```ts
-optional actorType?: string;
+actorType?: string;
 ```
 
 Defined in: [src/events/feature-flag.events.ts:65](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/events/feature-flag.events.ts#L65)
@@ -3403,7 +3408,7 @@ Defined in: [src/events/feature-flag.events.ts:60](https://github.com/nestarc/ne
 ##### correlationId?
 
 ```ts
-optional correlationId?: string;
+correlationId?: string;
 ```
 
 Defined in: [src/events/feature-flag.events.ts:68](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/events/feature-flag.events.ts#L68)
@@ -3413,7 +3418,7 @@ Defined in: [src/events/feature-flag.events.ts:68](https://github.com/nestarc/ne
 ##### enabled?
 
 ```ts
-optional enabled?: boolean;
+enabled?: boolean;
 ```
 
 Defined in: [src/events/feature-flag.events.ts:61](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/events/feature-flag.events.ts#L61)
@@ -3433,7 +3438,7 @@ Defined in: [src/events/feature-flag.events.ts:59](https://github.com/nestarc/ne
 ##### priority?
 
 ```ts
-optional priority?: number;
+priority?: number;
 ```
 
 Defined in: [src/events/feature-flag.events.ts:62](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/events/feature-flag.events.ts#L62)
@@ -3443,7 +3448,7 @@ Defined in: [src/events/feature-flag.events.ts:62](https://github.com/nestarc/ne
 ##### reason?
 
 ```ts
-optional reason?: string;
+reason?: string;
 ```
 
 Defined in: [src/events/feature-flag.events.ts:66](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/events/feature-flag.events.ts#L66)
@@ -3453,7 +3458,7 @@ Defined in: [src/events/feature-flag.events.ts:66](https://github.com/nestarc/ne
 ##### requestId?
 
 ```ts
-optional requestId?: string;
+requestId?: string;
 ```
 
 Defined in: [src/events/feature-flag.events.ts:67](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/events/feature-flag.events.ts#L67)
@@ -3493,7 +3498,7 @@ Defined in: [src/cache/redis-cache.adapter.ts:6](https://github.com/nestarc/nest
 ##### channel?
 
 ```ts
-optional channel?: string;
+channel?: string;
 ```
 
 Defined in: [src/cache/redis-cache.adapter.ts:10](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/cache/redis-cache.adapter.ts#L10)
@@ -3513,7 +3518,7 @@ Defined in: [src/cache/redis-cache.adapter.ts:7](https://github.com/nestarc/nest
 ##### keyPrefix?
 
 ```ts
-optional keyPrefix?: string;
+keyPrefix?: string;
 ```
 
 Defined in: [src/cache/redis-cache.adapter.ts:9](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/cache/redis-cache.adapter.ts#L9)
@@ -3523,7 +3528,7 @@ Defined in: [src/cache/redis-cache.adapter.ts:9](https://github.com/nestarc/nest
 ##### subscriber?
 
 ```ts
-optional subscriber?: Redis;
+subscriber?: Redis;
 ```
 
 Defined in: [src/cache/redis-cache.adapter.ts:8](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/cache/redis-cache.adapter.ts#L8)
@@ -3583,7 +3588,7 @@ Defined in: [src/interfaces/feature-flag.interface.ts:21](https://github.com/nes
 ##### priority?
 
 ```ts
-optional priority?: number;
+priority?: number;
 ```
 
 Defined in: [src/interfaces/feature-flag.interface.ts:22](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/feature-flag.interface.ts#L22)
@@ -3624,7 +3629,7 @@ Defined in: [src/flag-registry.ts:15](https://github.com/nestarc/nestjs-feature-
 
 | Type Parameter |
 | ------ |
-| `TFlags` *extends* [`FlagRegistry`](#api-flagregistry) |
+| <a id="api-type-parameter-tflags-4"></a> `TFlags` *extends* [`FlagRegistry`](#api-flagregistry) |
 
 #### Properties
 
@@ -3648,7 +3653,8 @@ Defined in: [src/flag-registry.ts:28](https://github.com/nestarc/nestjs-feature-
 evaluateBoolean<K>(
    flagKey,
    context?,
-options?): Promise<BooleanEvaluationDetails>;
+   options?
+): Promise<BooleanEvaluationDetails>;
 ```
 
 Defined in: [src/flag-registry.ts:22](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/flag-registry.ts#L22)
@@ -3657,7 +3663,7 @@ Defined in: [src/flag-registry.ts:22](https://github.com/nestarc/nestjs-feature-
 
 | Type Parameter |
 | ------ |
-| `K` *extends* `string` |
+| <a id="api-type-parameter-k"></a> `K` *extends* `string` |
 
 ###### Parameters
 
@@ -3679,7 +3685,8 @@ Defined in: [src/flag-registry.ts:22](https://github.com/nestarc/nestjs-feature-
 isEnabled<K>(
    flagKey,
    context?,
-options?): Promise<boolean>;
+   options?
+): Promise<boolean>;
 ```
 
 Defined in: [src/flag-registry.ts:16](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/flag-registry.ts#L16)
@@ -3688,7 +3695,7 @@ Defined in: [src/flag-registry.ts:16](https://github.com/nestarc/nestjs-feature-
 
 | Type Parameter |
 | ------ |
-| `K` *extends* `string` |
+| <a id="api-type-parameter-k-1"></a> `K` *extends* `string` |
 
 ###### Parameters
 
@@ -3714,7 +3721,7 @@ Defined in: [src/flag-registry.ts:31](https://github.com/nestarc/nestjs-feature-
 
 | Type Parameter |
 | ------ |
-| `TFlags` *extends* [`FlagRegistry`](#api-flagregistry) |
+| <a id="api-type-parameter-tflags-5"></a> `TFlags` *extends* [`FlagRegistry`](#api-flagregistry) |
 
 #### Methods
 
@@ -3732,7 +3739,7 @@ Defined in: [src/flag-registry.ts:32](https://github.com/nestarc/nestjs-feature-
 
 | Type Parameter |
 | ------ |
-| `K` *extends* `string` |
+| <a id="api-type-parameter-k-2"></a> `K` *extends* `string` |
 
 ###### Parameters
 
@@ -3760,7 +3767,7 @@ Defined in: [src/interfaces/feature-flag.interface.ts:12](https://github.com/nes
 ##### description?
 
 ```ts
-optional description?: string | null;
+description?: string | null;
 ```
 
 Defined in: [src/interfaces/feature-flag.interface.ts:13](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/feature-flag.interface.ts#L13)
@@ -3770,7 +3777,7 @@ Defined in: [src/interfaces/feature-flag.interface.ts:13](https://github.com/nes
 ##### enabled?
 
 ```ts
-optional enabled?: boolean;
+enabled?: boolean;
 ```
 
 Defined in: [src/interfaces/feature-flag.interface.ts:14](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/feature-flag.interface.ts#L14)
@@ -3780,7 +3787,7 @@ Defined in: [src/interfaces/feature-flag.interface.ts:14](https://github.com/nes
 ##### metadata?
 
 ```ts
-optional metadata?: Record<string, unknown>;
+metadata?: Record<string, unknown>;
 ```
 
 Defined in: [src/interfaces/feature-flag.interface.ts:16](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/feature-flag.interface.ts#L16)
@@ -3790,7 +3797,7 @@ Defined in: [src/interfaces/feature-flag.interface.ts:16](https://github.com/nes
 ##### percentage?
 
 ```ts
-optional percentage?: number;
+percentage?: number;
 ```
 
 Defined in: [src/interfaces/feature-flag.interface.ts:15](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/interfaces/feature-flag.interface.ts#L15)
@@ -3903,7 +3910,7 @@ Defined in: [src/interfaces/flag-registry.interface.ts:21](https://github.com/ne
 
 | Type Parameter |
 | ------ |
-| `TFlags` *extends* [`FlagRegistry`](#api-flagregistry) |
+| <a id="api-type-parameter-tflags-3"></a> `TFlags` *extends* [`FlagRegistry`](#api-flagregistry) |
 
 ***
 
@@ -4067,7 +4074,7 @@ Defined in: [src/flag-registry.ts:51](https://github.com/nestarc/nestjs-feature-
 
 | Type Parameter |
 | ------ |
-| `TFlags` *extends* [`FlagRegistry`](#api-flagregistry) |
+| <a id="api-type-parameter-tflags"></a> `TFlags` *extends* [`FlagRegistry`](#api-flagregistry) |
 
 #### Parameters
 
@@ -4096,7 +4103,7 @@ Defined in: [src/flag-registry.ts:68](https://github.com/nestarc/nestjs-feature-
 
 | Type Parameter |
 | ------ |
-| `TFlags` *extends* [`FlagRegistry`](#api-flagregistry) |
+| <a id="api-type-parameter-tflags-1"></a> `TFlags` *extends* [`FlagRegistry`](#api-flagregistry) |
 
 #### Parameters
 
@@ -4124,7 +4131,7 @@ Defined in: [src/flag-registry.ts:47](https://github.com/nestarc/nestjs-feature-
 
 | Type Parameter |
 | ------ |
-| `TFlags` *extends* [`FlagRegistry`](#api-flagregistry) |
+| <a id="api-type-parameter-tflags-2"></a> `TFlags` *extends* [`FlagRegistry`](#api-flagregistry) |
 
 #### Parameters
 
@@ -4153,7 +4160,7 @@ Defined in: [src/decorators/feature-flag.decorator.ts:6](https://github.com/nest
 | Parameter | Type |
 | ------ | ------ |
 | `flagKey` | `string` |
-| `options` | [`FeatureFlagGuardOptions`](#api-featureflagguardoptions) |
+| `options?` | [`FeatureFlagGuardOptions`](#api-featureflagguardoptions) |
 
 #### Returns
 
@@ -4176,7 +4183,7 @@ Defined in: [src/flag-registry.ts:80](https://github.com/nestarc/nestjs-feature-
 | Parameter | Type |
 | ------ | ------ |
 | `metadata` | [`FeatureFlagLifecycleMetadata`](#api-featureflaglifecyclemetadata) |
-| `now` | `Date` |
+| `now?` | `Date` |
 
 #### Returns
 

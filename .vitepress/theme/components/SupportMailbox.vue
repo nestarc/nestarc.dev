@@ -32,21 +32,14 @@ let pendingVersion = 0
 const drafts = reactive(new Map())
 const draft = computed(() => drafts.get(mail.value?.id))
 let disposed = false
-function guardDrafts(event) {
-  if (![...drafts.values()].some(d => d.body.trim())) return
-  event.preventDefault()
-  event.returnValue = true
-}
+const hasDrafts = computed(() => [...drafts.values()].some(d => d.body.trim()))
+defineExpose({ hasDrafts })
 onBeforeUnmount(() => {
   disposed = true
   clearPending()
   drafts.clear()
-  window.removeEventListener('beforeunload', guardDrafts)
 })
-onMounted(() => {
-  window.addEventListener('beforeunload', guardDrafts)
-  refresh()
-})
+onMounted(refresh)
 
 const path = id => '/mailbox/' + encodeURIComponent(id)
 const subject = row => row.subject || t('(No subject)', '(제목 없음)')

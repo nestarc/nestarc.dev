@@ -37,9 +37,7 @@ Defined in: [src/errors.ts:38](https://github.com/nestarc/api-keys/blob/c7a7cd4e
 
 ###### Overrides
 
-```ts
-HttpExceptionBase.constructor
-```
+`HttpExceptionBase.constructor`
 
 #### Properties
 
@@ -58,9 +56,7 @@ It is used when catching and re-throwing an error with a more-specific or useful
 
 ###### Inherited from
 
-```ts
-HttpExceptionBase.cause
-```
+`HttpExceptionBase.cause`
 
 <a id="api-code-2"></a>
 
@@ -92,13 +88,11 @@ Backward-compatible status property. Prefer Nest's getStatus() for new code.
 message: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 ###### Inherited from
 
-```ts
-HttpExceptionBase.message
-```
+`HttpExceptionBase.message`
 
 <a id="api-name"></a>
 
@@ -108,29 +102,25 @@ HttpExceptionBase.message
 name: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1074
 
 ###### Inherited from
 
-```ts
-HttpExceptionBase.name
-```
+`HttpExceptionBase.name`
 
 <a id="api-stack"></a>
 
 ##### stack?
 
 ```ts
-optional stack?: string;
+stack?: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 ###### Inherited from
 
-```ts
-HttpExceptionBase.stack
-```
+`HttpExceptionBase.stack`
 
 <a id="api-stacktracelimit"></a>
 
@@ -154,9 +144,7 @@ not capture any frames.
 
 ###### Inherited from
 
-```ts
-HttpExceptionBase.stackTraceLimit
-```
+`HttpExceptionBase.stackTraceLimit`
 
 #### Methods
 
@@ -227,9 +215,7 @@ a();
 
 ###### Inherited from
 
-```ts
-HttpExceptionBase.captureStackTrace
-```
+`HttpExceptionBase.captureStackTrace`
 
 <a id="api-createbody"></a>
 
@@ -241,7 +227,8 @@ HttpExceptionBase.captureStackTrace
 static createBody(
    nil,
    message,
-   statusCode): HttpExceptionBody;
+   statusCode
+): HttpExceptionBody;
 ```
 
 Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:74
@@ -260,9 +247,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:74
 
 ###### Inherited from
 
-```ts
-HttpExceptionBase.createBody
-```
+`HttpExceptionBase.createBody`
 
 ###### Call Signature
 
@@ -270,7 +255,8 @@ HttpExceptionBase.createBody
 static createBody(
    message,
    error,
-   statusCode): HttpExceptionBody;
+   statusCode
+): HttpExceptionBody;
 ```
 
 Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:75
@@ -289,9 +275,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:75
 
 ###### Inherited from
 
-```ts
-HttpExceptionBase.createBody
-```
+`HttpExceptionBase.createBody`
 
 ###### Call Signature
 
@@ -305,7 +289,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:76
 
 | Type Parameter |
 | ------ |
-| `Body` *extends* `Record`\<`string`, `unknown`\> |
+| <a id="api-type-parameter-body"></a> `Body` *extends* `Record`\<`string`, `unknown`\> |
 
 ###### Parameters
 
@@ -319,9 +303,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:76
 
 ###### Inherited from
 
-```ts
-HttpExceptionBase.createBody
-```
+`HttpExceptionBase.createBody`
 
 <a id="api-extractdescriptionandoptionsfrom"></a>
 
@@ -350,9 +332,7 @@ the error description and the httpExceptionOptions as an object.
 
 ###### Inherited from
 
-```ts
-HttpExceptionBase.extractDescriptionAndOptionsFrom
-```
+`HttpExceptionBase.extractDescriptionAndOptionsFrom`
 
 <a id="api-getdescriptionfrom"></a>
 
@@ -376,9 +356,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:77
 
 ###### Inherited from
 
-```ts
-HttpExceptionBase.getDescriptionFrom
-```
+`HttpExceptionBase.getDescriptionFrom`
 
 <a id="api-gethttpexceptionoptionsfrom"></a>
 
@@ -402,9 +380,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:78
 
 ###### Inherited from
 
-```ts
-HttpExceptionBase.getHttpExceptionOptionsFrom
-```
+`HttpExceptionBase.getHttpExceptionOptionsFrom`
 
 <a id="api-getresponse"></a>
 
@@ -422,9 +398,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:72
 
 ###### Inherited from
 
-```ts
-HttpExceptionBase.getResponse
-```
+`HttpExceptionBase.getResponse`
 
 <a id="api-getstatus"></a>
 
@@ -442,9 +416,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:73
 
 ###### Inherited from
 
-```ts
-HttpExceptionBase.getStatus
-```
+`HttpExceptionBase.getStatus`
 
 <a id="api-initcause"></a>
 
@@ -469,9 +441,7 @@ Configures error chaining support
 
 ###### Inherited from
 
-```ts
-HttpExceptionBase.initCause
-```
+`HttpExceptionBase.initCause`
 
 <a id="api-initmessage"></a>
 
@@ -489,9 +459,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:70
 
 ###### Inherited from
 
-```ts
-HttpExceptionBase.initMessage
-```
+`HttpExceptionBase.initMessage`
 
 <a id="api-initname"></a>
 
@@ -509,9 +477,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:71
 
 ###### Inherited from
 
-```ts
-HttpExceptionBase.initName
-```
+`HttpExceptionBase.initName`
 
 <a id="api-preparestacktrace"></a>
 
@@ -540,9 +506,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 ###### Inherited from
 
-```ts
-HttpExceptionBase.prepareStackTrace
-```
+`HttpExceptionBase.prepareStackTrace`
 
 ***
 
@@ -566,7 +530,8 @@ Defined in: [src/errors.ts:59](https://github.com/nestarc/api-keys/blob/c7a7cd4e
 new ApiKeyOperationError(
    code,
    reason?,
-   options?): ApiKeyOperationError;
+   options?
+): ApiKeyOperationError;
 ```
 
 Defined in: [src/errors.ts:62](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/errors.ts#L62)
@@ -585,9 +550,7 @@ Defined in: [src/errors.ts:62](https://github.com/nestarc/api-keys/blob/c7a7cd4e
 
 ###### Overrides
 
-```ts
-Error.constructor
-```
+`Error.constructor`
 
 #### Properties
 
@@ -596,16 +559,14 @@ Error.constructor
 ##### cause?
 
 ```ts
-optional cause?: unknown;
+cause?: unknown;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
+Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:24
 
 ###### Inherited from
 
-```ts
-Error.cause
-```
+`Error.cause`
 
 <a id="api-code-3"></a>
 
@@ -625,13 +586,11 @@ Defined in: [src/errors.ts:60](https://github.com/nestarc/api-keys/blob/c7a7cd4e
 message: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 ###### Inherited from
 
-```ts
-Error.message
-```
+`Error.message`
 
 <a id="api-name-1"></a>
 
@@ -641,29 +600,25 @@ Error.message
 name: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1074
 
 ###### Inherited from
 
-```ts
-Error.name
-```
+`Error.name`
 
 <a id="api-stack-1"></a>
 
 ##### stack?
 
 ```ts
-optional stack?: string;
+stack?: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 ###### Inherited from
 
-```ts
-Error.stack
-```
+`Error.stack`
 
 <a id="api-stacktracelimit-1"></a>
 
@@ -687,9 +642,7 @@ not capture any frames.
 
 ###### Inherited from
 
-```ts
-Error.stackTraceLimit
-```
+`Error.stackTraceLimit`
 
 #### Methods
 
@@ -760,9 +713,7 @@ a();
 
 ###### Inherited from
 
-```ts
-Error.captureStackTrace
-```
+`Error.captureStackTrace`
 
 <a id="api-preparestacktrace-1"></a>
 
@@ -791,9 +742,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 ###### Inherited from
 
-```ts
-Error.prepareStackTrace
-```
+`Error.prepareStackTrace`
 
 ***
 
@@ -818,7 +767,8 @@ new ApiKeysGuard(
    service,
    reflector,
    contextWriter?,
-   clientIpResolver?): ApiKeysGuard;
+   clientIpResolver?
+): ApiKeysGuard;
 ```
 
 Defined in: [src/api-keys.guard.ts:25](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/api-keys.guard.ts#L25)
@@ -863,9 +813,7 @@ proceed.
 
 ###### Implementation of
 
-```ts
-CanActivate.canActivate
-```
+`CanActivate.canActivate`
 
 ***
 
@@ -998,7 +946,7 @@ Defined in: [src/api-keys.service.ts:601](https://github.com/nestarc/api-keys/bl
 | Parameter | Type |
 | ------ | ------ |
 | `tenantId` | `string` |
-| `opts` | [`ListApiKeysOptions`](#api-listapikeysoptions) |
+| `opts?` | [`ListApiKeysOptions`](#api-listapikeysoptions) |
 
 ###### Returns
 
@@ -1060,7 +1008,7 @@ Defined in: [src/api-keys.service.ts:439](https://github.com/nestarc/api-keys/bl
 | Parameter | Type |
 | ------ | ------ |
 | `id` | `string` |
-| `input` | [`RotateApiKeyInput`](#api-rotateapikeyinput) |
+| `input?` | [`RotateApiKeyInput`](#api-rotateapikeyinput) |
 
 ###### Returns
 
@@ -1074,7 +1022,8 @@ Defined in: [src/api-keys.service.ts:439](https://github.com/nestarc/api-keys/bl
 rotateForTenant(
    tenantId,
    id,
-input?): Promise<RotateApiKeyResult>;
+   input?
+): Promise<RotateApiKeyResult>;
 ```
 
 Defined in: [src/api-keys.service.ts:446](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/api-keys.service.ts#L446)
@@ -1085,7 +1034,7 @@ Defined in: [src/api-keys.service.ts:446](https://github.com/nestarc/api-keys/bl
 | ------ | ------ |
 | `tenantId` | `string` |
 | `id` | `string` |
-| `input` | [`RotateApiKeyInput`](#api-rotateapikeyinput) |
+| `input?` | [`RotateApiKeyInput`](#api-rotateapikeyinput) |
 
 ###### Returns
 
@@ -1133,7 +1082,8 @@ Defined in: [src/storage/storage-contract.ts:22](https://github.com/nestarc/api-
 new ApiKeyStorageContractError(
    adapterName,
    check,
-   cause): ApiKeyStorageContractError;
+   cause
+): ApiKeyStorageContractError;
 ```
 
 Defined in: [src/storage/storage-contract.ts:26](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/storage/storage-contract.ts#L26)
@@ -1152,9 +1102,7 @@ Defined in: [src/storage/storage-contract.ts:26](https://github.com/nestarc/api-
 
 ###### Overrides
 
-```ts
-Error.constructor
-```
+`Error.constructor`
 
 #### Properties
 
@@ -1173,16 +1121,14 @@ Defined in: [src/storage/storage-contract.ts:23](https://github.com/nestarc/api-
 ##### cause?
 
 ```ts
-optional cause?: unknown;
+cause?: unknown;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
+Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:24
 
 ###### Inherited from
 
-```ts
-Error.cause
-```
+`Error.cause`
 
 <a id="api-check"></a>
 
@@ -1202,13 +1148,11 @@ Defined in: [src/storage/storage-contract.ts:24](https://github.com/nestarc/api-
 message: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 ###### Inherited from
 
-```ts
-Error.message
-```
+`Error.message`
 
 <a id="api-name-3"></a>
 
@@ -1218,29 +1162,25 @@ Error.message
 name: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1074
 
 ###### Inherited from
 
-```ts
-Error.name
-```
+`Error.name`
 
 <a id="api-stack-2"></a>
 
 ##### stack?
 
 ```ts
-optional stack?: string;
+stack?: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 ###### Inherited from
 
-```ts
-Error.stack
-```
+`Error.stack`
 
 <a id="api-stacktracelimit-2"></a>
 
@@ -1264,9 +1204,7 @@ not capture any frames.
 
 ###### Inherited from
 
-```ts
-Error.stackTraceLimit
-```
+`Error.stackTraceLimit`
 
 #### Methods
 
@@ -1337,9 +1275,7 @@ a();
 
 ###### Inherited from
 
-```ts
-Error.captureStackTrace
-```
+`Error.captureStackTrace`
 
 <a id="api-preparestacktrace-2"></a>
 
@@ -1368,9 +1304,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 ###### Inherited from
 
-```ts
-Error.prepareStackTrace
-```
+`Error.prepareStackTrace`
 
 ***
 
@@ -1489,7 +1423,7 @@ Return tenant records ordered by `createdAt` descending, then `id` ascending.
 | Parameter | Type |
 | ------ | ------ |
 | `tenantId` | `string` |
-| `opts` | [`ListApiKeysOptions`](#api-listapikeysoptions) |
+| `opts?` | [`ListApiKeysOptions`](#api-listapikeysoptions) |
 
 ###### Returns
 
@@ -1746,7 +1680,7 @@ Return tenant records ordered by `createdAt` descending, then `id` ascending.
 | Parameter | Type |
 | ------ | ------ |
 | `tenantId` | `string` |
-| `opts` | [`ListApiKeysOptions`](#api-listapikeysoptions) |
+| `opts?` | [`ListApiKeysOptions`](#api-listapikeysoptions) |
 
 ###### Returns
 
@@ -1958,7 +1892,8 @@ Defined in: [src/hasher.ts:22](https://github.com/nestarc/api-keys/blob/c7a7cd4e
 verify(
    secret,
    expectedHash,
-   pepperVersion): boolean;
+   pepperVersion
+): boolean;
 ```
 
 Defined in: [src/hasher.ts:32](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/hasher.ts#L32)
@@ -2018,7 +1953,7 @@ Defined in: [src/types.ts:130](https://github.com/nestarc/api-keys/blob/c7a7cd4e
 ##### environment?
 
 ```ts
-optional environment?: Environment;
+environment?: Environment;
 ```
 
 Defined in: [src/types.ts:133](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/types.ts#L133)
@@ -2028,7 +1963,7 @@ Defined in: [src/types.ts:133](https://github.com/nestarc/api-keys/blob/c7a7cd4e
 ##### keyId?
 
 ```ts
-optional keyId?: string;
+keyId?: string;
 ```
 
 Defined in: [src/types.ts:132](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/types.ts#L132)
@@ -2048,7 +1983,7 @@ Defined in: [src/types.ts:129](https://github.com/nestarc/api-keys/blob/c7a7cd4e
 ##### tenantId?
 
 ```ts
-optional tenantId?: string;
+tenantId?: string;
 ```
 
 Defined in: [src/types.ts:131](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/types.ts#L131)
@@ -2136,7 +2071,7 @@ Defined in: [src/types.ts:189](https://github.com/nestarc/api-keys/blob/c7a7cd4e
 ##### environment?
 
 ```ts
-optional environment?: Environment;
+environment?: Environment;
 ```
 
 Defined in: [src/types.ts:190](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/types.ts#L190)
@@ -2176,7 +2111,7 @@ Defined in: [src/types.ts:53](https://github.com/nestarc/api-keys/blob/c7a7cd4ea
 ##### allowedIpCidrs?
 
 ```ts
-optional allowedIpCidrs?: string[];
+allowedIpCidrs?: string[];
 ```
 
 Defined in: [src/types.ts:59](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/types.ts#L59)
@@ -2423,7 +2358,7 @@ Defined in: [src/types.ts:12](https://github.com/nestarc/api-keys/blob/c7a7cd4ea
 ##### allowedIpCidrs?
 
 ```ts
-optional allowedIpCidrs?: string[];
+allowedIpCidrs?: string[];
 ```
 
 Defined in: [src/types.ts:21](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/types.ts#L21)
@@ -2593,7 +2528,7 @@ Defined in: [src/types.ts:210](https://github.com/nestarc/api-keys/blob/c7a7cd4e
 ##### clientIp?
 
 ```ts
-optional clientIp?: string;
+clientIp?: string;
 ```
 
 Defined in: [src/types.ts:214](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/types.ts#L214)
@@ -2603,7 +2538,7 @@ Defined in: [src/types.ts:214](https://github.com/nestarc/api-keys/blob/c7a7cd4e
 ##### clientIpResolver?
 
 ```ts
-optional clientIpResolver?: (request) => string | Promise<string | undefined> | undefined;
+clientIpResolver?: (request) => string | Promise<string | undefined> | undefined;
 ```
 
 Defined in: [src/types.ts:216](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/types.ts#L216)
@@ -2623,7 +2558,7 @@ Defined in: [src/types.ts:216](https://github.com/nestarc/api-keys/blob/c7a7cd4e
 ##### rawKey?
 
 ```ts
-optional rawKey?: string | null;
+rawKey?: string | null;
 ```
 
 Defined in: [src/types.ts:211](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/types.ts#L211)
@@ -2633,7 +2568,7 @@ Defined in: [src/types.ts:211](https://github.com/nestarc/api-keys/blob/c7a7cd4e
 ##### request?
 
 ```ts
-optional request?: unknown;
+request?: unknown;
 ```
 
 Defined in: [src/types.ts:215](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/types.ts#L215)
@@ -2643,7 +2578,7 @@ Defined in: [src/types.ts:215](https://github.com/nestarc/api-keys/blob/c7a7cd4e
 ##### requiredEnvironment?
 
 ```ts
-optional requiredEnvironment?: Environment;
+requiredEnvironment?: Environment;
 ```
 
 Defined in: [src/types.ts:212](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/types.ts#L212)
@@ -2653,7 +2588,7 @@ Defined in: [src/types.ts:212](https://github.com/nestarc/api-keys/blob/c7a7cd4e
 ##### requiredScope?
 
 ```ts
-optional requiredScope?: Scope;
+requiredScope?: Scope;
 ```
 
 Defined in: [src/types.ts:213](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/types.ts#L213)
@@ -2879,7 +2814,7 @@ Defined in: [src/api-keys.module.ts:27](https://github.com/nestarc/api-keys/blob
 ##### clientIpResolver?
 
 ```ts
-optional clientIpResolver?: ApiKeyClientIpResolver;
+clientIpResolver?: ApiKeyClientIpResolver;
 ```
 
 Defined in: [src/api-keys.module.ts:48](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/api-keys.module.ts#L48)
@@ -2889,7 +2824,7 @@ Defined in: [src/api-keys.module.ts:48](https://github.com/nestarc/api-keys/blob
 ##### contextWriter?
 
 ```ts
-optional contextWriter?: ApiKeyContextWriter;
+contextWriter?: ApiKeyContextWriter;
 ```
 
 Defined in: [src/api-keys.module.ts:47](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/api-keys.module.ts#L47)
@@ -2899,7 +2834,7 @@ Defined in: [src/api-keys.module.ts:47](https://github.com/nestarc/api-keys/blob
 ##### currentPepperVersion?
 
 ```ts
-optional currentPepperVersion?: number;
+currentPepperVersion?: number;
 ```
 
 Defined in: [src/api-keys.module.ts:30](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/api-keys.module.ts#L30)
@@ -2909,7 +2844,7 @@ Defined in: [src/api-keys.module.ts:30](https://github.com/nestarc/api-keys/blob
 ##### debounceMs?
 
 ```ts
-optional debounceMs?: number;
+debounceMs?: number;
 ```
 
 Defined in: [src/api-keys.module.ts:31](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/api-keys.module.ts#L31)
@@ -2919,7 +2854,7 @@ Defined in: [src/api-keys.module.ts:31](https://github.com/nestarc/api-keys/blob
 ##### emitUsageEvents?
 
 ```ts
-optional emitUsageEvents?: boolean;
+emitUsageEvents?: boolean;
 ```
 
 Defined in: [src/api-keys.module.ts:45](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/api-keys.module.ts#L45)
@@ -2929,7 +2864,7 @@ Defined in: [src/api-keys.module.ts:45](https://github.com/nestarc/api-keys/blob
 ##### namespace?
 
 ```ts
-optional namespace?: string;
+namespace?: string;
 ```
 
 Defined in: [src/api-keys.module.ts:28](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/api-keys.module.ts#L28)
@@ -2939,7 +2874,7 @@ Defined in: [src/api-keys.module.ts:28](https://github.com/nestarc/api-keys/blob
 ##### ~~onAuthFailed?~~
 
 ```ts
-optional onAuthFailed?: (prefix, code) => void | PromiseLike<void>;
+onAuthFailed?: (prefix, code) => void | PromiseLike<void>;
 ```
 
 Defined in: [src/api-keys.module.ts:36](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/api-keys.module.ts#L36)
@@ -2964,7 +2899,7 @@ Use `onEvent` and handle `api_key.auth_failed` events instead.
 ##### onAuthorizationMetric?
 
 ```ts
-optional onAuthorizationMetric?: ApiKeyAuthorizationMetricSink;
+onAuthorizationMetric?: ApiKeyAuthorizationMetricSink;
 ```
 
 Defined in: [src/api-keys.module.ts:41](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/api-keys.module.ts#L41)
@@ -2974,7 +2909,7 @@ Defined in: [src/api-keys.module.ts:41](https://github.com/nestarc/api-keys/blob
 ##### onAuthorizationMetricError?
 
 ```ts
-optional onAuthorizationMetricError?: (error, metric) => void;
+onAuthorizationMetricError?: (error, metric) => void;
 ```
 
 Defined in: [src/api-keys.module.ts:42](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/api-keys.module.ts#L42)
@@ -2995,7 +2930,7 @@ Defined in: [src/api-keys.module.ts:42](https://github.com/nestarc/api-keys/blob
 ##### onEvent?
 
 ```ts
-optional onEvent?: ApiKeyEventSink;
+onEvent?: ApiKeyEventSink;
 ```
 
 Defined in: [src/api-keys.module.ts:37](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/api-keys.module.ts#L37)
@@ -3005,7 +2940,7 @@ Defined in: [src/api-keys.module.ts:37](https://github.com/nestarc/api-keys/blob
 ##### onEventError?
 
 ```ts
-optional onEventError?: (error, event) => void;
+onEventError?: (error, event) => void;
 ```
 
 Defined in: [src/api-keys.module.ts:38](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/api-keys.module.ts#L38)
@@ -3026,7 +2961,7 @@ Defined in: [src/api-keys.module.ts:38](https://github.com/nestarc/api-keys/blob
 ##### onMetric?
 
 ```ts
-optional onMetric?: ApiKeyMetricSink;
+onMetric?: ApiKeyMetricSink;
 ```
 
 Defined in: [src/api-keys.module.ts:39](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/api-keys.module.ts#L39)
@@ -3036,7 +2971,7 @@ Defined in: [src/api-keys.module.ts:39](https://github.com/nestarc/api-keys/blob
 ##### onMetricError?
 
 ```ts
-optional onMetricError?: (error, metric) => void;
+onMetricError?: (error, metric) => void;
 ```
 
 Defined in: [src/api-keys.module.ts:40](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/api-keys.module.ts#L40)
@@ -3057,7 +2992,7 @@ Defined in: [src/api-keys.module.ts:40](https://github.com/nestarc/api-keys/blob
 ##### onOperationMetric?
 
 ```ts
-optional onOperationMetric?: ApiKeyOperationMetricSink;
+onOperationMetric?: ApiKeyOperationMetricSink;
 ```
 
 Defined in: [src/api-keys.module.ts:43](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/api-keys.module.ts#L43)
@@ -3067,7 +3002,7 @@ Defined in: [src/api-keys.module.ts:43](https://github.com/nestarc/api-keys/blob
 ##### onOperationMetricError?
 
 ```ts
-optional onOperationMetricError?: (error, metric) => void;
+onOperationMetricError?: (error, metric) => void;
 ```
 
 Defined in: [src/api-keys.module.ts:44](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/api-keys.module.ts#L44)
@@ -3108,7 +3043,7 @@ Defined in: [src/api-keys.module.ts:32](https://github.com/nestarc/api-keys/blob
 ##### ttlPolicy?
 
 ```ts
-optional ttlPolicy?: ApiKeyTtlPolicy;
+ttlPolicy?: ApiKeyTtlPolicy;
 ```
 
 Defined in: [src/api-keys.module.ts:46](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/api-keys.module.ts#L46)
@@ -3128,7 +3063,7 @@ Defined in: [src/api-keys.service.ts:54](https://github.com/nestarc/api-keys/blo
 ##### clock?
 
 ```ts
-optional clock?: () => Date;
+clock?: () => Date;
 ```
 
 Defined in: [src/api-keys.service.ts:59](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/api-keys.service.ts#L59)
@@ -3142,7 +3077,7 @@ Defined in: [src/api-keys.service.ts:59](https://github.com/nestarc/api-keys/blo
 ##### debounceMs?
 
 ```ts
-optional debounceMs?: number;
+debounceMs?: number;
 ```
 
 Defined in: [src/api-keys.service.ts:60](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/api-keys.service.ts#L60)
@@ -3152,7 +3087,7 @@ Defined in: [src/api-keys.service.ts:60](https://github.com/nestarc/api-keys/blo
 ##### emitUsageEvents?
 
 ```ts
-optional emitUsageEvents?: boolean;
+emitUsageEvents?: boolean;
 ```
 
 Defined in: [src/api-keys.service.ts:76](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/api-keys.service.ts#L76)
@@ -3172,7 +3107,7 @@ Defined in: [src/api-keys.service.ts:56](https://github.com/nestarc/api-keys/blo
 ##### idFactory?
 
 ```ts
-optional idFactory?: () => string;
+idFactory?: () => string;
 ```
 
 Defined in: [src/api-keys.service.ts:58](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/api-keys.service.ts#L58)
@@ -3186,7 +3121,7 @@ Defined in: [src/api-keys.service.ts:58](https://github.com/nestarc/api-keys/blo
 ##### monotonicClock?
 
 ```ts
-optional monotonicClock?: () => number;
+monotonicClock?: () => number;
 ```
 
 Defined in: [src/api-keys.service.ts:78](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/api-keys.service.ts#L78)
@@ -3210,7 +3145,7 @@ Defined in: [src/api-keys.service.ts:57](https://github.com/nestarc/api-keys/blo
 ##### ~~onAuthFailed?~~
 
 ```ts
-optional onAuthFailed?: (prefix, code) => void | PromiseLike<void>;
+onAuthFailed?: (prefix, code) => void | PromiseLike<void>;
 ```
 
 Defined in: [src/api-keys.service.ts:64](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/api-keys.service.ts#L64)
@@ -3235,7 +3170,7 @@ Use `onEvent` and handle `api_key.auth_failed` events instead.
 ##### onAuthorizationMetric?
 
 ```ts
-optional onAuthorizationMetric?: ApiKeyAuthorizationMetricSink;
+onAuthorizationMetric?: ApiKeyAuthorizationMetricSink;
 ```
 
 Defined in: [src/api-keys.service.ts:72](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/api-keys.service.ts#L72)
@@ -3245,7 +3180,7 @@ Defined in: [src/api-keys.service.ts:72](https://github.com/nestarc/api-keys/blo
 ##### onAuthorizationMetricError?
 
 ```ts
-optional onAuthorizationMetricError?: (error, metric) => void;
+onAuthorizationMetricError?: (error, metric) => void;
 ```
 
 Defined in: [src/api-keys.service.ts:73](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/api-keys.service.ts#L73)
@@ -3266,7 +3201,7 @@ Defined in: [src/api-keys.service.ts:73](https://github.com/nestarc/api-keys/blo
 ##### onEvent?
 
 ```ts
-optional onEvent?: ApiKeyEventSink;
+onEvent?: ApiKeyEventSink;
 ```
 
 Defined in: [src/api-keys.service.ts:68](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/api-keys.service.ts#L68)
@@ -3276,7 +3211,7 @@ Defined in: [src/api-keys.service.ts:68](https://github.com/nestarc/api-keys/blo
 ##### onEventError?
 
 ```ts
-optional onEventError?: (error, event) => void;
+onEventError?: (error, event) => void;
 ```
 
 Defined in: [src/api-keys.service.ts:69](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/api-keys.service.ts#L69)
@@ -3297,7 +3232,7 @@ Defined in: [src/api-keys.service.ts:69](https://github.com/nestarc/api-keys/blo
 ##### onMetric?
 
 ```ts
-optional onMetric?: ApiKeyMetricSink;
+onMetric?: ApiKeyMetricSink;
 ```
 
 Defined in: [src/api-keys.service.ts:70](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/api-keys.service.ts#L70)
@@ -3307,7 +3242,7 @@ Defined in: [src/api-keys.service.ts:70](https://github.com/nestarc/api-keys/blo
 ##### onMetricError?
 
 ```ts
-optional onMetricError?: (error, metric) => void;
+onMetricError?: (error, metric) => void;
 ```
 
 Defined in: [src/api-keys.service.ts:71](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/api-keys.service.ts#L71)
@@ -3328,7 +3263,7 @@ Defined in: [src/api-keys.service.ts:71](https://github.com/nestarc/api-keys/blo
 ##### onOperationMetric?
 
 ```ts
-optional onOperationMetric?: ApiKeyOperationMetricSink;
+onOperationMetric?: ApiKeyOperationMetricSink;
 ```
 
 Defined in: [src/api-keys.service.ts:74](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/api-keys.service.ts#L74)
@@ -3338,7 +3273,7 @@ Defined in: [src/api-keys.service.ts:74](https://github.com/nestarc/api-keys/blo
 ##### onOperationMetricError?
 
 ```ts
-optional onOperationMetricError?: (error, metric) => void;
+onOperationMetricError?: (error, metric) => void;
 ```
 
 Defined in: [src/api-keys.service.ts:75](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/api-keys.service.ts#L75)
@@ -3369,7 +3304,7 @@ Defined in: [src/api-keys.service.ts:55](https://github.com/nestarc/api-keys/blo
 ##### ttlPolicy?
 
 ```ts
-optional ttlPolicy?: ApiKeyTtlPolicy;
+ttlPolicy?: ApiKeyTtlPolicy;
 ```
 
 Defined in: [src/api-keys.service.ts:77](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/api-keys.service.ts#L77)
@@ -3493,7 +3428,7 @@ Defined in: [src/storage/api-key-storage.interface.ts:35](https://github.com/nes
 ##### revokeForTenant()?
 
 ```ts
-optional revokeForTenant(input): Promise<TenantBoundRevokeApiKeyStorageResult>;
+revokeForTenant?(input): Promise<TenantBoundRevokeApiKeyStorageResult>;
 ```
 
 Defined in: [src/storage/api-key-storage.interface.ts:36](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/storage/api-key-storage.interface.ts#L36)
@@ -3533,7 +3468,7 @@ Defined in: [src/storage/api-key-storage.interface.ts:40](https://github.com/nes
 ##### rotateForTenant()?
 
 ```ts
-optional rotateForTenant(input): Promise<RotateApiKeyStorageResult>;
+rotateForTenant?(input): Promise<RotateApiKeyStorageResult>;
 ```
 
 Defined in: [src/storage/api-key-storage.interface.ts:41](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/storage/api-key-storage.interface.ts#L41)
@@ -3603,7 +3538,7 @@ Create an isolated adapter backed by disposable test data.
 ##### disposeStorage?
 
 ```ts
-optional disposeStorage?: (storage) => void | Promise<void>;
+disposeStorage?: (storage) => void | Promise<void>;
 ```
 
 Defined in: [src/storage/storage-contract.ts:12](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/storage/storage-contract.ts#L12)
@@ -3637,7 +3572,7 @@ Human-readable adapter name used in failures and the result.
 ##### rotationConcurrency?
 
 ```ts
-optional rotationConcurrency?: number;
+rotationConcurrency?: number;
 ```
 
 Defined in: [src/storage/storage-contract.ts:14](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/storage/storage-contract.ts#L14)
@@ -3693,7 +3628,7 @@ Verifier material is intentionally available only on internal storage records.
 ##### allowedIpCidrs?
 
 ```ts
-optional allowedIpCidrs?: string[];
+allowedIpCidrs?: string[];
 ```
 
 Defined in: [src/types.ts:43](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/types.ts#L43)
@@ -3843,7 +3778,7 @@ Defined in: [src/types.ts:221](https://github.com/nestarc/api-keys/blob/c7a7cd4e
 ##### allowNeverExpires?
 
 ```ts
-optional allowNeverExpires?: boolean;
+allowNeverExpires?: boolean;
 ```
 
 Defined in: [src/types.ts:224](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/types.ts#L224)
@@ -3853,7 +3788,7 @@ Defined in: [src/types.ts:224](https://github.com/nestarc/api-keys/blob/c7a7cd4e
 ##### defaultExpiresInMs?
 
 ```ts
-optional defaultExpiresInMs?: number;
+defaultExpiresInMs?: number;
 ```
 
 Defined in: [src/types.ts:222](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/types.ts#L222)
@@ -3863,7 +3798,7 @@ Defined in: [src/types.ts:222](https://github.com/nestarc/api-keys/blob/c7a7cd4e
 ##### maxExpiresInMs?
 
 ```ts
-optional maxExpiresInMs?: number;
+maxExpiresInMs?: number;
 ```
 
 Defined in: [src/types.ts:223](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/types.ts#L223)
@@ -3981,7 +3916,7 @@ Defined in: [src/types.ts:171](https://github.com/nestarc/api-keys/blob/c7a7cd4e
 ##### environment?
 
 ```ts
-optional environment?: Environment;
+environment?: Environment;
 ```
 
 Defined in: [src/types.ts:172](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/types.ts#L172)
@@ -4021,7 +3956,7 @@ Defined in: [src/types.ts:62](https://github.com/nestarc/api-keys/blob/c7a7cd4ea
 ##### allowedIpCidrs?
 
 ```ts
-optional allowedIpCidrs?: string[];
+allowedIpCidrs?: string[];
 ```
 
 Defined in: [src/types.ts:69](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/types.ts#L69)
@@ -4031,7 +3966,7 @@ Defined in: [src/types.ts:69](https://github.com/nestarc/api-keys/blob/c7a7cd4ea
 ##### createdBy?
 
 ```ts
-optional createdBy?: string;
+createdBy?: string;
 ```
 
 Defined in: [src/types.ts:68](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/types.ts#L68)
@@ -4041,7 +3976,7 @@ Defined in: [src/types.ts:68](https://github.com/nestarc/api-keys/blob/c7a7cd4ea
 ##### environment?
 
 ```ts
-optional environment?: Environment;
+environment?: Environment;
 ```
 
 Defined in: [src/types.ts:65](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/types.ts#L65)
@@ -4051,7 +3986,7 @@ Defined in: [src/types.ts:65](https://github.com/nestarc/api-keys/blob/c7a7cd4ea
 ##### expiresAt?
 
 ```ts
-optional expiresAt?: Date;
+expiresAt?: Date;
 ```
 
 Defined in: [src/types.ts:67](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/types.ts#L67)
@@ -4131,7 +4066,7 @@ Defined in: [src/testing.ts:4](https://github.com/nestarc/api-keys/blob/c7a7cd4e
 ##### allowedIpCidrs?
 
 ```ts
-optional allowedIpCidrs?: string[];
+allowedIpCidrs?: string[];
 ```
 
 Defined in: [src/testing.ts:11](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/testing.ts#L11)
@@ -4141,7 +4076,7 @@ Defined in: [src/testing.ts:11](https://github.com/nestarc/api-keys/blob/c7a7cd4
 ##### createdBy?
 
 ```ts
-optional createdBy?: string;
+createdBy?: string;
 ```
 
 Defined in: [src/testing.ts:10](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/testing.ts#L10)
@@ -4151,7 +4086,7 @@ Defined in: [src/testing.ts:10](https://github.com/nestarc/api-keys/blob/c7a7cd4
 ##### environment?
 
 ```ts
-optional environment?: Environment;
+environment?: Environment;
 ```
 
 Defined in: [src/testing.ts:7](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/testing.ts#L7)
@@ -4161,7 +4096,7 @@ Defined in: [src/testing.ts:7](https://github.com/nestarc/api-keys/blob/c7a7cd4e
 ##### expiresAt?
 
 ```ts
-optional expiresAt?: Date;
+expiresAt?: Date;
 ```
 
 Defined in: [src/testing.ts:9](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/testing.ts#L9)
@@ -4171,7 +4106,7 @@ Defined in: [src/testing.ts:9](https://github.com/nestarc/api-keys/blob/c7a7cd4e
 ##### name?
 
 ```ts
-optional name?: string;
+name?: string;
 ```
 
 Defined in: [src/testing.ts:6](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/testing.ts#L6)
@@ -4181,7 +4116,7 @@ Defined in: [src/testing.ts:6](https://github.com/nestarc/api-keys/blob/c7a7cd4e
 ##### scopes?
 
 ```ts
-optional scopes?: Scope[];
+scopes?: Scope[];
 ```
 
 Defined in: [src/testing.ts:8](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/testing.ts#L8)
@@ -4191,7 +4126,7 @@ Defined in: [src/testing.ts:8](https://github.com/nestarc/api-keys/blob/c7a7cd4e
 ##### tenantId?
 
 ```ts
-optional tenantId?: string;
+tenantId?: string;
 ```
 
 Defined in: [src/testing.ts:5](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/testing.ts#L5)
@@ -4271,7 +4206,7 @@ Defined in: [src/storage/api-key-storage.interface.ts:3](https://github.com/nest
 ##### includeRevoked?
 
 ```ts
-optional includeRevoked?: boolean;
+includeRevoked?: boolean;
 ```
 
 Defined in: [src/storage/api-key-storage.interface.ts:5](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/storage/api-key-storage.interface.ts#L5)
@@ -4304,9 +4239,7 @@ Defined in: [src/storage/prisma-storage.ts:21](https://github.com/nestarc/api-ke
 
 ###### Inherited from
 
-```ts
-PrismaTransactionLike.apiKey
-```
+`PrismaTransactionLike.apiKey`
 
 #### Methods
 
@@ -4324,7 +4257,7 @@ Defined in: [src/storage/prisma-storage.ts:25](https://github.com/nestarc/api-ke
 
 | Type Parameter |
 | ------ |
-| `T` |
+| <a id="api-type-parameter-t"></a> `T` |
 
 ###### Parameters
 
@@ -4381,7 +4314,7 @@ Defined in: [src/types.ts:77](https://github.com/nestarc/api-keys/blob/c7a7cd4ea
 ##### allowedIpCidrs?
 
 ```ts
-optional allowedIpCidrs?: string[];
+allowedIpCidrs?: string[];
 ```
 
 Defined in: [src/types.ts:82](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/types.ts#L82)
@@ -4391,7 +4324,7 @@ Defined in: [src/types.ts:82](https://github.com/nestarc/api-keys/blob/c7a7cd4ea
 ##### createdBy?
 
 ```ts
-optional createdBy?: string;
+createdBy?: string;
 ```
 
 Defined in: [src/types.ts:80](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/types.ts#L80)
@@ -4401,7 +4334,7 @@ Defined in: [src/types.ts:80](https://github.com/nestarc/api-keys/blob/c7a7cd4ea
 ##### expiresAt?
 
 ```ts
-optional expiresAt?: Date | null;
+expiresAt?: Date | null;
 ```
 
 Defined in: [src/types.ts:81](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/types.ts#L81)
@@ -4411,7 +4344,7 @@ Defined in: [src/types.ts:81](https://github.com/nestarc/api-keys/blob/c7a7cd4ea
 ##### gracePeriodMs?
 
 ```ts
-optional gracePeriodMs?: number;
+gracePeriodMs?: number;
 ```
 
 Defined in: [src/types.ts:78](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/types.ts#L78)
@@ -4421,7 +4354,7 @@ Defined in: [src/types.ts:78](https://github.com/nestarc/api-keys/blob/c7a7cd4ea
 ##### name?
 
 ```ts
-optional name?: string;
+name?: string;
 ```
 
 Defined in: [src/types.ts:79](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/types.ts#L79)
@@ -5193,7 +5126,7 @@ Defined in: [src/testing.ts:14](https://github.com/nestarc/api-keys/blob/c7a7cd4
 | Parameter | Type |
 | ------ | ------ |
 | `service` | [`ApiKeysService`](#api-apikeysservice) |
-| `options` | [`CreateTestKeyOptions`](#api-createtestkeyoptions) |
+| `options?` | [`CreateTestKeyOptions`](#api-createtestkeyoptions) |
 
 #### Returns
 
@@ -5330,7 +5263,7 @@ Defined in: [src/ip-allowlist.ts:18](https://github.com/nestarc/api-keys/blob/c7
 
 | Parameter | Type | Default value |
 | ------ | ------ | ------ |
-| `entries` | readonly `string`[] | `[]` |
+| `entries?` | readonly `string`[] | `[]` |
 
 #### Returns
 
@@ -5440,7 +5373,8 @@ It does not depend on Jest, Vitest, Mocha, or their globals.
 function scopeSatisfies(
    granted,
    resource,
-   required): boolean;
+   required
+): boolean;
 ```
 
 Defined in: [src/scope-matcher.ts:10](https://github.com/nestarc/api-keys/blob/c7a7cd4ea07b26bee029c078aaca83d9af32a54e/src/scope-matcher.ts#L10)

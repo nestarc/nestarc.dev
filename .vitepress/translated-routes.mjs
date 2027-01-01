@@ -32,6 +32,10 @@ for (const route of [
 // Only carry fragments with a matching section in both languages. Keep these
 // menu destinations separate from the page pairs used for hreflang.
 const sharedSections = {
+  '/': ['#approval-title'],
+  '/about': ['#maintainers-and-authorship', '#editorial-and-technical-review', '#corrections-and-verification'],
+  '/products/': ['#mcp-guard'],
+  '/support/': ['#support'],
   '/packages/soft-delete/agent-guide': ['#try-it', '#compare', '#install', '#verify', '#rollback'],
   '/getting-started': ['#agent-actions', '#saas-api'],
   '/packages/actions/': ['#approval-example'],
@@ -45,7 +49,7 @@ const sharedSections = {
   '/guide/retry-failed-outbox-events': ['#approved-retry'],
   '/blog/': ['#agent-actions', '#saas-articles'],
   '/blog/nestjs-ai-agent-human-approval': ['#run-the-test'],
-  '/faq': ['#choosing-actions', '#nestarc-actions', '#general'],
+  '/faq': ['#choosing-actions', '#nestarc-actions', '#general', '#which-nestjs-versions-are-supported'],
 }
 
 const approvalDetails = ['#approval-binding', '#recover-a-lost-response']

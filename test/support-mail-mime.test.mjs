@@ -134,6 +134,20 @@ test("uses only real text/plain, rejects attachments, inline files, malformed st
   for (const body of ["", "\t", "> quoted only", "hi\0there", "hi\u202ethere"]) await denied(incoming({}, body));
 });
 
+test("only tagged replies strip quoted history, preserving terminal output inside the message", async () => {
+  const Subject = "Install fails";
+  const build = "Install fails.\n\n> npm run build\n> tsc\n\nTS2322: Type error.\nWhat next?";
+  const history = "\n\nOn Wednesday, Support wrote:\n> old";
+  const original = build + history;
+  assert.equal((await parseMail(incoming({ Subject }, original))).body, original);
+  assert.equal((await parseMail(incoming({ Subject }, "> npm run build"))).body, "> npm run build");
+  assert.equal((await parseMail(incoming({}, build))).body, build);
+  assert.equal((await parseMail(incoming({}, build + history))).body, build);
+  assert.equal((await parseMail(incoming({}, build + "\n\n> old\n> quoted"))).body, build);
+  await denied(incoming({ Subject }, "log\n> " + "x".repeat(5000)), 413);
+  await denied(incoming({ Subject }, "log\n> \u202e"));
+});
+
 test("bounds declared size and actual streamed bytes, headers, body and subject", async () => {
   const max = 256 * 1024;
   await denied(incoming({}, "hi", { rawSize: max + 1 }), 413);

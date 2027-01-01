@@ -157,6 +157,9 @@
 .sc-messages { flex: 1 1 0; min-height: 220px; overflow: auto; margin-bottom: 20px; }
 .sc-messages article { padding: 20px 0; }
 .sc-messages article + article { border-top: 1px solid var(--sc-line); }
+.sc-delivery { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; margin-top: 10px; color: var(--sc-muted); font-size: 14px; }
+.sc-messages [data-review] .sc-delivery { color: var(--vp-c-danger-1); }
+.sc-root .sc-delivery button { min-height: 44px; font-weight: 600; color: var(--sc-green); text-decoration: underline; }
 .sc-messages p { margin-top: 7px; white-space: pre-wrap; line-height: 1.65; }
 .sc-messages a { color: var(--sc-green); display: inline-block; margin-top: 12px; font-size: 14px; text-decoration: underline; }
 .sc-composer { display: grid; gap: 12px; min-width: 0; grid-template-columns: 1fr; }

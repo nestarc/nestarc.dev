@@ -9,6 +9,8 @@ Create a user, change their role from `member` to `admin`, and query who made th
 
 **[Download the 0.9.1 example](/examples/audit-log-0.9.1.zip)** · [Add it to an existing app](./adoption)
 
+Use this archive for new installations. Earlier downloads preserve their original lockfiles and lack the current dependency fixes.
+
 This download exercises the existing manual and automatic APIs with `delivery` omitted.
 For the optional Outbox path and its separate runnable example, follow
 [Atomic Outbox Delivery](./atomic-outbox).
@@ -19,7 +21,7 @@ For the optional Outbox path and its separate runnable example, follow
 - Docker Compose for the included disposable PostgreSQL database, or your own disposable PostgreSQL database/schema.
 - Port **5433** available for the included database and **3000** for the HTTP example.
 
-The example pins NestJS **12.1.1** and Prisma **7.9.1** with a generated CommonJS client. It includes source, migrations, configuration, and a lockfile; no library repository build is required.
+The example pins NestJS **12.8.0** and Prisma **7.10.1** with a generated CommonJS client. It includes source, migrations, configuration, and a lockfile; no library repository build is required.
 
 ## Download and run
 

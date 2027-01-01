@@ -101,6 +101,7 @@ test('the reviewed npm target, API commit and support policy agree', () => {
   })
   assert.deepEqual(result.release.reversePeers['@nestarc/soft-delete'], {
     '0.7.5': '^0.15.0 || ^0.16.0', '0.7.6': '^0.15.0 || ^0.16.0',
+    '0.7.7': '^0.15.0 || ^0.16.0 || ^0.18.0',
   })
   assert.equal(result.combinations.length, 6)
   assert.deepEqual(result.combinations.filter(c => c.postgresWorker === 'passed'), [
@@ -123,6 +124,9 @@ test('stale release, missing evidence and incomplete translations fail closed', 
     x => { x.release.integrity = 'sha512-unavailable' },
     x => { delete x.release.peerDependencies.rxjs },
     x => { delete x.release.reversePeers['@nestarc/inbox'] },
+    x => { delete x.release.reversePeers['@nestarc/inbox']['0.2.2'] },
+    x => { delete x.release.reversePeers['@nestarc/soft-delete']['0.7.7'] },
+    x => { x.softDelete.peerDependencies['@nestarc/tenancy'] = '^0.16.0' },
     x => { x.card.combinations.push(x.card.combinations[0]) },
     x => { delete x.card.locales.ko },
     x => { x.card.doctorOnly.manifest.defaults.tenantB = 'A' },

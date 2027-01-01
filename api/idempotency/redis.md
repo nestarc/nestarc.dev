@@ -8,7 +8,7 @@
 
 Defined in: [src/storage/redis.storage.ts:93](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/storage/redis.storage.ts#L93)
 
-Redis-backed implementation of [IdempotencyStorage](index.md#idempotencystorage).
+Redis-backed implementation of [IdempotencyStorage](index.md#api-idempotencystorage).
 
 Stores each record as a Redis Hash under `${keyPrefix}${key}` with two
 fields: `token` (opaque UUID owned by the creating caller) and `payload`
@@ -19,7 +19,7 @@ GET-then-SET pattern would leave open.
 
 #### Implements
 
-- [`IdempotencyStorage`](index.md#idempotencystorage)
+- [`IdempotencyStorage`](index.md#api-idempotencystorage)
 - `OnModuleDestroy`
 
 #### Constructors
@@ -77,7 +77,8 @@ complete(
    key,
    token,
    response,
-ttlSeconds): Promise<MutateResult>;
+   ttlSeconds
+): Promise<MutateResult>;
 ```
 
 Defined in: [src/storage/redis.storage.ts:162](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/storage/redis.storage.ts#L162)
@@ -96,12 +97,12 @@ On `'ok'`, implementations must refresh the TTL to `ttlSeconds`.
 | ------ | ------ | ------ |
 | `key` | `string` | - |
 | `token` | `string` | - |
-| `response` | [`CompleteResponse`](index.md#completeresponse) | - |
+| `response` | [`CompleteResponse`](index.md#api-completeresponse) | - |
 | `ttlSeconds` | `number` | completed record lifetime, an integer in [1, 2_147_483_647] seconds |
 
 ###### Returns
 
-`Promise`\<[`MutateResult`](index.md#mutateresult)\>
+`Promise`\<[`MutateResult`](index.md#api-mutateresult)\>
 
 ###### Throws
 
@@ -109,7 +110,7 @@ RangeError if ttlSeconds is invalid, before ownership or state checks
 
 ###### Implementation of
 
-[`IdempotencyStorage`](index.md#idempotencystorage).[`complete`](index.md#complete)
+[`IdempotencyStorage`](index.md#api-idempotencystorage).[`complete`](index.md#api-complete)
 
 <a id="api-create"></a>
 
@@ -119,7 +120,8 @@ RangeError if ttlSeconds is invalid, before ownership or state checks
 create(
    key,
    fingerprint,
-ttlSeconds): Promise<CreateResult>;
+   ttlSeconds
+): Promise<CreateResult>;
 ```
 
 Defined in: [src/storage/redis.storage.ts:136](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/storage/redis.storage.ts#L136)
@@ -138,7 +140,7 @@ An expired record is absent for NX purposes, regardless of physical cleanup.
 
 ###### Returns
 
-`Promise`\<[`CreateResult`](index.md#createresult)\>
+`Promise`\<[`CreateResult`](index.md#api-createresult)\>
 
 ###### Throws
 
@@ -146,7 +148,7 @@ RangeError if ttlSeconds is invalid, before NX or expiry checks
 
 ###### Implementation of
 
-[`IdempotencyStorage`](index.md#idempotencystorage).[`create`](index.md#create)
+[`IdempotencyStorage`](index.md#api-idempotencystorage).[`create`](index.md#api-create)
 
 <a id="api-delete"></a>
 
@@ -173,11 +175,11 @@ later cleanup; delete success does not promise immediate physical removal.
 
 ###### Returns
 
-`Promise`\<[`MutateResult`](index.md#mutateresult)\>
+`Promise`\<[`MutateResult`](index.md#api-mutateresult)\>
 
 ###### Implementation of
 
-[`IdempotencyStorage`](index.md#idempotencystorage).[`delete`](index.md#delete)
+[`IdempotencyStorage`](index.md#api-idempotencystorage).[`delete`](index.md#api-delete)
 
 <a id="api-get"></a>
 
@@ -199,11 +201,11 @@ Fetches a record by key. Returns null if the key does not exist or has expired.
 
 ###### Returns
 
-`Promise`\<[`IdempotencyRecord`](index.md#idempotencyrecord) \| `null`\>
+`Promise`\<[`IdempotencyRecord`](index.md#api-idempotencyrecord) \| `null`\>
 
 ###### Implementation of
 
-[`IdempotencyStorage`](index.md#idempotencystorage).[`get`](index.md#get)
+[`IdempotencyStorage`](index.md#api-idempotencystorage).[`get`](index.md#api-get)
 
 <a id="api-onmoduledestroy"></a>
 
@@ -229,9 +231,7 @@ they remain responsible for closing what they created.
 
 ###### Implementation of
 
-```ts
-OnModuleDestroy.onModuleDestroy
-```
+`OnModuleDestroy.onModuleDestroy`
 
 ## Interfaces
 
@@ -254,7 +254,7 @@ uses to lazily build its own client.
 ##### client?
 
 ```ts
-optional client?: Redis;
+client?: Redis;
 ```
 
 Defined in: [src/storage/redis.storage.ts:25](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/storage/redis.storage.ts#L25)
@@ -266,7 +266,7 @@ A pre-built ioredis client. Wins over `connection` if both are supplied.
 ##### clientFactory?
 
 ```ts
-optional clientFactory?: (connection) => Redis;
+clientFactory?: (connection) => Redis;
 ```
 
 Defined in: [src/storage/redis.storage.ts:29](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/storage/redis.storage.ts#L29)
@@ -288,7 +288,7 @@ Test-only seam: custom factory used in place of `new Redis(connection)`.
 ##### connection?
 
 ```ts
-optional connection?: RedisOptions;
+connection?: RedisOptions;
 ```
 
 Defined in: [src/storage/redis.storage.ts:27](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/storage/redis.storage.ts#L27)
@@ -300,7 +300,7 @@ ioredis connection options used to lazily construct an internal client.
 ##### keyPrefix?
 
 ```ts
-optional keyPrefix?: string;
+keyPrefix?: string;
 ```
 
 Defined in: [src/storage/redis.storage.ts:34](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/storage/redis.storage.ts#L34)

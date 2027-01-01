@@ -163,11 +163,11 @@ function checkParts(root) {
   reject();
 }
 
-function plainReply(text) {
-  const lines = (text ?? "").replace(/\r\n/g, "\n").split("\n");
+function withoutHistory(text) {
+  const lines = text.split("\n");
   const quote = lines.findIndex((line, index) => {
     const start = line.trim();
-    if (/^(?:>|On .{1,500} wrote:|[- ]{2,}(?:Original Message|Forwarded message|원본 메시지)|(?:From|보낸 사람): .+@)/i.test(start)) return true;
+    if (/^(?:On .{1,500} wrote:|[- ]{2,}(?:Original Message|Forwarded message|원본 메시지)|(?:From|보낸 사람): .+@)/i.test(start)) return true;
     // Gmail wraps its localized attribution across lines on narrow screens.
     if (/^On\s/i.test(start)) {
       const attribution = lines.slice(index, index + 3).map(text => text.trim()).join(" ");
@@ -177,7 +177,16 @@ function plainReply(text) {
     const attribution = lines.slice(index, index + 3).map(text => text.trim()).join(" ");
     return /<support(?:-test)?@nestarc\.dev>\s*님이\s*작성\s*:/i.test(attribution);
   });
-  const body = lines.slice(0, quote < 0 ? lines.length : quote).join("\n").trim();
+  // A '>' inside a build log is not a boundary. Without an attribution,
+  // strip only a trailing block of quoted lines.
+  if (quote >= 0) return lines.slice(0, quote).join("\n").trim();
+  while (lines.length && /^(?:\s*>|\s*$)/.test(lines.at(-1))) lines.pop();
+  return lines.join("\n").trim();
+}
+
+function plainBody(text, subject) {
+  const original = (text ?? "").replace(/\r\n/g, "\n").trim();
+  const body = /\[N-[a-f0-9]{32}\]/.test(subject) ? withoutHistory(original) : original;
   if (!body || unsafe.test(body)) reject();
   if (body.length > 5000) reject(413);
   return body;
@@ -213,7 +222,7 @@ export async function parseMail(message) {
     const subject = mail.subject?.replace(/[ \t]+/g, " ").trim();
     if (!subject || /^(?:auto(?:matic)?[- ]?reply|out of office|자동 회신)\s*:/i.test(subject)) reject();
     if (subject.length > 300) reject(413);
-    return { address, subject, body: plainReply(mail.text), messageId };
+    return { address, subject, body: plainBody(mail.text, subject), messageId };
   } catch (error) {
     if ((error instanceof Response && error.status === 413) || error?.code === "EMAXHEADERSIZE") reject(413);
     reject();

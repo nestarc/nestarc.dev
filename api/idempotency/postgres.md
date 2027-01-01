@@ -8,7 +8,7 @@
 
 Defined in: [src/storage/postgres.storage.ts:112](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/storage/postgres.storage.ts#L112)
 
-Postgres-backed implementation of [IdempotencyStorage](index.md#idempotencystorage).
+Postgres-backed implementation of [IdempotencyStorage](index.md#api-idempotencystorage).
 
 Stores each record as a row in `idempotency_records` (override via
 `tableName`). Atomic NX is enforced by the primary-key constraint on
@@ -21,7 +21,7 @@ For active cleanup of expired rows see [PostgresSweepService](#api-postgressweep
 
 #### Implements
 
-- [`IdempotencyStorage`](index.md#idempotencystorage)
+- [`IdempotencyStorage`](index.md#api-idempotencystorage)
 - `OnModuleDestroy`
 
 #### Constructors
@@ -71,7 +71,8 @@ complete(
    key,
    token,
    response,
-ttlSeconds): Promise<MutateResult>;
+   ttlSeconds
+): Promise<MutateResult>;
 ```
 
 Defined in: [src/storage/postgres.storage.ts:203](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/storage/postgres.storage.ts#L203)
@@ -90,12 +91,12 @@ On `'ok'`, implementations must refresh the TTL to `ttlSeconds`.
 | ------ | ------ | ------ |
 | `key` | `string` | - |
 | `token` | `string` | - |
-| `response` | [`CompleteResponse`](index.md#completeresponse) | - |
+| `response` | [`CompleteResponse`](index.md#api-completeresponse) | - |
 | `ttlSeconds` | `number` | completed record lifetime, an integer in [1, 2_147_483_647] seconds |
 
 ###### Returns
 
-`Promise`\<[`MutateResult`](index.md#mutateresult)\>
+`Promise`\<[`MutateResult`](index.md#api-mutateresult)\>
 
 ###### Throws
 
@@ -103,7 +104,7 @@ RangeError if ttlSeconds is invalid, before ownership or state checks
 
 ###### Implementation of
 
-[`IdempotencyStorage`](index.md#idempotencystorage).[`complete`](index.md#complete)
+[`IdempotencyStorage`](index.md#api-idempotencystorage).[`complete`](index.md#api-complete)
 
 <a id="api-create"></a>
 
@@ -113,7 +114,8 @@ RangeError if ttlSeconds is invalid, before ownership or state checks
 create(
    key,
    fingerprint,
-ttlSeconds): Promise<CreateResult>;
+   ttlSeconds
+): Promise<CreateResult>;
 ```
 
 Defined in: [src/storage/postgres.storage.ts:173](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/storage/postgres.storage.ts#L173)
@@ -132,7 +134,7 @@ An expired record is absent for NX purposes, regardless of physical cleanup.
 
 ###### Returns
 
-`Promise`\<[`CreateResult`](index.md#createresult)\>
+`Promise`\<[`CreateResult`](index.md#api-createresult)\>
 
 ###### Throws
 
@@ -140,7 +142,7 @@ RangeError if ttlSeconds is invalid, before NX or expiry checks
 
 ###### Implementation of
 
-[`IdempotencyStorage`](index.md#idempotencystorage).[`create`](index.md#create)
+[`IdempotencyStorage`](index.md#api-idempotencystorage).[`create`](index.md#api-create)
 
 <a id="api-createschema"></a>
 
@@ -161,7 +163,7 @@ available as a public helper for code-driven migrations.
 | Parameter | Type | Default value |
 | ------ | ------ | ------ |
 | `pool` | `Pool` | `undefined` |
-| `tableName` | `string` | `DEFAULT_TABLE_NAME` |
+| `tableName?` | `string` | `DEFAULT_TABLE_NAME` |
 
 ###### Returns
 
@@ -192,11 +194,11 @@ later cleanup; delete success does not promise immediate physical removal.
 
 ###### Returns
 
-`Promise`\<[`MutateResult`](index.md#mutateresult)\>
+`Promise`\<[`MutateResult`](index.md#api-mutateresult)\>
 
 ###### Implementation of
 
-[`IdempotencyStorage`](index.md#idempotencystorage).[`delete`](index.md#delete)
+[`IdempotencyStorage`](index.md#api-idempotencystorage).[`delete`](index.md#api-delete)
 
 <a id="api-get"></a>
 
@@ -218,11 +220,11 @@ Fetches a record by key. Returns null if the key does not exist or has expired.
 
 ###### Returns
 
-`Promise`\<[`IdempotencyRecord`](index.md#idempotencyrecord) \| `null`\>
+`Promise`\<[`IdempotencyRecord`](index.md#api-idempotencyrecord) \| `null`\>
 
 ###### Implementation of
 
-[`IdempotencyStorage`](index.md#idempotencystorage).[`get`](index.md#get)
+[`IdempotencyStorage`](index.md#api-idempotencystorage).[`get`](index.md#api-get)
 
 <a id="api-onmoduledestroy"></a>
 
@@ -240,9 +242,7 @@ Defined in: [src/storage/postgres.storage.ts:297](https://github.com/nestarc/ide
 
 ###### Implementation of
 
-```ts
-OnModuleDestroy.onModuleDestroy
-```
+`OnModuleDestroy.onModuleDestroy`
 
 <a id="api-onmoduleinit"></a>
 
@@ -275,13 +275,13 @@ Return only after COMMIT. Use tx for all business writes and durable deduplicati
 
 | Type Parameter |
 | ------ |
-| `T` |
+| <a id="api-type-parameter-t"></a> `T` |
 
 ###### Parameters
 
 | Parameter | Type |
 | ------ | ------ |
-| `lease` | [`IdempotencyLease`](index.md#idempotencylease) |
+| `lease` | [`IdempotencyLease`](index.md#api-idempotencylease) |
 | `work` | (`tx`) => `Promise`\<`T`\> |
 
 ###### Returns
@@ -296,7 +296,8 @@ Return only after COMMIT. Use tx for all business writes and durable deduplicati
 withLeaseInTransaction<T>(
    lease,
    tx,
-work): Promise<T>;
+   work
+): Promise<T>;
 ```
 
 Defined in: [src/storage/postgres.storage.ts:283](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/storage/postgres.storage.ts#L283)
@@ -309,13 +310,13 @@ Pass a pinned client or Actions transaction. Never pass a connection pool.
 
 | Type Parameter |
 | ------ |
-| `T` |
+| <a id="api-type-parameter-t-1"></a> `T` |
 
 ###### Parameters
 
 | Parameter | Type |
 | ------ | ------ |
-| `lease` | [`IdempotencyLease`](index.md#idempotencylease) |
+| `lease` | [`IdempotencyLease`](index.md#api-idempotencylease) |
 | `tx` | [`PostgresLeaseTransaction`](#api-postgresleasetransaction) |
 | `work` | (`tx`) => `Promise`\<`T`\> |
 
@@ -363,7 +364,7 @@ Defined in: [src/services/postgres-sweep.service.ts:42](https://github.com/nesta
 | Parameter | Type |
 | ------ | ------ |
 | `storage` | [`PostgresStorage`](#api-postgresstorage) |
-| `options` | [`SweepOptions`](#api-sweepoptions) |
+| `options?` | [`SweepOptions`](#api-sweepoptions) |
 
 ###### Returns
 
@@ -387,9 +388,7 @@ Defined in: [src/services/postgres-sweep.service.ts:61](https://github.com/nesta
 
 ###### Implementation of
 
-```ts
-OnModuleDestroy.onModuleDestroy
-```
+`OnModuleDestroy.onModuleDestroy`
 
 <a id="api-onmoduleinit-1"></a>
 
@@ -407,9 +406,7 @@ Defined in: [src/services/postgres-sweep.service.ts:52](https://github.com/nesta
 
 ###### Implementation of
 
-```ts
-OnModuleInit.onModuleInit
-```
+`OnModuleInit.onModuleInit`
 
 <a id="api-sweep"></a>
 
@@ -460,7 +457,7 @@ Defined in: [src/storage/postgres-lease.ts:8](https://github.com/nestarc/idempot
 
 | Type Parameter | Default type |
 | ------ | ------ |
-| `Row` *extends* `Record`\<`string`, `unknown`\> | `Record`\<`string`, `unknown`\> |
+| <a id="api-type-parameter-row"></a> `Row` *extends* `Record`\<`string`, `unknown`\> | `Record`\<`string`, `unknown`\> |
 
 ###### Parameters
 
@@ -496,7 +493,7 @@ lazily build its own pool.
 ##### autoCreateSchema?
 
 ```ts
-optional autoCreateSchema?: boolean;
+autoCreateSchema?: boolean;
 ```
 
 Defined in: [src/storage/postgres.storage.ts:40](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/storage/postgres.storage.ts#L40)
@@ -509,7 +506,7 @@ module init. Defaults to false. Recommended only for development.
 ##### connection?
 
 ```ts
-optional connection?: PoolConfig;
+connection?: PoolConfig;
 ```
 
 Defined in: [src/storage/postgres.storage.ts:28](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/storage/postgres.storage.ts#L28)
@@ -521,7 +518,7 @@ pg PoolConfig used to lazily construct an internal pool.
 ##### pool?
 
 ```ts
-optional pool?: Pool;
+pool?: Pool;
 ```
 
 Defined in: [src/storage/postgres.storage.ts:26](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/storage/postgres.storage.ts#L26)
@@ -533,7 +530,7 @@ A pre-built pg Pool. Wins over `connection` if both are supplied.
 ##### poolFactory?
 
 ```ts
-optional poolFactory?: (connection) => Pool;
+poolFactory?: (connection) => Pool;
 ```
 
 Defined in: [src/storage/postgres.storage.ts:30](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/storage/postgres.storage.ts#L30)
@@ -555,7 +552,7 @@ Test-only seam: custom factory used in place of `new Pool(connection)`.
 ##### tableName?
 
 ```ts
-optional tableName?: string;
+tableName?: string;
 ```
 
 Defined in: [src/storage/postgres.storage.ts:35](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/storage/postgres.storage.ts#L35)
@@ -595,7 +592,7 @@ When false, the service is wired up but never schedules a sweep.
 ##### intervalMs?
 
 ```ts
-optional intervalMs?: number;
+intervalMs?: number;
 ```
 
 Defined in: [src/services/postgres-sweep.service.ts:21](https://github.com/nestarc/idempotency/blob/91c4594b5facd9d12cfe5db09e5fe29b3a2d2872/src/services/postgres-sweep.service.ts#L21)

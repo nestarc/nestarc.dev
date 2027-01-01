@@ -12,8 +12,10 @@ its key management and report endpoint to your existing authentication.
 
 ## 1. Install
 
+Pin the release used by this guide. Review the [package overview](./) before choosing a newer release.
+
 ```bash
-npm install @nestarc/api-keys
+npm install --save-exact --strict-peer-deps @nestarc/api-keys@0.4.0
 ```
 
 The supported Node range is `^22.13.0 || ^24.0.0`; declaration consumers need TypeScript 5.3+. NestJS common/core peers are `^10.0.0 || ^11.0.0 || ^12.0.0`, with `reflect-metadata ^0.2.0` and `rxjs ^7.0.0`. Optional Prisma peers are `^5.0.0 || ^6.0.0 || ^7.0.0` for `PrismaApiKeyStorage`; custom/in-memory consumers can install without Prisma. Exact Prisma 5.22.0/6.19.3/7.10.0 PostgreSQL and NestJS 10/11/12 consumers back these ranges.

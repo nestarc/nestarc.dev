@@ -13,8 +13,8 @@ custom adapters before the legacy full-list fallback is removed in 0.3 or later.
 
 #### Implements
 
-- [`RbacStorage`](index.md#rbacstorage)
-- [`RbacStorageRoleLookupCapability`](index.md#rbacstoragerolelookupcapability)
+- [`RbacStorage`](index.md#api-rbacstorage)
+- [`RbacStorageRoleLookupCapability`](index.md#api-rbacstoragerolelookupcapability)
 
 #### Constructors
 
@@ -55,7 +55,7 @@ omit it use the deprecated result-less best-effort event fallback.
 
 ###### Implementation of
 
-[`RbacStorage`](index.md#rbacstorage).[`mutationResults`](index.md#mutationresults-1)
+[`RbacStorage`](index.md#api-rbacstorage).[`mutationResults`](index.md#api-mutationresults-1)
 
 #### Methods
 
@@ -73,15 +73,15 @@ Defined in: [src/adapters/prisma-rbac.storage.ts:315](https://github.com/nestarc
 
 | Parameter | Type |
 | ------ | ------ |
-| `input` | [`AssignRoleStorageInput`](index.md#assignrolestorageinput) |
+| `input` | [`AssignRoleStorageInput`](index.md#api-assignrolestorageinput) |
 
 ###### Returns
 
-`Promise`\<[`RbacRoleBinding`](index.md#rbacrolebinding)\>
+`Promise`\<[`RbacRoleBinding`](index.md#api-rbacrolebinding)\>
 
 ###### Implementation of
 
-[`RbacStorage`](index.md#rbacstorage).[`assignRole`](index.md#assignrole-2)
+[`RbacStorage`](index.md#api-rbacstorage).[`assignRole`](index.md#api-assignrole-2)
 
 <a id="api-deleterole"></a>
 
@@ -97,7 +97,7 @@ Defined in: [src/adapters/prisma-rbac.storage.ts:224](https://github.com/nestarc
 
 | Parameter | Type |
 | ------ | ------ |
-| `input` | [`DeleteRoleInput`](index.md#deleteroleinput) |
+| `input` | [`DeleteRoleInput`](index.md#api-deleteroleinput) |
 
 ###### Returns
 
@@ -105,7 +105,7 @@ Defined in: [src/adapters/prisma-rbac.storage.ts:224](https://github.com/nestarc
 
 ###### Implementation of
 
-[`RbacStorage`](index.md#rbacstorage).[`deleteRole`](index.md#deleterole-2)
+[`RbacStorage`](index.md#api-rbacstorage).[`deleteRole`](index.md#api-deleterole-2)
 
 <a id="api-findrole"></a>
 
@@ -121,15 +121,15 @@ Defined in: [src/adapters/prisma-rbac.storage.ts:94](https://github.com/nestarc/
 
 | Parameter | Type |
 | ------ | ------ |
-| `input` | [`FindRoleInput`](index.md#findroleinput) |
+| `input` | [`FindRoleInput`](index.md#api-findroleinput) |
 
 ###### Returns
 
-`Promise`\<[`RbacRole`](index.md#rbacrole) \| `null`\>
+`Promise`\<[`RbacRole`](index.md#api-rbacrole) \| `null`\>
 
 ###### Implementation of
 
-[`RbacStorage`](index.md#rbacstorage).[`findRole`](index.md#findrole-1)
+[`RbacStorage`](index.md#api-rbacstorage).[`findRole`](index.md#api-findrole-1)
 
 <a id="api-findrolebyid"></a>
 
@@ -148,15 +148,15 @@ omit it retain the deprecated 0.2.x `listRoles({})` compatibility fallback.
 
 | Parameter | Type |
 | ------ | ------ |
-| `input` | [`FindRoleByIdInput`](index.md#findrolebyidinput) |
+| `input` | [`FindRoleByIdInput`](index.md#api-findrolebyidinput) |
 
 ###### Returns
 
-`Promise`\<[`RbacRole`](index.md#rbacrole) \| `null`\>
+`Promise`\<[`RbacRole`](index.md#api-rbacrole) \| `null`\>
 
 ###### Implementation of
 
-[`RbacStorageRoleLookupCapability`](index.md#rbacstoragerolelookupcapability).[`findRoleById`](index.md#findrolebyid-2)
+[`RbacStorageRoleLookupCapability`](index.md#api-rbacstoragerolelookupcapability).[`findRoleById`](index.md#api-findrolebyid-2)
 
 <a id="api-grantpermission"></a>
 
@@ -172,7 +172,7 @@ Defined in: [src/adapters/prisma-rbac.storage.ts:235](https://github.com/nestarc
 
 | Parameter | Type |
 | ------ | ------ |
-| `input` | [`GrantPermissionInput`](index.md#grantpermissioninput) |
+| `input` | [`GrantPermissionInput`](index.md#api-grantpermissioninput) |
 
 ###### Returns
 
@@ -180,7 +180,7 @@ Defined in: [src/adapters/prisma-rbac.storage.ts:235](https://github.com/nestarc
 
 ###### Implementation of
 
-[`RbacStorage`](index.md#rbacstorage).[`grantPermission`](index.md#grantpermission-2)
+[`RbacStorage`](index.md#api-rbacstorage).[`grantPermission`](index.md#api-grantpermission-2)
 
 <a id="api-listbindings"></a>
 
@@ -196,15 +196,15 @@ Defined in: [src/adapters/prisma-rbac.storage.ts:430](https://github.com/nestarc
 
 | Parameter | Type |
 | ------ | ------ |
-| `input` | [`ListBindingsInput`](index.md#listbindingsinput) |
+| `input` | [`ListBindingsInput`](index.md#api-listbindingsinput) |
 
 ###### Returns
 
-`Promise`\<[`RbacRoleBinding`](index.md#rbacrolebinding)[]\>
+`Promise`\<[`RbacRoleBinding`](index.md#api-rbacrolebinding)[]\>
 
 ###### Implementation of
 
-[`RbacStorage`](index.md#rbacstorage).[`listBindings`](index.md#listbindings-2)
+[`RbacStorage`](index.md#api-rbacstorage).[`listBindings`](index.md#api-listbindings-2)
 
 <a id="api-listeffectivepermissions"></a>
 
@@ -220,15 +220,15 @@ Defined in: [src/adapters/prisma-rbac.storage.ts:455](https://github.com/nestarc
 
 | Parameter | Type |
 | ------ | ------ |
-| `input` | [`ListEffectiveRolesInput`](index.md#listeffectiverolesinput) |
+| `input` | [`ListEffectiveRolesInput`](index.md#api-listeffectiverolesinput) |
 
 ###### Returns
 
-`Promise`\<[`RbacEffectivePermission`](index.md#rbaceffectivepermission)[]\>
+`Promise`\<[`RbacEffectivePermission`](index.md#api-rbaceffectivepermission)[]\>
 
 ###### Implementation of
 
-[`RbacStorage`](index.md#rbacstorage).[`listEffectivePermissions`](index.md#listeffectivepermissions-1)
+[`RbacStorage`](index.md#api-rbacstorage).[`listEffectivePermissions`](index.md#api-listeffectivepermissions-1)
 
 <a id="api-listeffectiveroles"></a>
 
@@ -244,15 +244,15 @@ Defined in: [src/adapters/prisma-rbac.storage.ts:444](https://github.com/nestarc
 
 | Parameter | Type |
 | ------ | ------ |
-| `input` | [`ListEffectiveRolesInput`](index.md#listeffectiverolesinput) |
+| `input` | [`ListEffectiveRolesInput`](index.md#api-listeffectiverolesinput) |
 
 ###### Returns
 
-`Promise`\<[`RbacEffectiveRole`](index.md#rbaceffectiverole)[]\>
+`Promise`\<[`RbacEffectiveRole`](index.md#api-rbaceffectiverole)[]\>
 
 ###### Implementation of
 
-[`RbacStorage`](index.md#rbacstorage).[`listEffectiveRoles`](index.md#listeffectiveroles-1)
+[`RbacStorage`](index.md#api-rbacstorage).[`listEffectiveRoles`](index.md#api-listeffectiveroles-1)
 
 <a id="api-listrolepermissions"></a>
 
@@ -268,7 +268,7 @@ Defined in: [src/adapters/prisma-rbac.storage.ts:304](https://github.com/nestarc
 
 | Parameter | Type |
 | ------ | ------ |
-| `input` | [`ListRolePermissionsInput`](index.md#listrolepermissionsinput) |
+| `input` | [`ListRolePermissionsInput`](index.md#api-listrolepermissionsinput) |
 
 ###### Returns
 
@@ -276,7 +276,7 @@ Defined in: [src/adapters/prisma-rbac.storage.ts:304](https://github.com/nestarc
 
 ###### Implementation of
 
-[`RbacStorage`](index.md#rbacstorage).[`listRolePermissions`](index.md#listrolepermissions-1)
+[`RbacStorage`](index.md#api-rbacstorage).[`listRolePermissions`](index.md#api-listrolepermissions-1)
 
 <a id="api-listroles"></a>
 
@@ -292,15 +292,15 @@ Defined in: [src/adapters/prisma-rbac.storage.ts:114](https://github.com/nestarc
 
 | Parameter | Type |
 | ------ | ------ |
-| `input` | [`ListRolesInput`](index.md#listrolesinput) |
+| `input` | [`ListRolesInput`](index.md#api-listrolesinput) |
 
 ###### Returns
 
-`Promise`\<[`RbacRole`](index.md#rbacrole)[]\>
+`Promise`\<[`RbacRole`](index.md#api-rbacrole)[]\>
 
 ###### Implementation of
 
-[`RbacStorage`](index.md#rbacstorage).[`listRoles`](index.md#listroles-2)
+[`RbacStorage`](index.md#api-rbacstorage).[`listRoles`](index.md#api-listroles-2)
 
 <a id="api-revokepermission"></a>
 
@@ -316,7 +316,7 @@ Defined in: [src/adapters/prisma-rbac.storage.ts:278](https://github.com/nestarc
 
 | Parameter | Type |
 | ------ | ------ |
-| `input` | [`RevokePermissionInput`](index.md#revokepermissioninput) |
+| `input` | [`RevokePermissionInput`](index.md#api-revokepermissioninput) |
 
 ###### Returns
 
@@ -324,7 +324,7 @@ Defined in: [src/adapters/prisma-rbac.storage.ts:278](https://github.com/nestarc
 
 ###### Implementation of
 
-[`RbacStorage`](index.md#rbacstorage).[`revokePermission`](index.md#revokepermission-2)
+[`RbacStorage`](index.md#api-rbacstorage).[`revokePermission`](index.md#api-revokepermission-2)
 
 <a id="api-revokerole"></a>
 
@@ -340,7 +340,7 @@ Defined in: [src/adapters/prisma-rbac.storage.ts:402](https://github.com/nestarc
 
 | Parameter | Type |
 | ------ | ------ |
-| `input` | [`RevokeRoleInput`](index.md#revokeroleinput) |
+| `input` | [`RevokeRoleInput`](index.md#api-revokeroleinput) |
 
 ###### Returns
 
@@ -348,7 +348,7 @@ Defined in: [src/adapters/prisma-rbac.storage.ts:402](https://github.com/nestarc
 
 ###### Implementation of
 
-[`RbacStorage`](index.md#rbacstorage).[`revokeRole`](index.md#revokerole-2)
+[`RbacStorage`](index.md#api-rbacstorage).[`revokeRole`](index.md#api-revokerole-2)
 
 <a id="api-upsertrole"></a>
 
@@ -364,15 +364,15 @@ Defined in: [src/adapters/prisma-rbac.storage.ts:125](https://github.com/nestarc
 
 | Parameter | Type |
 | ------ | ------ |
-| `input` | [`UpsertRoleInput`](index.md#upsertroleinput) |
+| `input` | [`UpsertRoleInput`](index.md#api-upsertroleinput) |
 
 ###### Returns
 
-`Promise`\<[`RbacRole`](index.md#rbacrole)\>
+`Promise`\<[`RbacRole`](index.md#api-rbacrole)\>
 
 ###### Implementation of
 
-[`RbacStorage`](index.md#rbacstorage).[`upsertRole`](index.md#upsertrole-1)
+[`RbacStorage`](index.md#api-rbacstorage).[`upsertRole`](index.md#api-upsertrole-1)
 
 ## Interfaces
 
@@ -460,7 +460,7 @@ Defined in: [src/adapters/prisma-rbac.storage.ts:75](https://github.com/nestarc/
 
 | Type Parameter |
 | ------ |
-| `T` |
+| <a id="api-type-parameter-t"></a> `T` |
 
 ###### Parameters
 

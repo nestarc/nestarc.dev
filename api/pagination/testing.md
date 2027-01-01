@@ -38,7 +38,7 @@ Defined in: [src/testing/test-pagination.module.ts:7](https://github.com/nestarc
 
 | Parameter | Type |
 | ------ | ------ |
-| `options?` | [`PaginationModuleOptions`](index.md#paginationmoduleoptions) |
+| `options?` | [`PaginationModuleOptions`](index.md#api-paginationmoduleoptions) |
 
 ###### Returns
 
@@ -60,8 +60,8 @@ Defined in: [src/testing/create-paginate-query.ts:3](https://github.com/nestarc/
 
 | Parameter | Type |
 | ------ | ------ |
-| `overrides` | `Partial`\<[`PaginateQuery`](index.md#paginatequery)\> |
+| `overrides?` | `Partial`\<[`PaginateQuery`](index.md#api-paginatequery)\> |
 
 #### Returns
 
-[`PaginateQuery`](index.md#paginatequery)
+[`PaginateQuery`](index.md#api-paginatequery)

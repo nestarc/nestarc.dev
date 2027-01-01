@@ -23,7 +23,8 @@ new TenantCacheInterceptor(
    cacheManager,
    reflector,
    options?,
-   diagnostics?): TenantCacheInterceptor;
+   diagnostics?
+): TenantCacheInterceptor;
 ```
 
 Defined in: [src/cache/tenant-cache.interceptor.ts:29](https://github.com/nestarc/nestjs-tenancy/blob/cc91fb56ec3491e22a5bc6e367b8a2e054de5973/src/cache/tenant-cache.interceptor.ts#L29)
@@ -35,7 +36,7 @@ Defined in: [src/cache/tenant-cache.interceptor.ts:29](https://github.com/nestar
 | `cacheManager` | `any` |
 | `reflector` | `Reflector` |
 | `options?` | [`TenantCacheInterceptorOptions`](#api-tenantcacheinterceptoroptions) |
-| `diagnostics?` | [`TenantContextDiagnostics`](index.md#tenantcontextdiagnostics) |
+| `diagnostics?` | [`TenantContextDiagnostics`](index.md#api-tenantcontextdiagnostics) |
 
 ###### Returns
 
@@ -43,9 +44,7 @@ Defined in: [src/cache/tenant-cache.interceptor.ts:29](https://github.com/nestar
 
 ###### Overrides
 
-```ts
-CacheInterceptor.constructor
-```
+`CacheInterceptor.constructor`
 
 #### Methods
 
@@ -74,9 +73,7 @@ Method to implement a custom interceptor.
 
 ###### Inherited from
 
-```ts
-CacheInterceptor.intercept
-```
+`CacheInterceptor.intercept`
 
 ## Interfaces
 
@@ -93,7 +90,7 @@ Defined in: [src/cache/tenant-cache-options.interface.ts:3](https://github.com/n
 ##### diagnostics?
 
 ```ts
-optional diagnostics?: TenantContextDiagnostics;
+diagnostics?: TenantContextDiagnostics;
 ```
 
 Defined in: [src/cache/tenant-cache-options.interface.ts:13](https://github.com/nestarc/nestjs-tenancy/blob/cc91fb56ec3491e22a5bc6e367b8a2e054de5973/src/cache/tenant-cache-options.interface.ts#L13)
@@ -105,7 +102,7 @@ Override the diagnostics service used for missing tenant context.
 ##### hashTenantId?
 
 ```ts
-optional hashTenantId?: boolean;
+hashTenantId?: boolean;
 ```
 
 Defined in: [src/cache/tenant-cache-options.interface.ts:11](https://github.com/nestarc/nestjs-tenancy/blob/cc91fb56ec3491e22a5bc6e367b8a2e054de5973/src/cache/tenant-cache-options.interface.ts#L11)
@@ -123,7 +120,7 @@ false
 ##### resource?
 
 ```ts
-optional resource?: string;
+resource?: string;
 ```
 
 Defined in: [src/cache/tenant-cache-options.interface.ts:15](https://github.com/nestarc/nestjs-tenancy/blob/cc91fb56ec3491e22a5bc6e367b8a2e054de5973/src/cache/tenant-cache-options.interface.ts#L15)
@@ -135,7 +132,7 @@ Stable cache name included in diagnostics.
 ##### separator?
 
 ```ts
-optional separator?: string;
+separator?: string;
 ```
 
 Defined in: [src/cache/tenant-cache-options.interface.ts:9](https://github.com/nestarc/nestjs-tenancy/blob/cc91fb56ec3491e22a5bc6e367b8a2e054de5973/src/cache/tenant-cache-options.interface.ts#L9)
@@ -153,7 +150,7 @@ Separator used between key parts.
 ##### sharedPrefix?
 
 ```ts
-optional sharedPrefix?: string;
+sharedPrefix?: string;
 ```
 
 Defined in: [src/cache/tenant-cache-options.interface.ts:7](https://github.com/nestarc/nestjs-tenancy/blob/cc91fb56ec3491e22a5bc6e367b8a2e054de5973/src/cache/tenant-cache-options.interface.ts#L7)
@@ -171,7 +168,7 @@ Prefix for intentionally shared cache entries.
 ##### tenantPrefix?
 
 ```ts
-optional tenantPrefix?: string;
+tenantPrefix?: string;
 ```
 
 Defined in: [src/cache/tenant-cache-options.interface.ts:5](https://github.com/nestarc/nestjs-tenancy/blob/cc91fb56ec3491e22a5bc6e367b8a2e054de5973/src/cache/tenant-cache-options.interface.ts#L5)

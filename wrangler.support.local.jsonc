@@ -1,5 +1,13 @@
 {
   // Only for "wrangler d1 migrations apply --local" and local fixtures.
+  "name": "nestarc-support-local",
+  "compatibility_date": "2026-06-01",
+  "r2_buckets": [
+    {
+      "binding": "SUPPORT_FILES",
+      "bucket_name": "nestarc-support-files-local"
+    }
+  ],
   "d1_databases": [
     {
       "binding": "SUPPORT_DB",

@@ -15,7 +15,7 @@ Defined in: [src/testing/test-feature-flag.module.ts:71](https://github.com/nest
 
 | Type Parameter | Default type |
 | ------ | ------ |
-| `TFlags` *extends* [`FlagRegistry`](index.md#flagregistry) | [`FlagRegistry`](index.md#flagregistry) |
+| <a id="api-type-parameter-tflags"></a> `TFlags` *extends* [`FlagRegistry`](index.md#api-flagregistry) | [`FlagRegistry`](index.md#api-flagregistry) |
 
 #### Constructors
 
@@ -34,7 +34,7 @@ Defined in: [src/testing/test-feature-flag.module.ts:75](https://github.com/nest
 | Parameter | Type |
 | ------ | ------ |
 | `defaults` | `Record`\<`string`, `boolean`\> |
-| `overrides` | `Partial`\<`Record`\<[`FlagKey`](index.md#flagkey-3)\<`TFlags`\>, `boolean`\>\> |
+| `overrides?` | `Partial`\<`Record`\<[`FlagKey`](index.md#api-flagkey-3)\<`TFlags`\>, `boolean`\>\> |
 
 ###### Returns
 
@@ -68,7 +68,7 @@ Defined in: [src/testing/test-feature-flag.module.ts:122](https://github.com/nes
 
 ###### Returns
 
-[`FeatureFlagWithOverrides`](index.md#featureflagwithoverrides)[]
+[`FeatureFlagWithOverrides`](index.md#api-featureflagwithoverrides)[]
 
 <a id="api-findflag"></a>
 
@@ -88,7 +88,7 @@ Defined in: [src/testing/test-feature-flag.module.ts:114](https://github.com/nes
 
 ###### Returns
 
-[`FeatureFlagWithOverrides`](index.md#featureflagwithoverrides)
+[`FeatureFlagWithOverrides`](index.md#api-featureflagwithoverrides)
 
 <a id="api-getdetails"></a>
 
@@ -105,11 +105,11 @@ Defined in: [src/testing/test-feature-flag.module.ts:99](https://github.com/nest
 | Parameter | Type |
 | ------ | ------ |
 | `key` | `string` |
-| `options` | [`EvaluateBooleanOptions`](index.md#evaluatebooleanoptions) |
+| `options?` | [`EvaluateBooleanOptions`](index.md#api-evaluatebooleanoptions) |
 
 ###### Returns
 
-[`BooleanEvaluationDetails`](index.md#booleanevaluationdetails)
+[`BooleanEvaluationDetails`](index.md#api-booleanevaluationdetails)
 
 <a id="api-isenabled"></a>
 
@@ -126,7 +126,7 @@ Defined in: [src/testing/test-feature-flag.module.ts:91](https://github.com/nest
 | Parameter | Type |
 | ------ | ------ |
 | `key` | `string` |
-| `options` | [`EvaluateBooleanOptions`](index.md#evaluatebooleanoptions) |
+| `options?` | [`EvaluateBooleanOptions`](index.md#api-evaluatebooleanoptions) |
 
 ###### Returns
 
@@ -160,7 +160,7 @@ Defined in: [src/testing/test-feature-flag.module.ts:83](https://github.com/nest
 
 | Type Parameter |
 | ------ |
-| `K` *extends* `string` |
+| <a id="api-type-parameter-k"></a> `K` *extends* `string` |
 
 ###### Parameters
 
@@ -231,14 +231,14 @@ Defined in: [src/testing/test-feature-flag.module.ts:37](https://github.com/nest
 
 | Type Parameter |
 | ------ |
-| `TFlags` *extends* [`FlagRegistry`](index.md#flagregistry) |
+| <a id="api-type-parameter-tflags-1"></a> `TFlags` *extends* [`FlagRegistry`](index.md#api-flagregistry) |
 
 ###### Parameters
 
 | Parameter | Type |
 | ------ | ------ |
 | `flags` | `TFlags` |
-| `options` | [`TestFeatureFlagRegistryOptions`](#api-testfeatureflagregistryoptions)\<`TFlags`\> |
+| `options?` | [`TestFeatureFlagRegistryOptions`](#api-testfeatureflagregistryoptions)\<`TFlags`\> |
 
 ###### Returns
 
@@ -256,7 +256,7 @@ Defined in: [src/testing/test-feature-flag.module.ts:67](https://github.com/nest
 
 | Type Parameter |
 | ------ |
-| `TFlags` *extends* [`FlagRegistry`](index.md#flagregistry) |
+| <a id="api-type-parameter-tflags-2"></a> `TFlags` *extends* [`FlagRegistry`](index.md#api-flagregistry) |
 
 #### Properties
 
@@ -265,7 +265,7 @@ Defined in: [src/testing/test-feature-flag.module.ts:67](https://github.com/nest
 ##### overrides?
 
 ```ts
-optional overrides?: Partial<Record<Extract<keyof TFlags, string>, boolean>>;
+overrides?: Partial<Record<Extract<keyof TFlags, string>, boolean>>;
 ```
 
 Defined in: [src/testing/test-feature-flag.module.ts:68](https://github.com/nestarc/nestjs-feature-flag/blob/b3abf19a213a5bc06a12bc5c8e24cb75f7dd9f82/src/testing/test-feature-flag.module.ts#L68)

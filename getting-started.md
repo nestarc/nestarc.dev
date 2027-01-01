@@ -52,12 +52,13 @@ npm install --save-exact @nestarc/tenancy@0.18.0
 npm ls @nestarc/tenancy @nestjs/common @nestjs/core @prisma/client prisma
 ```
 
-If you are adding Prisma to the app, install the client, PostgreSQL adapter, and CLI versions used below.
+If you are adding Prisma, first merge the [Prisma 7.10.1 npm overrides](/guide/prisma-7#install-the-postgresql-adapter) into your root `package.json`. Then install the client, PostgreSQL adapter and CLI.
 
 ```bash
 npm install --save-exact @nestarc/tenancy@0.18.0 @prisma/client@7.10.1 @prisma/adapter-pg@7.10.1
 npm install --save-dev --save-exact prisma@7.10.1
-npm install pg dotenv
+npm install --save-exact pg@8.23.1 dotenv@17.4.1
+npm audit --include=dev
 ```
 
 The following steps use the Prisma 7 generated client and `prisma.config.ts`. The [v0.18.0 runnable example](https://github.com/nestarc/nestjs-tenancy/tree/v0.18.0/examples/quickstart) demonstrates the same isolation pattern on `/projects` with authentication and two seeded tenants. [Prisma 7 setup](/guide/prisma-7)

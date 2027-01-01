@@ -4,10 +4,14 @@ description: "Connect @nestarc/outbox to jobs with the first-party publisher, st
 
 # Outbox Integration
 
-These examples pair **Jobs 0.4.2 with Outbox 0.4.1**. Jobs accepts Outbox `^0.2.1 || ^0.3.0 || ^0.4.0`; 0.4.1 supplies the public drain API used below. The shared combination supports Node 22/24 and NestJS 10/11. Install the versions explicitly:
+These examples pair **Jobs 0.4.2 with Outbox 0.4.1**. Jobs accepts Outbox `^0.2.1 || ^0.3.0 || ^0.4.0`. Version 0.4.1 supplies the public drain API used below. The shared combination supports Node 22/24 and NestJS 10/11.
+
+This command starts with a NestJS 11 app using Prisma 6. First merge the [Prisma 6.19.3 npm overrides](/guide/prisma-7#existing-prisma-6-projects) and the [BullMQ npm override](/packages/jobs/installation#bullmq-dependencies) into your app. If you use the in-memory backend, omit BullMQ. On Prisma 7, retain your existing client, CLI and adapter versions.
 
 ```bash
-npm install @nestarc/jobs@0.4.2 @nestarc/outbox@0.4.1
+npm install --save-exact --strict-peer-deps @nestarc/jobs@0.4.2 @nestarc/outbox@0.4.1 \
+  @nestjs/schedule@5.0.1 bullmq@5.81.6 @prisma/client@6.19.3
+npm install --save-dev --save-exact --strict-peer-deps prisma@6.19.3
 ```
 
 Use `createOutboxJobsPublisher()` as the first-party `@nestarc/outbox` publisher transport. Publishing resolves only after the job enqueue succeeds, so mapping and enqueue failures remain retryable by the outbox poller instead of marking the record sent.

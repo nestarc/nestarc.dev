@@ -36,9 +36,7 @@ Defined in: [src/errors/invalid-cursor.error.ts:4](https://github.com/nestarc/ne
 
 ###### Overrides
 
-```ts
-BadRequestException.constructor
-```
+`BadRequestException.constructor`
 
 #### Properties
 
@@ -57,9 +55,7 @@ It is used when catching and re-throwing an error with a more-specific or useful
 
 ###### Inherited from
 
-```ts
-BadRequestException.cause
-```
+`BadRequestException.cause`
 
 <a id="api-message"></a>
 
@@ -69,13 +65,11 @@ BadRequestException.cause
 message: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 ###### Inherited from
 
-```ts
-BadRequestException.message
-```
+`BadRequestException.message`
 
 <a id="api-name"></a>
 
@@ -85,29 +79,25 @@ BadRequestException.message
 name: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1074
 
 ###### Inherited from
 
-```ts
-BadRequestException.name
-```
+`BadRequestException.name`
 
 <a id="api-stack"></a>
 
 ##### stack?
 
 ```ts
-optional stack?: string;
+stack?: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 ###### Inherited from
 
-```ts
-BadRequestException.stack
-```
+`BadRequestException.stack`
 
 <a id="api-stacktracelimit"></a>
 
@@ -131,9 +121,7 @@ not capture any frames.
 
 ###### Inherited from
 
-```ts
-BadRequestException.stackTraceLimit
-```
+`BadRequestException.stackTraceLimit`
 
 #### Methods
 
@@ -204,9 +192,7 @@ a();
 
 ###### Inherited from
 
-```ts
-BadRequestException.captureStackTrace
-```
+`BadRequestException.captureStackTrace`
 
 <a id="api-createbody"></a>
 
@@ -218,7 +204,8 @@ BadRequestException.captureStackTrace
 static createBody(
    nil,
    message,
-   statusCode): HttpExceptionBody;
+   statusCode
+): HttpExceptionBody;
 ```
 
 Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:74
@@ -237,9 +224,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:74
 
 ###### Inherited from
 
-```ts
-BadRequestException.createBody
-```
+`BadRequestException.createBody`
 
 ###### Call Signature
 
@@ -247,7 +232,8 @@ BadRequestException.createBody
 static createBody(
    message,
    error,
-   statusCode): HttpExceptionBody;
+   statusCode
+): HttpExceptionBody;
 ```
 
 Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:75
@@ -266,9 +252,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:75
 
 ###### Inherited from
 
-```ts
-BadRequestException.createBody
-```
+`BadRequestException.createBody`
 
 ###### Call Signature
 
@@ -282,7 +266,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:76
 
 | Type Parameter |
 | ------ |
-| `Body` *extends* `Record`\<`string`, `unknown`\> |
+| <a id="api-type-parameter-body"></a> `Body` *extends* `Record`\<`string`, `unknown`\> |
 
 ###### Parameters
 
@@ -296,9 +280,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:76
 
 ###### Inherited from
 
-```ts
-BadRequestException.createBody
-```
+`BadRequestException.createBody`
 
 <a id="api-extractdescriptionandoptionsfrom"></a>
 
@@ -327,9 +309,7 @@ the error description and the httpExceptionOptions as an object.
 
 ###### Inherited from
 
-```ts
-BadRequestException.extractDescriptionAndOptionsFrom
-```
+`BadRequestException.extractDescriptionAndOptionsFrom`
 
 <a id="api-getdescriptionfrom"></a>
 
@@ -353,9 +333,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:77
 
 ###### Inherited from
 
-```ts
-BadRequestException.getDescriptionFrom
-```
+`BadRequestException.getDescriptionFrom`
 
 <a id="api-gethttpexceptionoptionsfrom"></a>
 
@@ -379,9 +357,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:78
 
 ###### Inherited from
 
-```ts
-BadRequestException.getHttpExceptionOptionsFrom
-```
+`BadRequestException.getHttpExceptionOptionsFrom`
 
 <a id="api-getresponse"></a>
 
@@ -399,9 +375,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:72
 
 ###### Inherited from
 
-```ts
-BadRequestException.getResponse
-```
+`BadRequestException.getResponse`
 
 <a id="api-getstatus"></a>
 
@@ -419,9 +393,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:73
 
 ###### Inherited from
 
-```ts
-BadRequestException.getStatus
-```
+`BadRequestException.getStatus`
 
 <a id="api-initcause"></a>
 
@@ -446,9 +418,7 @@ Configures error chaining support
 
 ###### Inherited from
 
-```ts
-BadRequestException.initCause
-```
+`BadRequestException.initCause`
 
 <a id="api-initmessage"></a>
 
@@ -466,9 +436,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:70
 
 ###### Inherited from
 
-```ts
-BadRequestException.initMessage
-```
+`BadRequestException.initMessage`
 
 <a id="api-initname"></a>
 
@@ -486,9 +454,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:71
 
 ###### Inherited from
 
-```ts
-BadRequestException.initName
-```
+`BadRequestException.initName`
 
 <a id="api-preparestacktrace"></a>
 
@@ -517,9 +483,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 ###### Inherited from
 
-```ts
-BadRequestException.prepareStackTrace
-```
+`BadRequestException.prepareStackTrace`
 
 ***
 
@@ -544,7 +508,8 @@ new InvalidFilterColumnError(
    column,
    filterableColumns,
    operator?,
-   allowedOperators?): InvalidFilterColumnError;
+   allowedOperators?
+): InvalidFilterColumnError;
 ```
 
 Defined in: [src/errors/invalid-filter-column.error.ts:4](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/errors/invalid-filter-column.error.ts#L4)
@@ -564,9 +529,7 @@ Defined in: [src/errors/invalid-filter-column.error.ts:4](https://github.com/nes
 
 ###### Overrides
 
-```ts
-BadRequestException.constructor
-```
+`BadRequestException.constructor`
 
 #### Properties
 
@@ -585,9 +548,7 @@ It is used when catching and re-throwing an error with a more-specific or useful
 
 ###### Inherited from
 
-```ts
-BadRequestException.cause
-```
+`BadRequestException.cause`
 
 <a id="api-message-1"></a>
 
@@ -597,13 +558,11 @@ BadRequestException.cause
 message: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 ###### Inherited from
 
-```ts
-BadRequestException.message
-```
+`BadRequestException.message`
 
 <a id="api-name-1"></a>
 
@@ -613,29 +572,25 @@ BadRequestException.message
 name: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1074
 
 ###### Inherited from
 
-```ts
-BadRequestException.name
-```
+`BadRequestException.name`
 
 <a id="api-stack-1"></a>
 
 ##### stack?
 
 ```ts
-optional stack?: string;
+stack?: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 ###### Inherited from
 
-```ts
-BadRequestException.stack
-```
+`BadRequestException.stack`
 
 <a id="api-stacktracelimit-1"></a>
 
@@ -659,9 +614,7 @@ not capture any frames.
 
 ###### Inherited from
 
-```ts
-BadRequestException.stackTraceLimit
-```
+`BadRequestException.stackTraceLimit`
 
 #### Methods
 
@@ -732,9 +685,7 @@ a();
 
 ###### Inherited from
 
-```ts
-BadRequestException.captureStackTrace
-```
+`BadRequestException.captureStackTrace`
 
 <a id="api-createbody-1"></a>
 
@@ -746,7 +697,8 @@ BadRequestException.captureStackTrace
 static createBody(
    nil,
    message,
-   statusCode): HttpExceptionBody;
+   statusCode
+): HttpExceptionBody;
 ```
 
 Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:74
@@ -765,9 +717,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:74
 
 ###### Inherited from
 
-```ts
-BadRequestException.createBody
-```
+`BadRequestException.createBody`
 
 ###### Call Signature
 
@@ -775,7 +725,8 @@ BadRequestException.createBody
 static createBody(
    message,
    error,
-   statusCode): HttpExceptionBody;
+   statusCode
+): HttpExceptionBody;
 ```
 
 Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:75
@@ -794,9 +745,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:75
 
 ###### Inherited from
 
-```ts
-BadRequestException.createBody
-```
+`BadRequestException.createBody`
 
 ###### Call Signature
 
@@ -810,7 +759,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:76
 
 | Type Parameter |
 | ------ |
-| `Body` *extends* `Record`\<`string`, `unknown`\> |
+| <a id="api-type-parameter-body-1"></a> `Body` *extends* `Record`\<`string`, `unknown`\> |
 
 ###### Parameters
 
@@ -824,9 +773,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:76
 
 ###### Inherited from
 
-```ts
-BadRequestException.createBody
-```
+`BadRequestException.createBody`
 
 <a id="api-extractdescriptionandoptionsfrom-1"></a>
 
@@ -855,9 +802,7 @@ the error description and the httpExceptionOptions as an object.
 
 ###### Inherited from
 
-```ts
-BadRequestException.extractDescriptionAndOptionsFrom
-```
+`BadRequestException.extractDescriptionAndOptionsFrom`
 
 <a id="api-getdescriptionfrom-1"></a>
 
@@ -881,9 +826,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:77
 
 ###### Inherited from
 
-```ts
-BadRequestException.getDescriptionFrom
-```
+`BadRequestException.getDescriptionFrom`
 
 <a id="api-gethttpexceptionoptionsfrom-1"></a>
 
@@ -907,9 +850,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:78
 
 ###### Inherited from
 
-```ts
-BadRequestException.getHttpExceptionOptionsFrom
-```
+`BadRequestException.getHttpExceptionOptionsFrom`
 
 <a id="api-getresponse-1"></a>
 
@@ -927,9 +868,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:72
 
 ###### Inherited from
 
-```ts
-BadRequestException.getResponse
-```
+`BadRequestException.getResponse`
 
 <a id="api-getstatus-1"></a>
 
@@ -947,9 +886,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:73
 
 ###### Inherited from
 
-```ts
-BadRequestException.getStatus
-```
+`BadRequestException.getStatus`
 
 <a id="api-initcause-1"></a>
 
@@ -974,9 +911,7 @@ Configures error chaining support
 
 ###### Inherited from
 
-```ts
-BadRequestException.initCause
-```
+`BadRequestException.initCause`
 
 <a id="api-initmessage-1"></a>
 
@@ -994,9 +929,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:70
 
 ###### Inherited from
 
-```ts
-BadRequestException.initMessage
-```
+`BadRequestException.initMessage`
 
 <a id="api-initname-1"></a>
 
@@ -1014,9 +947,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:71
 
 ###### Inherited from
 
-```ts
-BadRequestException.initName
-```
+`BadRequestException.initName`
 
 <a id="api-preparestacktrace-1"></a>
 
@@ -1045,9 +976,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 ###### Inherited from
 
-```ts
-BadRequestException.prepareStackTrace
-```
+`BadRequestException.prepareStackTrace`
 
 ***
 
@@ -1086,9 +1015,7 @@ Defined in: [src/errors/invalid-sort-column.error.ts:4](https://github.com/nesta
 
 ###### Overrides
 
-```ts
-BadRequestException.constructor
-```
+`BadRequestException.constructor`
 
 #### Properties
 
@@ -1107,9 +1034,7 @@ It is used when catching and re-throwing an error with a more-specific or useful
 
 ###### Inherited from
 
-```ts
-BadRequestException.cause
-```
+`BadRequestException.cause`
 
 <a id="api-message-2"></a>
 
@@ -1119,13 +1044,11 @@ BadRequestException.cause
 message: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 ###### Inherited from
 
-```ts
-BadRequestException.message
-```
+`BadRequestException.message`
 
 <a id="api-name-2"></a>
 
@@ -1135,29 +1058,25 @@ BadRequestException.message
 name: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1074
 
 ###### Inherited from
 
-```ts
-BadRequestException.name
-```
+`BadRequestException.name`
 
 <a id="api-stack-2"></a>
 
 ##### stack?
 
 ```ts
-optional stack?: string;
+stack?: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 ###### Inherited from
 
-```ts
-BadRequestException.stack
-```
+`BadRequestException.stack`
 
 <a id="api-stacktracelimit-2"></a>
 
@@ -1181,9 +1100,7 @@ not capture any frames.
 
 ###### Inherited from
 
-```ts
-BadRequestException.stackTraceLimit
-```
+`BadRequestException.stackTraceLimit`
 
 #### Methods
 
@@ -1254,9 +1171,7 @@ a();
 
 ###### Inherited from
 
-```ts
-BadRequestException.captureStackTrace
-```
+`BadRequestException.captureStackTrace`
 
 <a id="api-createbody-2"></a>
 
@@ -1268,7 +1183,8 @@ BadRequestException.captureStackTrace
 static createBody(
    nil,
    message,
-   statusCode): HttpExceptionBody;
+   statusCode
+): HttpExceptionBody;
 ```
 
 Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:74
@@ -1287,9 +1203,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:74
 
 ###### Inherited from
 
-```ts
-BadRequestException.createBody
-```
+`BadRequestException.createBody`
 
 ###### Call Signature
 
@@ -1297,7 +1211,8 @@ BadRequestException.createBody
 static createBody(
    message,
    error,
-   statusCode): HttpExceptionBody;
+   statusCode
+): HttpExceptionBody;
 ```
 
 Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:75
@@ -1316,9 +1231,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:75
 
 ###### Inherited from
 
-```ts
-BadRequestException.createBody
-```
+`BadRequestException.createBody`
 
 ###### Call Signature
 
@@ -1332,7 +1245,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:76
 
 | Type Parameter |
 | ------ |
-| `Body` *extends* `Record`\<`string`, `unknown`\> |
+| <a id="api-type-parameter-body-2"></a> `Body` *extends* `Record`\<`string`, `unknown`\> |
 
 ###### Parameters
 
@@ -1346,9 +1259,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:76
 
 ###### Inherited from
 
-```ts
-BadRequestException.createBody
-```
+`BadRequestException.createBody`
 
 <a id="api-extractdescriptionandoptionsfrom-2"></a>
 
@@ -1377,9 +1288,7 @@ the error description and the httpExceptionOptions as an object.
 
 ###### Inherited from
 
-```ts
-BadRequestException.extractDescriptionAndOptionsFrom
-```
+`BadRequestException.extractDescriptionAndOptionsFrom`
 
 <a id="api-getdescriptionfrom-2"></a>
 
@@ -1403,9 +1312,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:77
 
 ###### Inherited from
 
-```ts
-BadRequestException.getDescriptionFrom
-```
+`BadRequestException.getDescriptionFrom`
 
 <a id="api-gethttpexceptionoptionsfrom-2"></a>
 
@@ -1429,9 +1336,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:78
 
 ###### Inherited from
 
-```ts
-BadRequestException.getHttpExceptionOptionsFrom
-```
+`BadRequestException.getHttpExceptionOptionsFrom`
 
 <a id="api-getresponse-2"></a>
 
@@ -1449,9 +1354,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:72
 
 ###### Inherited from
 
-```ts
-BadRequestException.getResponse
-```
+`BadRequestException.getResponse`
 
 <a id="api-getstatus-2"></a>
 
@@ -1469,9 +1372,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:73
 
 ###### Inherited from
 
-```ts
-BadRequestException.getStatus
-```
+`BadRequestException.getStatus`
 
 <a id="api-initcause-2"></a>
 
@@ -1496,9 +1397,7 @@ Configures error chaining support
 
 ###### Inherited from
 
-```ts
-BadRequestException.initCause
-```
+`BadRequestException.initCause`
 
 <a id="api-initmessage-2"></a>
 
@@ -1516,9 +1415,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:70
 
 ###### Inherited from
 
-```ts
-BadRequestException.initMessage
-```
+`BadRequestException.initMessage`
 
 <a id="api-initname-2"></a>
 
@@ -1536,9 +1433,7 @@ Defined in: node\_modules/@nestjs/common/exceptions/http.exception.d.ts:71
 
 ###### Inherited from
 
-```ts
-BadRequestException.initName
-```
+`BadRequestException.initName`
 
 <a id="api-preparestacktrace-2"></a>
 
@@ -1567,9 +1462,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 ###### Inherited from
 
-```ts
-BadRequestException.prepareStackTrace
-```
+`BadRequestException.prepareStackTrace`
 
 ***
 
@@ -1595,7 +1488,7 @@ Defined in: [src/paginate.service.ts:13](https://github.com/nestarc/nestjs-pagin
 
 | Parameter | Type |
 | ------ | ------ |
-| `moduleOptions` | [`PaginationModuleOptions`](#api-paginationmoduleoptions) |
+| `moduleOptions?` | [`PaginationModuleOptions`](#api-paginationmoduleoptions) |
 | `reflector` | `Reflector` |
 
 ###### Returns
@@ -1613,7 +1506,8 @@ paginate<T>(
    query,
    delegate,
    config,
-   handler?): Promise<
+   handler?
+): Promise<
   | Paginated<T>
 | CursorPaginated<T>>;
 ```
@@ -1624,7 +1518,7 @@ Defined in: [src/paginate.service.ts:20](https://github.com/nestarc/nestjs-pagin
 
 | Type Parameter |
 | ------ |
-| `T` |
+| <a id="api-type-parameter-t-4"></a> `T` |
 
 ###### Parameters
 
@@ -1720,7 +1614,7 @@ Defined in: [src/decorators/api-paginated-response.decorator.ts:11](https://gith
 ##### allowWithDeleted?
 
 ```ts
-optional allowWithDeleted?: boolean;
+allowWithDeleted?: boolean;
 ```
 
 Defined in: [src/decorators/api-paginated-response.decorator.ts:16](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/decorators/api-paginated-response.decorator.ts#L16)
@@ -1730,7 +1624,7 @@ Defined in: [src/decorators/api-paginated-response.decorator.ts:16](https://gith
 ##### filterableColumns?
 
 ```ts
-optional filterableColumns?: Record<string, FilterOperator[]>;
+filterableColumns?: Record<string, FilterOperator[]>;
 ```
 
 Defined in: [src/decorators/api-paginated-response.decorator.ts:15](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/decorators/api-paginated-response.decorator.ts#L15)
@@ -1740,7 +1634,7 @@ Defined in: [src/decorators/api-paginated-response.decorator.ts:15](https://gith
 ##### searchableColumns?
 
 ```ts
-optional searchableColumns?: string[];
+searchableColumns?: string[];
 ```
 
 Defined in: [src/decorators/api-paginated-response.decorator.ts:14](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/decorators/api-paginated-response.decorator.ts#L14)
@@ -1750,7 +1644,7 @@ Defined in: [src/decorators/api-paginated-response.decorator.ts:14](https://gith
 ##### sortableColumns?
 
 ```ts
-optional sortableColumns?: string[];
+sortableColumns?: string[];
 ```
 
 Defined in: [src/decorators/api-paginated-response.decorator.ts:13](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/decorators/api-paginated-response.decorator.ts#L13)
@@ -1760,7 +1654,7 @@ Defined in: [src/decorators/api-paginated-response.decorator.ts:13](https://gith
 ##### type?
 
 ```ts
-optional type?: "offset" | "cursor";
+type?: "offset" | "cursor";
 ```
 
 Defined in: [src/decorators/api-paginated-response.decorator.ts:12](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/decorators/api-paginated-response.decorator.ts#L12)
@@ -1777,7 +1671,7 @@ Defined in: [src/interfaces/paginated.interface.ts:24](https://github.com/nestar
 
 | Type Parameter |
 | ------ |
-| `T` |
+| <a id="api-type-parameter-t"></a> `T` |
 
 #### Properties
 
@@ -1852,7 +1746,7 @@ endCursor: string | null;
 ###### filter?
 
 ```ts
-optional filter?: Record<string, string>;
+filter?: Record<string, string>;
 ```
 
 ###### hasNextPage
@@ -1876,7 +1770,7 @@ itemsPerPage: number;
 ###### search?
 
 ```ts
-optional search?: string;
+search?: string;
 ```
 
 ###### sortBy
@@ -1894,7 +1788,7 @@ startCursor: string | null;
 ###### totalItems?
 
 ```ts
-optional totalItems?: number;
+totalItems?: number;
 ```
 
 ***
@@ -1909,7 +1803,7 @@ Defined in: [src/interfaces/paginate-config.interface.ts:17](https://github.com/
 
 | Type Parameter | Default type |
 | ------ | ------ |
-| `T` | `any` |
+| <a id="api-type-parameter-t-2"></a> `T` | `any` |
 
 #### Properties
 
@@ -1918,7 +1812,7 @@ Defined in: [src/interfaces/paginate-config.interface.ts:17](https://github.com/
 ##### allowWithDeleted?
 
 ```ts
-optional allowWithDeleted?: boolean;
+allowWithDeleted?: boolean;
 ```
 
 Defined in: [src/interfaces/paginate-config.interface.ts:60](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/interfaces/paginate-config.interface.ts#L60)
@@ -1928,7 +1822,7 @@ Defined in: [src/interfaces/paginate-config.interface.ts:60](https://github.com/
 ##### countQuery?
 
 ```ts
-optional countQuery?: (args) => Promise<number>;
+countQuery?: (args) => Promise<number>;
 ```
 
 Defined in: [src/interfaces/paginate-config.interface.ts:52](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/interfaces/paginate-config.interface.ts#L52)
@@ -1952,7 +1846,7 @@ Defined in: [src/interfaces/paginate-config.interface.ts:52](https://github.com/
 ##### countStrategy?
 
 ```ts
-optional countStrategy?: CountStrategy;
+countStrategy?: CountStrategy;
 ```
 
 Defined in: [src/interfaces/paginate-config.interface.ts:51](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/interfaces/paginate-config.interface.ts#L51)
@@ -1962,7 +1856,7 @@ Defined in: [src/interfaces/paginate-config.interface.ts:51](https://github.com/
 ##### cursorColumn?
 
 ```ts
-optional cursorColumn?: keyof T & string;
+cursorColumn?: keyof T & string;
 ```
 
 Defined in: [src/interfaces/paginate-config.interface.ts:43](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/interfaces/paginate-config.interface.ts#L43)
@@ -1983,7 +1877,7 @@ https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-b
 ##### cursorColumns?
 
 ```ts
-optional cursorColumns?: keyof T & string[];
+cursorColumns?: (keyof T & string)[];
 ```
 
 Defined in: [src/interfaces/paginate-config.interface.ts:45](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/interfaces/paginate-config.interface.ts#L45)
@@ -1993,7 +1887,7 @@ Defined in: [src/interfaces/paginate-config.interface.ts:45](https://github.com/
 ##### cursorStrategy?
 
 ```ts
-optional cursorStrategy?: CursorStrategy;
+cursorStrategy?: CursorStrategy;
 ```
 
 Defined in: [src/interfaces/paginate-config.interface.ts:44](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/interfaces/paginate-config.interface.ts#L44)
@@ -2003,7 +1897,7 @@ Defined in: [src/interfaces/paginate-config.interface.ts:44](https://github.com/
 ##### decodeCursor?
 
 ```ts
-optional decodeCursor?: (cursor) => CursorPayload;
+decodeCursor?: (cursor) => CursorPayload;
 ```
 
 Defined in: [src/interfaces/paginate-config.interface.ts:47](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/interfaces/paginate-config.interface.ts#L47)
@@ -2023,7 +1917,7 @@ Defined in: [src/interfaces/paginate-config.interface.ts:47](https://github.com/
 ##### defaultLimit?
 
 ```ts
-optional defaultLimit?: number;
+defaultLimit?: number;
 ```
 
 Defined in: [src/interfaces/paginate-config.interface.ts:48](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/interfaces/paginate-config.interface.ts#L48)
@@ -2033,7 +1927,7 @@ Defined in: [src/interfaces/paginate-config.interface.ts:48](https://github.com/
 ##### defaultSortBy?
 
 ```ts
-optional defaultSortBy?: [keyof T & string, SortOrder][];
+defaultSortBy?: [keyof T & string, SortOrder][];
 ```
 
 Defined in: [src/interfaces/paginate-config.interface.ts:20](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/interfaces/paginate-config.interface.ts#L20)
@@ -2043,7 +1937,7 @@ Defined in: [src/interfaces/paginate-config.interface.ts:20](https://github.com/
 ##### encodeCursor?
 
 ```ts
-optional encodeCursor?: (payload) => string;
+encodeCursor?: (payload) => string;
 ```
 
 Defined in: [src/interfaces/paginate-config.interface.ts:46](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/interfaces/paginate-config.interface.ts#L46)
@@ -2063,7 +1957,7 @@ Defined in: [src/interfaces/paginate-config.interface.ts:46](https://github.com/
 ##### filterableColumns?
 
 ```ts
-optional filterableColumns?: { [K in string]?: FilterOperator[] };
+filterableColumns?: { [K in string]?: FilterOperator[] };
 ```
 
 Defined in: [src/interfaces/paginate-config.interface.ts:25](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/interfaces/paginate-config.interface.ts#L25)
@@ -2073,7 +1967,7 @@ Defined in: [src/interfaces/paginate-config.interface.ts:25](https://github.com/
 ##### maxLimit?
 
 ```ts
-optional maxLimit?: number;
+maxLimit?: number;
 ```
 
 Defined in: [src/interfaces/paginate-config.interface.ts:49](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/interfaces/paginate-config.interface.ts#L49)
@@ -2083,7 +1977,7 @@ Defined in: [src/interfaces/paginate-config.interface.ts:49](https://github.com/
 ##### nullSort?
 
 ```ts
-optional nullSort?: "first" | "last";
+nullSort?: "first" | "last";
 ```
 
 Defined in: [src/interfaces/paginate-config.interface.ts:21](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/interfaces/paginate-config.interface.ts#L21)
@@ -2093,7 +1987,7 @@ Defined in: [src/interfaces/paginate-config.interface.ts:21](https://github.com/
 ##### paginationType?
 
 ```ts
-optional paginationType?: "offset" | "cursor";
+paginationType?: "offset" | "cursor";
 ```
 
 Defined in: [src/interfaces/paginate-config.interface.ts:32](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/interfaces/paginate-config.interface.ts#L32)
@@ -2103,7 +1997,7 @@ Defined in: [src/interfaces/paginate-config.interface.ts:32](https://github.com/
 ##### relations?
 
 ```ts
-optional relations?: Record<string, boolean | object>;
+relations?: Record<string, boolean | object>;
 ```
 
 Defined in: [src/interfaces/paginate-config.interface.ts:29](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/interfaces/paginate-config.interface.ts#L29)
@@ -2113,7 +2007,7 @@ Defined in: [src/interfaces/paginate-config.interface.ts:29](https://github.com/
 ##### searchableColumns?
 
 ```ts
-optional searchableColumns?: keyof T & string[];
+searchableColumns?: (keyof T & string)[];
 ```
 
 Defined in: [src/interfaces/paginate-config.interface.ts:23](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/interfaces/paginate-config.interface.ts#L23)
@@ -2123,7 +2017,7 @@ Defined in: [src/interfaces/paginate-config.interface.ts:23](https://github.com/
 ##### select?
 
 ```ts
-optional select?: keyof T & string[];
+select?: (keyof T & string)[];
 ```
 
 Defined in: [src/interfaces/paginate-config.interface.ts:30](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/interfaces/paginate-config.interface.ts#L30)
@@ -2133,7 +2027,7 @@ Defined in: [src/interfaces/paginate-config.interface.ts:30](https://github.com/
 ##### sortableColumns
 
 ```ts
-sortableColumns: keyof T & string[];
+sortableColumns: (keyof T & string)[];
 ```
 
 Defined in: [src/interfaces/paginate-config.interface.ts:18](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/interfaces/paginate-config.interface.ts#L18)
@@ -2143,7 +2037,7 @@ Defined in: [src/interfaces/paginate-config.interface.ts:18](https://github.com/
 ##### where?
 
 ```ts
-optional where?: object;
+where?: object;
 ```
 
 Defined in: [src/interfaces/paginate-config.interface.ts:59](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/interfaces/paginate-config.interface.ts#L59)
@@ -2153,7 +2047,7 @@ Defined in: [src/interfaces/paginate-config.interface.ts:59](https://github.com/
 ##### withTotalCount?
 
 ```ts
-optional withTotalCount?: boolean;
+withTotalCount?: boolean;
 ```
 
 Defined in: [src/interfaces/paginate-config.interface.ts:50](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/interfaces/paginate-config.interface.ts#L50)
@@ -2170,7 +2064,7 @@ Defined in: [src/interfaces/paginated.interface.ts:3](https://github.com/nestarc
 
 | Type Parameter |
 | ------ |
-| `T` |
+| <a id="api-type-parameter-t-3"></a> `T` |
 
 #### Properties
 
@@ -2259,7 +2153,7 @@ currentPage: number;
 ###### filter?
 
 ```ts
-optional filter?: Record<string, string>;
+filter?: Record<string, string>;
 ```
 
 ###### itemsPerPage
@@ -2271,7 +2165,7 @@ itemsPerPage: number;
 ###### search?
 
 ```ts
-optional search?: string;
+search?: string;
 ```
 
 ###### sortBy
@@ -2283,13 +2177,13 @@ sortBy: [string, SortOrder][];
 ###### totalItems?
 
 ```ts
-optional totalItems?: number;
+totalItems?: number;
 ```
 
 ###### totalPages?
 
 ```ts
-optional totalPages?: number;
+totalPages?: number;
 ```
 
 ***
@@ -2307,7 +2201,7 @@ Defined in: [src/decorators/paginate-defaults.decorator.ts:6](https://github.com
 ##### defaultLimit?
 
 ```ts
-optional defaultLimit?: number;
+defaultLimit?: number;
 ```
 
 Defined in: [src/decorators/paginate-defaults.decorator.ts:7](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/decorators/paginate-defaults.decorator.ts#L7)
@@ -2317,7 +2211,7 @@ Defined in: [src/decorators/paginate-defaults.decorator.ts:7](https://github.com
 ##### defaultSortBy?
 
 ```ts
-optional defaultSortBy?: [string, SortOrder][];
+defaultSortBy?: [string, SortOrder][];
 ```
 
 Defined in: [src/decorators/paginate-defaults.decorator.ts:9](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/decorators/paginate-defaults.decorator.ts#L9)
@@ -2327,7 +2221,7 @@ Defined in: [src/decorators/paginate-defaults.decorator.ts:9](https://github.com
 ##### maxLimit?
 
 ```ts
-optional maxLimit?: number;
+maxLimit?: number;
 ```
 
 Defined in: [src/decorators/paginate-defaults.decorator.ts:8](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/decorators/paginate-defaults.decorator.ts#L8)
@@ -2337,7 +2231,7 @@ Defined in: [src/decorators/paginate-defaults.decorator.ts:8](https://github.com
 ##### paginationType?
 
 ```ts
-optional paginationType?: "offset" | "cursor";
+paginationType?: "offset" | "cursor";
 ```
 
 Defined in: [src/decorators/paginate-defaults.decorator.ts:10](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/decorators/paginate-defaults.decorator.ts#L10)
@@ -2357,7 +2251,7 @@ Defined in: [src/interfaces/paginate-query.interface.ts:3](https://github.com/ne
 ##### after?
 
 ```ts
-optional after?: string;
+after?: string;
 ```
 
 Defined in: [src/interfaces/paginate-query.interface.ts:15](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/interfaces/paginate-query.interface.ts#L15)
@@ -2367,7 +2261,7 @@ Defined in: [src/interfaces/paginate-query.interface.ts:15](https://github.com/n
 ##### before?
 
 ```ts
-optional before?: string;
+before?: string;
 ```
 
 Defined in: [src/interfaces/paginate-query.interface.ts:16](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/interfaces/paginate-query.interface.ts#L16)
@@ -2377,7 +2271,7 @@ Defined in: [src/interfaces/paginate-query.interface.ts:16](https://github.com/n
 ##### filter?
 
 ```ts
-optional filter?: Record<string, string | string[]>;
+filter?: Record<string, string | string[]>;
 ```
 
 Defined in: [src/interfaces/paginate-query.interface.ts:7](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/interfaces/paginate-query.interface.ts#L7)
@@ -2387,7 +2281,7 @@ Defined in: [src/interfaces/paginate-query.interface.ts:7](https://github.com/ne
 ##### limit?
 
 ```ts
-optional limit?: number;
+limit?: number;
 ```
 
 Defined in: [src/interfaces/paginate-query.interface.ts:4](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/interfaces/paginate-query.interface.ts#L4)
@@ -2397,7 +2291,7 @@ Defined in: [src/interfaces/paginate-query.interface.ts:4](https://github.com/ne
 ##### page?
 
 ```ts
-optional page?: number;
+page?: number;
 ```
 
 Defined in: [src/interfaces/paginate-query.interface.ts:12](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/interfaces/paginate-query.interface.ts#L12)
@@ -2417,7 +2311,7 @@ Defined in: [src/interfaces/paginate-query.interface.ts:9](https://github.com/ne
 ##### search?
 
 ```ts
-optional search?: string;
+search?: string;
 ```
 
 Defined in: [src/interfaces/paginate-query.interface.ts:6](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/interfaces/paginate-query.interface.ts#L6)
@@ -2427,7 +2321,7 @@ Defined in: [src/interfaces/paginate-query.interface.ts:6](https://github.com/ne
 ##### sortBy?
 
 ```ts
-optional sortBy?: [string, SortOrder][];
+sortBy?: [string, SortOrder][];
 ```
 
 Defined in: [src/interfaces/paginate-query.interface.ts:5](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/interfaces/paginate-query.interface.ts#L5)
@@ -2437,7 +2331,7 @@ Defined in: [src/interfaces/paginate-query.interface.ts:5](https://github.com/ne
 ##### withDeleted?
 
 ```ts
-optional withDeleted?: boolean;
+withDeleted?: boolean;
 ```
 
 Defined in: [src/interfaces/paginate-query.interface.ts:8](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/interfaces/paginate-query.interface.ts#L8)
@@ -2461,11 +2355,11 @@ Defined in: [src/interfaces/pagination-options.interface.ts:17](https://github.c
 ##### imports?
 
 ```ts
-optional imports?: (
-  | DynamicModule
+imports?: (
   | Type<any>
-  | Promise<DynamicModule>
-  | ForwardReference<any>)[];
+  | ForwardReference<any>
+  | DynamicModule
+  | Promise<DynamicModule>)[];
 ```
 
 Defined in: node\_modules/@nestjs/common/interfaces/modules/module-metadata.interface.d.ts:18
@@ -2475,16 +2369,14 @@ required in this module.
 
 ###### Inherited from
 
-```ts
-Pick.imports
-```
+`Pick.imports`
 
 <a id="api-inject"></a>
 
 ##### inject?
 
 ```ts
-optional inject?: any[];
+inject?: any[];
 ```
 
 Defined in: [src/interfaces/pagination-options.interface.ts:22](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/interfaces/pagination-options.interface.ts#L22)
@@ -2527,7 +2419,7 @@ Defined in: [src/interfaces/pagination-options.interface.ts:4](https://github.co
 ##### defaultLimit?
 
 ```ts
-optional defaultLimit?: number;
+defaultLimit?: number;
 ```
 
 Defined in: [src/interfaces/pagination-options.interface.ts:5](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/interfaces/pagination-options.interface.ts#L5)
@@ -2537,7 +2429,7 @@ Defined in: [src/interfaces/pagination-options.interface.ts:5](https://github.co
 ##### defaultPaginationType?
 
 ```ts
-optional defaultPaginationType?: "offset" | "cursor";
+defaultPaginationType?: "offset" | "cursor";
 ```
 
 Defined in: [src/interfaces/pagination-options.interface.ts:7](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/interfaces/pagination-options.interface.ts#L7)
@@ -2547,7 +2439,7 @@ Defined in: [src/interfaces/pagination-options.interface.ts:7](https://github.co
 ##### defaultSortBy?
 
 ```ts
-optional defaultSortBy?: [string, SortOrder][];
+defaultSortBy?: [string, SortOrder][];
 ```
 
 Defined in: [src/interfaces/pagination-options.interface.ts:8](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/interfaces/pagination-options.interface.ts#L8)
@@ -2557,7 +2449,7 @@ Defined in: [src/interfaces/pagination-options.interface.ts:8](https://github.co
 ##### ~~fieldNamingStrategy?~~
 
 ```ts
-optional fieldNamingStrategy?: "camelCase" | "snake_case";
+fieldNamingStrategy?: "camelCase" | "snake_case";
 ```
 
 Defined in: [src/interfaces/pagination-options.interface.ts:14](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/interfaces/pagination-options.interface.ts#L14)
@@ -2571,7 +2463,7 @@ Currently ignored. Pagination metadata always uses camelCase.
 ##### maxLimit?
 
 ```ts
-optional maxLimit?: number;
+maxLimit?: number;
 ```
 
 Defined in: [src/interfaces/pagination-options.interface.ts:6](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/interfaces/pagination-options.interface.ts#L6)
@@ -2581,7 +2473,7 @@ Defined in: [src/interfaces/pagination-options.interface.ts:6](https://github.co
 ##### ~~withLinks?~~
 
 ```ts
-optional withLinks?: boolean;
+withLinks?: boolean;
 ```
 
 Defined in: [src/interfaces/pagination-options.interface.ts:10](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/interfaces/pagination-options.interface.ts#L10)
@@ -2595,7 +2487,7 @@ Currently ignored. Pagination links are always included.
 ##### withTotalCount?
 
 ```ts
-optional withTotalCount?: boolean;
+withTotalCount?: boolean;
 ```
 
 Defined in: [src/interfaces/pagination-options.interface.ts:12](https://github.com/nestarc/nestjs-pagination/blob/b2bcf8dadcaf05d7adb48fb6f0b7ec3f87f73df0/src/interfaces/pagination-options.interface.ts#L12)
@@ -2713,7 +2605,7 @@ Defined in: [src/decorators/api-paginated-response.decorator.ts:68](https://gith
 | Parameter | Type |
 | ------ | ------ |
 | `dataDto` | `Type` |
-| `queryOptions` | `Omit`\<[`ApiPaginationQueryOptions`](#api-apipaginationqueryoptions), `"type"`\> |
+| `queryOptions?` | `Omit`\<[`ApiPaginationQueryOptions`](#api-apipaginationqueryoptions), `"type"`\> |
 
 #### Returns
 
@@ -2736,7 +2628,7 @@ Defined in: [src/decorators/api-paginated-response.decorator.ts:19](https://gith
 | Parameter | Type |
 | ------ | ------ |
 | `dataDto` | `Type` |
-| `queryOptions` | `Omit`\<[`ApiPaginationQueryOptions`](#api-apipaginationqueryoptions), `"type"`\> |
+| `queryOptions?` | `Omit`\<[`ApiPaginationQueryOptions`](#api-apipaginationqueryoptions), `"type"`\> |
 
 #### Returns
 
@@ -2758,7 +2650,7 @@ Defined in: [src/decorators/api-paginated-response.decorator.ts:116](https://git
 
 | Parameter | Type |
 | ------ | ------ |
-| `options` | [`ApiPaginationQueryOptions`](#api-apipaginationqueryoptions) |
+| `options?` | [`ApiPaginationQueryOptions`](#api-apipaginationqueryoptions) |
 
 #### Returns
 
@@ -2774,7 +2666,8 @@ Defined in: [src/decorators/api-paginated-response.decorator.ts:116](https://git
 function paginate<T>(
    query,
    delegate,
-   config): Promise<
+   config
+): Promise<
   | Paginated<T>
 | CursorPaginated<T>>;
 ```
@@ -2785,7 +2678,7 @@ Defined in: [src/paginate.ts:30](https://github.com/nestarc/nestjs-pagination/bl
 
 | Type Parameter |
 | ------ |
-| `T` |
+| <a id="api-type-parameter-t-1"></a> `T` |
 
 #### Parameters
 

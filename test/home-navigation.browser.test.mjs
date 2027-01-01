@@ -1,30 +1,8 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-import path from 'node:path'
 import test from 'node:test'
 import { chromium } from 'playwright'
-
-const dist = path.resolve(import.meta.dirname, '../.vitepress/dist')
-const site = 'https://nestarc.test'
-
-async function serveBuild(route) {
-  const { origin, pathname } = new URL(route.request().url())
-  if (origin !== site || route.request().method() !== 'GET') return route.abort()
-  const file = path.join(dist, pathname.endsWith('/') ? pathname + 'index.html'
-    : path.extname(pathname) ? pathname : pathname + '.html')
-  if (!file.startsWith(dist + path.sep)) return route.abort()
-
-  if (/^\/assets\/(ko_)?index\.md\.[^/]+\.lean\.js$/.test(pathname)) {
-    // Pausing module evaluation lets VitePress install its click handler
-    // while Vue still has to mount the server-rendered homepage.
-    const source = await readFile(file, 'utf8')
-    return route.fulfill({
-      contentType: 'text/javascript',
-      body: 'await new Promise(resolve => { window.resumeHome = resolve })\n' + source,
-    })
-  }
-  return route.fulfill({ path: file })
-}
+import { dist, serveBuild, site } from './browser-site.mjs'
 
 async function newPage(t, browser, width) {
   const page = await browser.newPage({ viewport: { width, height: 844 }, serviceWorkers: 'block' })
@@ -36,7 +14,7 @@ async function newPage(t, browser, width) {
     if (/hydration|mismatch/i.test(message.text())) errors.push(message.text())
   })
   t.after(() => assert.deepEqual(errors, []))
-  await page.route('**/*', serveBuild)
+  await page.route('**/*', route => serveBuild(route, true))
   return page
 }
 
@@ -188,7 +166,31 @@ test('the first read leads to a role change lab with recovery and two blocked ou
   }
 })
 
-test('the language menu keeps the Actions task when switching between guides', async t => {
+async function checkLinkContrast(page, scheme, t) {
+  await page.emulateMedia({ colorScheme: scheme })
+  await page.locator(scheme === 'dark' ? 'html.dark' : 'html:not(.dark)').waitFor()
+  const colors = await page.locator('main a[href="/ko/packages/inbox/#tenancy-018"]').first().evaluate(link => {
+    const foreground = getComputedStyle(link).color
+    for (let element = link; element; element = element.parentElement) {
+      const background = getComputedStyle(element).backgroundColor
+      if (background !== 'rgba(0, 0, 0, 0)') return [foreground, background]
+    }
+    throw new Error('Expected an opaque document background')
+  })
+  const [lo, hi] = colors.map(color => {
+    assert.match(color, /^rgb\(\d+, \d+, \d+\)$/)
+    const [r, g, b] = color.match(/\d+/g).map(c => {
+      const s = Number(c) / 255
+      return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
+    })
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+  }).sort((a, b) => a - b)
+  const ratio = (hi + 0.05) / (lo + 0.05)
+  t.diagnostic(`${scheme} document link contrast ${ratio.toFixed(2)}:1 (${colors.join(' on ')})`)
+  assert.ok(ratio >= 4.5)
+}
+
+test('the language menu preserves Actions and FAQ sections and updates navigation labels', async t => {
   const browser = await chromium.launch()
   t.after(() => browser.close())
   for (const width of [390, 1440]) {
@@ -216,11 +218,31 @@ test('the language menu keeps the Actions task when switching between guides', a
       await expectSection(target)
     }
     await switchLanguage('/ko/packages/actions/#first-read')
+    assert.equal(await page.locator('main button.copy').first().getAttribute('title'), '코드 복사')
     await page.locator('main #recover-a-lost-response .header-anchor').click()
     await switchLanguage('/packages/actions/approval#recover-a-lost-response')
     await switchLanguage('/ko/packages/actions/#recover-a-lost-response')
     await page.goto(site + '/ko/packages/actions/#approval-binding')
     await expectSection('/ko/packages/actions/#approval-binding')
     await switchLanguage('/packages/actions/approval#approval-binding')
+
+    const faq = '/faq#which-nestjs-versions-are-supported'
+    await page.goto(site + faq)
+    await expectSection(faq)
+    await switchLanguage('/ko' + faq)
+    const text = async selector => (await page.locator(selector).textContent()).trim()
+    assert.equal(await text('#main-nav-aria-label'), '주 메뉴')
+    assert.equal(await text('.VPSkipLink'), '본문으로 건너뛰기')
+    assert.equal(await page.locator('.VPNavBarHamburger').getAttribute('aria-label'), '모바일 메뉴')
+    const heading = page.locator('main #which-nestjs-versions-are-supported .header-anchor')
+    assert.match(await heading.getAttribute('aria-label'), /항목 링크/)
+    for (const scheme of ['light', 'dark']) {
+      await checkLinkContrast(page, scheme, t)
+      if (process.env.BROWSER_EVIDENCE && (width === 390) === (scheme === 'dark'))
+        await page.screenshot({ path: process.env.BROWSER_EVIDENCE + '/faq-' + width + '.png' })
+    }
+    await switchLanguage(faq)
+    assert.equal(await text('#main-nav-aria-label'), 'Main Navigation')
+    assert.equal(await text('.VPSkipLink'), 'Skip to content')
   }
 })

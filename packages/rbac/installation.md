@@ -5,23 +5,23 @@ description: "Install @nestarc/rbac and register RbacModule with in-memory or Pr
 
 # Installation
 
-Install the package:
+This example starts with a NestJS 11 app. If the app is missing the framework peers, install them before adding RBAC. Keep your HTTP adapter on the same release.
 
 ```bash
-npm install @nestarc/rbac
+npm install --save-exact --strict-peer-deps @nestjs/common@11.2.16 @nestjs/core@11.2.16 reflect-metadata@0.2.2 rxjs@7.8.2
 ```
 
-Install NestJS peer dependencies if your app does not already include them:
+Pin the release used by this guide. Review the [package overview](./) before choosing a newer release.
 
 ```bash
-npm install @nestjs/common @nestjs/core reflect-metadata rxjs
+npm install --save-exact --strict-peer-deps @nestarc/rbac@0.2.2
 ```
 
-For Prisma/PostgreSQL storage, install Prisma in the consuming application:
+For Prisma/PostgreSQL storage on Prisma 6, apply the [Prisma 6.19.3 npm overrides](/guide/prisma-7#existing-prisma-6-projects) to your application before installing.
 
 ```bash
-npm install @prisma/client@^6
-npm install -D prisma@^6
+npm install --save-exact --strict-peer-deps @prisma/client@6.19.3
+npm install --save-dev --save-exact --strict-peer-deps prisma@6.19.3
 ```
 
 RBAC 0.2.2 Prisma storage supports Prisma 5, 6, and 7. Pin client and CLI to matching versions; the commands above retain Prisma 6 client construction. Prisma 7 uses explicit generated output and a matching driver adapter.

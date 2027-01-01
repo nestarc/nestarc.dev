@@ -13,12 +13,14 @@ This walkthrough targets an existing **NestJS 11 CommonJS application** using **
 - Use Node.js `^20.19.0`, `^22.12.0`, or `>=24.0.0` for Prisma 7, within the range supported by your application dependencies.
 - Use an available PostgreSQL database and `psql`. The SQL uses PostgreSQL 9.5+ features; use a supported PostgreSQL release in production.
 - Prisma 5/6 applications may retain their existing generated client; the adapter setup below is specific to Prisma 7.
+- Merge the [Prisma 7.10.1 npm overrides](/guide/prisma-7#install-the-postgresql-adapter) into your application before installation.
 
 ```bash
 node --version
 npm ls @nestjs/common @nestjs/core
-npm install --save-exact @nestarc/webhook@0.13.3 @nestjs/schedule@5.0.1 @prisma/client@7.10.0 @prisma/adapter-pg@7.10.0 pg@8.23.0 dotenv
-npm install --save-dev --save-exact prisma@7.10.0 @types/pg
+npm install --save-exact --strict-peer-deps @nestarc/webhook@0.13.3 @nestjs/schedule@5.0.1 \
+  @prisma/client@7.10.1 @prisma/adapter-pg@7.10.1 pg@8.23.1 dotenv@17.4.1
+npm install --save-dev --save-exact --strict-peer-deps prisma@7.10.1 @types/pg@8.23.1
 ```
 
 The package is pre-1.0; keep exact versions and review release notes before upgrading. Use matching versions of Prisma CLI, client, and adapter. The PostgreSQL adapter and `pg` are required by this Prisma 7 setup.

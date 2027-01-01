@@ -9,23 +9,22 @@ This guide sets up a transactional outbox with NestJS, Prisma and PostgreSQL. If
 
 ## 1. Install the package and peers
 
-Choose the Schedule major for your existing NestJS application:
+For an existing NestJS 11 app with Prisma 7, apply the [Prisma 7.10.1 npm overrides](/guide/prisma-7#install-the-postgresql-adapter) first.
 
 ```bash
-# NestJS 10
-npm install @nestarc/outbox@0.5.0 @nestjs/schedule@4
-# NestJS 11
-npm install @nestarc/outbox@0.5.0 @nestjs/schedule@5
-# NestJS 12
-npm install @nestarc/outbox@0.5.0 @nestjs/schedule@12
+npm install --save-exact --strict-peer-deps @nestarc/outbox@0.5.0 @nestjs/schedule@5.0.1 \
+  @prisma/client@7.10.1 @prisma/adapter-pg@7.10.1 pg@8.23.1
+npm install --save-dev --save-exact --strict-peer-deps prisma@7.10.1
 ```
 
-Run one command and preserve the application's existing Prisma major. NestJS common/core, Schedule, `@prisma/client`, and `reflect-metadata` are peers. Keep the Prisma CLI and client on matching versions. A [complete quick-start application](https://github.com/nestarc/outbox/tree/v0.5.0/examples/quick-start) is shipped in the package for projects that do not have this setup yet.
+NestJS 12 applications should use `@nestjs/schedule@12.0.5` in the first command. Existing NestJS 10 applications use Schedule 4 and should review the [NestJS core advisory](https://github.com/advisories/GHSA-36xv-jgw5-4q75) before deployment. Keep the application's current Prisma major when integrating into a Prisma 5 or 6 project. For those projects, install just Outbox and the corresponding Schedule peer alongside the existing client.
+
+NestJS common/core, Schedule, `@prisma/client`, and `reflect-metadata` are peers. Keep the Prisma CLI and client on matching versions. A [complete quick-start application](https://github.com/nestarc/outbox/tree/v0.5.0/examples/quick-start) is shipped in the package for projects that do not have this setup yet.
 
 The tenant-aware emission example in step 4 uses the authenticated context from `@nestarc/tenancy`. Install and configure it first, or substitute an application-owned context service with an equivalent fail-closed `getCurrentTenantOrThrow()` contract:
 
 ```bash
-npm install @nestarc/tenancy
+npm install --save-exact --strict-peer-deps @nestarc/tenancy@0.18.0
 ```
 
 Outbox 0.5.0 requires Node.js `>=22.0.0` with maintained Node 22/24 lanes. It supports NestJS 10/11/12, Schedule 4/5/12, and Prisma 5/6/7. Pair NestJS 12 with Schedule 12. Webhook currently shares the NestJS 10/11 range. Outbox supports PostgreSQL only. Automated tests use PostgreSQL 16. An older minimum has not been verified. Prisma 7 needs a matching driver adapter and generated client. See [Prisma 7 Setup](/guide/prisma-7).
@@ -34,17 +33,7 @@ Outbox 0.5.0 requires Node.js `>=22.0.0` with maintained Node 22/24 lanes. It su
 Use the [Jobs bridge installation](/packages/jobs/outbox-bridge) with **Outbox 0.4.1** on NestJS 10/11. Jobs 0.4.2 excludes Outbox 0.5.0 from its peer range. Keep conditional retries disabled on that combination.
 :::
 
-PostgreSQL `LISTEN/NOTIFY` wakeups use `pg` as an optional peer dependency. Install it when enabling the built-in notification client:
-
-```bash
-npm install pg
-```
-
-The Prisma 7 PostgreSQL adapter also needs `pg`, even when outbox wakeups are disabled:
-
-```bash
-npm install @prisma/adapter-pg@7 pg
-```
+PostgreSQL `LISTEN/NOTIFY` wakeups use `pg` as an optional peer dependency. The Prisma 7 command above includes `pg` because the PostgreSQL adapter also needs it. On Prisma 5 or 6, add `pg@8.23.1` when enabling the built-in notification client. The optional Tenancy 0.18.0 integration requires Prisma 6 or 7.
 
 Keep `prisma`, `@prisma/client`, and `@prisma/adapter-pg` on matching versions. Follow [Prisma 7 Setup](/guide/prisma-7) to generate the client and construct it with the adapter.
 

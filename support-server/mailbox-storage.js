@@ -1,5 +1,5 @@
 import PostalMime from 'postal-mime'
-import { allowed, cipher, hash, mailConfig, reject, seal, unseal } from './mail-common.js'
+import { allowed, cipher, day, hash, mailConfig, reject, seal, unseal } from './mail-common.js'
 import { normalizeAddress, operatorReplyAddress } from './mail-mime.js'
 
 export const aliases = ['support', 'contact', 'sales', 'billing', 'privacy', 'security']
@@ -64,14 +64,31 @@ export async function reviewMailboxRemoval(env, id) {
     env.SUPPORT_FILES.head(key(id)),
     env.SUPPORT_DB.prepare(`SELECT
       EXISTS (SELECT 1 FROM support_mailbox_messages WHERE id = ?) AS message,
+      EXISTS (SELECT 1 FROM support_mailbox_pending WHERE id = ?) AS pending,
       count(*) AS replies, count(*) FILTER (WHERE status IN ('queued','sending','uncertain')) AS unsettled
-      FROM support_mailbox_replies WHERE message_id = ?`).bind(id, id).first(),
+      FROM support_mailbox_replies WHERE message_id = ?`).bind(id, id, id).first(),
   ])
   if ((object !== null && !Number.isSafeInteger(object?.size)) || ![0, 1].includes(row?.message) ||
-      !Number.isSafeInteger(row.replies) || !Number.isSafeInteger(row.unsettled)) {
+      row.pending !== 0 || !Number.isSafeInteger(row.replies) || !Number.isSafeInteger(row.unsettled)) {
     throw new Error('Incomplete inbox check')
   }
   return { original: object !== null, message: !!row.message, replies: row.replies, unsettled: row.unsettled }
+}
+
+// One read-only page for a private restore or pre-migration inventory. Report
+// only opaque IDs. An untracked object may have been intentionally removed.
+export async function reviewMailboxOriginals(env, cursor) {
+  const page = await env.SUPPORT_FILES.list({ prefix: 'mailbox/', limit: 50, cursor })
+  if (!Array.isArray(page?.objects) || typeof page.truncated !== 'boolean' ||
+      (page.truncated && (!page.cursor || page.cursor === cursor))) throw new Error('Incomplete inbox listing')
+  const ids = page.objects.map(object => /^mailbox\/([a-f0-9]{64})\.eml$/.exec(object.key)?.[1]).filter(Boolean)
+  const { results } = ids.length ? await env.SUPPORT_DB.prepare(`WITH originals(id) AS (VALUES ${ids.map(() => '(?)').join(',')})
+    SELECT id FROM originals o WHERE NOT EXISTS (SELECT 1 FROM support_mailbox_messages WHERE id = o.id)
+    AND NOT EXISTS (SELECT 1 FROM support_mailbox_pending WHERE id = o.id)`).bind(...ids).all() : { results: [] }
+  return {
+    checked: ids.length, unexpectedKeys: page.objects.length - ids.length,
+    untracked: results.map(row => row.id), cursor: page.truncated ? page.cursor : null,
+  }
 }
 
 export async function routeMail(message, env, config, receive) {
@@ -98,9 +115,45 @@ export async function routeMail(message, env, config, receive) {
   const fingerprint = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', raw)))
   const id = await hash(env, 'mailbox-id', [recipient, message.from, fingerprint])
   const metadata = await seal(env, 'mailbox:' + id, { subject, from, canReply })
+  const now = Date.now()
+  const db = env.SUPPORT_DB
+  // Reserve before writing the original. An identical redelivery can finish
+  // an interrupted upload without resetting an already published message.
+  await db.prepare(`INSERT INTO support_mailbox_pending(id,recipient,metadata,received_at,check_at)
+    SELECT ?,?,?,?,? WHERE NOT EXISTS (SELECT 1 FROM support_mailbox_messages WHERE id = ?)
+    ON CONFLICT(id) DO UPDATE SET check_at = excluded.check_at`).bind(id, recipient, metadata, now, now + 300000, id).run()
+  if (!await db.prepare('SELECT 1 FROM support_mailbox_pending WHERE id = ?').bind(id).first()) return
   await storeOriginal(env, id, raw)
-  await env.SUPPORT_DB.prepare(`INSERT INTO support_mailbox_messages(id,recipient,metadata,received_at)
-    VALUES(?,?,?,?) ON CONFLICT(id) DO NOTHING`).bind(id, recipient, metadata, Date.now()).run()
+  await publishOriginal(db, id)
+}
+
+async function publishOriginal(db, id) {
+  await db.batch([
+    db.prepare(`INSERT INTO support_mailbox_messages(id,recipient,metadata,received_at)
+      SELECT id,recipient,metadata,received_at FROM support_mailbox_pending WHERE id = ?
+      ON CONFLICT(id) DO NOTHING`).bind(id),
+    db.prepare('DELETE FROM support_mailbox_pending WHERE id = ?').bind(id),
+  ])
+}
+
+// Recover only known uploads. Never recreate manually removed correspondence
+// merely because a restored bucket also contains an older copy of the object.
+async function reconcileOriginals(env, now) {
+  const db = env.SUPPORT_DB
+  const { results } = await db.prepare(`UPDATE support_mailbox_pending SET check_at = ?
+    WHERE id IN (SELECT id FROM support_mailbox_pending WHERE check_at <= ? ORDER BY check_at LIMIT 5)
+    RETURNING id, received_at`).bind(now + 300000, now).all()
+  for (const { id, received_at } of results) {
+    const object = await env.SUPPORT_FILES.head(key(id))
+    if (object === null) {
+      if (received_at <= now - day) await db.prepare(`DELETE FROM support_mailbox_pending
+        WHERE id = ? AND received_at = ? AND check_at = ?`).bind(id, received_at, now + 300000).run()
+    } else if (Number.isSafeInteger(object?.size) && object.size > 0) {
+      await publishOriginal(db, id)
+    } else {
+      throw new Error('Incomplete inbox check')
+    }
+  }
 }
 
 export async function dispatchMailbox(env, config, deliver) {
@@ -130,4 +183,5 @@ export async function dispatchMailbox(env, config, deliver) {
       text, headers: { 'Auto-Submitted': 'auto-generated' },
     }, claimed, finish, now)
   }
+  await reconcileOriginals(env, now)
 }

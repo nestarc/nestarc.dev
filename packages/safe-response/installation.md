@@ -5,25 +5,20 @@ description: "Match NestJS 10 or 11 to its Swagger peer, register SafeResponseMo
 
 # Install and Configure SafeResponseModule in NestJS {#installation}
 
-Start with the NestJS major already running in your application. The matching Swagger peer is required even if you do not serve an OpenAPI document. Express and Fastify use the same module registration.
+The matching Swagger peer is required even if you do not serve an OpenAPI document. Express and Fastify use the same module registration.
 
 ## Install the package {#installation-1}
 
+For a NestJS 11 project, install Safe Response and Swagger together. Use a maintained Node.js 22 or 24 release.
+
 ```bash
-npm install @nestarc/safe-response@0.16.0
+npm install --save-exact --strict-peer-deps @nestarc/safe-response@0.16.0 @nestjs/swagger@11.4.8 \
+  @nestjs/common@11.2.16 @nestjs/core@11.2.16 rxjs@7.8.2 reflect-metadata@0.2.2
 ```
 
 ### Peer Dependencies
 
-Choose the combination matching your application and keep the NestJS HTTP adapter on the same major as `@nestjs/core`:
-
-```bash
-# NestJS 11: Node.js >=20
-npm install @nestjs/common@^11 @nestjs/core@^11 @nestjs/swagger@^11 rxjs@^7 reflect-metadata@^0.2
-
-# NestJS 10: Node.js >=18
-npm install @nestjs/common@^10 @nestjs/core@^10 @nestjs/swagger@^8 rxjs@^7 reflect-metadata@^0.2
-```
+Keep the HTTP adapter and `@nestjs/testing` on the same release as `@nestjs/core`. The package also declares compatibility with NestJS 10 and Swagger 8. Existing 10.x applications should review the [NestJS core advisory](https://github.com/advisories/GHSA-36xv-jgw5-4q75) and [migrate their framework and adapter together](https://docs.nestjs.com/migration-guide) before using the command above.
 
 `nestjs-i18n` (`^10 || ^11`) and `nestjs-cls` (`^4 || ^5`) are optional peers needed only for their integrations. Configure `I18nModule` before using `i18n: true`; a custom `I18nAdapter` does not require that peer. Context injection needs a configured `ClsModule` and an active CLS context.
 

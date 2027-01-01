@@ -55,9 +55,7 @@ Defined in: [types.ts:94](https://github.com/nestarc/nestjs-rag/blob/95b83393ba3
 
 ###### Overrides
 
-```ts
-Error.constructor
-```
+`Error.constructor`
 
 #### Properties
 
@@ -134,7 +132,8 @@ new RagService(
    pool,
    queue,
    embedder,
-   indexing): RagService;
+   indexing
+): RagService;
 ```
 
 Defined in: [service.ts:16](https://github.com/nestarc/nestjs-rag/blob/95b83393ba326417ee71af7bfea4d79e1a34b3b9/src/service.ts#L16)
@@ -327,7 +326,7 @@ Defined in: [types.ts:74](https://github.com/nestarc/nestjs-rag/blob/95b83393ba3
 ##### attempts?
 
 ```ts
-optional attempts?: number;
+attempts?: number;
 ```
 
 Defined in: [types.ts:79](https://github.com/nestarc/nestjs-rag/blob/95b83393ba326417ee71af7bfea4d79e1a34b3b9/src/types.ts#L79)
@@ -347,7 +346,7 @@ Defined in: [types.ts:77](https://github.com/nestarc/nestjs-rag/blob/95b83393ba3
 ##### prefix?
 
 ```ts
-optional prefix?: string;
+prefix?: string;
 ```
 
 Defined in: [types.ts:78](https://github.com/nestarc/nestjs-rag/blob/95b83393ba326417ee71af7bfea4d79e1a34b3b9/src/types.ts#L78)
@@ -1022,7 +1021,7 @@ Defined in: [types.ts:30](https://github.com/nestarc/nestjs-rag/blob/95b83393ba3
 ##### indexing?
 
 ```ts
-optional indexing?: IndexingOptions;
+indexing?: IndexingOptions;
 ```
 
 Defined in: [types.ts:31](https://github.com/nestarc/nestjs-rag/blob/95b83393ba326417ee71af7bfea4d79e1a34b3b9/src/types.ts#L31)

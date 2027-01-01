@@ -9,12 +9,18 @@ This walkthrough targets published **0.6.0** in an existing NestJS 10/11 applica
 
 ## Install
 
+Apply the [Prisma 7.10.1 npm overrides](/guide/prisma-7#install-the-postgresql-adapter) before installing.
+
 ```bash
-npm install @nestarc/feature-flag@0.6.0 @nestjs/common@^11 @nestjs/core@^11 @prisma/client@^7 @prisma/adapter-pg@^7 pg dotenv class-transformer@^0.5.1 class-validator@^0.15 rxjs@^7 reflect-metadata@^0.2
-npm install --save-dev prisma@^7
+npm install --save-exact --strict-peer-deps @nestarc/feature-flag@0.6.0 @nestjs/common@11.2.16 @nestjs/core@11.2.16 \
+  @prisma/client@7.10.1 @prisma/adapter-pg@7.10.1 pg@8.23.1 dotenv@17.4.1 \
+  class-transformer@0.5.1 class-validator@0.15.1 rxjs@7.8.2 reflect-metadata@0.2.2
+npm install --save-dev --save-exact --strict-peer-deps prisma@7.10.1
 ```
 
-The command uses NestJS 11. For an existing NestJS 10 application, use `@nestjs/common@^10` and `@nestjs/core@^10` instead; keep the platform adapter on the same major. NestJS 12 is outside this release's declared peer range. `@nestjs/platform-express`, TypeScript, and a `start:dev` script are assumed to come from the existing Nest application. Set `DATABASE_URL` in `.env` to your development PostgreSQL database. For production, use your normal migration credentials and a runtime role with the required table permissions.
+The command targets NestJS 11. Existing NestJS 10 applications should review the [NestJS core advisory](https://github.com/advisories/GHSA-36xv-jgw5-4q75) and upgrade the HTTP adapter and framework together first. NestJS 12 is outside this release's declared peer range.
+
+The Nest app provides `@nestjs/platform-express`, TypeScript, and a `start:dev` script. Set `DATABASE_URL` in `.env` to your development PostgreSQL database. For production, use your normal migration credentials and a runtime role with the required table permissions.
 
 Optional integrations can be installed later:
 

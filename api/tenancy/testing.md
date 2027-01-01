@@ -53,7 +53,7 @@ Defined in: [src/testing/test-tenancy.module.ts:35](https://github.com/nestarc/n
 
 | Parameter | Type |
 | ------ | ------ |
-| `options` | [`TestTenancyModuleOptions`](#api-testtenancymoduleoptions) |
+| `options?` | [`TestTenancyModuleOptions`](#api-testtenancymoduleoptions) |
 
 ###### Returns
 
@@ -74,7 +74,7 @@ Defined in: [src/testing/expect-tenant-isolation.ts:3](https://github.com/nestar
 ##### tenantIdField?
 
 ```ts
-optional tenantIdField?: string;
+tenantIdField?: string;
 ```
 
 Defined in: [src/testing/expect-tenant-isolation.ts:5](https://github.com/nestarc/nestjs-tenancy/blob/cc91fb56ec3491e22a5bc6e367b8a2e054de5973/src/testing/expect-tenant-isolation.ts#L5)
@@ -110,7 +110,8 @@ function expectTenantIsolation(
    prismaModel,
    tenantA,
    tenantB,
-options?): Promise<void>;
+   options?
+): Promise<void>;
 ```
 
 Defined in: [src/testing/expect-tenant-isolation.ts:25](https://github.com/nestarc/nestjs-tenancy/blob/cc91fb56ec3491e22a5bc6e367b8a2e054de5973/src/testing/expect-tenant-isolation.ts#L25)
@@ -153,7 +154,8 @@ Error if tenant isolation is violated
 function withTenant<T>(
    tenantId,
    callback,
-context?): Promise<T>;
+   context?
+): Promise<T>;
 ```
 
 Defined in: [src/testing/with-tenant.ts:26](https://github.com/nestarc/nestjs-tenancy/blob/cc91fb56ec3491e22a5bc6e367b8a2e054de5973/src/testing/with-tenant.ts#L26)
@@ -180,7 +182,7 @@ expect(result).toHaveLength(3);
 
 | Type Parameter |
 | ------ |
-| `T` |
+| <a id="api-type-parameter-t"></a> `T` |
 
 #### Parameters
 
@@ -188,7 +190,7 @@ expect(result).toHaveLength(3);
 | ------ | ------ | ------ |
 | `tenantId` | `string` | The tenant ID to set in context |
 | `callback` | () => `T` \| `Promise`\<`T`\> | The async function to execute within the tenant context |
-| `context?` | [`TenancyContext`](index.md#tenancycontext) | Optional TenancyContext instance (uses a new instance by default; works because AsyncLocalStorage is static) |
+| `context?` | [`TenancyContext`](index.md#api-tenancycontext) | Optional TenancyContext instance (uses a new instance by default; works because AsyncLocalStorage is static) |
 
 #### Returns
 

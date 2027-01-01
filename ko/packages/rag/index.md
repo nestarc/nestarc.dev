@@ -11,10 +11,10 @@ description: "@nestarc/rag로 텍스트와 Markdown 문서를 PostgreSQL에 색�
 
 ## 설치와 색인 준비
 
-0.1.1은 NestJS 11과 Node.js `^24.22.3 || >=26.13.1`에서 사용합니다. 기본 제공 BullMQ 연동을 쓰는 경우 NestJS 앱에서 다음과 같이 설치하고 Redis를 준비합니다.
+0.1.1은 NestJS 11과 Node.js `^24.22.3 || >=26.13.1`에서 사용합니다. 기본 제공 BullMQ 연동을 쓰는 경우 [BullMQ의 npm 설정과 반복 작업 주의사항](/packages/jobs/installation#bullmq-dependencies)을 먼저 확인하세요. 이어서 NestJS 앱에 다음 패키지를 설치하고 Redis를 준비합니다.
 
 ```sh
-npm install @nestarc/rag@0.1.1 pg@8 'bullmq@^5.76.2'
+npm install @nestarc/rag@0.1.1 pg@8.23.1 bullmq@5.81.6 --save-exact --strict-peer-deps
 ```
 
 1. PostgreSQL 서버에 pgvector를 설치합니다. 배포 마이그레이션에서 `await migrateRag(migrationPool)`을 호출해 `vector` 확장과 테이블을 생성합니다.

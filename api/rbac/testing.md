@@ -38,7 +38,7 @@ Defined in: [src/testing/test-rbac.module.ts:15](https://github.com/nestarc/rbac
 
 | Parameter | Type |
 | ------ | ------ |
-| `options` | [`TestRbacModuleOptions`](#api-testrbacmoduleoptions) |
+| `options?` | [`TestRbacModuleOptions`](#api-testrbacmoduleoptions) |
 
 ###### Returns
 
@@ -89,7 +89,7 @@ Defined in: [src/testing/rbac-scenario.ts:12](https://github.com/nestarc/rbac/bl
 ##### bindings?
 
 ```ts
-optional bindings?: AssignRoleInput[];
+bindings?: AssignRoleInput[];
 ```
 
 Defined in: [src/testing/rbac-scenario.ts:14](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/testing/rbac-scenario.ts#L14)
@@ -99,7 +99,7 @@ Defined in: [src/testing/rbac-scenario.ts:14](https://github.com/nestarc/rbac/bl
 ##### options?
 
 ```ts
-optional options?: Omit<RbacModuleOptions, "storage">;
+options?: Omit<RbacModuleOptions, "storage">;
 ```
 
 Defined in: [src/testing/rbac-scenario.ts:15](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/testing/rbac-scenario.ts#L15)
@@ -109,7 +109,7 @@ Defined in: [src/testing/rbac-scenario.ts:15](https://github.com/nestarc/rbac/bl
 ##### roles?
 
 ```ts
-optional roles?: CreateRoleInput[];
+roles?: CreateRoleInput[];
 ```
 
 Defined in: [src/testing/rbac-scenario.ts:13](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/testing/rbac-scenario.ts#L13)
@@ -124,7 +124,7 @@ Defined in: [src/testing/test-rbac.module.ts:6](https://github.com/nestarc/rbac/
 
 #### Extends
 
-- `Omit`\<[`RbacModuleOptions`](index.md#rbacmoduleoptions), `"storage"` \| `"subjectResolver"`\>
+- `Omit`\<[`RbacModuleOptions`](index.md#api-rbacmoduleoptions), `"storage"` \| `"subjectResolver"`\>
 
 #### Properties
 
@@ -133,49 +133,49 @@ Defined in: [src/testing/test-rbac.module.ts:6](https://github.com/nestarc/rbac/
 ##### auditLogger?
 
 ```ts
-optional auditLogger?: RbacAuditLogger;
+auditLogger?: RbacAuditLogger;
 ```
 
 Defined in: [src/interfaces/module-options.ts:49](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/module-options.ts#L49)
 
 ###### Inherited from
 
-[`RbacModuleOptions`](index.md#rbacmoduleoptions).[`auditLogger`](index.md#auditlogger)
+[`RbacModuleOptions`](index.md#api-rbacmoduleoptions).[`auditLogger`](index.md#api-auditlogger)
 
 <a id="api-changepublisher"></a>
 
 ##### changePublisher?
 
 ```ts
-optional changePublisher?: RbacPolicyChangePublisher;
+changePublisher?: RbacPolicyChangePublisher;
 ```
 
 Defined in: [src/interfaces/module-options.ts:65](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/module-options.ts#L65)
 
 ###### Inherited from
 
-[`RbacModuleOptions`](index.md#rbacmoduleoptions).[`changePublisher`](index.md#changepublisher)
+[`RbacModuleOptions`](index.md#api-rbacmoduleoptions).[`changePublisher`](index.md#api-changepublisher)
 
 <a id="api-logalloweddecisions"></a>
 
 ##### logAllowedDecisions?
 
 ```ts
-optional logAllowedDecisions?: boolean;
+logAllowedDecisions?: boolean;
 ```
 
 Defined in: [src/interfaces/module-options.ts:63](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/module-options.ts#L63)
 
 ###### Inherited from
 
-[`RbacModuleOptions`](index.md#rbacmoduleoptions).[`logAllowedDecisions`](index.md#logalloweddecisions)
+[`RbacModuleOptions`](index.md#api-rbacmoduleoptions).[`logAllowedDecisions`](index.md#api-logalloweddecisions)
 
 <a id="api-now"></a>
 
 ##### now?
 
 ```ts
-optional now?: () => Date;
+now?: () => Date;
 ```
 
 Defined in: [src/interfaces/module-options.ts:66](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/module-options.ts#L66)
@@ -186,28 +186,28 @@ Defined in: [src/interfaces/module-options.ts:66](https://github.com/nestarc/rba
 
 ###### Inherited from
 
-[`RbacModuleOptions`](index.md#rbacmoduleoptions).[`now`](index.md#now-2)
+[`RbacModuleOptions`](index.md#api-rbacmoduleoptions).[`now`](index.md#api-now-2)
 
 <a id="api-requiremetadata"></a>
 
 ##### requireMetadata?
 
 ```ts
-optional requireMetadata?: boolean;
+requireMetadata?: boolean;
 ```
 
 Defined in: [src/interfaces/module-options.ts:50](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/module-options.ts#L50)
 
 ###### Inherited from
 
-[`RbacModuleOptions`](index.md#rbacmoduleoptions).[`requireMetadata`](index.md#requiremetadata)
+[`RbacModuleOptions`](index.md#api-rbacmoduleoptions).[`requireMetadata`](index.md#api-requiremetadata)
 
 <a id="api-storage-1"></a>
 
 ##### storage?
 
 ```ts
-optional storage?: RbacStorage;
+storage?: RbacStorage;
 ```
 
 Defined in: [src/testing/test-rbac.module.ts:8](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/testing/test-rbac.module.ts#L8)
@@ -217,21 +217,21 @@ Defined in: [src/testing/test-rbac.module.ts:8](https://github.com/nestarc/rbac/
 ##### storageErrors?
 
 ```ts
-optional storageErrors?: "deny" | "throw";
+storageErrors?: "deny" | "throw";
 ```
 
 Defined in: [src/interfaces/module-options.ts:62](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/module-options.ts#L62)
 
 ###### Inherited from
 
-[`RbacModuleOptions`](index.md#rbacmoduleoptions).[`storageErrors`](index.md#storageerrors)
+[`RbacModuleOptions`](index.md#api-rbacmoduleoptions).[`storageErrors`](index.md#api-storageerrors)
 
 <a id="api-subject"></a>
 
 ##### subject?
 
 ```ts
-optional subject?: RbacSubject;
+subject?: RbacSubject;
 ```
 
 Defined in: [src/testing/test-rbac.module.ts:9](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/testing/test-rbac.module.ts#L9)
@@ -241,7 +241,7 @@ Defined in: [src/testing/test-rbac.module.ts:9](https://github.com/nestarc/rbac/
 ##### subjectResolver?
 
 ```ts
-optional subjectResolver?: RbacSubjectResolver;
+subjectResolver?: RbacSubjectResolver;
 ```
 
 Defined in: [src/testing/test-rbac.module.ts:10](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/testing/test-rbac.module.ts#L10)
@@ -251,7 +251,7 @@ Defined in: [src/testing/test-rbac.module.ts:10](https://github.com/nestarc/rbac
 ##### tenant?
 
 ```ts
-optional tenant?: {
+tenant?: {
   allowGlobalRolesInTenant?: boolean;
   requiredByDefault?: boolean;
   resolverMode?: RbacTenantResolverMode;
@@ -263,19 +263,19 @@ Defined in: [src/interfaces/module-options.ts:51](https://github.com/nestarc/rba
 ###### allowGlobalRolesInTenant?
 
 ```ts
-optional allowGlobalRolesInTenant?: boolean;
+allowGlobalRolesInTenant?: boolean;
 ```
 
 ###### requiredByDefault?
 
 ```ts
-optional requiredByDefault?: boolean;
+requiredByDefault?: boolean;
 ```
 
 ###### resolverMode?
 
 ```ts
-optional resolverMode?: RbacTenantResolverMode;
+resolverMode?: RbacTenantResolverMode;
 ```
 
 Controls whether a configured tenantResolver is authoritative.
@@ -283,35 +283,35 @@ Controls whether a configured tenantResolver is authoritative.
 
 ###### Inherited from
 
-[`RbacModuleOptions`](index.md#rbacmoduleoptions).[`tenant`](index.md#tenant-1)
+[`RbacModuleOptions`](index.md#api-rbacmoduleoptions).[`tenant`](index.md#api-tenant-1)
 
 <a id="api-tenantresolver"></a>
 
 ##### tenantResolver?
 
 ```ts
-optional tenantResolver?: RbacTenantResolver;
+tenantResolver?: RbacTenantResolver;
 ```
 
 Defined in: [src/interfaces/module-options.ts:48](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/module-options.ts#L48)
 
 ###### Inherited from
 
-[`RbacModuleOptions`](index.md#rbacmoduleoptions).[`tenantResolver`](index.md#tenantresolver)
+[`RbacModuleOptions`](index.md#api-rbacmoduleoptions).[`tenantResolver`](index.md#api-tenantresolver)
 
 <a id="api-writevalidation"></a>
 
 ##### writeValidation?
 
 ```ts
-optional writeValidation?: RbacWriteValidationOptions;
+writeValidation?: RbacWriteValidationOptions;
 ```
 
 Defined in: [src/interfaces/module-options.ts:64](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/module-options.ts#L64)
 
 ###### Inherited from
 
-[`RbacModuleOptions`](index.md#rbacmoduleoptions).[`writeValidation`](index.md#writevalidation)
+[`RbacModuleOptions`](index.md#api-rbacmoduleoptions).[`writeValidation`](index.md#api-writevalidation)
 
 ## Type Aliases
 
@@ -335,7 +335,7 @@ Defined in: [src/testing/rbac-scenario.ts:23](https://github.com/nestarc/rbac/bl
 | ------ | ------ | ------ |
 | `allowed` | `boolean` | [src/testing/rbac-scenario.ts:24](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/testing/rbac-scenario.ts#L24) |
 | `label?` | `string` | [src/testing/rbac-scenario.ts:26](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/testing/rbac-scenario.ts#L26) |
-| `reason?` | [`RbacServiceDecisionReason`](index.md#rbacservicedecisionreason) | [src/testing/rbac-scenario.ts:25](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/testing/rbac-scenario.ts#L25) |
+| `reason?` | [`RbacServiceDecisionReason`](index.md#api-rbacservicedecisionreason) | [src/testing/rbac-scenario.ts:25](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/testing/rbac-scenario.ts#L25) |
 
 ## Variables
 
@@ -358,7 +358,7 @@ Defined in: [src/testing/subjects.ts:22](https://github.com/nestarc/rbac/blob/7f
 
 #### Returns
 
-[`RbacSubject`](index.md#rbacsubject)
+[`RbacSubject`](index.md#api-rbacsubject)
 
 ***
 
@@ -381,7 +381,7 @@ Defined in: [src/testing/subjects.ts:23](https://github.com/nestarc/rbac/blob/7f
 
 #### Returns
 
-[`RbacSubject`](index.md#rbacsubject)
+[`RbacSubject`](index.md#api-rbacsubject)
 
 ***
 
@@ -404,7 +404,7 @@ Defined in: [src/testing/subjects.ts:21](https://github.com/nestarc/rbac/blob/7f
 
 #### Returns
 
-[`RbacSubject`](index.md#rbacsubject)
+[`RbacSubject`](index.md#api-rbacsubject)
 
 ## Functions
 
@@ -422,7 +422,7 @@ Defined in: [src/testing/rbac-scenario.ts:50](https://github.com/nestarc/rbac/bl
 
 | Parameter | Type |
 | ------ | ------ |
-| `input` | [`RbacScenarioInput`](#api-rbacscenarioinput) |
+| `input?` | [`RbacScenarioInput`](#api-rbacscenarioinput) |
 
 #### Returns
 
@@ -444,12 +444,12 @@ Defined in: [src/testing/expect-rbac-decision.ts:4](https://github.com/nestarc/r
 
 | Parameter | Type |
 | ------ | ------ |
-| `rbac` | [`RbacService`](index.md#rbacservice) |
-| `input` | [`RbacCanInput`](index.md#rbaccaninput) |
+| `rbac` | [`RbacService`](index.md#api-rbacservice) |
+| `input` | [`RbacCanInput`](index.md#api-rbaccaninput) |
 
 #### Returns
 
-`Promise`\<[`RbacServiceDecision`](index.md#rbacservicedecision)\>
+`Promise`\<[`RbacServiceDecision`](index.md#api-rbacservicedecision)\>
 
 ***
 
@@ -461,7 +461,8 @@ Defined in: [src/testing/expect-rbac-decision.ts:4](https://github.com/nestarc/r
 function expectDenied(
    rbac,
    input,
-reason?): Promise<RbacServiceDecision>;
+   reason?
+): Promise<RbacServiceDecision>;
 ```
 
 Defined in: [src/testing/expect-rbac-decision.ts:16](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/testing/expect-rbac-decision.ts#L16)
@@ -470,13 +471,13 @@ Defined in: [src/testing/expect-rbac-decision.ts:16](https://github.com/nestarc/
 
 | Parameter | Type |
 | ------ | ------ |
-| `rbac` | [`RbacService`](index.md#rbacservice) |
-| `input` | [`RbacCanInput`](index.md#rbaccaninput) |
-| `reason?` | [`RbacServiceDecisionReason`](index.md#rbacservicedecisionreason) |
+| `rbac` | [`RbacService`](index.md#api-rbacservice) |
+| `input` | [`RbacCanInput`](index.md#api-rbaccaninput) |
+| `reason?` | [`RbacServiceDecisionReason`](index.md#api-rbacservicedecisionreason) |
 
 #### Returns
 
-`Promise`\<[`RbacServiceDecision`](index.md#rbacservicedecision)\>
+`Promise`\<[`RbacServiceDecision`](index.md#api-rbacservicedecision)\>
 
 ***
 
@@ -488,7 +489,8 @@ Defined in: [src/testing/expect-rbac-decision.ts:16](https://github.com/nestarc/
 function expectDeniedReason(
    rbac,
    input,
-reason): Promise<RbacServiceDecision>;
+   reason
+): Promise<RbacServiceDecision>;
 ```
 
 Defined in: [src/testing/expect-rbac-decision.ts:32](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/testing/expect-rbac-decision.ts#L32)
@@ -497,13 +499,13 @@ Defined in: [src/testing/expect-rbac-decision.ts:32](https://github.com/nestarc/
 
 | Parameter | Type |
 | ------ | ------ |
-| `rbac` | [`RbacService`](index.md#rbacservice) |
-| `input` | [`RbacCanInput`](index.md#rbaccaninput) |
-| `reason` | [`RbacServiceDecisionReason`](index.md#rbacservicedecisionreason) |
+| `rbac` | [`RbacService`](index.md#api-rbacservice) |
+| `input` | [`RbacCanInput`](index.md#api-rbaccaninput) |
+| `reason` | [`RbacServiceDecisionReason`](index.md#api-rbacservicedecisionreason) |
 
 #### Returns
 
-`Promise`\<[`RbacServiceDecision`](index.md#rbacservicedecision)\>
+`Promise`\<[`RbacServiceDecision`](index.md#api-rbacservicedecision)\>
 
 ***
 
@@ -521,12 +523,12 @@ Defined in: [src/testing/rbac-scenario.ts:64](https://github.com/nestarc/rbac/bl
 
 | Parameter | Type |
 | ------ | ------ |
-| `rbac` | [`RbacService`](index.md#rbacservice) |
+| `rbac` | [`RbacService`](index.md#api-rbacservice) |
 | `cases` | [`RbacMatrixCase`](#api-rbacmatrixcase)[] |
 
 #### Returns
 
-`Promise`\<[`RbacServiceDecision`](index.md#rbacservicedecision)[]\>
+`Promise`\<[`RbacServiceDecision`](index.md#api-rbacservicedecision)[]\>
 
 ***
 
@@ -549,7 +551,7 @@ Defined in: [src/testing/subjects.ts:9](https://github.com/nestarc/rbac/blob/7f8
 
 #### Returns
 
-[`RbacSubject`](index.md#rbacsubject)
+[`RbacSubject`](index.md#api-rbacsubject)
 
 ***
 
@@ -572,7 +574,7 @@ Defined in: [src/testing/subjects.ts:15](https://github.com/nestarc/rbac/blob/7f
 
 #### Returns
 
-[`RbacSubject`](index.md#rbacsubject)
+[`RbacSubject`](index.md#api-rbacsubject)
 
 ***
 
@@ -595,4 +597,4 @@ Defined in: [src/testing/subjects.ts:3](https://github.com/nestarc/rbac/blob/7f8
 
 #### Returns
 
-[`RbacSubject`](index.md#rbacsubject)
+[`RbacSubject`](index.md#api-rbacsubject)

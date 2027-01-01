@@ -47,7 +47,8 @@ Defined in: [src/middleware/audit-actor.middleware.ts:24](https://github.com/nes
 use(
    req,
    _res,
-next): Promise<void>;
+   next
+): Promise<void>;
 ```
 
 Defined in: [src/middleware/audit-actor.middleware.ts:29](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/middleware/audit-actor.middleware.ts#L29)
@@ -66,9 +67,7 @@ Defined in: [src/middleware/audit-actor.middleware.ts:29](https://github.com/nes
 
 ###### Implementation of
 
-```ts
-NestMiddleware.use
-```
+`NestMiddleware.use`
 
 ***
 
@@ -192,7 +191,7 @@ Defined in: [src/services/audit-context.ts:15](https://github.com/nestarc/nestjs
 
 | Type Parameter |
 | ------ |
-| `T` |
+| <a id="api-type-parameter-t-1"></a> `T` |
 
 ###### Parameters
 
@@ -219,7 +218,7 @@ Defined in: [src/services/audit-context.ts:19](https://github.com/nestarc/nestjs
 
 | Type Parameter |
 | ------ |
-| `T` |
+| <a id="api-type-parameter-t-2"></a> `T` |
 
 ###### Parameters
 
@@ -296,7 +295,8 @@ A strict manual-input failure. Messages identify fields, never their values.
 new AuditInputError(
    code,
    field,
-   detail): AuditInputError;
+   detail
+): AuditInputError;
 ```
 
 Defined in: [src/services/manual-audit-validation.ts:10](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/services/manual-audit-validation.ts#L10)
@@ -315,9 +315,7 @@ Defined in: [src/services/manual-audit-validation.ts:10](https://github.com/nest
 
 ###### Overrides
 
-```ts
-Error.constructor
-```
+`Error.constructor`
 
 #### Properties
 
@@ -326,16 +324,14 @@ Error.constructor
 ##### cause?
 
 ```ts
-optional cause?: unknown;
+cause?: unknown;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
+Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:24
 
 ###### Inherited from
 
-```ts
-Error.cause
-```
+`Error.cause`
 
 <a id="api-code-1"></a>
 
@@ -365,13 +361,11 @@ Defined in: [src/services/manual-audit-validation.ts:12](https://github.com/nest
 message: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 ###### Inherited from
 
-```ts
-Error.message
-```
+`Error.message`
 
 <a id="api-name"></a>
 
@@ -385,25 +379,21 @@ Defined in: [src/services/manual-audit-validation.ts:8](https://github.com/nesta
 
 ###### Overrides
 
-```ts
-Error.name
-```
+`Error.name`
 
 <a id="api-stack"></a>
 
 ##### stack?
 
 ```ts
-optional stack?: string;
+stack?: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 ###### Inherited from
 
-```ts
-Error.stack
-```
+`Error.stack`
 
 <a id="api-stacktracelimit"></a>
 
@@ -427,9 +417,7 @@ not capture any frames.
 
 ###### Inherited from
 
-```ts
-Error.stackTraceLimit
-```
+`Error.stackTraceLimit`
 
 #### Methods
 
@@ -500,9 +488,7 @@ a();
 
 ###### Inherited from
 
-```ts
-Error.captureStackTrace
-```
+`Error.captureStackTrace`
 
 <a id="api-preparestacktrace"></a>
 
@@ -531,9 +517,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 ###### Inherited from
 
-```ts
-Error.prepareStackTrace
-```
+`Error.prepareStackTrace`
 
 ***
 
@@ -596,9 +580,7 @@ Method to implement a custom interceptor.
 
 ###### Implementation of
 
-```ts
-NestInterceptor.intercept
-```
+`NestInterceptor.intercept`
 
 ***
 
@@ -658,9 +640,7 @@ Defined in: [src/audit-log.module.ts:28](https://github.com/nestarc/nestjs-audit
 
 ###### Implementation of
 
-```ts
-NestModule.configure
-```
+`NestModule.configure`
 
 <a id="api-forroot"></a>
 
@@ -769,7 +749,7 @@ Defined in: [src/services/audit.service.ts:417](https://github.com/nestarc/nestj
 | Parameter | Type |
 | ------ | ------ |
 | `id` | `string` |
-| `options` | [`AuditGetByIdOptions`](#api-auditgetbyidoptions) |
+| `options?` | [`AuditGetByIdOptions`](#api-auditgetbyidoptions) |
 
 ###### Returns
 
@@ -878,7 +858,8 @@ Defined in: [src/services/audit.service.ts:424](https://github.com/nestarc/nestj
 withManualTransaction<TClient, TResult>(
    client,
    callback,
-options?): Promise<TResult>;
+   options?
+): Promise<TResult>;
 ```
 
 Defined in: [src/services/audit.service.ts:193](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/services/audit.service.ts#L193)
@@ -889,8 +870,8 @@ Own a transaction and supply a writer that cannot fall back to the base client.
 
 | Type Parameter |
 | ------ |
-| `TClient` *extends* [`ManualAuditTransactionHost`](#api-manualaudittransactionhost) |
-| `TResult` |
+| <a id="api-type-parameter-tclient"></a> `TClient` *extends* [`ManualAuditTransactionHost`](#api-manualaudittransactionhost) |
+| <a id="api-type-parameter-tresult"></a> `TResult` |
 
 ###### Parameters
 
@@ -945,9 +926,7 @@ Defined in: [src/stream/audit-stream.ts:84](https://github.com/nestarc/nestjs-au
 
 ###### Overrides
 
-```ts
-Error.constructor
-```
+`Error.constructor`
 
 #### Properties
 
@@ -956,16 +935,14 @@ Error.constructor
 ##### cause?
 
 ```ts
-optional cause?: unknown;
+cause?: unknown;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
+Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:24
 
 ###### Inherited from
 
-```ts
-Error.cause
-```
+`Error.cause`
 
 <a id="api-message-1"></a>
 
@@ -975,13 +952,11 @@ Error.cause
 message: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 ###### Inherited from
 
-```ts
-Error.message
-```
+`Error.message`
 
 <a id="api-name-1"></a>
 
@@ -991,20 +966,18 @@ Error.message
 name: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1074
 
 ###### Inherited from
 
-```ts
-Error.name
-```
+`Error.name`
 
 <a id="api-retryafterms"></a>
 
 ##### retryAfterMs?
 
 ```ts
-readonly optional retryAfterMs?: number;
+readonly retryAfterMs?: number;
 ```
 
 Defined in: [src/stream/audit-stream.ts:82](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/stream/audit-stream.ts#L82)
@@ -1014,16 +987,14 @@ Defined in: [src/stream/audit-stream.ts:82](https://github.com/nestarc/nestjs-au
 ##### stack?
 
 ```ts
-optional stack?: string;
+stack?: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 ###### Inherited from
 
-```ts
-Error.stack
-```
+`Error.stack`
 
 <a id="api-stacktracelimit-1"></a>
 
@@ -1047,16 +1018,14 @@ not capture any frames.
 
 ###### Inherited from
 
-```ts
-Error.stackTraceLimit
-```
+`Error.stackTraceLimit`
 
 <a id="api-status-1"></a>
 
 ##### status?
 
 ```ts
-readonly optional status?: number;
+readonly status?: number;
 ```
 
 Defined in: [src/stream/audit-stream.ts:81](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/stream/audit-stream.ts#L81)
@@ -1140,9 +1109,7 @@ a();
 
 ###### Inherited from
 
-```ts
-Error.captureStackTrace
-```
+`Error.captureStackTrace`
 
 <a id="api-preparestacktrace-1"></a>
 
@@ -1171,9 +1138,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 ###### Inherited from
 
-```ts
-Error.prepareStackTrace
-```
+`Error.prepareStackTrace`
 
 ***
 
@@ -1222,7 +1187,7 @@ Defined in: [src/stream/audit-stream.ts:112](https://github.com/nestarc/nestjs-a
 
 | Parameter | Type |
 | ------ | ------ |
-| `input` | \{ `signal?`: `AbortSignal`; \} |
+| `input?` | \{ `signal?`: `AbortSignal`; \} |
 | `input.signal?` | `AbortSignal` |
 
 ###### Returns
@@ -1608,7 +1573,7 @@ Defined in: [src/interfaces/actor.interface.ts:2](https://github.com/nestarc/nes
 ##### ip?
 
 ```ts
-optional ip?: string;
+ip?: string;
 ```
 
 Defined in: [src/interfaces/actor.interface.ts:4](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/actor.interface.ts#L4)
@@ -1689,7 +1654,7 @@ Defined in: [src/define-audit-config.ts:58](https://github.com/nestarc/nestjs-au
 
 | Type Parameter | Default type |
 | ------ | ------ |
-| `T` *extends* [`AuditExtensionOptions`](#api-auditextensionoptions) \| `undefined` | [`AuditExtensionOptions`](#api-auditextensionoptions) \| `undefined` |
+| <a id="api-type-parameter-t"></a> `T` *extends* [`AuditExtensionOptions`](#api-auditextensionoptions) \| `undefined` | [`AuditExtensionOptions`](#api-auditextensionoptions) \| `undefined` |
 
 #### Properties
 
@@ -1748,7 +1713,7 @@ Defined in: [src/services/audit-context.ts:4](https://github.com/nestarc/nestjs-
 ##### actionOverride?
 
 ```ts
-optional actionOverride?: string;
+actionOverride?: string;
 ```
 
 Defined in: [src/services/audit-context.ts:7](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/services/audit-context.ts#L7)
@@ -1768,7 +1733,7 @@ Defined in: [src/services/audit-context.ts:5](https://github.com/nestarc/nestjs-
 ##### metadata?
 
 ```ts
-optional metadata?: Record<string, unknown>;
+metadata?: Record<string, unknown>;
 ```
 
 Defined in: [src/services/audit-context.ts:8](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/services/audit-context.ts#L8)
@@ -1788,7 +1753,7 @@ Defined in: [src/services/audit-context.ts:6](https://github.com/nestarc/nestjs-
 ##### reason?
 
 ```ts
-optional reason?: string;
+reason?: string;
 ```
 
 Defined in: [src/services/audit-context.ts:9](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/services/audit-context.ts#L9)
@@ -1808,7 +1773,7 @@ Defined in: [src/prisma/audit-extension/audit-types.ts:46](https://github.com/ne
 ##### primaryKeyColumn?
 
 ```ts
-optional primaryKeyColumn?: string;
+primaryKeyColumn?: string;
 ```
 
 Defined in: [src/prisma/audit-extension/audit-types.ts:52](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/prisma/audit-extension/audit-types.ts#L52)
@@ -1820,7 +1785,7 @@ Database column for the configured logical primary key field.
 ##### schema?
 
 ```ts
-optional schema?: string;
+schema?: string;
 ```
 
 Defined in: [src/prisma/audit-extension/audit-types.ts:50](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/prisma/audit-extension/audit-types.ts#L50)
@@ -1965,7 +1930,7 @@ Defined in: [src/delivery/audit-delivery.ts:19](https://github.com/nestarc/nestj
 ##### source
 
 ```ts
-readonly source: "auto" | "manual";
+readonly source: "manual" | "auto";
 ```
 
 Defined in: [src/delivery/audit-delivery.ts:27](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/delivery/audit-delivery.ts#L27)
@@ -2038,7 +2003,7 @@ Defined in: [src/delivery/audit-delivery.ts:7](https://github.com/nestarc/nestjs
 ##### $executeRawUnsafe()?
 
 ```ts
-optional $executeRawUnsafe(query, ...values): Promise<number>;
+$executeRawUnsafe?(query, ...values): Promise<number>;
 ```
 
 Defined in: [src/delivery/audit-delivery.ts:8](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/delivery/audit-delivery.ts#L8)
@@ -2068,7 +2033,7 @@ Defined in: [src/delivery/audit-delivery.ts:9](https://github.com/nestarc/nestjs
 
 | Type Parameter | Default type |
 | ------ | ------ |
-| `T` | `unknown` |
+| <a id="api-type-parameter-t-3"></a> `T` | `unknown` |
 
 ###### Parameters
 
@@ -2086,7 +2051,7 @@ Defined in: [src/delivery/audit-delivery.ts:9](https://github.com/nestarc/nestjs
 ##### $queryRawUnsafe()?
 
 ```ts
-optional $queryRawUnsafe<T>(query, ...values): Promise<T>;
+$queryRawUnsafe?<T>(query, ...values): Promise<T>;
 ```
 
 Defined in: [src/delivery/audit-delivery.ts:10](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/delivery/audit-delivery.ts#L10)
@@ -2095,7 +2060,7 @@ Defined in: [src/delivery/audit-delivery.ts:10](https://github.com/nestarc/nestj
 
 | Type Parameter | Default type |
 | ------ | ------ |
-| `T` | `unknown` |
+| <a id="api-type-parameter-t-4"></a> `T` | `unknown` |
 
 ###### Parameters
 
@@ -2218,7 +2183,7 @@ Defined in: [src/interfaces/audit-entry.interface.ts:13](https://github.com/nest
 ##### source
 
 ```ts
-source: "auto" | "manual";
+source: "manual" | "auto";
 ```
 
 Defined in: [src/interfaces/audit-entry.interface.ts:10](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-entry.interface.ts#L10)
@@ -2268,7 +2233,7 @@ Defined in: [src/interfaces/audit-shared-options.interface.ts:31](https://github
 ##### action?
 
 ```ts
-optional action?: string;
+action?: string;
 ```
 
 Defined in: [src/interfaces/audit-shared-options.interface.ts:38](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-shared-options.interface.ts#L38)
@@ -2278,7 +2243,7 @@ Defined in: [src/interfaces/audit-shared-options.interface.ts:38](https://github
 ##### code?
 
 ```ts
-optional code?: AuditErrorCode;
+code?: AuditErrorCode;
 ```
 
 Defined in: [src/interfaces/audit-shared-options.interface.ts:33](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-shared-options.interface.ts#L33)
@@ -2288,7 +2253,7 @@ Defined in: [src/interfaces/audit-shared-options.interface.ts:33](https://github
 ##### durationMs?
 
 ```ts
-optional durationMs?: number;
+durationMs?: number;
 ```
 
 Defined in: [src/interfaces/audit-shared-options.interface.ts:35](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-shared-options.interface.ts#L35)
@@ -2298,7 +2263,7 @@ Defined in: [src/interfaces/audit-shared-options.interface.ts:35](https://github
 ##### model?
 
 ```ts
-optional model?: string;
+model?: string;
 ```
 
 Defined in: [src/interfaces/audit-shared-options.interface.ts:36](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-shared-options.interface.ts#L36)
@@ -2308,7 +2273,7 @@ Defined in: [src/interfaces/audit-shared-options.interface.ts:36](https://github
 ##### operation?
 
 ```ts
-optional operation?: string;
+operation?: string;
 ```
 
 Defined in: [src/interfaces/audit-shared-options.interface.ts:37](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-shared-options.interface.ts#L37)
@@ -2328,7 +2293,7 @@ Defined in: [src/interfaces/audit-shared-options.interface.ts:32](https://github
 ##### provider?
 
 ```ts
-optional provider?: AuditDatabaseProvider;
+provider?: AuditDatabaseProvider;
 ```
 
 Defined in: [src/interfaces/audit-shared-options.interface.ts:34](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-shared-options.interface.ts#L34)
@@ -2338,7 +2303,7 @@ Defined in: [src/interfaces/audit-shared-options.interface.ts:34](https://github
 ##### targetId?
 
 ```ts
-optional targetId?: string | null;
+targetId?: string | null;
 ```
 
 Defined in: [src/interfaces/audit-shared-options.interface.ts:39](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-shared-options.interface.ts#L39)
@@ -2348,7 +2313,7 @@ Defined in: [src/interfaces/audit-shared-options.interface.ts:39](https://github
 ##### tenantId?
 
 ```ts
-optional tenantId?: string | null;
+tenantId?: string | null;
 ```
 
 Defined in: [src/interfaces/audit-shared-options.interface.ts:40](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-shared-options.interface.ts#L40)
@@ -2376,7 +2341,7 @@ call sites or use defineAuditConfig() when both paths should share behavior.
 ##### actorRequired?
 
 ```ts
-optional actorRequired?: boolean;
+actorRequired?: boolean;
 ```
 
 Defined in: [src/interfaces/audit-shared-options.interface.ts:71](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-shared-options.interface.ts#L71)
@@ -2392,7 +2357,7 @@ Require a non-blank string actor ID for audit writes. Defaults to false.
 ##### batchOverflow?
 
 ```ts
-optional batchOverflow?: AuditBatchOverflow;
+batchOverflow?: AuditBatchOverflow;
 ```
 
 Defined in: [src/prisma/audit-extension/audit-types.ts:81](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/prisma/audit-extension/audit-types.ts#L81)
@@ -2418,7 +2383,7 @@ Defined in: [src/prisma/audit-extension/audit-types.ts:60](https://github.com/ne
 ##### databaseMapping?
 
 ```ts
-optional databaseMapping?: Record<string, AuditDatabaseMapping>;
+databaseMapping?: Record<string, AuditDatabaseMapping>;
 ```
 
 Defined in: [src/prisma/audit-extension/audit-types.ts:72](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/prisma/audit-extension/audit-types.ts#L72)
@@ -2432,7 +2397,7 @@ not expose public DMMF mapping metadata.
 ##### delivery?
 
 ```ts
-optional delivery?: AuditDeliveryAdapter;
+delivery?: AuditDeliveryAdapter;
 ```
 
 Defined in: [src/interfaces/audit-shared-options.interface.ts:69](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-shared-options.interface.ts#L69)
@@ -2450,7 +2415,7 @@ external writes, best-effort tracking and SQL Server are unsupported.
 ##### ignoredModels?
 
 ```ts
-optional ignoredModels?: string[];
+ignoredModels?: string[];
 ```
 
 Defined in: [src/prisma/audit-extension/audit-types.ts:62](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/prisma/audit-extension/audit-types.ts#L62)
@@ -2460,7 +2425,7 @@ Defined in: [src/prisma/audit-extension/audit-types.ts:62](https://github.com/ne
 ##### ignoreTimestampOnlyUpdates?
 
 ```ts
-optional ignoreTimestampOnlyUpdates?: boolean;
+ignoreTimestampOnlyUpdates?: boolean;
 ```
 
 Defined in: [src/prisma/audit-extension/audit-types.ts:83](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/prisma/audit-extension/audit-types.ts#L83)
@@ -2470,7 +2435,7 @@ Defined in: [src/prisma/audit-extension/audit-types.ts:83](https://github.com/ne
 ##### logFailures?
 
 ```ts
-optional logFailures?: boolean;
+logFailures?: boolean;
 ```
 
 Defined in: [src/prisma/audit-extension/audit-types.ts:82](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/prisma/audit-extension/audit-types.ts#L82)
@@ -2480,7 +2445,7 @@ Defined in: [src/prisma/audit-extension/audit-types.ts:82](https://github.com/ne
 ##### logger?
 
 ```ts
-optional logger?: AuditLogger;
+logger?: AuditLogger;
 ```
 
 Defined in: [src/interfaces/audit-shared-options.interface.ts:76](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-shared-options.interface.ts#L76)
@@ -2494,7 +2459,7 @@ Defined in: [src/interfaces/audit-shared-options.interface.ts:76](https://github
 ##### maxBatchRecords?
 
 ```ts
-optional maxBatchRecords?: number;
+maxBatchRecords?: number;
 ```
 
 Defined in: [src/prisma/audit-extension/audit-types.ts:76](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/prisma/audit-extension/audit-types.ts#L76)
@@ -2506,7 +2471,7 @@ Maximum records that deleteMany may audit individually. Defaults to 1000.
 ##### onAuditError?
 
 ```ts
-optional onAuditError?: (error, ctx) => unknown;
+onAuditError?: (error, ctx) => unknown;
 ```
 
 Defined in: [src/interfaces/audit-shared-options.interface.ts:75](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-shared-options.interface.ts#L75)
@@ -2533,7 +2498,7 @@ Return values are ignored; returned thenable rejections are safely observed.
 ##### primaryKey?
 
 ```ts
-optional primaryKey?: Record<string, string>;
+primaryKey?: Record<string, string>;
 ```
 
 Defined in: [src/prisma/audit-extension/audit-types.ts:66](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/prisma/audit-extension/audit-types.ts#L66)
@@ -2545,7 +2510,7 @@ Map of model name to primary key field name. Defaults to 'id'.
 ##### prismaModule?
 
 ```ts
-optional prismaModule?: PrismaModuleLike;
+prismaModule?: PrismaModuleLike;
 ```
 
 Defined in: [src/prisma/audit-extension/audit-types.ts:84](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/prisma/audit-extension/audit-types.ts#L84)
@@ -2555,7 +2520,7 @@ Defined in: [src/prisma/audit-extension/audit-types.ts:84](https://github.com/ne
 ##### provider?
 
 ```ts
-optional provider?: AuditDatabaseProvider;
+provider?: AuditDatabaseProvider;
 ```
 
 Defined in: [src/interfaces/audit-shared-options.interface.ts:62](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-shared-options.interface.ts#L62)
@@ -2571,7 +2536,7 @@ Defaults to PostgreSQL. SQL Server currently supports manual logging only.
 ##### sensitiveFields?
 
 ```ts
-optional sensitiveFields?: string[];
+sensitiveFields?: string[];
 ```
 
 Defined in: [src/prisma/audit-extension/audit-types.ts:63](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/prisma/audit-extension/audit-types.ts#L63)
@@ -2581,7 +2546,7 @@ Defined in: [src/prisma/audit-extension/audit-types.ts:63](https://github.com/ne
 ##### sensitiveFieldsByModel?
 
 ```ts
-optional sensitiveFieldsByModel?: Record<string, string[]>;
+sensitiveFieldsByModel?: Record<string, string[]>;
 ```
 
 Defined in: [src/prisma/audit-extension/audit-types.ts:64](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/prisma/audit-extension/audit-types.ts#L64)
@@ -2591,7 +2556,7 @@ Defined in: [src/prisma/audit-extension/audit-types.ts:64](https://github.com/ne
 ##### tableName?
 
 ```ts
-optional tableName?: string;
+tableName?: string;
 ```
 
 Defined in: [src/interfaces/audit-shared-options.interface.ts:63](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-shared-options.interface.ts#L63)
@@ -2605,7 +2570,7 @@ Defined in: [src/interfaces/audit-shared-options.interface.ts:63](https://github
 ##### tenantRequired?
 
 ```ts
-optional tenantRequired?: boolean;
+tenantRequired?: boolean;
 ```
 
 Defined in: [src/interfaces/audit-shared-options.interface.ts:72](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-shared-options.interface.ts#L72)
@@ -2619,7 +2584,7 @@ Defined in: [src/interfaces/audit-shared-options.interface.ts:72](https://github
 ##### tenantResolver?
 
 ```ts
-optional tenantResolver?: () => string | null;
+tenantResolver?: () => string | null;
 ```
 
 Defined in: [src/interfaces/audit-shared-options.interface.ts:73](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-shared-options.interface.ts#L73)
@@ -2637,7 +2602,7 @@ Defined in: [src/interfaces/audit-shared-options.interface.ts:73](https://github
 ##### trackedModels?
 
 ```ts
-optional trackedModels?: string[];
+trackedModels?: string[];
 ```
 
 Defined in: [src/prisma/audit-extension/audit-types.ts:61](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/prisma/audit-extension/audit-types.ts#L61)
@@ -2657,7 +2622,7 @@ Defined in: [src/interfaces/audit-entry.interface.ts:42](https://github.com/nest
 ##### allTenants?
 
 ```ts
-optional allTenants?: boolean;
+allTenants?: boolean;
 ```
 
 Defined in: [src/interfaces/audit-entry.interface.ts:44](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-entry.interface.ts#L44)
@@ -2667,7 +2632,7 @@ Defined in: [src/interfaces/audit-entry.interface.ts:44](https://github.com/nest
 ##### tenantId?
 
 ```ts
-optional tenantId?: string;
+tenantId?: string;
 ```
 
 Defined in: [src/interfaces/audit-entry.interface.ts:43](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-entry.interface.ts#L43)
@@ -2699,7 +2664,7 @@ Deterministic lifecycle action, for example `User.softDeleted`.
 ##### metadata?
 
 ```ts
-optional metadata?: Record<string, unknown>;
+metadata?: Record<string, unknown>;
 ```
 
 Defined in: [src/prisma/audit-extension/audit-types.ts:41](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/prisma/audit-extension/audit-types.ts#L41)
@@ -2711,7 +2676,7 @@ Metadata merged into the ambient audit context for this mutation.
 ##### suppressOuterOperation?
 
 ```ts
-optional suppressOuterOperation?: {
+suppressOuterOperation?: {
   model: string;
   operation: "delete" | "deleteMany";
 };
@@ -2804,11 +2769,11 @@ Defined in: [src/interfaces/audit-log-options.interface.ts:35](https://github.co
 ##### imports?
 
 ```ts
-optional imports?: (
-  | DynamicModule
+imports?: (
   | Type<any>
-  | Promise<DynamicModule>
-  | ForwardReference<any>)[];
+  | ForwardReference<any>
+  | DynamicModule
+  | Promise<DynamicModule>)[];
 ```
 
 Defined in: node\_modules/@nestjs/common/interfaces/modules/module-metadata.interface.d.ts:18
@@ -2818,16 +2783,14 @@ required in this module.
 
 ###### Inherited from
 
-```ts
-Pick.imports
-```
+`Pick.imports`
 
 <a id="api-inject"></a>
 
 ##### inject?
 
 ```ts
-optional inject?: any[];
+inject?: any[];
 ```
 
 Defined in: [src/interfaces/audit-log-options.interface.ts:40](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-log-options.interface.ts#L40)
@@ -2878,7 +2841,7 @@ call sites or use defineAuditConfig() when both paths should share behavior.
 ##### actorExtractionStage?
 
 ```ts
-optional actorExtractionStage?: "middleware" | "interceptor";
+actorExtractionStage?: "middleware" | "interceptor";
 ```
 
 Defined in: [src/interfaces/audit-log-options.interface.ts:19](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-log-options.interface.ts#L19)
@@ -2903,7 +2866,7 @@ Defined in: [src/interfaces/audit-log-options.interface.ts:12](https://github.co
 ##### actorRequired?
 
 ```ts
-optional actorRequired?: boolean;
+actorRequired?: boolean;
 ```
 
 Defined in: [src/interfaces/audit-shared-options.interface.ts:71](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-shared-options.interface.ts#L71)
@@ -2919,7 +2882,7 @@ Require a non-blank string actor ID for audit writes. Defaults to false.
 ##### correlationIdGetter?
 
 ```ts
-optional correlationIdGetter?: (req) => string | undefined;
+correlationIdGetter?: (req) => string | undefined;
 ```
 
 Defined in: [src/interfaces/audit-log-options.interface.ts:26](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-log-options.interface.ts#L26)
@@ -2939,7 +2902,7 @@ Defined in: [src/interfaces/audit-log-options.interface.ts:26](https://github.co
 ##### correlationIdHeader?
 
 ```ts
-optional correlationIdHeader?: string;
+correlationIdHeader?: string;
 ```
 
 Defined in: [src/interfaces/audit-log-options.interface.ts:25](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-log-options.interface.ts#L25)
@@ -2949,7 +2912,7 @@ Defined in: [src/interfaces/audit-log-options.interface.ts:25](https://github.co
 ##### delivery?
 
 ```ts
-optional delivery?: AuditDeliveryAdapter;
+delivery?: AuditDeliveryAdapter;
 ```
 
 Defined in: [src/interfaces/audit-shared-options.interface.ts:69](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-shared-options.interface.ts#L69)
@@ -2967,7 +2930,7 @@ external writes, best-effort tracking and SQL Server are unsupported.
 ##### excludeRoutes?
 
 ```ts
-optional excludeRoutes?: RouteInfo[];
+excludeRoutes?: RouteInfo[];
 ```
 
 Defined in: [src/interfaces/audit-log-options.interface.ts:23](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-log-options.interface.ts#L23)
@@ -2977,7 +2940,7 @@ Defined in: [src/interfaces/audit-log-options.interface.ts:23](https://github.co
 ##### logger?
 
 ```ts
-optional logger?: AuditLogger;
+logger?: AuditLogger;
 ```
 
 Defined in: [src/interfaces/audit-shared-options.interface.ts:76](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-shared-options.interface.ts#L76)
@@ -2991,7 +2954,7 @@ Defined in: [src/interfaces/audit-shared-options.interface.ts:76](https://github
 ##### maxMetadataBytes?
 
 ```ts
-optional maxMetadataBytes?: number;
+maxMetadataBytes?: number;
 ```
 
 Defined in: [src/interfaces/audit-log-options.interface.ts:30](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-log-options.interface.ts#L30)
@@ -3003,7 +2966,7 @@ Maximum UTF-8 bytes of serialized, redacted manual metadata; never truncates.
 ##### onAuditError?
 
 ```ts
-optional onAuditError?: (error, ctx) => unknown;
+onAuditError?: (error, ctx) => unknown;
 ```
 
 Defined in: [src/interfaces/audit-shared-options.interface.ts:75](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-shared-options.interface.ts#L75)
@@ -3030,7 +2993,7 @@ Return values are ignored; returned thenable rejections are safely observed.
 ##### onAuditOperation?
 
 ```ts
-optional onAuditOperation?: (event) => unknown;
+onAuditOperation?: (event) => unknown;
 ```
 
 Defined in: [src/interfaces/audit-log-options.interface.ts:32](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-log-options.interface.ts#L32)
@@ -3062,7 +3025,7 @@ Defined in: [src/interfaces/audit-log-options.interface.ts:11](https://github.co
 ##### prismaModule?
 
 ```ts
-optional prismaModule?: PrismaModuleLike;
+prismaModule?: PrismaModuleLike;
 ```
 
 Defined in: [src/interfaces/audit-log-options.interface.ts:20](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-log-options.interface.ts#L20)
@@ -3072,7 +3035,7 @@ Defined in: [src/interfaces/audit-log-options.interface.ts:20](https://github.co
 ##### provider?
 
 ```ts
-optional provider?: AuditDatabaseProvider;
+provider?: AuditDatabaseProvider;
 ```
 
 Defined in: [src/interfaces/audit-shared-options.interface.ts:62](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-shared-options.interface.ts#L62)
@@ -3088,7 +3051,7 @@ Defaults to PostgreSQL. SQL Server currently supports manual logging only.
 ##### registerGlobalInterceptor?
 
 ```ts
-optional registerGlobalInterceptor?: boolean;
+registerGlobalInterceptor?: boolean;
 ```
 
 Defined in: [src/interfaces/audit-log-options.interface.ts:24](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-log-options.interface.ts#L24)
@@ -3098,7 +3061,7 @@ Defined in: [src/interfaces/audit-log-options.interface.ts:24](https://github.co
 ##### sensitiveFields?
 
 ```ts
-optional sensitiveFields?: string[];
+sensitiveFields?: string[];
 ```
 
 Defined in: [src/interfaces/audit-log-options.interface.ts:21](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-log-options.interface.ts#L21)
@@ -3108,7 +3071,7 @@ Defined in: [src/interfaces/audit-log-options.interface.ts:21](https://github.co
 ##### sensitiveFieldsByModel?
 
 ```ts
-optional sensitiveFieldsByModel?: Record<string, string[]>;
+sensitiveFieldsByModel?: Record<string, string[]>;
 ```
 
 Defined in: [src/interfaces/audit-log-options.interface.ts:22](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-log-options.interface.ts#L22)
@@ -3118,7 +3081,7 @@ Defined in: [src/interfaces/audit-log-options.interface.ts:22](https://github.co
 ##### strictManualValidation?
 
 ```ts
-optional strictManualValidation?: boolean;
+strictManualValidation?: boolean;
 ```
 
 Defined in: [src/interfaces/audit-log-options.interface.ts:28](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-log-options.interface.ts#L28)
@@ -3130,7 +3093,7 @@ Opt-in validation of manual event fields, identities and lossless JSON inputs.
 ##### tableName?
 
 ```ts
-optional tableName?: string;
+tableName?: string;
 ```
 
 Defined in: [src/interfaces/audit-shared-options.interface.ts:63](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-shared-options.interface.ts#L63)
@@ -3144,7 +3107,7 @@ Defined in: [src/interfaces/audit-shared-options.interface.ts:63](https://github
 ##### tenantRequired?
 
 ```ts
-optional tenantRequired?: boolean;
+tenantRequired?: boolean;
 ```
 
 Defined in: [src/interfaces/audit-shared-options.interface.ts:72](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-shared-options.interface.ts#L72)
@@ -3158,7 +3121,7 @@ Defined in: [src/interfaces/audit-shared-options.interface.ts:72](https://github
 ##### tenantResolver?
 
 ```ts
-optional tenantResolver?: () => string | null;
+tenantResolver?: () => string | null;
 ```
 
 Defined in: [src/interfaces/audit-shared-options.interface.ts:73](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-shared-options.interface.ts#L73)
@@ -3278,7 +3241,7 @@ No event payload, identifiers or raw errors are included in operation telemetry.
 ##### code?
 
 ```ts
-readonly optional code?: AuditErrorCode;
+readonly code?: AuditErrorCode;
 ```
 
 Defined in: [src/interfaces/audit-shared-options.interface.ts:52](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-shared-options.interface.ts#L52)
@@ -3308,7 +3271,7 @@ Defined in: [src/interfaces/audit-shared-options.interface.ts:46](https://github
 ##### phase?
 
 ```ts
-readonly optional phase?: AuditErrorPhase;
+readonly phase?: AuditErrorPhase;
 ```
 
 Defined in: [src/interfaces/audit-shared-options.interface.ts:51](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-shared-options.interface.ts#L51)
@@ -3365,7 +3328,8 @@ Compatible with an application's @nestarc/outbox OutboxEmitter instance.
 emit(
    tx,
    event,
-options): Promise<void>;
+   options
+): Promise<void>;
 ```
 
 Defined in: [src/delivery/outbox-audit-delivery.ts:26](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/delivery/outbox-audit-delivery.ts#L26)
@@ -3437,7 +3401,7 @@ Defined in: [src/services/audit.service.ts:41](https://github.com/nestarc/nestjs
 ##### client?
 
 ```ts
-optional client?: any;
+client?: any;
 ```
 
 Defined in: [src/services/audit.service.ts:45](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/services/audit.service.ts#L45)
@@ -3447,7 +3411,7 @@ Defined in: [src/services/audit.service.ts:45](https://github.com/nestarc/nestjs
 ##### dryRun?
 
 ```ts
-optional dryRun?: boolean;
+dryRun?: boolean;
 ```
 
 Defined in: [src/services/audit.service.ts:44](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/services/audit.service.ts#L44)
@@ -3457,7 +3421,7 @@ Defined in: [src/services/audit.service.ts:44](https://github.com/nestarc/nestjs
 ##### maxWaitMs?
 
 ```ts
-optional maxWaitMs?: number;
+maxWaitMs?: number;
 ```
 
 Defined in: [src/services/audit.service.ts:47](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/services/audit.service.ts#L47)
@@ -3467,7 +3431,7 @@ Defined in: [src/services/audit.service.ts:47](https://github.com/nestarc/nestjs
 ##### mode?
 
 ```ts
-optional mode?: "drop" | "detach";
+mode?: "drop" | "detach";
 ```
 
 Defined in: [src/services/audit.service.ts:43](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/services/audit.service.ts#L43)
@@ -3487,7 +3451,7 @@ Defined in: [src/services/audit.service.ts:42](https://github.com/nestarc/nestjs
 ##### requiredCheckpoints?
 
 ```ts
-optional requiredCheckpoints?: readonly string[];
+requiredCheckpoints?: readonly string[];
 ```
 
 Defined in: [src/services/audit.service.ts:52](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/services/audit.service.ts#L52)
@@ -3500,7 +3464,7 @@ it would pass any checkpoint and remove entries that stream has not ACKed.
 ##### timeoutMs?
 
 ```ts
-optional timeoutMs?: number;
+timeoutMs?: number;
 ```
 
 Defined in: [src/services/audit.service.ts:46](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/services/audit.service.ts#L46)
@@ -3540,7 +3504,7 @@ Defined in: [src/services/audit.service.ts:60](https://github.com/nestarc/nestjs
 ##### layout
 
 ```ts
-layout: "partitioned" | "flat";
+layout: "flat" | "partitioned";
 ```
 
 Defined in: [src/services/audit.service.ts:56](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/services/audit.service.ts#L56)
@@ -3550,7 +3514,7 @@ Defined in: [src/services/audit.service.ts:56](https://github.com/nestarc/nestjs
 ##### mode
 
 ```ts
-mode: "drop" | "detach" | "delete";
+mode: "delete" | "drop" | "detach";
 ```
 
 Defined in: [src/services/audit.service.ts:57](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/services/audit.service.ts#L57)
@@ -3580,7 +3544,7 @@ Defined in: [src/interfaces/audit-entry.interface.ts:17](https://github.com/nest
 ##### action?
 
 ```ts
-optional action?: string;
+action?: string;
 ```
 
 Defined in: [src/interfaces/audit-entry.interface.ts:20](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-entry.interface.ts#L20)
@@ -3590,7 +3554,7 @@ Defined in: [src/interfaces/audit-entry.interface.ts:20](https://github.com/nest
 ##### actorId?
 
 ```ts
-optional actorId?: string;
+actorId?: string;
 ```
 
 Defined in: [src/interfaces/audit-entry.interface.ts:18](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-entry.interface.ts#L18)
@@ -3600,7 +3564,7 @@ Defined in: [src/interfaces/audit-entry.interface.ts:18](https://github.com/nest
 ##### actorType?
 
 ```ts
-optional actorType?: string;
+actorType?: string;
 ```
 
 Defined in: [src/interfaces/audit-entry.interface.ts:19](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-entry.interface.ts#L19)
@@ -3610,7 +3574,7 @@ Defined in: [src/interfaces/audit-entry.interface.ts:19](https://github.com/nest
 ##### allTenants?
 
 ```ts
-optional allTenants?: boolean;
+allTenants?: boolean;
 ```
 
 Defined in: [src/interfaces/audit-entry.interface.ts:30](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-entry.interface.ts#L30)
@@ -3620,7 +3584,7 @@ Defined in: [src/interfaces/audit-entry.interface.ts:30](https://github.com/nest
 ##### cursor?
 
 ```ts
-optional cursor?: string;
+cursor?: string;
 ```
 
 Defined in: [src/interfaces/audit-entry.interface.ts:31](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-entry.interface.ts#L31)
@@ -3630,7 +3594,7 @@ Defined in: [src/interfaces/audit-entry.interface.ts:31](https://github.com/nest
 ##### from?
 
 ```ts
-optional from?: Date;
+from?: Date;
 ```
 
 Defined in: [src/interfaces/audit-entry.interface.ts:25](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-entry.interface.ts#L25)
@@ -3640,7 +3604,7 @@ Defined in: [src/interfaces/audit-entry.interface.ts:25](https://github.com/nest
 ##### includeTotal?
 
 ```ts
-optional includeTotal?: boolean;
+includeTotal?: boolean;
 ```
 
 Defined in: [src/interfaces/audit-entry.interface.ts:32](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-entry.interface.ts#L32)
@@ -3650,7 +3614,7 @@ Defined in: [src/interfaces/audit-entry.interface.ts:32](https://github.com/nest
 ##### limit?
 
 ```ts
-optional limit?: number;
+limit?: number;
 ```
 
 Defined in: [src/interfaces/audit-entry.interface.ts:27](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-entry.interface.ts#L27)
@@ -3660,7 +3624,7 @@ Defined in: [src/interfaces/audit-entry.interface.ts:27](https://github.com/nest
 ##### offset?
 
 ```ts
-optional offset?: number;
+offset?: number;
 ```
 
 Defined in: [src/interfaces/audit-entry.interface.ts:28](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-entry.interface.ts#L28)
@@ -3670,7 +3634,7 @@ Defined in: [src/interfaces/audit-entry.interface.ts:28](https://github.com/nest
 ##### result?
 
 ```ts
-optional result?: "success" | "failure";
+result?: "success" | "failure";
 ```
 
 Defined in: [src/interfaces/audit-entry.interface.ts:24](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-entry.interface.ts#L24)
@@ -3680,7 +3644,7 @@ Defined in: [src/interfaces/audit-entry.interface.ts:24](https://github.com/nest
 ##### source?
 
 ```ts
-optional source?: "auto" | "manual";
+source?: "manual" | "auto";
 ```
 
 Defined in: [src/interfaces/audit-entry.interface.ts:23](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-entry.interface.ts#L23)
@@ -3690,7 +3654,7 @@ Defined in: [src/interfaces/audit-entry.interface.ts:23](https://github.com/nest
 ##### targetId?
 
 ```ts
-optional targetId?: string;
+targetId?: string;
 ```
 
 Defined in: [src/interfaces/audit-entry.interface.ts:22](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-entry.interface.ts#L22)
@@ -3700,7 +3664,7 @@ Defined in: [src/interfaces/audit-entry.interface.ts:22](https://github.com/nest
 ##### targetType?
 
 ```ts
-optional targetType?: string;
+targetType?: string;
 ```
 
 Defined in: [src/interfaces/audit-entry.interface.ts:21](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-entry.interface.ts#L21)
@@ -3710,7 +3674,7 @@ Defined in: [src/interfaces/audit-entry.interface.ts:21](https://github.com/nest
 ##### tenantId?
 
 ```ts
-optional tenantId?: string;
+tenantId?: string;
 ```
 
 Defined in: [src/interfaces/audit-entry.interface.ts:29](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-entry.interface.ts#L29)
@@ -3720,7 +3684,7 @@ Defined in: [src/interfaces/audit-entry.interface.ts:29](https://github.com/nest
 ##### to?
 
 ```ts
-optional to?: Date;
+to?: Date;
 ```
 
 Defined in: [src/interfaces/audit-entry.interface.ts:26](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-entry.interface.ts#L26)
@@ -3770,7 +3734,7 @@ Defined in: [src/interfaces/audit-entry.interface.ts:38](https://github.com/nest
 ##### total?
 
 ```ts
-optional total?: number;
+total?: number;
 ```
 
 Defined in: [src/interfaces/audit-entry.interface.ts:37](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-entry.interface.ts#L37)
@@ -3949,7 +3913,7 @@ call sites or use defineAuditConfig() when both paths should share behavior.
 ##### actorRequired?
 
 ```ts
-optional actorRequired?: boolean;
+actorRequired?: boolean;
 ```
 
 Defined in: [src/interfaces/audit-shared-options.interface.ts:71](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-shared-options.interface.ts#L71)
@@ -3961,7 +3925,7 @@ Require a non-blank string actor ID for audit writes. Defaults to false.
 ##### delivery?
 
 ```ts
-optional delivery?: AuditDeliveryAdapter;
+delivery?: AuditDeliveryAdapter;
 ```
 
 Defined in: [src/interfaces/audit-shared-options.interface.ts:69](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-shared-options.interface.ts#L69)
@@ -3975,7 +3939,7 @@ external writes, best-effort tracking and SQL Server are unsupported.
 ##### logger?
 
 ```ts
-optional logger?: AuditLogger;
+logger?: AuditLogger;
 ```
 
 Defined in: [src/interfaces/audit-shared-options.interface.ts:76](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-shared-options.interface.ts#L76)
@@ -3985,7 +3949,7 @@ Defined in: [src/interfaces/audit-shared-options.interface.ts:76](https://github
 ##### onAuditError?
 
 ```ts
-optional onAuditError?: (error, ctx) => unknown;
+onAuditError?: (error, ctx) => unknown;
 ```
 
 Defined in: [src/interfaces/audit-shared-options.interface.ts:75](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-shared-options.interface.ts#L75)
@@ -4008,7 +3972,7 @@ Return values are ignored; returned thenable rejections are safely observed.
 ##### provider?
 
 ```ts
-optional provider?: AuditDatabaseProvider;
+provider?: AuditDatabaseProvider;
 ```
 
 Defined in: [src/interfaces/audit-shared-options.interface.ts:62](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-shared-options.interface.ts#L62)
@@ -4020,7 +3984,7 @@ Defaults to PostgreSQL. SQL Server currently supports manual logging only.
 ##### tableName?
 
 ```ts
-optional tableName?: string;
+tableName?: string;
 ```
 
 Defined in: [src/interfaces/audit-shared-options.interface.ts:63](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-shared-options.interface.ts#L63)
@@ -4030,7 +3994,7 @@ Defined in: [src/interfaces/audit-shared-options.interface.ts:63](https://github
 ##### tenantRequired?
 
 ```ts
-optional tenantRequired?: boolean;
+tenantRequired?: boolean;
 ```
 
 Defined in: [src/interfaces/audit-shared-options.interface.ts:72](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-shared-options.interface.ts#L72)
@@ -4040,7 +4004,7 @@ Defined in: [src/interfaces/audit-shared-options.interface.ts:72](https://github
 ##### tenantResolver?
 
 ```ts
-optional tenantResolver?: () => string | null;
+tenantResolver?: () => string | null;
 ```
 
 Defined in: [src/interfaces/audit-shared-options.interface.ts:73](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-shared-options.interface.ts#L73)
@@ -4345,7 +4309,7 @@ Defined in: [src/stream/audit-stream.ts:60](https://github.com/nestarc/nestjs-au
 ##### deadLetterStore?
 
 ```ts
-optional deadLetterStore?: AuditStreamDeadLetterStore;
+deadLetterStore?: AuditStreamDeadLetterStore;
 ```
 
 Defined in: [src/stream/audit-stream.ts:61](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/stream/audit-stream.ts#L61)
@@ -4355,7 +4319,7 @@ Defined in: [src/stream/audit-stream.ts:61](https://github.com/nestarc/nestjs-au
 ##### initialBackoffMs?
 
 ```ts
-optional initialBackoffMs?: number;
+initialBackoffMs?: number;
 ```
 
 Defined in: [src/stream/audit-stream.ts:63](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/stream/audit-stream.ts#L63)
@@ -4365,7 +4329,7 @@ Defined in: [src/stream/audit-stream.ts:63](https://github.com/nestarc/nestjs-au
 ##### maxBackoffMs?
 
 ```ts
-optional maxBackoffMs?: number;
+maxBackoffMs?: number;
 ```
 
 Defined in: [src/stream/audit-stream.ts:64](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/stream/audit-stream.ts#L64)
@@ -4375,7 +4339,7 @@ Defined in: [src/stream/audit-stream.ts:64](https://github.com/nestarc/nestjs-au
 ##### maxRetries?
 
 ```ts
-optional maxRetries?: number;
+maxRetries?: number;
 ```
 
 Defined in: [src/stream/audit-stream.ts:62](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/stream/audit-stream.ts#L62)
@@ -4385,7 +4349,7 @@ Defined in: [src/stream/audit-stream.ts:62](https://github.com/nestarc/nestjs-au
 ##### onError?
 
 ```ts
-optional onError?: (error, context) => void;
+onError?: (error, context) => void;
 ```
 
 Defined in: [src/stream/audit-stream.ts:67](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/stream/audit-stream.ts#L67)
@@ -4406,7 +4370,7 @@ Defined in: [src/stream/audit-stream.ts:67](https://github.com/nestarc/nestjs-au
 ##### onMetric?
 
 ```ts
-optional onMetric?: (metric) => void;
+onMetric?: (metric) => void;
 ```
 
 Defined in: [src/stream/audit-stream.ts:66](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/stream/audit-stream.ts#L66)
@@ -4426,7 +4390,7 @@ Defined in: [src/stream/audit-stream.ts:66](https://github.com/nestarc/nestjs-au
 ##### redact?
 
 ```ts
-optional redact?: (entry) => AuditEntry;
+redact?: (entry) => AuditEntry;
 ```
 
 Defined in: [src/stream/audit-stream.ts:65](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/stream/audit-stream.ts#L65)
@@ -4466,7 +4430,7 @@ Defined in: [src/stream/audit-stream.ts:59](https://github.com/nestarc/nestjs-au
 ##### sleep?
 
 ```ts
-optional sleep?: (delayMs, signal?) => Promise<void>;
+sleep?: (delayMs, signal?) => Promise<void>;
 ```
 
 Defined in: [src/stream/audit-stream.ts:68](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/stream/audit-stream.ts#L68)
@@ -4547,7 +4511,7 @@ Defined in: [src/stream/audit-stream.ts:73](https://github.com/nestarc/nestjs-au
 ##### status
 
 ```ts
-status: "delivered" | "idle";
+status: "idle" | "delivered";
 ```
 
 Defined in: [src/stream/audit-stream.ts:72](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/stream/audit-stream.ts#L72)
@@ -4628,7 +4592,7 @@ Defined in: [src/stream/postgres-store.ts:18](https://github.com/nestarc/nestjs-
 ##### checkpointTable?
 
 ```ts
-optional checkpointTable?: string;
+checkpointTable?: string;
 ```
 
 Defined in: [src/stream/postgres-store.ts:19](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/stream/postgres-store.ts#L19)
@@ -4638,7 +4602,7 @@ Defined in: [src/stream/postgres-store.ts:19](https://github.com/nestarc/nestjs-
 ##### deadLetterTable?
 
 ```ts
-optional deadLetterTable?: string;
+deadLetterTable?: string;
 ```
 
 Defined in: [src/stream/postgres-store.ts:20](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/stream/postgres-store.ts#L20)
@@ -4658,7 +4622,7 @@ Defined in: [src/sql/index.ts:6](https://github.com/nestarc/nestjs-audit-log/blo
 ##### enforcement?
 
 ```ts
-optional enforcement?: "trigger" | "rule";
+enforcement?: "trigger" | "rule";
 ```
 
 Defined in: [src/sql/index.ts:10](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/sql/index.ts#L10)
@@ -4668,7 +4632,7 @@ Defined in: [src/sql/index.ts:10](https://github.com/nestarc/nestjs-audit-log/bl
 ##### ginIndex?
 
 ```ts
-optional ginIndex?: boolean;
+ginIndex?: boolean;
 ```
 
 Defined in: [src/sql/index.ts:11](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/sql/index.ts#L11)
@@ -4678,7 +4642,7 @@ Defined in: [src/sql/index.ts:11](https://github.com/nestarc/nestjs-audit-log/bl
 ##### partitioned?
 
 ```ts
-optional partitioned?: boolean;
+partitioned?: boolean;
 ```
 
 Defined in: [src/sql/index.ts:9](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/sql/index.ts#L9)
@@ -4688,7 +4652,7 @@ Defined in: [src/sql/index.ts:9](https://github.com/nestarc/nestjs-audit-log/blo
 ##### provider?
 
 ```ts
-optional provider?: AuditDatabaseProvider;
+provider?: AuditDatabaseProvider;
 ```
 
 Defined in: [src/sql/index.ts:7](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/sql/index.ts#L7)
@@ -4698,7 +4662,7 @@ Defined in: [src/sql/index.ts:7](https://github.com/nestarc/nestjs-audit-log/blo
 ##### tableName?
 
 ```ts
-optional tableName?: string;
+tableName?: string;
 ```
 
 Defined in: [src/sql/index.ts:8](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/sql/index.ts#L8)
@@ -4715,7 +4679,7 @@ Defined in: [src/prisma/audit-extension/audit-types.ts:26](https://github.com/ne
 
 | Type Parameter |
 | ------ |
-| `TTransactionClient` |
+| <a id="api-type-parameter-ttransactionclient"></a> `TTransactionClient` |
 
 #### Methods
 
@@ -4733,7 +4697,7 @@ Defined in: [src/prisma/audit-extension/audit-types.ts:31](https://github.com/ne
 
 | Type Parameter |
 | ------ |
-| `TResult` |
+| <a id="api-type-parameter-tresult-1"></a> `TResult` |
 
 ###### Parameters
 
@@ -4760,7 +4724,7 @@ Defined in: [src/prisma/audit-extension/audit-types.ts:27](https://github.com/ne
 
 | Type Parameter |
 | ------ |
-| `TResult` |
+| <a id="api-type-parameter-tresult-2"></a> `TResult` |
 
 ###### Parameters
 
@@ -4788,7 +4752,7 @@ Defined in: [src/prisma/audit-extension/audit-types.ts:16](https://github.com/ne
 ##### isolationLevel?
 
 ```ts
-optional isolationLevel?: "ReadUncommitted" | "ReadCommitted" | "RepeatableRead" | "Serializable";
+isolationLevel?: "ReadUncommitted" | "ReadCommitted" | "RepeatableRead" | "Serializable";
 ```
 
 Defined in: [src/prisma/audit-extension/audit-types.ts:19](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/prisma/audit-extension/audit-types.ts#L19)
@@ -4798,7 +4762,7 @@ Defined in: [src/prisma/audit-extension/audit-types.ts:19](https://github.com/ne
 ##### maxWait?
 
 ```ts
-optional maxWait?: number;
+maxWait?: number;
 ```
 
 Defined in: [src/prisma/audit-extension/audit-types.ts:17](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/prisma/audit-extension/audit-types.ts#L17)
@@ -4808,7 +4772,7 @@ Defined in: [src/prisma/audit-extension/audit-types.ts:17](https://github.com/ne
 ##### timeout?
 
 ```ts
-optional timeout?: number;
+timeout?: number;
 ```
 
 Defined in: [src/prisma/audit-extension/audit-types.ts:18](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/prisma/audit-extension/audit-types.ts#L18)
@@ -4838,7 +4802,7 @@ Defined in: [src/stream/provider-sinks.ts:11](https://github.com/nestarc/nestjs-
 ##### fetch?
 
 ```ts
-optional fetch?: (input, init?) => Promise<Response>;
+fetch?: (input, init?) => Promise<Response>;
 ```
 
 Defined in: [src/stream/provider-sinks.ts:15](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/stream/provider-sinks.ts#L15)
@@ -4859,7 +4823,7 @@ Defined in: [src/stream/provider-sinks.ts:15](https://github.com/nestarc/nestjs-
 ##### service?
 
 ```ts
-optional service?: string;
+service?: string;
 ```
 
 Defined in: [src/stream/provider-sinks.ts:12](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/stream/provider-sinks.ts#L12)
@@ -4869,7 +4833,7 @@ Defined in: [src/stream/provider-sinks.ts:12](https://github.com/nestarc/nestjs-
 ##### source?
 
 ```ts
-optional source?: string;
+source?: string;
 ```
 
 Defined in: [src/stream/provider-sinks.ts:13](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/stream/provider-sinks.ts#L13)
@@ -4879,7 +4843,7 @@ Defined in: [src/stream/provider-sinks.ts:13](https://github.com/nestarc/nestjs-
 ##### tags?
 
 ```ts
-optional tags?: string;
+tags?: string;
 ```
 
 Defined in: [src/stream/provider-sinks.ts:14](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/stream/provider-sinks.ts#L14)
@@ -4889,7 +4853,7 @@ Defined in: [src/stream/provider-sinks.ts:14](https://github.com/nestarc/nestjs-
 ##### timeoutMs?
 
 ```ts
-optional timeoutMs?: number;
+timeoutMs?: number;
 ```
 
 Defined in: [src/stream/provider-sinks.ts:16](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/stream/provider-sinks.ts#L16)
@@ -4919,7 +4883,7 @@ Defined in: [src/sql/index.ts:14](https://github.com/nestarc/nestjs-audit-log/bl
 ##### ahead?
 
 ```ts
-optional ahead?: number;
+ahead?: number;
 ```
 
 Defined in: [src/sql/index.ts:17](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/sql/index.ts#L17)
@@ -4929,7 +4893,7 @@ Defined in: [src/sql/index.ts:17](https://github.com/nestarc/nestjs-audit-log/bl
 ##### provider?
 
 ```ts
-optional provider?: AuditDatabaseProvider;
+provider?: AuditDatabaseProvider;
 ```
 
 Defined in: [src/sql/index.ts:15](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/sql/index.ts#L15)
@@ -4939,7 +4903,7 @@ Defined in: [src/sql/index.ts:15](https://github.com/nestarc/nestjs-audit-log/bl
 ##### tableName?
 
 ```ts
-optional tableName?: string;
+tableName?: string;
 ```
 
 Defined in: [src/sql/index.ts:16](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/sql/index.ts#L16)
@@ -4959,7 +4923,7 @@ Defined in: [src/stream/http-sink.ts:10](https://github.com/nestarc/nestjs-audit
 ##### fetch?
 
 ```ts
-optional fetch?: (input, init?) => Promise<Response>;
+fetch?: (input, init?) => Promise<Response>;
 ```
 
 Defined in: [src/stream/http-sink.ts:14](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/stream/http-sink.ts#L14)
@@ -4980,7 +4944,7 @@ Defined in: [src/stream/http-sink.ts:14](https://github.com/nestarc/nestjs-audit
 ##### format?
 
 ```ts
-optional format?: AuditHttpStreamFormat;
+format?: AuditHttpStreamFormat;
 ```
 
 Defined in: [src/stream/http-sink.ts:12](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/stream/http-sink.ts#L12)
@@ -4990,7 +4954,7 @@ Defined in: [src/stream/http-sink.ts:12](https://github.com/nestarc/nestjs-audit
 ##### headers?
 
 ```ts
-optional headers?: Record<string, string>;
+headers?: Record<string, string>;
 ```
 
 Defined in: [src/stream/http-sink.ts:13](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/stream/http-sink.ts#L13)
@@ -5000,7 +4964,7 @@ Defined in: [src/stream/http-sink.ts:13](https://github.com/nestarc/nestjs-audit
 ##### serialize?
 
 ```ts
-optional serialize?: (entries, context) => {
+serialize?: (entries, context) => {
   body: string;
   contentType: string;
 };
@@ -5034,7 +4998,7 @@ Defined in: [src/stream/http-sink.ts:16](https://github.com/nestarc/nestjs-audit
 ##### timeoutMs?
 
 ```ts
-optional timeoutMs?: number;
+timeoutMs?: number;
 ```
 
 Defined in: [src/stream/http-sink.ts:15](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/stream/http-sink.ts#L15)
@@ -5074,7 +5038,7 @@ Defined in: [src/interfaces/audit-entry.interface.ts:78](https://github.com/nest
 ##### metadata?
 
 ```ts
-optional metadata?: Record<string, unknown>;
+metadata?: Record<string, unknown>;
 ```
 
 Defined in: [src/interfaces/audit-entry.interface.ts:81](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-entry.interface.ts#L81)
@@ -5084,7 +5048,7 @@ Defined in: [src/interfaces/audit-entry.interface.ts:81](https://github.com/nest
 ##### result?
 
 ```ts
-optional result?: "success" | "failure";
+result?: "success" | "failure";
 ```
 
 Defined in: [src/interfaces/audit-entry.interface.ts:82](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-entry.interface.ts#L82)
@@ -5094,7 +5058,7 @@ Defined in: [src/interfaces/audit-entry.interface.ts:82](https://github.com/nest
 ##### targetId?
 
 ```ts
-optional targetId?: string;
+targetId?: string;
 ```
 
 Defined in: [src/interfaces/audit-entry.interface.ts:79](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-entry.interface.ts#L79)
@@ -5104,7 +5068,7 @@ Defined in: [src/interfaces/audit-entry.interface.ts:79](https://github.com/nest
 ##### targetType?
 
 ```ts
-optional targetType?: string;
+targetType?: string;
 ```
 
 Defined in: [src/interfaces/audit-entry.interface.ts:80](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/interfaces/audit-entry.interface.ts#L80)
@@ -5156,12 +5120,12 @@ Defined in: [src/services/manual-audit-transaction.ts:17](https://github.com/nes
 ##### isolationLevel?
 
 ```ts
-optional isolationLevel?:
+isolationLevel?:
   | "ReadUncommitted"
   | "ReadCommitted"
   | "RepeatableRead"
-  | "Snapshot"
-  | "Serializable";
+  | "Serializable"
+  | "Snapshot";
 ```
 
 Defined in: [src/services/manual-audit-transaction.ts:21](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/services/manual-audit-transaction.ts#L21)
@@ -5173,7 +5137,7 @@ The Prisma runtime, adapter and database must support this isolation level.
 ##### maxWait?
 
 ```ts
-optional maxWait?: number;
+maxWait?: number;
 ```
 
 Defined in: [src/services/manual-audit-transaction.ts:18](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/services/manual-audit-transaction.ts#L18)
@@ -5183,7 +5147,7 @@ Defined in: [src/services/manual-audit-transaction.ts:18](https://github.com/nes
 ##### timeout?
 
 ```ts
-optional timeout?: number;
+timeout?: number;
 ```
 
 Defined in: [src/services/manual-audit-transaction.ts:19](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/services/manual-audit-transaction.ts#L19)
@@ -5200,7 +5164,7 @@ Defined in: [src/services/manual-audit-transaction.ts:29](https://github.com/nes
 
 | Type Parameter |
 | ------ |
-| `TTransactionClient` |
+| <a id="api-type-parameter-ttransactionclient-1"></a> `TTransactionClient` |
 
 #### Properties
 
@@ -5261,7 +5225,7 @@ Defined in: [src/stream/provider-sinks.ts:110](https://github.com/nestarc/nestjs
 ##### isAlreadyExists?
 
 ```ts
-optional isAlreadyExists?: (error) => boolean;
+isAlreadyExists?: (error) => boolean;
 ```
 
 Defined in: [src/stream/provider-sinks.ts:112](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/stream/provider-sinks.ts#L112)
@@ -5281,7 +5245,7 @@ Defined in: [src/stream/provider-sinks.ts:112](https://github.com/nestarc/nestjs
 ##### prefix?
 
 ```ts
-optional prefix?: string;
+prefix?: string;
 ```
 
 Defined in: [src/stream/provider-sinks.ts:111](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/stream/provider-sinks.ts#L111)
@@ -5301,7 +5265,7 @@ Defined in: [src/stream/postgres-store.ts:11](https://github.com/nestarc/nestjs-
 ##### checkpointTable?
 
 ```ts
-optional checkpointTable?: string;
+checkpointTable?: string;
 ```
 
 Defined in: [src/stream/postgres-store.ts:14](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/stream/postgres-store.ts#L14)
@@ -5311,7 +5275,7 @@ Defined in: [src/stream/postgres-store.ts:14](https://github.com/nestarc/nestjs-
 ##### deadLetterTable?
 
 ```ts
-optional deadLetterTable?: string;
+deadLetterTable?: string;
 ```
 
 Defined in: [src/stream/postgres-store.ts:15](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/stream/postgres-store.ts#L15)
@@ -5331,7 +5295,7 @@ Defined in: [src/stream/postgres-store.ts:12](https://github.com/nestarc/nestjs-
 ##### prismaModule?
 
 ```ts
-optional prismaModule?: PrismaModuleLike;
+prismaModule?: PrismaModuleLike;
 ```
 
 Defined in: [src/stream/postgres-store.ts:13](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/stream/postgres-store.ts#L13)
@@ -5398,7 +5362,7 @@ defineExtension: (extension) => any;
 ###### dmmf?
 
 ```ts
-optional dmmf?: {
+dmmf?: {
   datamodel?: {
      models?: readonly {
         dbName?: string | null;
@@ -5420,7 +5384,7 @@ optional dmmf?: {
 ###### dmmf.datamodel?
 
 ```ts
-optional datamodel?: {
+datamodel?: {
   models?: readonly {
      dbName?: string | null;
      fields?: readonly {
@@ -5440,7 +5404,7 @@ optional datamodel?: {
 ###### dmmf.datamodel.models?
 
 ```ts
-optional models?: readonly {
+models?: readonly {
   dbName?: string | null;
   fields?: readonly {
      dbName?: ...;
@@ -5458,13 +5422,13 @@ optional models?: readonly {
 ###### empty?
 
 ```ts
-optional empty?: unknown;
+empty?: unknown;
 ```
 
 ###### join?
 
 ```ts
-optional join?: (values, separator?, prefix?, suffix?) => unknown;
+join?: (values, separator?, prefix?, suffix?) => unknown;
 ```
 
 ###### Parameters
@@ -5483,7 +5447,7 @@ optional join?: (values, separator?, prefix?, suffix?) => unknown;
 ###### raw?
 
 ```ts
-optional raw?: (value) => unknown;
+raw?: (value) => unknown;
 ```
 
 ###### Parameters
@@ -5499,7 +5463,7 @@ optional raw?: (value) => unknown;
 ###### sql?
 
 ```ts
-optional sql?: (strings, ...values) => unknown;
+sql?: (strings, ...values) => unknown;
 ```
 
 ###### Parameters
@@ -5528,7 +5492,7 @@ Defined in: [src/stream/provider-sinks.ts:55](https://github.com/nestarc/nestjs-
 ##### fetch?
 
 ```ts
-optional fetch?: (input, init?) => Promise<Response>;
+fetch?: (input, init?) => Promise<Response>;
 ```
 
 Defined in: [src/stream/provider-sinks.ts:62](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/stream/provider-sinks.ts#L62)
@@ -5549,7 +5513,7 @@ Defined in: [src/stream/provider-sinks.ts:62](https://github.com/nestarc/nestjs-
 ##### host?
 
 ```ts
-optional host?: string;
+host?: string;
 ```
 
 Defined in: [src/stream/provider-sinks.ts:61](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/stream/provider-sinks.ts#L61)
@@ -5559,7 +5523,7 @@ Defined in: [src/stream/provider-sinks.ts:61](https://github.com/nestarc/nestjs-
 ##### index?
 
 ```ts
-optional index?: string;
+index?: string;
 ```
 
 Defined in: [src/stream/provider-sinks.ts:58](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/stream/provider-sinks.ts#L58)
@@ -5569,7 +5533,7 @@ Defined in: [src/stream/provider-sinks.ts:58](https://github.com/nestarc/nestjs-
 ##### source?
 
 ```ts
-optional source?: string;
+source?: string;
 ```
 
 Defined in: [src/stream/provider-sinks.ts:59](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/stream/provider-sinks.ts#L59)
@@ -5579,7 +5543,7 @@ Defined in: [src/stream/provider-sinks.ts:59](https://github.com/nestarc/nestjs-
 ##### sourcetype?
 
 ```ts
-optional sourcetype?: string;
+sourcetype?: string;
 ```
 
 Defined in: [src/stream/provider-sinks.ts:60](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/stream/provider-sinks.ts#L60)
@@ -5589,7 +5553,7 @@ Defined in: [src/stream/provider-sinks.ts:60](https://github.com/nestarc/nestjs-
 ##### timeoutMs?
 
 ```ts
-optional timeoutMs?: number;
+timeoutMs?: number;
 ```
 
 Defined in: [src/stream/provider-sinks.ts:63](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/stream/provider-sinks.ts#L63)
@@ -5639,7 +5603,7 @@ Defined in: [src/sql/sqlserver-maintenance.ts:117](https://github.com/nestarc/ne
 ##### defaultDefinition?
 
 ```ts
-optional defaultDefinition?: string;
+defaultDefinition?: string;
 ```
 
 Defined in: [src/sql/sqlserver-maintenance.ts:120](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/sql/sqlserver-maintenance.ts#L120)
@@ -5649,7 +5613,7 @@ Defined in: [src/sql/sqlserver-maintenance.ts:120](https://github.com/nestarc/ne
 ##### definition?
 
 ```ts
-optional definition?: string;
+definition?: string;
 ```
 
 Defined in: [src/sql/sqlserver-maintenance.ts:119](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/sql/sqlserver-maintenance.ts#L119)
@@ -5719,7 +5683,7 @@ Defined in: [src/sql/sqlserver-maintenance.ts:139](https://github.com/nestarc/ne
 ##### definition?
 
 ```ts
-optional definition?: string;
+definition?: string;
 ```
 
 Defined in: [src/sql/sqlserver-maintenance.ts:143](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/sql/sqlserver-maintenance.ts#L143)
@@ -5844,7 +5808,7 @@ Defined in: [src/sql/sqlserver-maintenance.ts:146](https://github.com/nestarc/ne
 ##### cause?
 
 ```ts
-optional cause?: unknown;
+cause?: unknown;
 ```
 
 Defined in: [src/sql/sqlserver-maintenance.ts:160](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/sql/sqlserver-maintenance.ts#L160)
@@ -5922,7 +5886,7 @@ message: string;
 ###### object?
 
 ```ts
-optional object?: string;
+object?: string;
 ```
 
 <a id="api-metadatacomplete"></a>
@@ -5992,7 +5956,7 @@ Defined in: [src/sql/sqlserver-maintenance.ts:3](https://github.com/nestarc/nest
 ##### tableName?
 
 ```ts
-optional tableName?: string;
+tableName?: string;
 ```
 
 Defined in: [src/sql/sqlserver-maintenance.ts:4](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/sql/sqlserver-maintenance.ts#L4)
@@ -6331,7 +6295,7 @@ type AuditOutboxEmitOptions = {
   causationId: string;
   correlationId: string;
   idempotencyKey: string;
-} &
+} & (
   | {
   tenantId: string;
   tenantScope?: never;
@@ -6339,7 +6303,7 @@ type AuditOutboxEmitOptions = {
   | {
   tenantId?: never;
   tenantScope: "global";
-};
+});
 ```
 
 Defined in: [src/delivery/outbox-audit-delivery.ts:18](https://github.com/nestarc/nestjs-audit-log/blob/4574df9e675f01b1ced93d372f7e485c8cdbd80f/src/delivery/outbox-audit-delivery.ts#L18)
@@ -6434,7 +6398,7 @@ Defined in: [src/stream/audit-stream.ts:42](https://github.com/nestarc/nestjs-au
 
 ```ts
 type ManualAuditTransactionClient<TClient> = TClient extends {
-  $transaction: Promise<TResult>;
+  $transaction<TResult>(callback, options?): Promise<TResult>;
 } ? TTransactionClient : never;
 ```
 
@@ -6446,7 +6410,7 @@ Infer the generated client's transaction models without importing a Prisma clien
 
 | Type Parameter |
 | ------ |
-| `TClient` |
+| <a id="api-type-parameter-tclient-2"></a> `TClient` |
 
 ## Variables
 
@@ -6539,7 +6503,7 @@ Defined in: [src/stream/postgres-store.ts:118](https://github.com/nestarc/nestjs
 | Parameter | Type |
 | ------ | ------ |
 | `prisma` | `any` |
-| `options` | [`AuditStreamStoreSQLOptions`](#api-auditstreamstoresqloptions) |
+| `options?` | [`AuditStreamStoreSQLOptions`](#api-auditstreamstoresqloptions) |
 
 #### Returns
 
@@ -6562,7 +6526,7 @@ Defined in: [src/sql/index.ts:267](https://github.com/nestarc/nestjs-audit-log/b
 | Parameter | Type |
 | ------ | ------ |
 | `prisma` | `any` |
-| `options` | [`AuditTableSQLOptions`](#api-audittablesqloptions) |
+| `options?` | [`AuditTableSQLOptions`](#api-audittablesqloptions) |
 
 #### Returns
 
@@ -6587,7 +6551,7 @@ Run with an installer identity. Batches are sequential, additive, and not atomic
 | Parameter | Type |
 | ------ | ------ |
 | `prisma` | `SqlServerSchemaClient` |
-| `options` | [`SqlServerAuditStorageOptions`](#api-sqlserverauditstorageoptions) |
+| `options?` | [`SqlServerAuditStorageOptions`](#api-sqlserverauditstorageoptions) |
 
 #### Returns
 
@@ -6656,7 +6620,7 @@ interactive transaction callback types.
 
 | Type Parameter |
 | ------ |
-| `TClient` *extends* `InteractiveTransactionHost` |
+| <a id="api-type-parameter-tclient-1"></a> `TClient` *extends* `InteractiveTransactionHost` |
 
 #### Parameters
 
@@ -6800,7 +6764,7 @@ Defined in: [src/sql/index.ts:302](https://github.com/nestarc/nestjs-audit-log/b
 | Parameter | Type |
 | ------ | ------ |
 | `prisma` | `any` |
-| `options` | [`EnsurePartitionsOptions`](#api-ensurepartitionsoptions) |
+| `options?` | [`EnsurePartitionsOptions`](#api-ensurepartitionsoptions) |
 
 #### Returns
 
@@ -6822,7 +6786,7 @@ Defined in: [src/stream/postgres-store.ts:88](https://github.com/nestarc/nestjs-
 
 | Parameter | Type |
 | ------ | ------ |
-| `options` | [`AuditStreamStoreSQLOptions`](#api-auditstreamstoresqloptions) |
+| `options?` | [`AuditStreamStoreSQLOptions`](#api-auditstreamstoresqloptions) |
 
 #### Returns
 
@@ -6847,7 +6811,7 @@ Use getAuditTableStatements/applyAuditTableSchema for Prisma.
 
 | Parameter | Type |
 | ------ | ------ |
-| `options` | [`AuditTableSQLOptions`](#api-audittablesqloptions) |
+| `options?` | [`AuditTableSQLOptions`](#api-audittablesqloptions) |
 
 #### Returns
 
@@ -6869,7 +6833,7 @@ Defined in: [src/sql/index.ts:222](https://github.com/nestarc/nestjs-audit-log/b
 
 | Parameter | Type |
 | ------ | ------ |
-| `options` | [`AuditTableSQLOptions`](#api-audittablesqloptions) |
+| `options?` | [`AuditTableSQLOptions`](#api-audittablesqloptions) |
 
 #### Returns
 
@@ -6898,7 +6862,7 @@ these installer batches configure only their own connections.
 
 | Parameter | Type |
 | ------ | ------ |
-| `options` | [`SqlServerAuditStorageOptions`](#api-sqlserverauditstorageoptions) |
+| `options?` | [`SqlServerAuditStorageOptions`](#api-sqlserverauditstorageoptions) |
 
 #### Returns
 
@@ -6927,7 +6891,7 @@ overridden by an object-level DENY, so it cannot prove absence on its own.
 | Parameter | Type |
 | ------ | ------ |
 | `prisma` | `SqlServerInspectionClient` |
-| `options` | [`SqlServerAuditStorageOptions`](#api-sqlserverauditstorageoptions) |
+| `options?` | [`SqlServerAuditStorageOptions`](#api-sqlserverauditstorageoptions) |
 
 #### Returns
 

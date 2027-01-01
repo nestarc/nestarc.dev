@@ -87,7 +87,7 @@ These 0.8.0 capabilities remain available in 0.9.1. Caller-owned manual transact
 
 ## Fit and supported scope
 
-The package supports NestJS **10, 11, or 12.0.1+** and Node.js **22.23.4+ within 22.x or 24.22.1+ within 24.x**. PostgreSQL is the default provider; SQL Server supports manual logging, managed manual transactions, and history reads. Prisma 7 is the primary target; Prisma 5/6 retain peer compatibility. The runnable example pins NestJS 12.1.1 and Prisma 7.9.1. An existing Prisma 5/6 app can keep its client setup.
+The package supports NestJS **10, 11, or 12.0.1+** and Node.js **22.23.4+ within 22.x or 24.22.1+ within 24.x**. PostgreSQL is the default provider; SQL Server supports manual logging, managed manual transactions, and history reads. Prisma 7 is the primary target; Prisma 5/6 retain peer compatibility. The runnable example pins NestJS 12.8.0 and Prisma 7.10.1. An existing Prisma 5/6 app can keep its client setup.
 
 ::: tip Supported: transaction-first automatic tracking
 The Supported claim applies to supported tracked operations through `withAuditTransaction()` with `consistency: 'atomic-required'`. Tracked writes outside the helper fail before execution. Base-client writes, raw SQL, and database cascades are outside automatic coverage; review [nested and bulk operations](./auto-tracking) before extending adoption.

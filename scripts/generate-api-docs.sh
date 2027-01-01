@@ -300,7 +300,7 @@ for entry in "${PACKAGES[@]}"; do
 
   # These packages have maintained usage guides outside the API tree. Avoid copying
   # the release README and every linked guide/example into duplicate media.
-  TYPEDOC_OPTIONS=(--options "$BASE_CONFIG" --tsconfig "$TSCONFIG" --skipErrorChecking)
+  TYPEDOC_OPTIONS=(--options "$BASE_CONFIG" --tsconfig "$TSCONFIG")
   if [ "$PKG" = "tenancy" ] || [ "$PKG" = "soft-delete" ] || [ "$PKG" = "feature-flag" ] || [ "$PKG" = "inbox" ] || [ "$PKG" = "data-subject" ] || [ "$PKG" = "actions" ]; then
     TYPEDOC_OPTIONS+=(--readme none --entryFileName modules)
   fi
@@ -314,7 +314,8 @@ for entry in "${PACKAGES[@]}"; do
     TYPEDOC_OPTIONS+=(--excludeExternals)
   fi
 
-  # Run TypeDoc (skipErrorChecking to handle missing dev types)
+  # Check release sources before publishing. The site supplies Express types
+  # missing from the Soft Delete tag and accepts legacy TS 6 config options.
   "$TYPEDOC_BIN" \
     "${TYPEDOC_OPTIONS[@]}" \
     --entryPoints "${ENTRY_POINTS[@]}" \

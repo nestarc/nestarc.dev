@@ -27,15 +27,19 @@ Deploying a feature to all users at once is risky. A single bad release can affe
 This guide targets `@nestarc/feature-flag` 0.6.0 and requires:
 
 - Node.js `^22.23.4 || ^24.22.1` for Feature Flag 0.6.0 with Tenancy 0.18.0
-- NestJS 10 or 11
+- NestJS 11 for this walkthrough. For existing 10.x applications, see the [upgrade note](/packages/feature-flag/installation#install).
 - Prisma 7
 - PostgreSQL, a restricted runtime `DATABASE_URL`, and a schema-owner `MIGRATION_DATABASE_URL`
 
 ### Install the package and peers
 
+The following commands assume a NestJS 11 app. Apply the [Prisma 7.10.1 npm overrides](/guide/prisma-7#install-the-postgresql-adapter) first.
+
 ```bash
-npm install @nestarc/feature-flag@0.6.0 @nestarc/tenancy@0.18.0 @nestjs/config @prisma/client@^7 @prisma/adapter-pg@^7 pg dotenv class-transformer class-validator
-npm install --save-dev prisma@^7
+npm install --save-exact --strict-peer-deps @nestarc/feature-flag@0.6.0 @nestarc/tenancy@0.18.0 \
+  @nestjs/config@4.0.4 @prisma/client@7.10.1 @prisma/adapter-pg@7.10.1 pg@8.23.1 \
+  dotenv@17.4.1 class-transformer@0.5.1 class-validator@0.15.1
+npm install --save-dev --save-exact --strict-peer-deps prisma@7.10.1
 ```
 
 NestJS applications normally already provide `@nestjs/common`, `@nestjs/core`, `reflect-metadata`, and `rxjs`; install those required peers too if your application does not.

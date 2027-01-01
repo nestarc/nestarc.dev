@@ -12,10 +12,11 @@ or one tracked model first, use [Incremental Adoption](./adoption).
 ## 1. Install
 
 If you already use soft-delete 0.7.6, [upgrade it first](./migration#upgrade-audited-deletes-and-restores).
+For the PostgreSQL example, apply the [Prisma 7.10.1 npm overrides](/guide/prisma-7#install-the-postgresql-adapter) before installation.
 
 ```bash
-npm install @nestarc/audit-log@0.9.1 @prisma/client@7 @prisma/adapter-pg@7 pg dotenv
-npm install --save-dev prisma@7
+npm install --save-exact --strict-peer-deps @nestarc/audit-log@0.9.1 @prisma/client@7.10.1 @prisma/adapter-pg@7.10.1 pg@8.23.1 dotenv@17.4.1
+npm install --save-dev --save-exact --strict-peer-deps prisma@7.10.1
 ```
 
 These examples target published `@nestarc/audit-log@0.9.1` with PostgreSQL, the default provider.

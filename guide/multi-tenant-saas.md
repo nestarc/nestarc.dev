@@ -5,7 +5,7 @@ description: "Build a multi-tenant NestJS API with Prisma, PostgreSQL Row Level 
 
 # Multi-Tenant NestJS SaaS with Prisma and PostgreSQL RLS
 
-This guide walks through building a multi-tenant **task management API** using `@nestarc/tenancy` and `@nestarc/safe-response`. By the end, you will have a production-oriented foundation where PostgreSQL Row Level Security enforces tenant boundaries through a restricted runtime role and every API response follows a standardized envelope.
+Build a **task management API** in NestJS with Prisma and PostgreSQL row-level security (RLS). A restricted database role and `@nestarc/tenancy` keep tenant data separate. `@nestarc/safe-response` gives each endpoint a consistent response format.
 
 Before implementing the happy path, review the [NestJS multi-tenancy pitfalls that cause cross-tenant data leaks](/blog/nestjs-multi-tenancy-pitfalls) and the current [`@nestarc/tenancy` package contract](/packages/tenancy/).
 
@@ -20,7 +20,7 @@ For a smaller runnable starting point, use the [authenticated HTTP example pinne
 | Scope | Versions and result |
 |---|---|
 | Pinned runnable example | Tenancy 0.18.0, Nest Express 11, Prisma 7 with the PostgreSQL adapter, PostgreSQL 16 with dependencies locked at the linked commit |
-| This walkthrough | Tenancy 0.18.0 and safe-response 0.16.0 on NestJS 10/11 and Prisma 7 with a restricted PostgreSQL runtime role |
+| This walkthrough | Tenancy 0.18.0 and safe-response 0.16.0 on NestJS 11.2.16 and Prisma 7.10.1 with a restricted PostgreSQL runtime role |
 | Runtime | Node.js 22.23.4+ in the 22.x line, or 24.22.1+ in the 24.x line |
 
 If you already use tenancy, run `npm ls @nestarc/tenancy` in your application to identify the matching example tag. For 0.18.0, use the following checkout with Node, npm, and Docker Compose.
@@ -72,22 +72,46 @@ Response -> SafeResponseInterceptor (wrap response)
 | Tool | Version |
 |------|---------|
 | Node.js | `^22.23.4 \|\| ^24.22.1` (tenancy 0.18.0) |
-| NestJS | 10 or 11 |
-| Prisma | 7 |
+| NestJS | 11.2.16 with the Express adapter |
+| Prisma | 7.10.1 |
 | PostgreSQL | 14+ (with RLS support) |
 
 ## Step 1 -- Install Dependencies
 
-These commands target an existing NestJS 11 application. For NestJS 10, use `@nestjs/swagger@^8` instead of Swagger 11.
+Start with an existing NestJS 11 application. The tested app uses TypeScript
+5.9.3 and PostgreSQL 16. Keep `@nestjs/common`, `@nestjs/core`,
+`@nestjs/platform-express` and `@nestjs/testing` on the same release.
 
-```bash
-npm install @nestarc/tenancy@0.18.0 @nestarc/safe-response@0.16.0
-npm install @prisma/client@^7 @prisma/adapter-pg@^7 pg dotenv
-npm install @nestjs/config @nestjs/swagger@^11 class-transformer class-validator
-npm install --save-dev prisma@^7 supertest @types/supertest
+**Upgrading from NestJS 10?** Existing projects using Swagger 8 may depend
+on `class-validator` 0.14 through mapped types. Migrate the Nest packages
+together before installing the Swagger 11 dependencies below. NestJS 10.4.22
+falls within the affected range of an [advisory for `@nestjs/core`](https://github.com/advisories/GHSA-36xv-jgw5-4q75).
+Review your adapter and request validation tests as part of the upgrade.
+
+Before installing, merge the following entries into the root `package.json` of
+your npm project. Preserve any other overrides. These two pins apply to Prisma
+7.10.1's CLI and configuration dependencies. Review them when updating Prisma.
+
+```json
+{
+  "overrides": {
+    "prisma@7.10.1": { "mysql2": "3.27.0" },
+    "@prisma/config@7.10.1": { "effect": "3.22.6" }
+  }
+}
 ```
 
-Tenancy 0.18.0 also supports NestJS `^12.0.1`. The safe-response 0.16.0 peer range keeps this walkthrough on NestJS 10 or 11. Keep `@nestjs/testing` on the same major version as the rest of your NestJS dependencies.
+```bash
+npm install --save-exact --strict-peer-deps @nestjs/config@4.0.4 @nestjs/swagger@11.4.8 class-transformer@0.5.1 class-validator@0.15.1
+npm install --save-exact --strict-peer-deps @nestarc/tenancy@0.18.0 @nestarc/safe-response@0.16.0
+npm install --save-exact --strict-peer-deps @prisma/client@7.10.1 @prisma/adapter-pg@7.10.1 pg@8.23.1 dotenv@17.4.1
+npm install --save-dev --save-exact --strict-peer-deps prisma@7.10.1 supertest@7.3.2 @types/supertest@7.2.1
+npm audit --include=dev
+```
+
+Review the lockfile and commit it with your application. Tenancy 0.18.0 also
+supports NestJS `^12.0.1`. The safe-response 0.16.0 peer range covers
+NestJS 10 and 11. Use 11 for this combination.
 
 ## Step 2 -- Prisma Schema
 
@@ -431,7 +455,7 @@ Errors are standardized too:
 
 ## Step 7 -- DTOs
 
-Define the DTOs for Swagger documentation and validation.
+Define the DTOs for Swagger documentation and validation. Nest populates required request fields during transformation, and the response DTO describes records returned by Prisma. Use definite assignment assertions for these fields with strict property initialization.
 
 ```typescript
 // src/tasks/dto/create-task.dto.ts
@@ -441,7 +465,7 @@ import { ApiProperty } from '@nestjs/swagger';
 export class CreateTaskDto {
   @ApiProperty({ example: 'Implement login page' })
   @IsString()
-  title: string;
+  title!: string;
 
   @ApiProperty({ required: false, example: 'Build the login form with OAuth' })
   @IsOptional()
@@ -450,7 +474,7 @@ export class CreateTaskDto {
 
   @ApiProperty({ example: 'user-uuid-here' })
   @IsString()
-  userId: string;
+  userId!: string;
 }
 ```
 
@@ -483,28 +507,28 @@ import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class TaskDto {
   @ApiProperty()
-  id: string;
+  id!: string;
 
   @ApiProperty()
-  tenantId: string;
+  tenantId!: string;
 
   @ApiProperty()
-  title: string;
+  title!: string;
 
   @ApiPropertyOptional()
-  description: string | null;
+  description!: string | null;
 
   @ApiProperty({ enum: ['todo', 'in_progress', 'done'] })
-  status: string;
+  status!: string;
 
   @ApiProperty()
-  userId: string;
+  userId!: string;
 
   @ApiProperty()
-  createdAt: Date;
+  createdAt!: Date;
 
   @ApiProperty()
-  updatedAt: Date;
+  updatedAt!: Date;
 }
 ```
 
@@ -849,7 +873,7 @@ import { expectTenantIsolation } from '@nestarc/tenancy/testing';
 
 it('should enforce strict tenant isolation', async () => {
   await expectTenantIsolation(
-    prisma.client.task,
+    { findMany: async () => await prisma.client.task.findMany() },
     tenantA,
     tenantB,
     { tenantIdField: 'tenantId' },
@@ -857,17 +881,17 @@ it('should enforce strict tenant isolation', async () => {
 });
 ```
 
-The helper runs `findMany()` in both tenant contexts and verifies that neither result contains the other tenant's rows. It does not create fixtures, and the explicit `tenantIdField` matches the generated Prisma result field rather than its mapped SQL column.
+Prisma queries are lazy. Await the query inside the callback so it starts while the tenant context is active. The zero-argument wrapper also works with the extended Prisma delegate in strict TypeScript. The helper checks both tenants using the existing fixtures. Set `tenantIdField` to the Prisma field name.
 
 ### E2E Tests
 
-For full HTTP-level tests, send the `X-Tenant-Id` header directly:
+The HTTP tests use a NestJS project with Jest globals and TypeScript `esModuleInterop` enabled. Send the `X-Tenant-Id` header directly in this local example.
 
 ```typescript
 // test/tasks.e2e-spec.ts
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
-import * as request from 'supertest';
+import request from 'supertest';
 import { withTenant } from '@nestarc/tenancy/testing';
 import { AppModule } from '../src/app.module';
 import { PrismaService } from '../src/prisma/prisma.service';
@@ -888,8 +912,8 @@ describe('Tasks (e2e)', () => {
     await app.init();
 
     const prisma = app.get(PrismaService);
-    await withTenant(TENANT_A, () =>
-      prisma.client.user.upsert({
+    await withTenant(TENANT_A, async () => {
+      await prisma.client.user.upsert({
         where: { id: 'e2e-user-a' },
         update: { email: 'e2e-a@example.com', name: 'E2E Tenant A User' },
         create: {
@@ -898,8 +922,8 @@ describe('Tasks (e2e)', () => {
           email: 'e2e-a@example.com',
           name: 'E2E Tenant A User',
         },
-      }),
-    );
+      });
+    });
   });
 
   afterAll(async () => {
@@ -924,7 +948,7 @@ describe('Tasks (e2e)', () => {
       .set('X-Tenant-Id', TENANT_B)
       .expect(200);
 
-    expect(res.body.data.map((task) => task.title)).not.toContain('E2E Task');
+    expect(res.body.data.map((task: { title: string }) => task.title)).not.toContain('E2E Task');
   });
 
   it('should return 403 without X-Tenant-Id header', async () => {

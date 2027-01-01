@@ -2,6 +2,8 @@ import { defineConfig } from 'vitepress'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import path from 'node:path'
 import { configureApiMarkdown } from './api-page.mjs'
+import { devAssets } from './dev-assets.mts'
+import { localizeMarkdownControls, localizeThemeControls } from './theme-labels.mts'
 import { renderForSearch, splitGeneratedApiForSearch } from './local-search.mjs'
 import { packageLink } from './package-locales.mjs'
 import { protectPackageVersions } from './package-version-html.mjs'
@@ -553,10 +555,12 @@ export default defineConfig({
   markdown: {
     config(md) {
       configureApiMarkdown(md)
+      localizeMarkdownControls(md)
     },
   },
   transformHtml: protectPackageVersions,
   vite: {
+    plugins: [devAssets(), localizeThemeControls()],
     resolve: {
       alias: [
         {
@@ -681,7 +685,7 @@ export default defineConfig({
           ...(englishAlternate
             ? {
                 links: [
-                  ...item.links,
+                  ...(item.links ?? []),
                   { lang: 'x-default', url: englishAlternate.url },
                 ],
               }
@@ -738,6 +742,10 @@ export default defineConfig({
       description: siteDescriptions.ko,
       themeConfig: {
         outline: { label: '목차' },
+        skipToContentLabel: '본문으로 건너뛰기',
+        darkModeSwitchLabel: '화면 모드',
+        lightModeSwitchTitle: '밝은 모드로 전환',
+        darkModeSwitchTitle: '어두운 모드로 전환',
         langMenuLabel: '언어 변경',
         sidebarMenuLabel: '메뉴',
         returnToTopLabel: '맨 위로',
@@ -823,7 +831,9 @@ export default defineConfig({
         },
         _render: renderForSearch,
         miniSearch: {
-          _splitIntoSections: splitGeneratedApiForSearch,
+          // VitePress 1.6 falls back to its own splitter for an undefined
+          // result, although the internal hook's declaration omits this case.
+          _splitIntoSections: (file, html) => splitGeneratedApiForSearch(file, html)!,
           searchOptions: { boost: { title: 6, text: 2, titles: 1 } },
         },
       },

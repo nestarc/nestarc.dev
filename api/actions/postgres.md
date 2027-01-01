@@ -12,7 +12,7 @@ Pass a pg.Pool. Each operation checks out and releases exactly one connection.
 
 #### Implements
 
-- [`ActionStore`](index.md#actionstore)
+- [`ActionStore`](index.md#api-actionstore)
 
 #### Constructors
 
@@ -46,7 +46,8 @@ Defined in: [postgres/index.ts:231](https://github.com/nestarc/actions/blob/f18d
 transaction<T>(
    tenantId,
    readOnly,
-work): Promise<T>;
+   work
+): Promise<T>;
 ```
 
 Defined in: [postgres/index.ts:232](https://github.com/nestarc/actions/blob/f18df41a5d8c127e7c62c7147374ecc56c7e7289/src/postgres/index.ts#L232)
@@ -55,7 +56,7 @@ Defined in: [postgres/index.ts:232](https://github.com/nestarc/actions/blob/f18d
 
 | Type Parameter |
 | ------ |
-| `T` |
+| <a id="api-type-parameter-t"></a> `T` |
 
 ###### Parameters
 
@@ -71,7 +72,7 @@ Defined in: [postgres/index.ts:232](https://github.com/nestarc/actions/blob/f18d
 
 ###### Implementation of
 
-[`ActionStore`](index.md#actionstore).[`transaction`](index.md#transaction)
+[`ActionStore`](index.md#api-actionstore).[`transaction`](index.md#api-transaction)
 
 ## Interfaces
 
@@ -112,7 +113,7 @@ Defined in: [postgres/index.ts:12](https://github.com/nestarc/actions/blob/f18df
 ##### generationId?
 
 ```ts
-readonly optional generationId?: string;
+readonly generationId?: string;
 ```
 
 Defined in: [postgres/index.ts:16](https://github.com/nestarc/actions/blob/f18df41a5d8c127e7c62c7147374ecc56c7e7289/src/postgres/index.ts#L16)
@@ -149,12 +150,12 @@ Adapt an existing host transaction. The caller owns its full commit/rollback bou
 
 | Parameter | Type |
 | ------ | ------ |
-| `tx` | [`ActionTransaction`](index.md#actiontransaction) |
+| `tx` | [`ActionTransaction`](index.md#api-actiontransaction) |
 | `tenantId` | `string` |
 
 #### Returns
 
-`Promise`\<[`ActionSession`](index.md#actionsession)\>
+`Promise`\<[`ActionSession`](index.md#api-actionsession)\>
 
 ***
 
@@ -166,7 +167,8 @@ Adapt an existing host transaction. The caller owns its full commit/rollback bou
 function bindApproval(
    check,
    tx,
-binding): Promise<void>;
+   binding
+): Promise<void>;
 ```
 
 Defined in: [postgres/index.ts:24](https://github.com/nestarc/actions/blob/f18df41a5d8c127e7c62c7147374ecc56c7e7289/src/postgres/index.ts#L24)
@@ -179,8 +181,8 @@ Missing or changed bindings throw STALE_PLAN. Requires migration 003.
 
 | Parameter | Type |
 | ------ | ------ |
-| `check` | [`PolicyCheck`](index.md#policycheck) |
-| `tx` | [`ActionTransaction`](index.md#actiontransaction) |
+| `check` | [`PolicyCheck`](index.md#api-policycheck) |
+| `tx` | [`ActionTransaction`](index.md#api-actiontransaction) |
 | `binding` | [`ApprovalBinding`](#api-approvalbinding) |
 
 #### Returns

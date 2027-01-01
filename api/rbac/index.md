@@ -469,10 +469,10 @@ Defined in: [src/errors/rbac.error.ts:98](https://github.com/nestarc/rbac/blob/7
 ##### ~~cause?~~
 
 ```ts
-optional cause?: unknown;
+cause?: unknown;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
+Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:24
 
 ###### Inherited from
 
@@ -497,7 +497,7 @@ Defined in: [src/errors/rbac.error.ts:24](https://github.com/nestarc/rbac/blob/7
 ##### ~~details?~~
 
 ```ts
-readonly optional details?: Record<string, unknown>;
+readonly details?: Record<string, unknown>;
 ```
 
 Defined in: [src/errors/rbac.error.ts:35](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/errors/rbac.error.ts#L35)
@@ -514,7 +514,7 @@ Defined in: [src/errors/rbac.error.ts:35](https://github.com/nestarc/rbac/blob/7
 message: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 ###### Inherited from
 
@@ -528,7 +528,7 @@ Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
 name: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1074
 
 ###### Inherited from
 
@@ -539,10 +539,10 @@ Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 ##### ~~stack?~~
 
 ```ts
-optional stack?: string;
+stack?: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 ###### Inherited from
 
@@ -577,7 +577,7 @@ not capture any frames.
 ##### ~~status?~~
 
 ```ts
-readonly optional status?: number;
+readonly status?: number;
 ```
 
 Defined in: [src/errors/rbac.error.ts:25](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/errors/rbac.error.ts#L25)
@@ -732,10 +732,10 @@ Defined in: [src/errors/rbac.error.ts:39](https://github.com/nestarc/rbac/blob/7
 ##### cause?
 
 ```ts
-optional cause?: unknown;
+cause?: unknown;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
+Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:24
 
 ###### Inherited from
 
@@ -760,7 +760,7 @@ Defined in: [src/errors/rbac.error.ts:24](https://github.com/nestarc/rbac/blob/7
 ##### details?
 
 ```ts
-readonly optional details?: Record<string, unknown>;
+readonly details?: Record<string, unknown>;
 ```
 
 Defined in: [src/errors/rbac.error.ts:35](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/errors/rbac.error.ts#L35)
@@ -777,7 +777,7 @@ Defined in: [src/errors/rbac.error.ts:35](https://github.com/nestarc/rbac/blob/7
 message: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 ###### Inherited from
 
@@ -791,7 +791,7 @@ Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
 name: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1074
 
 ###### Inherited from
 
@@ -802,10 +802,10 @@ Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 ##### stack?
 
 ```ts
-optional stack?: string;
+stack?: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 ###### Inherited from
 
@@ -840,7 +840,7 @@ not capture any frames.
 ##### status?
 
 ```ts
-readonly optional status?: number;
+readonly status?: number;
 ```
 
 Defined in: [src/errors/rbac.error.ts:25](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/errors/rbac.error.ts#L25)
@@ -984,7 +984,8 @@ new RbacError(
    message,
    code,
    status?,
-   options?): RbacError;
+   options?
+): RbacError;
 ```
 
 Defined in: [src/errors/rbac.error.ts:22](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/errors/rbac.error.ts#L22)
@@ -1004,9 +1005,7 @@ Defined in: [src/errors/rbac.error.ts:22](https://github.com/nestarc/rbac/blob/7
 
 ###### Overrides
 
-```ts
-Error.constructor
-```
+`Error.constructor`
 
 #### Properties
 
@@ -1015,16 +1014,14 @@ Error.constructor
 ##### cause?
 
 ```ts
-optional cause?: unknown;
+cause?: unknown;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
+Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:24
 
 ###### Inherited from
 
-```ts
-Error.cause
-```
+`Error.cause`
 
 <a id="api-code-2"></a>
 
@@ -1041,7 +1038,7 @@ Defined in: [src/errors/rbac.error.ts:24](https://github.com/nestarc/rbac/blob/7
 ##### details?
 
 ```ts
-readonly optional details?: Record<string, unknown>;
+readonly details?: Record<string, unknown>;
 ```
 
 Defined in: [src/errors/rbac.error.ts:35](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/errors/rbac.error.ts#L35)
@@ -1054,13 +1051,11 @@ Defined in: [src/errors/rbac.error.ts:35](https://github.com/nestarc/rbac/blob/7
 message: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 ###### Inherited from
 
-```ts
-Error.message
-```
+`Error.message`
 
 <a id="api-name-3"></a>
 
@@ -1070,29 +1065,25 @@ Error.message
 name: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1074
 
 ###### Inherited from
 
-```ts
-Error.name
-```
+`Error.name`
 
 <a id="api-stack-2"></a>
 
 ##### stack?
 
 ```ts
-optional stack?: string;
+stack?: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 ###### Inherited from
 
-```ts
-Error.stack
-```
+`Error.stack`
 
 <a id="api-stacktracelimit-2"></a>
 
@@ -1116,16 +1107,14 @@ not capture any frames.
 
 ###### Inherited from
 
-```ts
-Error.stackTraceLimit
-```
+`Error.stackTraceLimit`
 
 <a id="api-status-2"></a>
 
 ##### status?
 
 ```ts
-readonly optional status?: number;
+readonly status?: number;
 ```
 
 Defined in: [src/errors/rbac.error.ts:25](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/errors/rbac.error.ts#L25)
@@ -1199,9 +1188,7 @@ a();
 
 ###### Inherited from
 
-```ts
-Error.captureStackTrace
-```
+`Error.captureStackTrace`
 
 <a id="api-preparestacktrace-2"></a>
 
@@ -1230,9 +1217,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 ###### Inherited from
 
-```ts
-Error.prepareStackTrace
-```
+`Error.prepareStackTrace`
 
 ***
 
@@ -1259,7 +1244,8 @@ new RbacGuard(
    reflector,
    rbac,
    options,
-   moduleRef): RbacGuard;
+   moduleRef
+): RbacGuard;
 ```
 
 Defined in: [src/rbac.guard.ts:25](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/rbac.guard.ts#L25)
@@ -1304,9 +1290,7 @@ proceed.
 
 ###### Implementation of
 
-```ts
-CanActivate.canActivate
-```
+`CanActivate.canActivate`
 
 ***
 
@@ -1418,10 +1402,10 @@ Defined in: [src/errors/rbac.error.ts:66](https://github.com/nestarc/rbac/blob/7
 ##### cause?
 
 ```ts
-optional cause?: unknown;
+cause?: unknown;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
+Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:24
 
 ###### Inherited from
 
@@ -1446,7 +1430,7 @@ Defined in: [src/errors/rbac.error.ts:24](https://github.com/nestarc/rbac/blob/7
 ##### details?
 
 ```ts
-readonly optional details?: Record<string, unknown>;
+readonly details?: Record<string, unknown>;
 ```
 
 Defined in: [src/errors/rbac.error.ts:35](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/errors/rbac.error.ts#L35)
@@ -1463,7 +1447,7 @@ Defined in: [src/errors/rbac.error.ts:35](https://github.com/nestarc/rbac/blob/7
 message: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 ###### Inherited from
 
@@ -1477,7 +1461,7 @@ Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
 name: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1074
 
 ###### Inherited from
 
@@ -1488,10 +1472,10 @@ Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 ##### stack?
 
 ```ts
-optional stack?: string;
+stack?: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 ###### Inherited from
 
@@ -1526,7 +1510,7 @@ not capture any frames.
 ##### status?
 
 ```ts
-readonly optional status?: number;
+readonly status?: number;
 ```
 
 Defined in: [src/errors/rbac.error.ts:25](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/errors/rbac.error.ts#L25)
@@ -1686,10 +1670,10 @@ Defined in: [src/errors/rbac.error.ts:85](https://github.com/nestarc/rbac/blob/7
 ##### ~~cause?~~
 
 ```ts
-optional cause?: unknown;
+cause?: unknown;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
+Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:24
 
 ###### Inherited from
 
@@ -1714,7 +1698,7 @@ Defined in: [src/errors/rbac.error.ts:24](https://github.com/nestarc/rbac/blob/7
 ##### ~~details?~~
 
 ```ts
-readonly optional details?: Record<string, unknown>;
+readonly details?: Record<string, unknown>;
 ```
 
 Defined in: [src/errors/rbac.error.ts:35](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/errors/rbac.error.ts#L35)
@@ -1731,7 +1715,7 @@ Defined in: [src/errors/rbac.error.ts:35](https://github.com/nestarc/rbac/blob/7
 message: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 ###### Inherited from
 
@@ -1745,7 +1729,7 @@ Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
 name: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1074
 
 ###### Inherited from
 
@@ -1756,10 +1740,10 @@ Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 ##### ~~stack?~~
 
 ```ts
-optional stack?: string;
+stack?: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 ###### Inherited from
 
@@ -1794,7 +1778,7 @@ not capture any frames.
 ##### ~~status?~~
 
 ```ts
-readonly optional status?: number;
+readonly status?: number;
 ```
 
 Defined in: [src/errors/rbac.error.ts:25](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/errors/rbac.error.ts#L25)
@@ -1949,10 +1933,10 @@ Defined in: [src/errors/rbac.error.ts:60](https://github.com/nestarc/rbac/blob/7
 ##### cause?
 
 ```ts
-optional cause?: unknown;
+cause?: unknown;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
+Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:24
 
 ###### Inherited from
 
@@ -1977,7 +1961,7 @@ Defined in: [src/errors/rbac.error.ts:24](https://github.com/nestarc/rbac/blob/7
 ##### details?
 
 ```ts
-readonly optional details?: Record<string, unknown>;
+readonly details?: Record<string, unknown>;
 ```
 
 Defined in: [src/errors/rbac.error.ts:35](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/errors/rbac.error.ts#L35)
@@ -1994,7 +1978,7 @@ Defined in: [src/errors/rbac.error.ts:35](https://github.com/nestarc/rbac/blob/7
 message: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 ###### Inherited from
 
@@ -2008,7 +1992,7 @@ Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
 name: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1074
 
 ###### Inherited from
 
@@ -2019,10 +2003,10 @@ Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 ##### stack?
 
 ```ts
-optional stack?: string;
+stack?: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 ###### Inherited from
 
@@ -2057,7 +2041,7 @@ not capture any frames.
 ##### status?
 
 ```ts
-readonly optional status?: number;
+readonly status?: number;
 ```
 
 Defined in: [src/errors/rbac.error.ts:25](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/errors/rbac.error.ts#L25)
@@ -2212,10 +2196,10 @@ Defined in: [src/errors/rbac.error.ts:75](https://github.com/nestarc/rbac/blob/7
 ##### cause?
 
 ```ts
-optional cause?: unknown;
+cause?: unknown;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
+Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:24
 
 ###### Inherited from
 
@@ -2240,7 +2224,7 @@ Defined in: [src/errors/rbac.error.ts:24](https://github.com/nestarc/rbac/blob/7
 ##### details?
 
 ```ts
-readonly optional details?: Record<string, unknown>;
+readonly details?: Record<string, unknown>;
 ```
 
 Defined in: [src/errors/rbac.error.ts:35](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/errors/rbac.error.ts#L35)
@@ -2257,7 +2241,7 @@ Defined in: [src/errors/rbac.error.ts:35](https://github.com/nestarc/rbac/blob/7
 message: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 ###### Inherited from
 
@@ -2271,7 +2255,7 @@ Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
 name: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1074
 
 ###### Inherited from
 
@@ -2282,10 +2266,10 @@ Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 ##### stack?
 
 ```ts
-optional stack?: string;
+stack?: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 ###### Inherited from
 
@@ -2320,7 +2304,7 @@ not capture any frames.
 ##### status?
 
 ```ts
-readonly optional status?: number;
+readonly status?: number;
 ```
 
 Defined in: [src/errors/rbac.error.ts:25](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/errors/rbac.error.ts#L25)
@@ -2747,10 +2731,10 @@ Defined in: [src/errors/rbac.error.ts:104](https://github.com/nestarc/rbac/blob/
 ##### cause?
 
 ```ts
-optional cause?: unknown;
+cause?: unknown;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
+Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:24
 
 ###### Inherited from
 
@@ -2775,7 +2759,7 @@ Defined in: [src/errors/rbac.error.ts:24](https://github.com/nestarc/rbac/blob/7
 ##### details?
 
 ```ts
-readonly optional details?: Record<string, unknown>;
+readonly details?: Record<string, unknown>;
 ```
 
 Defined in: [src/errors/rbac.error.ts:35](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/errors/rbac.error.ts#L35)
@@ -2792,7 +2776,7 @@ Defined in: [src/errors/rbac.error.ts:35](https://github.com/nestarc/rbac/blob/7
 message: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 ###### Inherited from
 
@@ -2806,7 +2790,7 @@ Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
 name: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1074
 
 ###### Inherited from
 
@@ -2817,10 +2801,10 @@ Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 ##### stack?
 
 ```ts
-optional stack?: string;
+stack?: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 ###### Inherited from
 
@@ -2855,7 +2839,7 @@ not capture any frames.
 ##### status?
 
 ```ts
-readonly optional status?: number;
+readonly status?: number;
 ```
 
 Defined in: [src/errors/rbac.error.ts:25](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/errors/rbac.error.ts#L25)
@@ -3010,10 +2994,10 @@ Defined in: [src/errors/rbac.error.ts:48](https://github.com/nestarc/rbac/blob/7
 ##### cause?
 
 ```ts
-optional cause?: unknown;
+cause?: unknown;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
+Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:24
 
 ###### Inherited from
 
@@ -3038,7 +3022,7 @@ Defined in: [src/errors/rbac.error.ts:24](https://github.com/nestarc/rbac/blob/7
 ##### details?
 
 ```ts
-readonly optional details?: Record<string, unknown>;
+readonly details?: Record<string, unknown>;
 ```
 
 Defined in: [src/errors/rbac.error.ts:35](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/errors/rbac.error.ts#L35)
@@ -3055,7 +3039,7 @@ Defined in: [src/errors/rbac.error.ts:35](https://github.com/nestarc/rbac/blob/7
 message: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 ###### Inherited from
 
@@ -3069,7 +3053,7 @@ Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
 name: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1074
 
 ###### Inherited from
 
@@ -3080,10 +3064,10 @@ Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 ##### stack?
 
 ```ts
-optional stack?: string;
+stack?: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 ###### Inherited from
 
@@ -3118,7 +3102,7 @@ not capture any frames.
 ##### status?
 
 ```ts
-readonly optional status?: number;
+readonly status?: number;
 ```
 
 Defined in: [src/errors/rbac.error.ts:25](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/errors/rbac.error.ts#L25)
@@ -3273,10 +3257,10 @@ Defined in: [src/errors/rbac.error.ts:54](https://github.com/nestarc/rbac/blob/7
 ##### cause?
 
 ```ts
-optional cause?: unknown;
+cause?: unknown;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
+Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:24
 
 ###### Inherited from
 
@@ -3301,7 +3285,7 @@ Defined in: [src/errors/rbac.error.ts:24](https://github.com/nestarc/rbac/blob/7
 ##### details?
 
 ```ts
-readonly optional details?: Record<string, unknown>;
+readonly details?: Record<string, unknown>;
 ```
 
 Defined in: [src/errors/rbac.error.ts:35](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/errors/rbac.error.ts#L35)
@@ -3318,7 +3302,7 @@ Defined in: [src/errors/rbac.error.ts:35](https://github.com/nestarc/rbac/blob/7
 message: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 ###### Inherited from
 
@@ -3332,7 +3316,7 @@ Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
 name: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1074
 
 ###### Inherited from
 
@@ -3343,10 +3327,10 @@ Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 ##### stack?
 
 ```ts
-optional stack?: string;
+stack?: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 ###### Inherited from
 
@@ -3381,7 +3365,7 @@ not capture any frames.
 ##### status?
 
 ```ts
-readonly optional status?: number;
+readonly status?: number;
 ```
 
 Defined in: [src/errors/rbac.error.ts:25](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/errors/rbac.error.ts#L25)
@@ -3509,7 +3493,7 @@ Defined in: [src/interfaces/binding.ts:17](https://github.com/nestarc/rbac/blob/
 ##### expiresAt?
 
 ```ts
-optional expiresAt?: Date | null;
+expiresAt?: Date | null;
 ```
 
 Defined in: [src/interfaces/binding.ts:21](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/binding.ts#L21)
@@ -3519,7 +3503,7 @@ Defined in: [src/interfaces/binding.ts:21](https://github.com/nestarc/rbac/blob/
 ##### metadata?
 
 ```ts
-optional metadata?: Record<string, unknown>;
+metadata?: Record<string, unknown>;
 ```
 
 Defined in: [src/interfaces/binding.ts:22](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/binding.ts#L22)
@@ -3529,7 +3513,7 @@ Defined in: [src/interfaces/binding.ts:22](https://github.com/nestarc/rbac/blob/
 ##### resource?
 
 ```ts
-optional resource?: RbacResourceRef;
+resource?: RbacResourceRef;
 ```
 
 Defined in: [src/interfaces/binding.ts:20](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/binding.ts#L20)
@@ -3549,7 +3533,7 @@ Defined in: [src/interfaces/binding.ts:19](https://github.com/nestarc/rbac/blob/
 ##### tenantId?
 
 ```ts
-optional tenantId?: string | null;
+tenantId?: string | null;
 ```
 
 Defined in: [src/interfaces/binding.ts:18](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/binding.ts#L18)
@@ -3573,7 +3557,7 @@ Defined in: [src/interfaces/binding.ts:37](https://github.com/nestarc/rbac/blob/
 ##### expiresAt?
 
 ```ts
-optional expiresAt?: Date | null;
+expiresAt?: Date | null;
 ```
 
 Defined in: [src/interfaces/binding.ts:21](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/binding.ts#L21)
@@ -3587,7 +3571,7 @@ Defined in: [src/interfaces/binding.ts:21](https://github.com/nestarc/rbac/blob/
 ##### metadata?
 
 ```ts
-optional metadata?: Record<string, unknown>;
+metadata?: Record<string, unknown>;
 ```
 
 Defined in: [src/interfaces/binding.ts:22](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/binding.ts#L22)
@@ -3601,7 +3585,7 @@ Defined in: [src/interfaces/binding.ts:22](https://github.com/nestarc/rbac/blob/
 ##### resource?
 
 ```ts
-optional resource?: RbacResourceRef;
+resource?: RbacResourceRef;
 ```
 
 Defined in: [src/interfaces/binding.ts:20](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/binding.ts#L20)
@@ -3639,7 +3623,7 @@ Defined in: [src/interfaces/binding.ts:19](https://github.com/nestarc/rbac/blob/
 ##### tenantId?
 
 ```ts
-optional tenantId?: string | null;
+tenantId?: string | null;
 ```
 
 Defined in: [src/interfaces/binding.ts:18](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/binding.ts#L18)
@@ -3663,7 +3647,7 @@ Defined in: [src/interfaces/role.ts:11](https://github.com/nestarc/rbac/blob/7f8
 ##### description?
 
 ```ts
-optional description?: string;
+description?: string;
 ```
 
 Defined in: [src/interfaces/role.ts:15](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/role.ts#L15)
@@ -3673,7 +3657,7 @@ Defined in: [src/interfaces/role.ts:15](https://github.com/nestarc/rbac/blob/7f8
 ##### isSystem?
 
 ```ts
-optional isSystem?: boolean;
+isSystem?: boolean;
 ```
 
 Defined in: [src/interfaces/role.ts:16](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/role.ts#L16)
@@ -3693,7 +3677,7 @@ Defined in: [src/interfaces/role.ts:13](https://github.com/nestarc/rbac/blob/7f8
 ##### name?
 
 ```ts
-optional name?: string;
+name?: string;
 ```
 
 Defined in: [src/interfaces/role.ts:14](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/role.ts#L14)
@@ -3713,7 +3697,7 @@ Defined in: [src/interfaces/role.ts:17](https://github.com/nestarc/rbac/blob/7f8
 ##### tenantId?
 
 ```ts
-optional tenantId?: string | null;
+tenantId?: string | null;
 ```
 
 Defined in: [src/interfaces/role.ts:12](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/role.ts#L12)
@@ -3733,7 +3717,7 @@ Defined in: [src/permissions/define-rbac-permissions.ts:9](https://github.com/ne
 ##### validateDuplicates?
 
 ```ts
-optional validateDuplicates?: boolean;
+validateDuplicates?: boolean;
 ```
 
 Defined in: [src/permissions/define-rbac-permissions.ts:10](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/permissions/define-rbac-permissions.ts#L10)
@@ -3803,7 +3787,7 @@ Defined in: [src/interfaces/role.ts:40](https://github.com/nestarc/rbac/blob/7f8
 ##### tenantId?
 
 ```ts
-optional tenantId?: string | null;
+tenantId?: string | null;
 ```
 
 Defined in: [src/interfaces/role.ts:39](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/role.ts#L39)
@@ -3863,7 +3847,7 @@ Defined in: [src/interfaces/binding.ts:50](https://github.com/nestarc/rbac/blob/
 ##### tenantId?
 
 ```ts
-optional tenantId?: string | null;
+tenantId?: string | null;
 ```
 
 Defined in: [src/interfaces/binding.ts:49](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/binding.ts#L49)
@@ -3883,7 +3867,7 @@ Defined in: [src/interfaces/storage.ts:25](https://github.com/nestarc/rbac/blob/
 ##### now?
 
 ```ts
-optional now?: Date;
+now?: Date;
 ```
 
 Defined in: [src/interfaces/storage.ts:29](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/storage.ts#L29)
@@ -3893,7 +3877,7 @@ Defined in: [src/interfaces/storage.ts:29](https://github.com/nestarc/rbac/blob/
 ##### resource?
 
 ```ts
-optional resource?: RbacResourceRef;
+resource?: RbacResourceRef;
 ```
 
 Defined in: [src/interfaces/storage.ts:28](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/storage.ts#L28)
@@ -3913,7 +3897,7 @@ Defined in: [src/interfaces/storage.ts:26](https://github.com/nestarc/rbac/blob/
 ##### tenantId?
 
 ```ts
-optional tenantId?: string | null;
+tenantId?: string | null;
 ```
 
 Defined in: [src/interfaces/storage.ts:27](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/storage.ts#L27)
@@ -3973,7 +3957,7 @@ Defined in: [src/interfaces/role.ts:34](https://github.com/nestarc/rbac/blob/7f8
 ##### tenantId?
 
 ```ts
-optional tenantId?: string | null;
+tenantId?: string | null;
 ```
 
 Defined in: [src/interfaces/role.ts:35](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/role.ts#L35)
@@ -3993,7 +3977,7 @@ Defined in: [src/interfaces/audit.ts:1](https://github.com/nestarc/rbac/blob/7f8
 ##### metadata?
 
 ```ts
-optional metadata?: Record<string, unknown>;
+metadata?: Record<string, unknown>;
 ```
 
 Defined in: [src/interfaces/audit.ts:15](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/audit.ts#L15)
@@ -4003,7 +3987,7 @@ Defined in: [src/interfaces/audit.ts:15](https://github.com/nestarc/rbac/blob/7f
 ##### subjectId?
 
 ```ts
-optional subjectId?: string;
+subjectId?: string;
 ```
 
 Defined in: [src/interfaces/audit.ts:14](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/audit.ts#L14)
@@ -4013,7 +3997,7 @@ Defined in: [src/interfaces/audit.ts:14](https://github.com/nestarc/rbac/blob/7f
 ##### subjectType?
 
 ```ts
-optional subjectType?: string;
+subjectType?: string;
 ```
 
 Defined in: [src/interfaces/audit.ts:13](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/audit.ts#L13)
@@ -4023,7 +4007,7 @@ Defined in: [src/interfaces/audit.ts:13](https://github.com/nestarc/rbac/blob/7f
 ##### tenantId?
 
 ```ts
-optional tenantId?: string | null;
+tenantId?: string | null;
 ```
 
 Defined in: [src/interfaces/audit.ts:12](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/audit.ts#L12)
@@ -4092,7 +4076,7 @@ Defined in: [src/interfaces/decision.ts:7](https://github.com/nestarc/rbac/blob/
 ##### now?
 
 ```ts
-optional now?: Date;
+now?: Date;
 ```
 
 Defined in: [src/interfaces/decision.ts:12](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/decision.ts#L12)
@@ -4102,7 +4086,7 @@ Defined in: [src/interfaces/decision.ts:12](https://github.com/nestarc/rbac/blob
 ##### resource?
 
 ```ts
-optional resource?: RbacResourceRef;
+resource?: RbacResourceRef;
 ```
 
 Defined in: [src/interfaces/decision.ts:11](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/decision.ts#L11)
@@ -4112,7 +4096,7 @@ Defined in: [src/interfaces/decision.ts:11](https://github.com/nestarc/rbac/blob
 ##### subject?
 
 ```ts
-optional subject?: RbacSubject;
+subject?: RbacSubject;
 ```
 
 Defined in: [src/interfaces/decision.ts:8](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/decision.ts#L8)
@@ -4122,7 +4106,7 @@ Defined in: [src/interfaces/decision.ts:8](https://github.com/nestarc/rbac/blob/
 ##### tenantId?
 
 ```ts
-optional tenantId?: string | null;
+tenantId?: string | null;
 ```
 
 Defined in: [src/interfaces/decision.ts:9](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/decision.ts#L9)
@@ -4132,7 +4116,7 @@ Defined in: [src/interfaces/decision.ts:9](https://github.com/nestarc/rbac/blob/
 ##### tenantMode?
 
 ```ts
-optional tenantMode?: RbacTenantMode;
+tenantMode?: RbacTenantMode;
 ```
 
 Defined in: [src/interfaces/decision.ts:10](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/decision.ts#L10)
@@ -4166,7 +4150,7 @@ Defined in: [src/interfaces/decision.ts:46](https://github.com/nestarc/rbac/blob
 ##### details?
 
 ```ts
-optional details?: RbacDecisionDetails;
+details?: RbacDecisionDetails;
 ```
 
 Defined in: [src/interfaces/decision.ts:57](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/decision.ts#L57)
@@ -4176,7 +4160,7 @@ Defined in: [src/interfaces/decision.ts:57](https://github.com/nestarc/rbac/blob
 ##### matchedPermissions?
 
 ```ts
-optional matchedPermissions?: string[];
+matchedPermissions?: string[];
 ```
 
 Defined in: [src/interfaces/decision.ts:55](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/decision.ts#L55)
@@ -4186,7 +4170,7 @@ Defined in: [src/interfaces/decision.ts:55](https://github.com/nestarc/rbac/blob
 ##### matchedRoleKeys?
 
 ```ts
-optional matchedRoleKeys?: string[];
+matchedRoleKeys?: string[];
 ```
 
 Defined in: [src/interfaces/decision.ts:54](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/decision.ts#L54)
@@ -4196,7 +4180,7 @@ Defined in: [src/interfaces/decision.ts:54](https://github.com/nestarc/rbac/blob
 ##### mode?
 
 ```ts
-optional mode?: RbacRequirementMode;
+mode?: RbacRequirementMode;
 ```
 
 Defined in: [src/interfaces/decision.ts:53](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/decision.ts#L53)
@@ -4206,7 +4190,7 @@ Defined in: [src/interfaces/decision.ts:53](https://github.com/nestarc/rbac/blob
 ##### permission?
 
 ```ts
-optional permission?: string;
+permission?: string;
 ```
 
 Defined in: [src/interfaces/decision.ts:50](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/decision.ts#L50)
@@ -4216,7 +4200,7 @@ Defined in: [src/interfaces/decision.ts:50](https://github.com/nestarc/rbac/blob
 ##### permissions?
 
 ```ts
-optional permissions?: string[];
+permissions?: string[];
 ```
 
 Defined in: [src/interfaces/decision.ts:51](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/decision.ts#L51)
@@ -4236,7 +4220,7 @@ Defined in: [src/interfaces/decision.ts:47](https://github.com/nestarc/rbac/blob
 ##### resource?
 
 ```ts
-optional resource?: RbacResourceRef;
+resource?: RbacResourceRef;
 ```
 
 Defined in: [src/interfaces/decision.ts:56](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/decision.ts#L56)
@@ -4246,7 +4230,7 @@ Defined in: [src/interfaces/decision.ts:56](https://github.com/nestarc/rbac/blob
 ##### roleKey?
 
 ```ts
-optional roleKey?: string;
+roleKey?: string;
 ```
 
 Defined in: [src/interfaces/decision.ts:52](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/decision.ts#L52)
@@ -4256,7 +4240,7 @@ Defined in: [src/interfaces/decision.ts:52](https://github.com/nestarc/rbac/blob
 ##### subject?
 
 ```ts
-optional subject?: RbacSubject;
+subject?: RbacSubject;
 ```
 
 Defined in: [src/interfaces/decision.ts:48](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/decision.ts#L48)
@@ -4266,7 +4250,7 @@ Defined in: [src/interfaces/decision.ts:48](https://github.com/nestarc/rbac/blob
 ##### tenantId?
 
 ```ts
-optional tenantId?: string | null;
+tenantId?: string | null;
 ```
 
 Defined in: [src/interfaces/decision.ts:49](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/decision.ts#L49)
@@ -4286,7 +4270,7 @@ Defined in: [src/interfaces/decision.ts:66](https://github.com/nestarc/rbac/blob
 ##### evaluationPath?
 
 ```ts
-optional evaluationPath?: RbacEvaluationStep[];
+evaluationPath?: RbacEvaluationStep[];
 ```
 
 Defined in: [src/interfaces/decision.ts:70](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/decision.ts#L70)
@@ -4296,7 +4280,7 @@ Defined in: [src/interfaces/decision.ts:70](https://github.com/nestarc/rbac/blob
 ##### matched?
 
 ```ts
-optional matched?: RbacDecisionMatchDetails;
+matched?: RbacDecisionMatchDetails;
 ```
 
 Defined in: [src/interfaces/decision.ts:68](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/decision.ts#L68)
@@ -4306,7 +4290,7 @@ Defined in: [src/interfaces/decision.ts:68](https://github.com/nestarc/rbac/blob
 ##### missing?
 
 ```ts
-optional missing?: RbacDecisionMissingDetails;
+missing?: RbacDecisionMissingDetails;
 ```
 
 Defined in: [src/interfaces/decision.ts:69](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/decision.ts#L69)
@@ -4316,7 +4300,7 @@ Defined in: [src/interfaces/decision.ts:69](https://github.com/nestarc/rbac/blob
 ##### requirement?
 
 ```ts
-optional requirement?: RbacDecisionRequirementDetails;
+requirement?: RbacDecisionRequirementDetails;
 ```
 
 Defined in: [src/interfaces/decision.ts:67](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/decision.ts#L67)
@@ -4326,7 +4310,7 @@ Defined in: [src/interfaces/decision.ts:67](https://github.com/nestarc/rbac/blob
 ##### safeMessage?
 
 ```ts
-optional safeMessage?: string;
+safeMessage?: string;
 ```
 
 Defined in: [src/interfaces/decision.ts:71](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/decision.ts#L71)
@@ -4346,7 +4330,7 @@ Defined in: [src/interfaces/decision.ts:115](https://github.com/nestarc/rbac/blo
 ##### ~~bindingIds?~~
 
 ```ts
-optional bindingIds?: string[];
+bindingIds?: string[];
 ```
 
 Defined in: [src/interfaces/decision.ts:121](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/decision.ts#L121)
@@ -4360,7 +4344,7 @@ Defined in: [src/interfaces/decision.ts:121](https://github.com/nestarc/rbac/blo
 ##### permissions?
 
 ```ts
-optional permissions?: string[];
+permissions?: string[];
 ```
 
 Defined in: [src/interfaces/decision.ts:119](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/decision.ts#L119)
@@ -4370,7 +4354,7 @@ Defined in: [src/interfaces/decision.ts:119](https://github.com/nestarc/rbac/blo
 ##### ~~roleIds?~~
 
 ```ts
-optional roleIds?: string[];
+roleIds?: string[];
 ```
 
 Defined in: [src/interfaces/decision.ts:117](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/decision.ts#L117)
@@ -4384,7 +4368,7 @@ Defined in: [src/interfaces/decision.ts:117](https://github.com/nestarc/rbac/blo
 ##### roleKeys?
 
 ```ts
-optional roleKeys?: string[];
+roleKeys?: string[];
 ```
 
 Defined in: [src/interfaces/decision.ts:118](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/decision.ts#L118)
@@ -4404,7 +4388,7 @@ Defined in: [src/interfaces/decision.ts:124](https://github.com/nestarc/rbac/blo
 ##### permissions?
 
 ```ts
-optional permissions?: string[];
+permissions?: string[];
 ```
 
 Defined in: [src/interfaces/decision.ts:129](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/decision.ts#L129)
@@ -4414,7 +4398,7 @@ Defined in: [src/interfaces/decision.ts:129](https://github.com/nestarc/rbac/blo
 ##### ~~resource?~~
 
 ```ts
-optional resource?: boolean;
+resource?: boolean;
 ```
 
 Defined in: [src/interfaces/decision.ts:128](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/decision.ts#L128)
@@ -4428,7 +4412,7 @@ Defined in: [src/interfaces/decision.ts:128](https://github.com/nestarc/rbac/blo
 ##### roleKeys?
 
 ```ts
-optional roleKeys?: string[];
+roleKeys?: string[];
 ```
 
 Defined in: [src/interfaces/decision.ts:130](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/decision.ts#L130)
@@ -4438,7 +4422,7 @@ Defined in: [src/interfaces/decision.ts:130](https://github.com/nestarc/rbac/blo
 ##### subject?
 
 ```ts
-optional subject?: boolean;
+subject?: boolean;
 ```
 
 Defined in: [src/interfaces/decision.ts:125](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/decision.ts#L125)
@@ -4448,7 +4432,7 @@ Defined in: [src/interfaces/decision.ts:125](https://github.com/nestarc/rbac/blo
 ##### tenant?
 
 ```ts
-optional tenant?: boolean;
+tenant?: boolean;
 ```
 
 Defined in: [src/interfaces/decision.ts:126](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/decision.ts#L126)
@@ -4468,7 +4452,7 @@ Defined in: [src/interfaces/decision.ts:108](https://github.com/nestarc/rbac/blo
 ##### mode?
 
 ```ts
-optional mode?: RbacRequirementMode;
+mode?: RbacRequirementMode;
 ```
 
 Defined in: [src/interfaces/decision.ts:112](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/decision.ts#L112)
@@ -4478,7 +4462,7 @@ Defined in: [src/interfaces/decision.ts:112](https://github.com/nestarc/rbac/blo
 ##### permissions?
 
 ```ts
-optional permissions?: string[];
+permissions?: string[];
 ```
 
 Defined in: [src/interfaces/decision.ts:110](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/decision.ts#L110)
@@ -4488,7 +4472,7 @@ Defined in: [src/interfaces/decision.ts:110](https://github.com/nestarc/rbac/blo
 ##### roleKeys?
 
 ```ts
-optional roleKeys?: string[];
+roleKeys?: string[];
 ```
 
 Defined in: [src/interfaces/decision.ts:111](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/decision.ts#L111)
@@ -4536,7 +4520,7 @@ Defined in: [src/interfaces/storage.ts:37](https://github.com/nestarc/rbac/blob/
 ##### expiresAt?
 
 ```ts
-optional expiresAt?: Date | null;
+expiresAt?: Date | null;
 ```
 
 Defined in: [src/interfaces/storage.ts:44](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/storage.ts#L44)
@@ -4562,7 +4546,7 @@ Defined in: [src/interfaces/storage.ts:48](https://github.com/nestarc/rbac/blob/
 ##### resourceId?
 
 ```ts
-optional resourceId?: string | null;
+resourceId?: string | null;
 ```
 
 Defined in: [src/interfaces/storage.ts:42](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/storage.ts#L42)
@@ -4576,7 +4560,7 @@ Defined in: [src/interfaces/storage.ts:42](https://github.com/nestarc/rbac/blob/
 ##### resourceType?
 
 ```ts
-optional resourceType?: string | null;
+resourceType?: string | null;
 ```
 
 Defined in: [src/interfaces/storage.ts:41](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/storage.ts#L41)
@@ -4620,7 +4604,7 @@ Defined in: [src/interfaces/storage.ts:35](https://github.com/nestarc/rbac/blob/
 ##### tenantId?
 
 ```ts
-optional tenantId?: string | null;
+tenantId?: string | null;
 ```
 
 Defined in: [src/interfaces/storage.ts:39](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/storage.ts#L39)
@@ -4660,7 +4644,7 @@ Defined in: [src/interfaces/storage.ts:37](https://github.com/nestarc/rbac/blob/
 ##### expiresAt?
 
 ```ts
-optional expiresAt?: Date | null;
+expiresAt?: Date | null;
 ```
 
 Defined in: [src/interfaces/storage.ts:44](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/storage.ts#L44)
@@ -4672,7 +4656,7 @@ The record remains active when `expiresAt` is exactly equal to the query `now`.
 ##### resourceId?
 
 ```ts
-optional resourceId?: string | null;
+resourceId?: string | null;
 ```
 
 Defined in: [src/interfaces/storage.ts:42](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/storage.ts#L42)
@@ -4682,7 +4666,7 @@ Defined in: [src/interfaces/storage.ts:42](https://github.com/nestarc/rbac/blob/
 ##### resourceType?
 
 ```ts
-optional resourceType?: string | null;
+resourceType?: string | null;
 ```
 
 Defined in: [src/interfaces/storage.ts:41](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/storage.ts#L41)
@@ -4714,7 +4698,7 @@ Defined in: [src/interfaces/storage.ts:35](https://github.com/nestarc/rbac/blob/
 ##### tenantId?
 
 ```ts
-optional tenantId?: string | null;
+tenantId?: string | null;
 ```
 
 Defined in: [src/interfaces/storage.ts:39](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/storage.ts#L39)
@@ -4736,7 +4720,7 @@ Defined in: [src/errors/rbac.error.ts:17](https://github.com/nestarc/rbac/blob/7
 ##### cause?
 
 ```ts
-optional cause?: unknown;
+cause?: unknown;
 ```
 
 Defined in: [src/errors/rbac.error.ts:18](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/errors/rbac.error.ts#L18)
@@ -4756,7 +4740,7 @@ Defined in: [src/errors/rbac.error.ts:12](https://github.com/nestarc/rbac/blob/7
 ##### cause?
 
 ```ts
-optional cause?: unknown;
+cause?: unknown;
 ```
 
 Defined in: [src/errors/rbac.error.ts:14](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/errors/rbac.error.ts#L14)
@@ -4766,7 +4750,7 @@ Defined in: [src/errors/rbac.error.ts:14](https://github.com/nestarc/rbac/blob/7
 ##### details?
 
 ```ts
-optional details?: Record<string, unknown>;
+details?: Record<string, unknown>;
 ```
 
 Defined in: [src/errors/rbac.error.ts:13](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/errors/rbac.error.ts#L13)
@@ -4828,7 +4812,7 @@ Defined in: [src/interfaces/module-options.ts:69](https://github.com/nestarc/rba
 ##### imports?
 
 ```ts
-optional imports?: (
+imports?: (
   | Type<any>
   | DynamicModule
   | Promise<DynamicModule>
@@ -4842,7 +4826,7 @@ Defined in: [src/interfaces/module-options.ts:70](https://github.com/nestarc/rba
 ##### inject?
 
 ```ts
-optional inject?: (InjectionToken | OptionalFactoryDependency)[];
+inject?: (InjectionToken | OptionalFactoryDependency)[];
 ```
 
 Defined in: [src/interfaces/module-options.ts:71](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/module-options.ts#L71)
@@ -4885,7 +4869,7 @@ Defined in: [src/interfaces/module-options.ts:45](https://github.com/nestarc/rba
 ##### auditLogger?
 
 ```ts
-optional auditLogger?: RbacAuditLogger;
+auditLogger?: RbacAuditLogger;
 ```
 
 Defined in: [src/interfaces/module-options.ts:49](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/module-options.ts#L49)
@@ -4895,7 +4879,7 @@ Defined in: [src/interfaces/module-options.ts:49](https://github.com/nestarc/rba
 ##### changePublisher?
 
 ```ts
-optional changePublisher?: RbacPolicyChangePublisher;
+changePublisher?: RbacPolicyChangePublisher;
 ```
 
 Defined in: [src/interfaces/module-options.ts:65](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/module-options.ts#L65)
@@ -4905,7 +4889,7 @@ Defined in: [src/interfaces/module-options.ts:65](https://github.com/nestarc/rba
 ##### logAllowedDecisions?
 
 ```ts
-optional logAllowedDecisions?: boolean;
+logAllowedDecisions?: boolean;
 ```
 
 Defined in: [src/interfaces/module-options.ts:63](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/module-options.ts#L63)
@@ -4915,7 +4899,7 @@ Defined in: [src/interfaces/module-options.ts:63](https://github.com/nestarc/rba
 ##### now?
 
 ```ts
-optional now?: () => Date;
+now?: () => Date;
 ```
 
 Defined in: [src/interfaces/module-options.ts:66](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/module-options.ts#L66)
@@ -4929,7 +4913,7 @@ Defined in: [src/interfaces/module-options.ts:66](https://github.com/nestarc/rba
 ##### requireMetadata?
 
 ```ts
-optional requireMetadata?: boolean;
+requireMetadata?: boolean;
 ```
 
 Defined in: [src/interfaces/module-options.ts:50](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/module-options.ts#L50)
@@ -4949,7 +4933,7 @@ Defined in: [src/interfaces/module-options.ts:46](https://github.com/nestarc/rba
 ##### storageErrors?
 
 ```ts
-optional storageErrors?: "deny" | "throw";
+storageErrors?: "deny" | "throw";
 ```
 
 Defined in: [src/interfaces/module-options.ts:62](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/module-options.ts#L62)
@@ -4959,7 +4943,7 @@ Defined in: [src/interfaces/module-options.ts:62](https://github.com/nestarc/rba
 ##### subjectResolver?
 
 ```ts
-optional subjectResolver?: RbacSubjectResolver;
+subjectResolver?: RbacSubjectResolver;
 ```
 
 Defined in: [src/interfaces/module-options.ts:47](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/module-options.ts#L47)
@@ -4969,7 +4953,7 @@ Defined in: [src/interfaces/module-options.ts:47](https://github.com/nestarc/rba
 ##### tenant?
 
 ```ts
-optional tenant?: {
+tenant?: {
   allowGlobalRolesInTenant?: boolean;
   requiredByDefault?: boolean;
   resolverMode?: RbacTenantResolverMode;
@@ -4981,19 +4965,19 @@ Defined in: [src/interfaces/module-options.ts:51](https://github.com/nestarc/rba
 ###### allowGlobalRolesInTenant?
 
 ```ts
-optional allowGlobalRolesInTenant?: boolean;
+allowGlobalRolesInTenant?: boolean;
 ```
 
 ###### requiredByDefault?
 
 ```ts
-optional requiredByDefault?: boolean;
+requiredByDefault?: boolean;
 ```
 
 ###### resolverMode?
 
 ```ts
-optional resolverMode?: RbacTenantResolverMode;
+resolverMode?: RbacTenantResolverMode;
 ```
 
 Controls whether a configured tenantResolver is authoritative.
@@ -5004,7 +4988,7 @@ Controls whether a configured tenantResolver is authoritative.
 ##### tenantResolver?
 
 ```ts
-optional tenantResolver?: RbacTenantResolver;
+tenantResolver?: RbacTenantResolver;
 ```
 
 Defined in: [src/interfaces/module-options.ts:48](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/module-options.ts#L48)
@@ -5014,7 +4998,7 @@ Defined in: [src/interfaces/module-options.ts:48](https://github.com/nestarc/rba
 ##### writeValidation?
 
 ```ts
-optional writeValidation?: RbacWriteValidationOptions;
+writeValidation?: RbacWriteValidationOptions;
 ```
 
 Defined in: [src/interfaces/module-options.ts:64](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/module-options.ts#L64)
@@ -5031,7 +5015,7 @@ Defined in: [src/interfaces/storage.ts:55](https://github.com/nestarc/rbac/blob/
 
 | Type Parameter | Default type |
 | ------ | ------ |
-| `T` | `undefined` |
+| <a id="api-type-parameter-t-1"></a> `T` | `undefined` |
 
 #### Properties
 
@@ -5050,7 +5034,7 @@ Defined in: [src/interfaces/storage.ts:56](https://github.com/nestarc/rbac/blob/
 ##### reason?
 
 ```ts
-optional reason?: RbacMutationConflictReason;
+reason?: RbacMutationConflictReason;
 ```
 
 Defined in: [src/interfaces/storage.ts:58](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/storage.ts#L58)
@@ -5060,7 +5044,7 @@ Defined in: [src/interfaces/storage.ts:58](https://github.com/nestarc/rbac/blob/
 ##### value?
 
 ```ts
-optional value?: T;
+value?: T;
 ```
 
 Defined in: [src/interfaces/storage.ts:57](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/storage.ts#L57)
@@ -5080,7 +5064,7 @@ Defined in: [src/permissions/define-rbac-permissions.ts:3](https://github.com/ne
 ##### description?
 
 ```ts
-optional description?: string;
+description?: string;
 ```
 
 Defined in: [src/permissions/define-rbac-permissions.ts:4](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/permissions/define-rbac-permissions.ts#L4)
@@ -5090,7 +5074,7 @@ Defined in: [src/permissions/define-rbac-permissions.ts:4](https://github.com/ne
 ##### owner?
 
 ```ts
-optional owner?: string;
+owner?: string;
 ```
 
 Defined in: [src/permissions/define-rbac-permissions.ts:5](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/permissions/define-rbac-permissions.ts#L5)
@@ -5100,7 +5084,7 @@ Defined in: [src/permissions/define-rbac-permissions.ts:5](https://github.com/ne
 ##### risk?
 
 ```ts
-optional risk?: string;
+risk?: string;
 ```
 
 Defined in: [src/permissions/define-rbac-permissions.ts:6](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/permissions/define-rbac-permissions.ts#L6)
@@ -5120,7 +5104,7 @@ Defined in: [src/interfaces/module-options.ts:28](https://github.com/nestarc/rba
 ##### bindingId?
 
 ```ts
-optional bindingId?: string;
+bindingId?: string;
 ```
 
 Defined in: [src/interfaces/module-options.ts:37](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/module-options.ts#L37)
@@ -5130,7 +5114,7 @@ Defined in: [src/interfaces/module-options.ts:37](https://github.com/nestarc/rba
 ##### metadata?
 
 ```ts
-optional metadata?: Record<string, unknown>;
+metadata?: Record<string, unknown>;
 ```
 
 Defined in: [src/interfaces/module-options.ts:38](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/module-options.ts#L38)
@@ -5150,7 +5134,7 @@ Defined in: [src/interfaces/module-options.ts:30](https://github.com/nestarc/rba
 ##### permissions?
 
 ```ts
-optional permissions?: string[];
+permissions?: string[];
 ```
 
 Defined in: [src/interfaces/module-options.ts:35](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/module-options.ts#L35)
@@ -5160,7 +5144,7 @@ Defined in: [src/interfaces/module-options.ts:35](https://github.com/nestarc/rba
 ##### resource?
 
 ```ts
-optional resource?: RbacResourceRef;
+resource?: RbacResourceRef;
 ```
 
 Defined in: [src/interfaces/module-options.ts:36](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/module-options.ts#L36)
@@ -5170,7 +5154,7 @@ Defined in: [src/interfaces/module-options.ts:36](https://github.com/nestarc/rba
 ##### roleId?
 
 ```ts
-optional roleId?: string;
+roleId?: string;
 ```
 
 Defined in: [src/interfaces/module-options.ts:33](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/module-options.ts#L33)
@@ -5180,7 +5164,7 @@ Defined in: [src/interfaces/module-options.ts:33](https://github.com/nestarc/rba
 ##### roleKey?
 
 ```ts
-optional roleKey?: string;
+roleKey?: string;
 ```
 
 Defined in: [src/interfaces/module-options.ts:34](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/module-options.ts#L34)
@@ -5190,7 +5174,7 @@ Defined in: [src/interfaces/module-options.ts:34](https://github.com/nestarc/rba
 ##### subject?
 
 ```ts
-optional subject?: Pick<RbacSubject, "type" | "id">;
+subject?: Pick<RbacSubject, "type" | "id">;
 ```
 
 Defined in: [src/interfaces/module-options.ts:32](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/module-options.ts#L32)
@@ -5200,7 +5184,7 @@ Defined in: [src/interfaces/module-options.ts:32](https://github.com/nestarc/rba
 ##### tenantId?
 
 ```ts
-optional tenantId?: string | null;
+tenantId?: string | null;
 ```
 
 Defined in: [src/interfaces/module-options.ts:31](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/module-options.ts#L31)
@@ -5260,7 +5244,7 @@ Defined in: [src/interfaces/requirements.ts:31](https://github.com/nestarc/rbac/
 ##### mode?
 
 ```ts
-optional mode?: RbacRequirementMode;
+mode?: RbacRequirementMode;
 ```
 
 Defined in: [src/interfaces/requirements.ts:32](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/requirements.ts#L32)
@@ -5270,7 +5254,7 @@ Defined in: [src/interfaces/requirements.ts:32](https://github.com/nestarc/rbac/
 ##### ~~reason?~~
 
 ```ts
-optional reason?: string;
+reason?: string;
 ```
 
 Defined in: [src/interfaces/requirements.ts:45](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/requirements.ts#L45)
@@ -5286,11 +5270,11 @@ metadata for human-readable policy labels.
 ##### resource?
 
 ```ts
-optional resource?:
-  | RbacBuiltInResourceDeclaration
-  | RbacResourceResolverFn
+resource?:
   | RbacResourceResolverToken
-  | RbacResourceResolverTokenRef;
+  | RbacResourceResolverTokenRef
+  | RbacBuiltInResourceDeclaration
+  | RbacResourceResolverFn;
 ```
 
 Defined in: [src/interfaces/requirements.ts:34](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/requirements.ts#L34)
@@ -5300,7 +5284,7 @@ Defined in: [src/interfaces/requirements.ts:34](https://github.com/nestarc/rbac/
 ##### tenant?
 
 ```ts
-optional tenant?: "required" | "optional" | "none";
+tenant?: "required" | "optional" | "none";
 ```
 
 Defined in: [src/interfaces/requirements.ts:33](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/requirements.ts#L33)
@@ -5407,7 +5391,7 @@ Defined in: [src/interfaces/role.ts:1](https://github.com/nestarc/rbac/blob/7f88
 ##### description?
 
 ```ts
-optional description?: string;
+description?: string;
 ```
 
 Defined in: [src/interfaces/role.ts:5](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/role.ts#L5)
@@ -5427,7 +5411,7 @@ Defined in: [src/interfaces/role.ts:2](https://github.com/nestarc/rbac/blob/7f88
 ##### isSystem?
 
 ```ts
-optional isSystem?: boolean;
+isSystem?: boolean;
 ```
 
 Defined in: [src/interfaces/role.ts:7](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/role.ts#L7)
@@ -5447,7 +5431,7 @@ Defined in: [src/interfaces/role.ts:3](https://github.com/nestarc/rbac/blob/7f88
 ##### name?
 
 ```ts
-optional name?: string;
+name?: string;
 ```
 
 Defined in: [src/interfaces/role.ts:4](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/role.ts#L4)
@@ -5467,7 +5451,7 @@ Defined in: [src/interfaces/role.ts:8](https://github.com/nestarc/rbac/blob/7f88
 ##### tenantId?
 
 ```ts
-optional tenantId?: string | null;
+tenantId?: string | null;
 ```
 
 Defined in: [src/interfaces/role.ts:6](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/role.ts#L6)
@@ -5487,7 +5471,7 @@ Defined in: [src/interfaces/binding.ts:4](https://github.com/nestarc/rbac/blob/7
 ##### expiresAt?
 
 ```ts
-optional expiresAt?: Date | null;
+expiresAt?: Date | null;
 ```
 
 Defined in: [src/interfaces/binding.ts:12](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/binding.ts#L12)
@@ -5507,7 +5491,7 @@ Defined in: [src/interfaces/binding.ts:5](https://github.com/nestarc/rbac/blob/7
 ##### metadata?
 
 ```ts
-optional metadata?: Record<string, unknown>;
+metadata?: Record<string, unknown>;
 ```
 
 Defined in: [src/interfaces/binding.ts:14](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/binding.ts#L14)
@@ -5517,7 +5501,7 @@ Defined in: [src/interfaces/binding.ts:14](https://github.com/nestarc/rbac/blob/
 ##### resourceId?
 
 ```ts
-optional resourceId?: string | null;
+resourceId?: string | null;
 ```
 
 Defined in: [src/interfaces/binding.ts:11](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/binding.ts#L11)
@@ -5527,7 +5511,7 @@ Defined in: [src/interfaces/binding.ts:11](https://github.com/nestarc/rbac/blob/
 ##### resourceType?
 
 ```ts
-optional resourceType?: string | null;
+resourceType?: string | null;
 ```
 
 Defined in: [src/interfaces/binding.ts:10](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/binding.ts#L10)
@@ -5537,7 +5521,7 @@ Defined in: [src/interfaces/binding.ts:10](https://github.com/nestarc/rbac/blob/
 ##### revokedAt?
 
 ```ts
-optional revokedAt?: Date | null;
+revokedAt?: Date | null;
 ```
 
 Defined in: [src/interfaces/binding.ts:13](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/binding.ts#L13)
@@ -5577,7 +5561,7 @@ Defined in: [src/interfaces/binding.ts:7](https://github.com/nestarc/rbac/blob/7
 ##### tenantId?
 
 ```ts
-optional tenantId?: string | null;
+tenantId?: string | null;
 ```
 
 Defined in: [src/interfaces/binding.ts:6](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/binding.ts#L6)
@@ -5613,7 +5597,7 @@ Defined in: [src/interfaces/decision.ts:82](https://github.com/nestarc/rbac/blob
 ##### matched?
 
 ```ts
-optional matched?: RbacServiceDecisionMatchDetails;
+matched?: RbacServiceDecisionMatchDetails;
 ```
 
 Defined in: [src/interfaces/decision.ts:80](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/decision.ts#L80)
@@ -5623,7 +5607,7 @@ Defined in: [src/interfaces/decision.ts:80](https://github.com/nestarc/rbac/blob
 ##### missing?
 
 ```ts
-optional missing?: RbacServiceDecisionMissingDetails;
+missing?: RbacServiceDecisionMissingDetails;
 ```
 
 Defined in: [src/interfaces/decision.ts:81](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/decision.ts#L81)
@@ -5633,7 +5617,7 @@ Defined in: [src/interfaces/decision.ts:81](https://github.com/nestarc/rbac/blob
 ##### requirement?
 
 ```ts
-optional requirement?: RbacServiceDecisionRequirementDetails;
+requirement?: RbacServiceDecisionRequirementDetails;
 ```
 
 Defined in: [src/interfaces/decision.ts:79](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/decision.ts#L79)
@@ -5663,7 +5647,7 @@ Defined in: [src/interfaces/decision.ts:97](https://github.com/nestarc/rbac/blob
 ##### permissions?
 
 ```ts
-optional permissions?: string[];
+permissions?: string[];
 ```
 
 Defined in: [src/interfaces/decision.ts:99](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/decision.ts#L99)
@@ -5693,7 +5677,7 @@ Defined in: [src/interfaces/storage.ts:83](https://github.com/nestarc/rbac/blob/
 ##### findRoleById?
 
 ```ts
-readonly optional findRoleById?: (input) => Promise<RbacRole | null>;
+readonly findRoleById?: (input) => Promise<RbacRole | null>;
 ```
 
 Defined in: [src/interfaces/storage.ts:93](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/storage.ts#L93)
@@ -5716,7 +5700,7 @@ omit it retain the deprecated 0.2.x `listRoles({})` compatibility fallback.
 ##### mutationResults?
 
 ```ts
-readonly optional mutationResults?: RbacStorageMutationCapability;
+readonly mutationResults?: RbacStorageMutationCapability;
 ```
 
 Defined in: [src/interfaces/storage.ts:88](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/storage.ts#L88)
@@ -6167,7 +6151,7 @@ Defined in: [src/utils/resource-matcher.ts:3](https://github.com/nestarc/rbac/bl
 ##### resourceId?
 
 ```ts
-optional resourceId?: string | null;
+resourceId?: string | null;
 ```
 
 Defined in: [src/utils/resource-matcher.ts:5](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/utils/resource-matcher.ts#L5)
@@ -6177,7 +6161,7 @@ Defined in: [src/utils/resource-matcher.ts:5](https://github.com/nestarc/rbac/bl
 ##### resourceType?
 
 ```ts
-optional resourceType?: string | null;
+resourceType?: string | null;
 ```
 
 Defined in: [src/utils/resource-matcher.ts:4](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/utils/resource-matcher.ts#L4)
@@ -6197,7 +6181,7 @@ Defined in: [src/interfaces/subject.ts:3](https://github.com/nestarc/rbac/blob/7
 ##### attributes?
 
 ```ts
-optional attributes?: Record<string, unknown>;
+attributes?: Record<string, unknown>;
 ```
 
 Defined in: [src/interfaces/subject.ts:8](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/subject.ts#L8)
@@ -6207,7 +6191,7 @@ Defined in: [src/interfaces/subject.ts:8](https://github.com/nestarc/rbac/blob/7
 ##### displayName?
 
 ```ts
-optional displayName?: string;
+displayName?: string;
 ```
 
 Defined in: [src/interfaces/subject.ts:7](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/subject.ts#L7)
@@ -6227,7 +6211,7 @@ Defined in: [src/interfaces/subject.ts:5](https://github.com/nestarc/rbac/blob/7
 ##### tenantId?
 
 ```ts
-optional tenantId?: string | null;
+tenantId?: string | null;
 ```
 
 Defined in: [src/interfaces/subject.ts:6](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/subject.ts#L6)
@@ -6257,7 +6241,7 @@ Defined in: [src/interfaces/module-options.ts:8](https://github.com/nestarc/rbac
 ##### rejectGlobalRoleInTenantBinding?
 
 ```ts
-optional rejectGlobalRoleInTenantBinding?: boolean;
+rejectGlobalRoleInTenantBinding?: boolean;
 ```
 
 Defined in: [src/interfaces/module-options.ts:11](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/module-options.ts#L11)
@@ -6267,7 +6251,7 @@ Defined in: [src/interfaces/module-options.ts:11](https://github.com/nestarc/rba
 ##### rejectResourceWithoutTenant?
 
 ```ts
-optional rejectResourceWithoutTenant?: boolean;
+rejectResourceWithoutTenant?: boolean;
 ```
 
 Defined in: [src/interfaces/module-options.ts:10](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/module-options.ts#L10)
@@ -6277,7 +6261,7 @@ Defined in: [src/interfaces/module-options.ts:10](https://github.com/nestarc/rba
 ##### rejectTenantMismatch?
 
 ```ts
-optional rejectTenantMismatch?: boolean;
+rejectTenantMismatch?: boolean;
 ```
 
 Defined in: [src/interfaces/module-options.ts:9](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/module-options.ts#L9)
@@ -6337,7 +6321,7 @@ Defined in: [src/interfaces/binding.ts:42](https://github.com/nestarc/rbac/blob/
 ##### revokedAt?
 
 ```ts
-optional revokedAt?: Date;
+revokedAt?: Date;
 ```
 
 Defined in: [src/interfaces/binding.ts:43](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/binding.ts#L43)
@@ -6357,7 +6341,7 @@ Defined in: [src/interfaces/role.ts:20](https://github.com/nestarc/rbac/blob/7f8
 ##### description?
 
 ```ts
-optional description?: string;
+description?: string;
 ```
 
 Defined in: [src/interfaces/role.ts:25](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/role.ts#L25)
@@ -6367,7 +6351,7 @@ Defined in: [src/interfaces/role.ts:25](https://github.com/nestarc/rbac/blob/7f8
 ##### isSystem?
 
 ```ts
-optional isSystem?: boolean;
+isSystem?: boolean;
 ```
 
 Defined in: [src/interfaces/role.ts:26](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/role.ts#L26)
@@ -6377,7 +6361,7 @@ Defined in: [src/interfaces/role.ts:26](https://github.com/nestarc/rbac/blob/7f8
 ##### key?
 
 ```ts
-optional key?: string;
+key?: string;
 ```
 
 Defined in: [src/interfaces/role.ts:23](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/role.ts#L23)
@@ -6387,7 +6371,7 @@ Defined in: [src/interfaces/role.ts:23](https://github.com/nestarc/rbac/blob/7f8
 ##### name?
 
 ```ts
-optional name?: string;
+name?: string;
 ```
 
 Defined in: [src/interfaces/role.ts:24](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/role.ts#L24)
@@ -6397,7 +6381,7 @@ Defined in: [src/interfaces/role.ts:24](https://github.com/nestarc/rbac/blob/7f8
 ##### permissions?
 
 ```ts
-optional permissions?: string[];
+permissions?: string[];
 ```
 
 Defined in: [src/interfaces/role.ts:27](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/role.ts#L27)
@@ -6417,7 +6401,7 @@ Defined in: [src/interfaces/role.ts:21](https://github.com/nestarc/rbac/blob/7f8
 ##### tenantId?
 
 ```ts
-optional tenantId?: string | null;
+tenantId?: string | null;
 ```
 
 Defined in: [src/interfaces/role.ts:22](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/role.ts#L22)
@@ -6429,7 +6413,7 @@ Defined in: [src/interfaces/role.ts:22](https://github.com/nestarc/rbac/blob/7f8
 ### AssignRoleInput
 
 ```ts
-type AssignRoleInput = AssignRoleBaseInput &
+type AssignRoleInput = AssignRoleBaseInput & (
   | {
   roleId: string;
   roleKey?: never;
@@ -6437,7 +6421,7 @@ type AssignRoleInput = AssignRoleBaseInput &
   | {
   roleId?: never;
   roleKey: string;
-};
+});
 ```
 
 Defined in: [src/interfaces/binding.ts:25](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/binding.ts#L25)
@@ -6567,7 +6551,7 @@ Defined in: [src/interfaces/requirements.ts:14](https://github.com/nestarc/rbac/
 ##### idParam?
 
 ```ts
-optional idParam?: never;
+idParam?: never;
 ```
 
 Defined in: [src/interfaces/requirements.ts:15](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/requirements.ts#L15)
@@ -6577,7 +6561,7 @@ Defined in: [src/interfaces/requirements.ts:15](https://github.com/nestarc/rbac/
 ##### idQuery?
 
 ```ts
-optional idQuery?: never;
+idQuery?: never;
 ```
 
 Defined in: [src/interfaces/requirements.ts:16](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/requirements.ts#L16)
@@ -6661,7 +6645,7 @@ Defined in: [src/interfaces/requirements.ts:5](https://github.com/nestarc/rbac/b
 ##### idHeader?
 
 ```ts
-optional idHeader?: never;
+idHeader?: never;
 ```
 
 Defined in: [src/interfaces/requirements.ts:8](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/requirements.ts#L8)
@@ -6681,7 +6665,7 @@ Defined in: [src/interfaces/requirements.ts:7](https://github.com/nestarc/rbac/b
 ##### idQuery?
 
 ```ts
-optional idQuery?: never;
+idQuery?: never;
 ```
 
 Defined in: [src/interfaces/requirements.ts:9](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/requirements.ts#L9)
@@ -6703,7 +6687,7 @@ Defined in: [src/interfaces/requirements.ts:6](https://github.com/nestarc/rbac/b
 ### RbacPermissionCanInput
 
 ```ts
-type RbacPermissionCanInput = RbacCanBaseInput &
+type RbacPermissionCanInput = RbacCanBaseInput & (
   | {
   mode?: RbacRequirementMode;
   permission: string;
@@ -6715,7 +6699,7 @@ type RbacPermissionCanInput = RbacCanBaseInput &
   permission?: undefined;
   permissions: string[];
   roleKey?: never;
-};
+});
 ```
 
 Defined in: [src/interfaces/decision.ts:15](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/decision.ts#L15)
@@ -6736,6 +6720,12 @@ type RbacPermissionContract<T> = PermissionShape<T> & {
 
 Defined in: [src/permissions/define-rbac-permissions.ts:45](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/permissions/define-rbac-permissions.ts#L45)
 
+#### Type Parameters
+
+| Type Parameter |
+| ------ |
+| <a id="api-type-parameter-t-2"></a> `T` |
+
 #### Type Declaration
 
 | Name | Type | Defined in |
@@ -6743,12 +6733,6 @@ Defined in: [src/permissions/define-rbac-permissions.ts:45](https://github.com/n
 | `$metadata` | `PermissionMetadataMap`\<`T`\> | [src/permissions/define-rbac-permissions.ts:48](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/permissions/define-rbac-permissions.ts#L48) |
 | `$permission` | `PermissionValueUnion`\<`T`\> | [src/permissions/define-rbac-permissions.ts:46](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/permissions/define-rbac-permissions.ts#L46) |
 | `$permissions` | `PermissionValueUnion`\<`T`\>[] | [src/permissions/define-rbac-permissions.ts:47](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/permissions/define-rbac-permissions.ts#L47) |
-
-#### Type Parameters
-
-| Type Parameter |
-| ------ |
-| `T` |
 
 ***
 
@@ -6793,7 +6777,7 @@ Defined in: [src/interfaces/requirements.ts:19](https://github.com/nestarc/rbac/
 ##### idHeader?
 
 ```ts
-optional idHeader?: never;
+idHeader?: never;
 ```
 
 Defined in: [src/interfaces/requirements.ts:23](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/requirements.ts#L23)
@@ -6803,7 +6787,7 @@ Defined in: [src/interfaces/requirements.ts:23](https://github.com/nestarc/rbac/
 ##### idParam?
 
 ```ts
-optional idParam?: never;
+idParam?: never;
 ```
 
 Defined in: [src/interfaces/requirements.ts:22](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/interfaces/requirements.ts#L22)
@@ -7279,7 +7263,7 @@ Defined in: [src/decorators/permission.decorator.ts:15](https://github.com/nesta
 | Parameter | Type |
 | ------ | ------ |
 | `permission` | `string` |
-| `options` | [`RbacRequirementOptions`](#api-rbacrequirementoptions) |
+| `options?` | [`RbacRequirementOptions`](#api-rbacrequirementoptions) |
 
 #### Returns
 
@@ -7325,7 +7309,7 @@ Defined in: [src/decorators/permission.decorator.ts:4](https://github.com/nestar
 | Parameter | Type |
 | ------ | ------ |
 | `permission` | `string` |
-| `options` | [`RbacRequirementOptions`](#api-rbacrequirementoptions) |
+| `options?` | [`RbacRequirementOptions`](#api-rbacrequirementoptions) |
 
 #### Returns
 
@@ -7385,14 +7369,14 @@ Defined in: [src/permissions/define-rbac-permissions.ts:76](https://github.com/n
 
 | Type Parameter |
 | ------ |
-| `T` *extends* `PermissionDefinition` |
+| <a id="api-type-parameter-t"></a> `T` *extends* `PermissionDefinition` |
 
 #### Parameters
 
 | Parameter | Type |
 | ------ | ------ |
 | `definition` | `T` |
-| `options` | [`DefineRbacPermissionsOptions`](#api-definerbacpermissionsoptions) |
+| `options?` | [`DefineRbacPermissionsOptions`](#api-definerbacpermissionsoptions) |
 
 #### Returns
 
@@ -7532,7 +7516,7 @@ Defined in: [src/decorators/permission.decorator.ts:17](https://github.com/nesta
 | Parameter | Type |
 | ------ | ------ |
 | `permissions` | readonly `string`[] |
-| `options` | [`RbacRequirementOptions`](#api-rbacrequirementoptions) |
+| `options?` | [`RbacRequirementOptions`](#api-rbacrequirementoptions) |
 
 #### Returns
 
@@ -7555,7 +7539,7 @@ Defined in: [src/decorators/role.decorator.ts:4](https://github.com/nestarc/rbac
 | Parameter | Type |
 | ------ | ------ |
 | `roleKey` | `string` |
-| `options` | [`RbacRequirementOptions`](#api-rbacrequirementoptions) |
+| `options?` | [`RbacRequirementOptions`](#api-rbacrequirementoptions) |
 
 #### Returns
 
@@ -7594,7 +7578,8 @@ Defined in: [src/resolvers/default-http-resource.resolver.ts:30](https://github.
 function resolveHttpTenant(
    context,
    requirementOptions,
-   subject): string | null | undefined;
+   subject
+): string | null | undefined;
 ```
 
 Defined in: [src/resolvers/default-http-tenant.resolver.ts:41](https://github.com/nestarc/rbac/blob/7f88c621f32f6af52bd87bf929ae8416eae878ca/src/resolvers/default-http-tenant.resolver.ts#L41)

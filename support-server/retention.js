@@ -92,7 +92,7 @@ export async function runRetention(env, { dryRun = true, now = Date.now(), limit
       (c.status = 'closed' AND c.closed_at <= ?))
     ORDER BY c.deletion_approved_at IS NULL, m.seq LIMIT ?`;
   const fileParams = [now - 90 * day, limit];
-  const [sessions, limits, detached, cases] = await db.batch([
+  const [sessions, limits, detached, cases, abandoned] = await db.batch([
     sweep("DELETE FROM support_sessions WHERE digest",
       "SELECT digest FROM support_sessions WHERE expires_at <= ? ORDER BY expires_at LIMIT ?", now, limit),
     sweep("DELETE FROM support_write_limits WHERE github_id",
@@ -106,6 +106,9 @@ export async function runRetention(env, { dryRun = true, now = Date.now(), limit
           ${dryRun ? `AND seq NOT IN (${files})` : ""})
         ORDER BY deletion_approved_at IS NULL, closed_at, id LIMIT ?`,
       now, ...(dryRun ? fileParams : []), limit),
+    sweep("DELETE FROM support_file_uploads WHERE message_id",
+      "SELECT message_id FROM support_file_uploads WHERE started_at <= ? ORDER BY started_at LIMIT ?",
+      now - day, limit),
   ]);
   const { results: pending } = await db.prepare(
     "SELECT case_id, message_id FROM support_file_deletions ORDER BY rowid LIMIT ?"
@@ -120,6 +123,6 @@ export async function runRetention(env, { dryRun = true, now = Date.now(), limit
   return {
     dryRun, sessions: sessions.results.length, limits: limits.results.length,
     files: detached.results.length, cases: cases.results.length,
-    objects: dryRun ? Math.min(limit, pending.length + detached.results.length) : pending.length,
+    objects: dryRun ? Math.min(limit, pending.length + detached.results.length + abandoned.results.length) : pending.length,
   };
 }

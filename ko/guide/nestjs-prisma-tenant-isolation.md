@@ -45,6 +45,7 @@ Node.js `^22.23.4 || ^24.22.1` · NestJS common/core `^10.0.0 || ^11.0.0 || ^12.
 
 - `@nestarc/soft-delete@0.7.5` → `^0.15.0 || ^0.16.0`
 - `@nestarc/soft-delete@0.7.6` → `^0.15.0 || ^0.16.0`
+- `@nestarc/soft-delete@0.7.7` → `^0.15.0 || ^0.16.0 || ^0.18.0`
 - `@nestarc/inbox@0.2.0` → `^0.16.2`
 - `@nestarc/inbox@0.2.2` → `^0.16.2 || ^0.18.0`
 

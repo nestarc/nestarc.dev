@@ -3,7 +3,10 @@ name: Generate API Reference
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 3 * * 1' # Every Monday at 3:17 AM UTC
+    - cron: '17 3 * * 1'
+
+permissions:
+  contents: read
 
 concurrency:
   group: generate-api-reference
@@ -11,77 +14,115 @@ concurrency:
 
 jobs:
   generate:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-
+    timeout-minutes: 45
+    outputs:
+      base: ${{ steps.patch.outputs.base }}
+      changed: ${{ steps.patch.outputs.changed }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
           fetch-depth: 0
+          persist-credentials: false
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 22
+          node-version-file: .node-version
           cache: npm
 
-      - name: Install dependencies
-        run: npm ci
+      - run: npm ci --ignore-scripts --strict-peer-deps --no-audit
+      - run: npm run catalog:validate
+      - run: npm run catalog:releases
+      - run: npm run adoption:release
+      - run: npm run api:generate
+      - run: npm run docs:check
+      - run: npm exec -- playwright install --with-deps --only-shell chromium
+      - run: npm run test:browser
 
-      - name: Validate package catalog
-        run: npm run catalog:validate
-
-      - name: Check for catalog release drift
-        run: npm run catalog:releases
-
-      - name: Generate API docs
-        run: npm run api:generate
-
-      - name: Validate generated docs and site
-        run: npm run docs:check
-
-      - name: Verify generated changes
+      - name: Prepare the API patch
+        id: patch
         run: |
-          git status --short -- api/
-          unexpected_paths="$(git status --porcelain=v1 --untracked-files=all | awk '{print $2}' | grep -v '^api/' || true)"
-          if [ -n "$unexpected_paths" ]; then
-            echo "Generation changed files outside api/:" >&2
-            echo "$unexpected_paths" >&2
+          set -euo pipefail
+          if [[ -n "$(git status --porcelain --untracked-files=all -- . ':(exclude)api/**')" ]]; then
+            echo "::error::Generation changed files outside api/"
             exit 1
           fi
-
-      - name: Commit and push
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add --all api/
-          if git diff --cached --quiet; then
-            echo "No changes to API docs"
-            exit 0
+          git add --all -- api/
+          echo "base=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          if git diff --cached --quiet -- api/; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           else
-            git commit -m "docs: auto-generate API reference from source"
+            git diff --cached --binary --full-index -- api/ > "$RUNNER_TEMP/api.patch"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
-          for attempt in 1 2 3; do
-            git fetch origin main
-            if ! git rebase origin/main; then
-              git rebase --abort
-              echo "Generated API docs conflict with the latest main branch" >&2
-              exit 1
-            fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.patch.outputs.changed == 'true'
+        with:
+          name: generated-api
+          path: ${{ runner.temp }}/api.patch
+          if-no-files-found: error
+          retention-days: 7
 
-            # A queued or concurrent main update can change the catalog,
-            # generator, dependencies, or validation contract. Reinstall and
-            # validate the rebased tree before publishing it.
-            npm ci
-            npm run docs:check
-
-            if git push origin HEAD:main; then
-              exit 0
-            fi
-            echo "main advanced during push attempt $attempt; retrying" >&2
-          done
-
-          echo "main kept advancing; leaving API docs unpublished" >&2
-          exit 1
+  propose:
+    needs: generate
+    if: needs.generate.outputs.changed == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: generated-api
+          path: ${{ runner.temp }}/review
+      # No package install, build, or generated code may run in the write job.
+      - name: Check the base and stage only API documents
+        env:
+          EXPECTED_BASE: ${{ needs.generate.outputs.base }}
+        run: |
+          set -euo pipefail
+          if [[ "$(git rev-parse HEAD)" != "$EXPECTED_BASE" ]]; then
+            echo "::error::main advanced. Regenerate and validate against its new commit."
+            exit 1
+          fi
+          git apply --index --include='api/**' "$RUNNER_TEMP/review/api.patch"
+          git diff --cached --check
+          git diff --cached --no-renames --name-only -z | python3 -c '
+          import re, subprocess, sys
+          paths = sys.stdin.buffer.read().split(b"\0")[:-1]
+          if not paths:
+              sys.exit("Empty API patch")
+          for path in paths:
+              if not re.fullmatch(rb"api/[a-z0-9-]+/(?:[\w-]+/)*(?:[\w.-]+\.md|\.generated\.json|LICENSE|_media/(?:[\w-]+/)*[\w.-]+\.(?:ts|prisma|sql|yml|txt))", path):
+                  sys.exit("Unexpected API path")
+              entry = subprocess.check_output(["git", "ls-files", "--stage", "--", path])
+              if entry and not entry.startswith(b"100644 "):
+                  sys.exit("Expected regular non-executable files")
+          '
+      - name: Propose the validated update for review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          base="$(git rev-parse HEAD)"
+          branch="docs/api-reference-${base:0:12}"
+          existing="$(gh pr list --head "$branch" --base main --state open --json url --jq '.[0].url // empty')"
+          if [[ -n "$existing" ]]; then
+            echo "Already proposed at $existing"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "docs: regenerate API reference from verified releases"
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/$branch"
+          gh pr create --base main --head "$branch" --title "Refresh the API reference" \
+            --body "Generated from verified releases on $base. Site and Chromium checks passed before this proposal."

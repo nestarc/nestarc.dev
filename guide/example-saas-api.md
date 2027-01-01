@@ -63,14 +63,14 @@ Use the repository to inspect integration locations, not as a verified quick sta
 
 The audit lifecycle portion of the migration targets **tenancy 0.18.0, audit-log 0.9.1, and soft-delete 0.7.7**. The [release integration test](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.7/test/consumer-audit-lifecycle/verify.mjs) verifies PostgreSQL isolation and atomicity for these three packages. The seven-package application still needs its own integration tests. If you use soft-delete 0.7.6, [upgrade it first](/guide/prisma-extension-chaining#interactive-transactions-with-tenancy). For the audit module and schema setup, follow the [installation guide](/packages/audit-log/installation).
 
-In an existing NestJS 11 application, install these pinned packages and the shared Prisma 7/PostgreSQL dependencies. For NestJS 10, use `@nestjs/swagger@^8` instead of the Swagger 11 pin:
+In an existing NestJS 11 application, apply the [Prisma 7.10.1 npm overrides](/guide/prisma-7#install-the-postgresql-adapter) and install the packages below. For NestJS 10, review the [framework upgrade notes](/guide/multi-tenant-saas#step-1-install-dependencies) first.
 
 ```bash
 npm install --save-exact --strict-peer-deps @nestarc/tenancy@0.18.0 @nestarc/safe-response@0.16.0 @nestarc/audit-log@0.9.1 \
   @nestarc/feature-flag@0.6.0 @nestarc/soft-delete@0.7.7 @nestarc/pagination@0.4.0 \
-  @nestarc/idempotency@1.2.0 @prisma/client@^7 @prisma/adapter-pg@^7 pg dotenv \
-  @nestjs/swagger@^11 class-transformer class-validator
-npm install --save-dev prisma@^7
+  @nestarc/idempotency@1.2.0 @prisma/client@7.10.1 @prisma/adapter-pg@7.10.1 pg@8.23.1 dotenv@17.4.1 \
+  @nestjs/swagger@11.4.8 class-transformer@0.5.1 class-validator@0.15.1
+npm install --save-dev --save-exact --strict-peer-deps prisma@7.10.1
 ```
 
 Then configure Prisma 7's `prisma-client` generator, explicit output directory, `prisma.config.ts`, and PostgreSQL driver adapter as shown in [Prisma 7 Setup](/guide/prisma-7). Storage and optional peers are package-specific: in particular, use shared Redis or Postgres storage for production idempotency rather than `MemoryStorage`. Follow the installation guides for [tenancy](/packages/tenancy/installation), [safe-response](/packages/safe-response/installation), [audit-log](/packages/audit-log/installation), [feature-flag](/packages/feature-flag/installation), [soft-delete](/packages/soft-delete/installation), [pagination](/packages/pagination/installation), and [idempotency](/packages/idempotency/installation).

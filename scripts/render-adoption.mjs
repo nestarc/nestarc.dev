@@ -33,13 +33,16 @@ export async function inputs(slug = 'tenancy') {
     const archive = `/examples/${slug}-${card.forVersion}.zip`
     const bytes = await readFile(path.join(root, 'public', archive))
     source.example = { url: origin + archive, sha256: createHash('sha256').update(bytes).digest('hex') }
+  } else {
+    const current = getPackage('soft-delete').version
+    source.softDelete = await json(`data/adoption/releases/soft-delete-${current}.json`)
   }
   return source
 }
 
 // Explicit review is required before carrying an editorial decision or test
 // evidence to another release. A peer range alone does not certify a combination.
-export function buildCard({ card, pkg, api, release, example }) {
+export function buildCard({ card, pkg, api, release, example, softDelete }) {
   const { slug, forVersion: version } = card
   assert.equal(card.schemaVersion, 1)
   assert.ok(['tenancy', 'soft-delete'].includes(slug))
@@ -91,10 +94,17 @@ export function buildCard({ card, pkg, api, release, example }) {
     defaults: { role: 'app_user', dbSettingKey: 'app.current_tenant', tenantColumn: 'tenant_id', tenantA: 'A', tenantB: 'B' },
     tables: [{ table: 'public.orders' }, { table: 'public.invoices' }],
   }, 'Review the tested doctor example before changing it')
-  for (const name of ['@nestarc/soft-delete', '@nestarc/inbox']) {
+  for (const consumer of ['soft-delete', 'inbox']) {
+    const name = '@nestarc/' + consumer
+    const current = getPackage(consumer).version
+    assert.ok(text(release.reversePeers[name]?.[current]), `Review the Tenancy peer of ${name}@${current}`)
     const ranges = Object.entries(release.reversePeers[name])
     assert.ok(ranges.length && ranges.every(([v, range]) => /^\d+\.\d+\.\d+$/.test(v) && text(range)), name)
   }
+  assert.equal(softDelete.name, '@nestarc/soft-delete')
+  assert.equal(softDelete.version, getPackage('soft-delete').version)
+  assert.equal(release.reversePeers[softDelete.name][softDelete.version], softDelete.peerDependencies[release.name],
+    'Soft Delete and Tenancy release snapshots disagree')
   assert.deepEqual(Object.keys(card.evidence).sort(), [...evidence].sort())
   for (const url of Object.values(card.evidence)) assert.match(url, /^\/packages\/tenancy\/[a-z0-9#-]+$/)
   assert.deepEqual(Object.keys(card.locales).sort(), ['en', 'ko'])

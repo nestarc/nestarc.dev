@@ -14,6 +14,21 @@ export async function mailDetail(env, id) {
     masked: user[0] + '•••@' + domain, delivery: row.delivery }
 }
 
+// A review is not a resend or a change to the provider outcome.
+export async function reviewDelivery(request, env, user, id) {
+  if (!user.admin) reject(403)
+  if (!mailConfig(env)) reject(404)
+  const { messageId } = await jsonBody(request)
+  if (typeof messageId !== 'string' || messageId.length !== 36) reject()
+  const result = await env.SUPPORT_DB.prepare(`UPDATE support_mail_outbox
+    SET reviewed_at = ?, reviewed_by = ?
+    WHERE kind = 'reply' AND message_id = ? AND reviewed_at IS NULL AND status IN ('failed','uncertain')
+    AND contact_id = (SELECT id FROM support_mail_contacts WHERE case_id = ?) RETURNING id`)
+    .bind(Date.now(), user.id, messageId, id).first()
+  if (!result) reject(409)
+  return Response.json({ id })
+}
+
 // Pin the verified contact for the write without exposing its ID to the browser.
 export async function replyContact(env, config, id) {
   const row = await env.SUPPORT_DB.prepare(`SELECT id, address FROM support_mail_contacts
@@ -94,7 +109,9 @@ export async function confirmMail(request, env, user) {
   const id = crypto.randomUUID()
   const actor = link ? user.id : 'mail:' + id
   const author = link ? user.name : 'Email'
-  const values = await contact(env, id, address, lang, link ? undefined : pending.id)
+  // The first confirmation already carries a reply tag derived from this ID.
+  // Linking changes the owner, never the reference the sender will reply to.
+  const values = await contact(env, id, address, lang, pending.id)
   const now = Date.now()
   // Recheck the token in the transaction. If another request wins the race
   // the random case ID never exists, so no dependent row can be inserted.

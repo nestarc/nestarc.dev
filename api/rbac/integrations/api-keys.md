@@ -41,4 +41,4 @@ Defined in: [src/integrations/api-keys.ts:5](https://github.com/nestarc/rbac/blo
 
 #### Returns
 
-[`RbacSubjectResolver`](../index.md#rbacsubjectresolver)
+[`RbacSubjectResolver`](../index.md#api-rbacsubjectresolver)

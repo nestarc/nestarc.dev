@@ -11,9 +11,11 @@ This quickstart targets an existing NestJS 11 application with Prisma 7 and Post
 
 Tenancy is optional. If you use it, Inbox 0.2.2 accepts `^0.16.2 || ^0.18.0`. Follow the [Tenancy 0.18.0 setup](./operations#tenancy-018) to install both packages together and configure PostgreSQL row-level security.
 
+Apply the [Prisma 7.10.1 npm overrides](/guide/prisma-7#install-the-postgresql-adapter) before installing.
+
 ```bash
-npm install @nestarc/inbox@0.2.2
-npm install @prisma/adapter-pg@7.10.1
+npm install @nestarc/inbox@0.2.2 @prisma/client@7.10.1 @prisma/adapter-pg@7.10.1 pg@8.23.1 --save-exact --strict-peer-deps
+npm install --save-dev --save-exact --strict-peer-deps prisma@7.10.1
 ```
 
 The required peers are `@nestjs/common ^11.2.8`, `@nestjs/core ^11.2.8`, `@prisma/client ^7.10.1`, `reflect-metadata ^0.2.2`, and `rxjs ^7.8.2`. Keep the Prisma CLI, client, and driver adapter on matching versions; this example uses 7.10.1. Follow [Prisma 7 setup](/guide/prisma-7) for the generated client and PostgreSQL adapter.

@@ -21,6 +21,28 @@ import {
 const rootDir = path.resolve(import.meta.dirname, '..')
 const read = (relativePath) => readFile(path.join(rootDir, relativePath), 'utf8')
 
+test('Actions separates existing ledger users from opt-in approval bindings', async () => {
+  // A change to the public upgrade contract needs an explicit bilingual review.
+  // Ignore Markdown line wrapping. Keep each rule scoped to the Actions guidance.
+  const [approval, korean, agents] = await Promise.all([
+    'packages/actions/approval.md', 'ko/packages/actions/index.md', 'public/llms.txt',
+  ].map(read))
+  const text = value => value.replace(/\s+/gu, ' ').trim()
+  const upgrade = text(approval.split(/\r?\n\r?\n/u).find(p => p.startsWith('**Upgrading from 0.1.0?**')) ?? '')
+  const guidance = text(korean.split('## DB 없이 첫 조회 실행하기')[0])
+  const agentSection = text(agents.split(/^## @nestarc\/actions /mu)[1]?.split(/^## /mu)[0] ?? '')
+
+  assert.match(upgrade, /Existing policies can continue with 001 alone\. Migration 003 is optional unless you enable \[approval bindings\]/u)
+  assert.match(guidance, /기존 0\.1\.0 정책을 유지한다면 추가 마이그레이션 없이 업그레이드할 수 있습니다\./u)
+  assert.match(agentSection, /Existing 0\.1\.0 policies can keep the v1 ledger with migration 001 alone\./u)
+
+  assert.match(text(approval), /GRANT SELECT, INSERT ON nestarc_approval_bindings TO actions_app;/u)
+  assert.match(text(korean), /001 적용 후 \[003-approval-bindings\.sql\]/u)
+  assert.match(agentSection, /Apply 003-approval-bindings\.sql after 001 and grant runtime SELECT, INSERT on nestarc_approval_bindings\./u)
+  assert.match(text(approval), /Revoke unbound approvals and confirm the intent again with a new business key, proposal and approval\./u)
+  assert.match(text(korean), /기존 승인을 철회하고 새 업무 키로 다시 제안해 승인을 받으세요\./u)
+})
+
 test('Actions guides, companion versions and generated modules agree on the published release', async () => {
   const actions = packageCatalog.find(pkg => pkg.slug === 'actions')
   const [guide, install, approval, korean, agents, history, metadata, modules, core, postgres] =
@@ -786,6 +808,29 @@ test('SEO metadata remains route-reactive and excludes generated changelogs', as
   assert.match(config, /editorialLastmod\.get\(itemPath\) \?\? withContentDependencies\(itemPath, item\.lastmod\)/)
 })
 
+test('standalone installation guides pin the current registry versions', async () => {
+  for (const slug of ['api-keys', 'rbac']) {
+    const { version } = packageCatalog.find(item => item.slug === slug)
+    const source = await read(`packages/${slug}/installation.md`)
+    assert.ok(source.split('\n').includes(`npm install --save-exact --strict-peer-deps @nestarc/${slug}@${version}`))
+  }
+})
+
+test('each published package has a reproducible install, with matching Prisma pins when required', async () => {
+  const { guideInstalls } = await import('../scripts/guide-example/installs.mjs')
+  const guides = guideInstalls()
+  assert.deepEqual(guides['getting-started.md'], guides['ko/getting-started.md'])
+  for (const slug of ['inbox', 'rag']) {
+    assert.deepEqual(guides[`packages/${slug}/installation.md`], guides[`ko/packages/${slug}/index.md`])
+  }
+  assert.equal(guides['packages/safe-response/installation.md'].dependencies['@nestjs/swagger'], '11.4.8')
+  assert.equal(guides['packages/jobs/installation.md'].dependencies['@nestarc/outbox'], undefined)
+  assert.equal(guides['packages/jobs/outbox-bridge.md'].dependencies['@nestarc/outbox'], '0.4.1')
+  assert.equal(guides['packages/outbox/installation.md'].dependencies['@nestarc/outbox'], '0.5.0')
+  assert.deepEqual(guides['packages/rbac/installation.md (Prisma 6)'], guides['packages/rbac/prisma-storage.md'])
+  assert.equal(guides['guide/example-saas-api.md'].dependencies['@nestarc/soft-delete'], '0.7.7')
+})
+
 test('local search keeps descriptive headings searchable and honors frontmatter exclusions', () => {
   const html = '<h1 id="original">Human approval <a class="header-anchor" href="#original"></a></h1>'
   const md = { render: () => html }
@@ -797,15 +842,47 @@ test('local search keeps descriptive headings searchable and honors frontmatter 
   assert.equal(renderForSearch('', { relativePath: 'about.md' }, md), html)
 })
 
-test('API search includes Actions symbols without indexing methods and parameter headings', () => {
+test('development search replaces edited headings and respects the original publication boundary', async () => {
+  const [{ devAssets }, { default: MiniSearch }] = await Promise.all([
+    import('../.vitepress/dev-assets.mts'), import('minisearch'),
+  ])
+  const plugin = devAssets()
+  const options = { fields: ['title', 'titles', 'text'], storeFields: ['title', 'titles'] }
+  const initial = new MiniSearch(options)
+  initial.add({ id: '/faq#old', title: 'Original', titles: [], text: 'Previous content' })
+  initial.add({ id: '/about#origin', title: 'About', titles: [], text: 'History' })
+  const source = 'export default ' + JSON.stringify(JSON.stringify(initial))
+  const config = { root: rootDir, vitepress: { pages: ['faq.md', 'about.md', 'hidden.md'] } }
+  const server = { config, moduleGraph: { getModuleById() {} } }
+  const edit = (file, read) => plugin.handleHotUpdate({ file: path.join(rootDir, file), read, server, modules: [] })
+  const search = () => {
+    const output = plugin.transform(source, '/@localSearchIndexroot')
+    return MiniSearch.loadJSON(JSON.parse(output.slice('export default '.length)), options)
+  }
+  await edit('README.md', () => assert.fail('excluded source should not be read'))
+  await edit('hidden.md', () => '# Hidden\n\nUnlisted')
+  await edit('faq.md', () => '# FAQ\n\nIntroduction\n\n## Current\n\nAnswers')
+  assert.equal(search().search('Previous').length, 0)
+  assert.equal(search().search('Unlisted').length, 0)
+  assert.equal(search().search('History')[0].id, '/about#origin')
+  assert.equal(search().search('Answers')[0].id, '/faq#current')
+  assert.deepEqual(search().search('Answers')[0].titles, ['FAQ'])
+  await edit('faq.md', () => '---\nsearch: false\n---\n# FAQ\n\nAnswers')
+  assert.equal(search().search('Answers').length, 0)
+  assert.equal(plugin.transform(source, '/assets/page.js'), undefined)
+})
+
+test('API search includes package symbols without indexing methods and parameter headings', () => {
   const html = '<h1 id="pkg">Package</h1><h2 id="classes">Classes</h2>' +
     '<h3 id="actionsservice">ActionsService <a href="#actionsservice">&ZeroWidthSpace;</a></h3>' +
     '<h4 id="methods">Methods</h4><h5 id="execute">execute()</h5><h6 id="params">Parameters</h6>'
   const sections = splitGeneratedApiForSearch('/site/api/actions/index.md', html)
   assert.deepEqual(sections.map(s => s.anchor), ['pkg', 'classes', 'actionsservice'])
   assert.deepEqual(sections[2].titles, ['Actions API', 'ActionsService'])
-  const other = splitGeneratedApiForSearch('/site/api/tenancy/index.md', html)
-  assert.deepEqual(other.map(s => s.anchor), ['pkg', 'classes'])
+  const other = splitGeneratedApiForSearch('C:\\site\\api\\tenancy\\index.md',
+    html.replace('ActionsService', 'TenancyService').replaceAll('actionsservice', 'tenancyservice'))
+  assert.deepEqual(other.map(s => s.anchor), ['pkg', 'classes', 'tenancyservice'])
+  assert.deepEqual(other[2].titles, ['tenancy API', 'TenancyService'])
   assert.equal(splitGeneratedApiForSearch('/site/packages/actions/index.md', html), undefined)
 })
 

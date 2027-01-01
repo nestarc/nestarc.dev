@@ -8,9 +8,11 @@ description: "Configure @nestarc/rbac Prisma storage for PostgreSQL-backed roles
 
 ## Install Prisma peers
 
+For an existing Prisma 6 app, apply the [Prisma 6.19.3 npm overrides](/guide/prisma-7#existing-prisma-6-projects) before installing.
+
 ```bash
-npm install @prisma/client@^6
-npm install -D prisma@^6
+npm install --save-exact --strict-peer-deps @prisma/client@6.19.3
+npm install --save-dev --save-exact --strict-peer-deps prisma@6.19.3
 ```
 
 RBAC 0.2.2 declares Prisma 5/6/7 compatibility (`>=5 <8`). Pin the CLI/client to the same exact version; Prisma 7 also needs matching `@prisma/adapter-pg`, an explicit generated client output, and Prisma Config. [Prisma 7 Setup](/guide/prisma-7) covers that construction; Prisma 5/6 retain the existing engine-based client. The RBAC schema does not change.

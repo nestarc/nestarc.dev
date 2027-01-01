@@ -5,11 +5,15 @@ description: "Install @nestarc/pagination 0.4.0, configure NestJS 12 and Prisma,
 
 # Installation
 
+For an existing NestJS project using PostgreSQL and Prisma 7, apply the [Prisma 7.10.1 npm overrides](/guide/prisma-7#install-the-postgresql-adapter) before installing.
+
 ```bash
-npm install --save-exact @nestarc/pagination@0.4.0
+npm install --save-exact --strict-peer-deps @nestarc/pagination@0.4.0 \
+  @prisma/client@7.10.1 @prisma/adapter-pg@7.10.1 pg@8.23.1
+npm install --save-dev --save-exact --strict-peer-deps prisma@7.10.1
 ```
 
-Use matching `@nestjs/common` and `@nestjs/core` versions in `^10.0.0 || ^11.0.0 || ^12.0.1`, plus `@prisma/client` 5/6/7, `reflect-metadata` and `rxjs`.
+Use matching `@nestjs/common` and `@nestjs/core` versions in `^10.0.0 || ^11.0.0 || ^12.0.1`, plus `@prisma/client` 5/6/7, `reflect-metadata` and `rxjs`. For an existing Prisma 5 or 6 project, install only `@nestarc/pagination@0.4.0` alongside your current client.
 
 Prisma 7 is the primary development and CI target. For a direct PostgreSQL connection, install `@prisma/adapter-pg` and `pg`, configure the `prisma-client` generator and `prisma.config.ts`, and import from your generated output. See [Prisma 7 Setup](/guide/prisma-7).
 

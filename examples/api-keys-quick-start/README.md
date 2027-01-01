@@ -3,7 +3,7 @@
 Issue a customer key, call a tenant-scoped reports endpoint, and verify scope,
 environment, management, rotation, and revocation boundaries against PostgreSQL.
 This example installs published `@nestarc/api-keys` **0.4.0** (Preview), NestJS
-**11.2.10**, and Prisma **7.10.1** with an exact lockfile.
+**11.2.16**, and Prisma **7.10.1** with an exact lockfile.
 
 You need Node.js **22.13+ within 22.x or 24.x**, npm, and Docker Compose.
 The manual HTTP commands use Node to parse JSON. The example is a local demonstration:

@@ -37,11 +37,13 @@ The examples below use the Prisma 7 generated client and PostgreSQL driver adapt
 
 ## Step 1: Install
 
+For the Prisma 7 example, apply the [Prisma 7.10.1 npm overrides](/guide/prisma-7#install-the-postgresql-adapter) first.
+
 ```bash
-npm install @nestarc/audit-log@0.9.1
+npm install --save-exact --strict-peer-deps @nestarc/audit-log@0.9.1
 # For the Prisma 7 example below:
-npm install @prisma/client@7 @prisma/adapter-pg@7 pg dotenv
-npm install --save-dev prisma@7 tsx
+npm install --save-exact --strict-peer-deps @prisma/client@7.10.1 @prisma/adapter-pg@7.10.1 pg@8.23.1 dotenv@17.4.1
+npm install --save-dev --save-exact --strict-peer-deps prisma@7.10.1 tsx@4.23.18
 ```
 
 ## Step 2: Share Configuration and Create the Audit Table

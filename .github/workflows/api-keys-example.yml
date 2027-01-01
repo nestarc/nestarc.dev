@@ -1,33 +1,88 @@
-name: Verify customer API keys example
+name: Verify downloads and dependencies
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '47 3 * * 1'
   pull_request:
     paths:
-      - 'examples/api-keys-quick-start/**'
-      - 'scripts/api-keys-example/**'
-      - 'public/examples/api-keys-0.4.0.zip'
-      - 'blog/nestjs-customer-api-keys.md'
       - '.github/workflows/api-keys-example.yml'
+      - '.node-version'
+      - 'package*.json'
+      - 'data/**'
+      - 'examples/**'
+      - 'scripts/**'
+      - 'public/examples/**'
+      - '**/getting-started.md'
+      - 'guide/*.md'
+      - 'packages/*/installation.md'
+      - 'packages/jobs/outbox-bridge.md'
+      - 'packages/rbac/prisma-storage.md'
+      - 'ko/packages/*/index.md'
+      - '**/actions-role-change.md'
+      - '**/*audit-log*.md'
+      - '**/packages/audit-log/**'
+      - '**/packages/soft-delete/agent-guide.md'
+      - 'blog/nestjs-customer-api-keys.md'
   push:
     branches: [main]
     paths:
-      - 'examples/api-keys-quick-start/**'
-      - 'scripts/api-keys-example/**'
-      - 'public/examples/api-keys-0.4.0.zip'
-      - 'blog/nestjs-customer-api-keys.md'
       - '.github/workflows/api-keys-example.yml'
+      - '.node-version'
+      - 'package*.json'
+      - 'data/**'
+      - 'examples/**'
+      - 'scripts/**'
+      - 'public/examples/**'
+      - '**/getting-started.md'
+      - 'guide/*.md'
+      - 'packages/*/installation.md'
+      - 'packages/jobs/outbox-bridge.md'
+      - 'packages/rbac/prisma-storage.md'
+      - 'ko/packages/*/index.md'
+      - '**/actions-role-change.md'
+      - '**/*audit-log*.md'
+      - '**/packages/audit-log/**'
+      - '**/packages/soft-delete/agent-guide.md'
+      - 'blog/nestjs-customer-api-keys.md'
 
 permissions:
   contents: read
 
 jobs:
-  verify:
+  audit:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: 24
-      - run: bash scripts/api-keys-example/verify.sh
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - run: npm run dependencies:check
+      - run: npm run adoption:release
+        if: github.event_name != 'pull_request'
+
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        example: [api-keys, audit-log, soft-delete, guide, actions]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+          cache-dependency-path: |
+            examples/*/package-lock.json
+            scripts/guide-example/package-lock.json
+      - run: bash scripts/verify-example.sh "$EXAMPLE"
+        env:
+          EXAMPLE: ${{ matrix.example }}

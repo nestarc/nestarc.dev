@@ -42,9 +42,7 @@ Defined in: [src/errors.ts:53](https://github.com/nestarc/data-subject/blob/4391
 
 ###### Overrides
 
-```ts
-Error.constructor
-```
+`Error.constructor`
 
 #### Properties
 
@@ -53,16 +51,14 @@ Error.constructor
 ##### cause?
 
 ```ts
-optional cause?: unknown;
+cause?: unknown;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
+Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:24
 
 ###### Inherited from
 
-```ts
-Error.cause
-```
+`Error.cause`
 
 <a id="api-code"></a>
 
@@ -92,13 +88,11 @@ Defined in: [src/errors.ts:51](https://github.com/nestarc/data-subject/blob/4391
 message: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 ###### Inherited from
 
-```ts
-Error.message
-```
+`Error.message`
 
 <a id="api-name"></a>
 
@@ -108,29 +102,25 @@ Error.message
 name: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1074
 
 ###### Inherited from
 
-```ts
-Error.name
-```
+`Error.name`
 
 <a id="api-stack"></a>
 
 ##### stack?
 
 ```ts
-optional stack?: string;
+stack?: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 ###### Inherited from
 
-```ts
-Error.stack
-```
+`Error.stack`
 
 <a id="api-stacktracelimit"></a>
 
@@ -154,9 +144,7 @@ not capture any frames.
 
 ###### Inherited from
 
-```ts
-Error.stackTraceLimit
-```
+`Error.stackTraceLimit`
 
 #### Methods
 
@@ -227,9 +215,7 @@ a();
 
 ###### Inherited from
 
-```ts
-Error.captureStackTrace
-```
+`Error.captureStackTrace`
 
 <a id="api-preparestacktrace"></a>
 
@@ -258,9 +244,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 ###### Inherited from
 
-```ts
-Error.prepareStackTrace
-```
+`Error.prepareStackTrace`
 
 ***
 
@@ -330,7 +314,8 @@ An indeterminate storage failure: reconcile this ID before executing again.
 new DataSubjectPersistenceError(
    requestId,
    tenantId,
-   dataOutcome): DataSubjectPersistenceError;
+   dataOutcome
+): DataSubjectPersistenceError;
 ```
 
 Defined in: [src/errors.ts:65](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/errors.ts#L65)
@@ -358,10 +343,10 @@ Defined in: [src/errors.ts:65](https://github.com/nestarc/data-subject/blob/4391
 ##### cause?
 
 ```ts
-optional cause?: unknown;
+cause?: unknown;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
+Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:24
 
 ###### Inherited from
 
@@ -413,7 +398,7 @@ Defined in: [src/errors.ts:51](https://github.com/nestarc/data-subject/blob/4391
 message: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 ###### Inherited from
 
@@ -427,7 +412,7 @@ Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
 name: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1074
 
 ###### Inherited from
 
@@ -458,10 +443,10 @@ Defined in: [src/errors.ts:66](https://github.com/nestarc/data-subject/blob/4391
 ##### stack?
 
 ```ts
-optional stack?: string;
+stack?: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 ###### Inherited from
 
@@ -641,7 +626,8 @@ Defined in: [src/data-subject.service.ts:68](https://github.com/nestarc/data-sub
 erase(
    subjectId,
    tenantId,
-context?): Promise<DataSubjectRequest>;
+   context?
+): Promise<DataSubjectRequest>;
 ```
 
 Defined in: [src/data-subject.service.ts:111](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/data-subject.service.ts#L111)
@@ -681,7 +667,7 @@ Privileged bounded worker API. Schedule it to purge expired DB retry payloads.
 
 | Parameter | Type | Default value |
 | ------ | ------ | ------ |
-| `limit` | `number` | `100` |
+| `limit?` | `number` | `100` |
 
 ###### Returns
 
@@ -702,7 +688,8 @@ Privileged bounded worker API. Schedule it to purge expired DB retry payloads.
 export(
    subjectId,
    tenantId,
-context?): Promise<DataSubjectRequest>;
+   context?
+): Promise<DataSubjectRequest>;
 ```
 
 Defined in: [src/data-subject.service.ts:103](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/data-subject.service.ts#L103)
@@ -788,7 +775,7 @@ Defined in: [src/data-subject.service.ts:189](https://github.com/nestarc/data-su
 | Parameter | Type |
 | ------ | ------ |
 | `tenantId` | `string` |
-| `opts` | \{ `state?`: [`RequestState`](#api-requeststate); \} |
+| `opts?` | \{ `state?`: [`RequestState`](#api-requeststate); \} |
 | `opts.state?` | [`RequestState`](#api-requeststate) |
 
 ###### Returns
@@ -819,7 +806,8 @@ Privileged background administration API; do not expose as a tenant route.
 previewErase(
    subjectId,
    tenantId,
-options?): Promise<ErasurePreview>;
+   options?
+): Promise<ErasurePreview>;
 ```
 
 Defined in: [src/data-subject.service.ts:120](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/data-subject.service.ts#L120)
@@ -832,7 +820,7 @@ Read-only: no request insert, mutation, outbox, audit, or artifact write.
 | ------ | ------ |
 | `subjectId` | `string` |
 | `tenantId` | `string` |
-| `options` | \{ `ttlMs?`: `number`; \} |
+| `options?` | \{ `ttlMs?`: `number`; \} |
 | `options.ttlMs?` | `number` |
 
 ###### Returns
@@ -909,10 +897,10 @@ Defined in: [src/erase-runner.ts:15](https://github.com/nestarc/data-subject/blo
 ##### cause?
 
 ```ts
-optional cause?: unknown;
+cause?: unknown;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
+Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:24
 
 ###### Inherited from
 
@@ -954,7 +942,7 @@ Defined in: [src/errors.ts:51](https://github.com/nestarc/data-subject/blob/4391
 message: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 ###### Inherited from
 
@@ -968,7 +956,7 @@ Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
 name: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1074
 
 ###### Inherited from
 
@@ -989,10 +977,10 @@ Defined in: [src/erase-runner.ts:15](https://github.com/nestarc/data-subject/blo
 ##### stack?
 
 ```ts
-optional stack?: string;
+stack?: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 ###### Inherited from
 
@@ -1226,7 +1214,8 @@ Defined in: [src/storage/in-memory-artifact-storage.ts:14](https://github.com/ne
 put(
    key,
    body,
-contentType): Promise<string>;
+   contentType
+): Promise<string>;
 ```
 
 Defined in: [src/storage/in-memory-artifact-storage.ts:9](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/storage/in-memory-artifact-storage.ts#L9)
@@ -1341,7 +1330,7 @@ Defined in: [src/storage/in-memory-request-storage.ts:57](https://github.com/nes
 | Parameter | Type |
 | ------ | ------ |
 | `tenantId` | `string` |
-| `opts` | \{ `state?`: [`RequestState`](#api-requeststate); \} |
+| `opts?` | \{ `state?`: [`RequestState`](#api-requeststate); \} |
 | `opts.state?` | [`RequestState`](#api-requeststate) |
 
 ###### Returns
@@ -1384,7 +1373,8 @@ Defined in: [src/storage/in-memory-request-storage.ts:68](https://github.com/nes
 update(
    id,
    tenantId,
-patch): Promise<void>;
+   patch
+): Promise<void>;
 ```
 
 Defined in: [src/storage/in-memory-request-storage.ts:27](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/storage/in-memory-request-storage.ts#L27)
@@ -1423,7 +1413,7 @@ External I/O is not transactionally protected and requires its own idempotency.
 
 | Type Parameter |
 | ------ |
-| `TTransaction` *extends* [`PostgresJobTransactionClient`](#api-postgresjobtransactionclient) |
+| <a id="api-type-parameter-ttransaction-1"></a> `TTransaction` *extends* [`PostgresJobTransactionClient`](#api-postgresjobtransactionclient) |
 
 #### Implements
 
@@ -1544,7 +1534,7 @@ Processes at most limit jobs and 1000 chunks per job; repeat until it returns ze
 
 | Parameter | Type | Default value |
 | ------ | ------ | ------ |
-| `limit` | `number` | `100` |
+| `limit?` | `number` | `100` |
 
 ###### Returns
 
@@ -1629,7 +1619,7 @@ One bounded transaction, never an unbounded loop or arbitrary external I/O.
 | Parameter | Type |
 | ------ | ------ |
 | `handler` | [`JobHandler`](#api-jobhandler) |
-| `filter` | [`JobFilter`](#api-jobfilter) |
+| `filter?` | [`JobFilter`](#api-jobfilter) |
 
 ###### Returns
 
@@ -1683,7 +1673,7 @@ PostgreSQL request reservation, row locking, and atomic execution/outbox persist
 
 | Type Parameter |
 | ------ |
-| `TTransaction` *extends* [`PrismaExecutionTransactionClient`](#api-prismaexecutiontransactionclient) |
+| <a id="api-type-parameter-ttransaction-4"></a> `TTransaction` *extends* [`PrismaExecutionTransactionClient`](#api-prismaexecutiontransactionclient) |
 
 #### Implements
 
@@ -1770,7 +1760,8 @@ Administrative metadata scan. Recheck expiry under withLock before clearing byte
 reserve(
    request,
    idempotencyKey,
-   payloadHash): Promise<{
+   payloadHash
+): Promise<{
   created: boolean;
   request: DataSubjectRequest;
 }>;
@@ -1805,7 +1796,8 @@ Defined in: [src/storage/prisma-execution-store.ts:116](https://github.com/nesta
 withLock<T>(
    requestId,
    tenantId,
-work): Promise<T>;
+   work
+): Promise<T>;
 ```
 
 Defined in: [src/storage/prisma-execution-store.ts:161](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/storage/prisma-execution-store.ts#L161)
@@ -1814,7 +1806,7 @@ Defined in: [src/storage/prisma-execution-store.ts:161](https://github.com/nesta
 
 | Type Parameter |
 | ------ |
-| `T` |
+| <a id="api-type-parameter-t-4"></a> `T` |
 
 ###### Parameters
 
@@ -1934,7 +1926,7 @@ Defined in: [src/storage/prisma-request-storage.ts:84](https://github.com/nestar
 | Parameter | Type |
 | ------ | ------ |
 | `tenantId` | `string` |
-| `opts` | \{ `state?`: [`RequestState`](#api-requeststate); \} |
+| `opts?` | \{ `state?`: [`RequestState`](#api-requeststate); \} |
 | `opts.state?` | [`RequestState`](#api-requeststate) |
 
 ###### Returns
@@ -1977,7 +1969,8 @@ Defined in: [src/storage/prisma-request-storage.ts:99](https://github.com/nestar
 update(
    id,
    tenantId,
-patch): Promise<void>;
+   patch
+): Promise<void>;
 ```
 
 Defined in: [src/storage/prisma-request-storage.ts:53](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/storage/prisma-request-storage.ts#L53)
@@ -2024,7 +2017,7 @@ Defined in: [src/registry.ts:15](https://github.com/nestarc/data-subject/blob/43
 
 | Parameter | Type |
 | ------ | ------ |
-| `opts` | [`CompileOptions`](#api-compileoptions) |
+| `opts?` | [`CompileOptions`](#api-compileoptions) |
 
 ###### Returns
 
@@ -2236,7 +2229,7 @@ Defined in: [src/integrations/transcend-auth.ts:4](https://github.com/nestarc/da
 | Parameter | Type | Default value |
 | ------ | ------ | ------ |
 | `code` | \| `"invalid_configuration"` \| `"invalid_webhook"` \| `"unauthorized_webhook"` \| `"unsupported_request"` \| `"subject_not_mapped"` \| `"invalid_job"` \| `"provider_unavailable"` \| `"local_execution_incomplete"` | `undefined` |
-| `retryable` | `boolean` | `false` |
+| `retryable?` | `boolean` | `false` |
 
 ###### Returns
 
@@ -2244,9 +2237,7 @@ Defined in: [src/integrations/transcend-auth.ts:4](https://github.com/nestarc/da
 
 ###### Overrides
 
-```ts
-Error.constructor
-```
+`Error.constructor`
 
 #### Properties
 
@@ -2255,16 +2246,14 @@ Error.constructor
 ##### cause?
 
 ```ts
-optional cause?: unknown;
+cause?: unknown;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
+Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:24
 
 ###### Inherited from
 
-```ts
-Error.cause
-```
+`Error.cause`
 
 <a id="api-code-3"></a>
 
@@ -2292,13 +2281,11 @@ Defined in: [src/integrations/transcend-auth.ts:5](https://github.com/nestarc/da
 message: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1077
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1075
 
 ###### Inherited from
 
-```ts
-Error.message
-```
+`Error.message`
 
 <a id="api-name-3"></a>
 
@@ -2308,13 +2295,11 @@ Error.message
 name: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1074
 
 ###### Inherited from
 
-```ts
-Error.name
-```
+`Error.name`
 
 <a id="api-retryable"></a>
 
@@ -2331,16 +2316,14 @@ Defined in: [src/integrations/transcend-auth.ts:14](https://github.com/nestarc/d
 ##### stack?
 
 ```ts
-optional stack?: string;
+stack?: string;
 ```
 
-Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1078
+Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 ###### Inherited from
 
-```ts
-Error.stack
-```
+`Error.stack`
 
 <a id="api-stacktracelimit-3"></a>
 
@@ -2364,9 +2347,7 @@ not capture any frames.
 
 ###### Inherited from
 
-```ts
-Error.stackTraceLimit
-```
+`Error.stackTraceLimit`
 
 #### Methods
 
@@ -2437,9 +2418,7 @@ a();
 
 ###### Inherited from
 
-```ts
-Error.captureStackTrace
-```
+`Error.captureStackTrace`
 
 <a id="api-preparestacktrace-3"></a>
 
@@ -2468,9 +2447,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 ###### Inherited from
 
-```ts
-Error.prepareStackTrace
-```
+`Error.prepareStackTrace`
 
 ## Interfaces
 
@@ -2520,7 +2497,8 @@ Defined in: [src/storage/artifact-storage.interface.ts:3](https://github.com/nes
 put(
    key,
    body,
-contentType): Promise<string>;
+   contentType
+): Promise<string>;
 ```
 
 Defined in: [src/storage/artifact-storage.interface.ts:2](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/storage/artifact-storage.interface.ts#L2)
@@ -2552,7 +2530,7 @@ Defined in: [src/policy-compiler.ts:5](https://github.com/nestarc/data-subject/b
 ##### strictLegalBasis?
 
 ```ts
-optional strictLegalBasis?: boolean;
+strictLegalBasis?: boolean;
 ```
 
 Defined in: [src/policy-compiler.ts:6](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/policy-compiler.ts#L6)
@@ -2572,7 +2550,7 @@ Defined in: [src/data-subject.module.ts:12](https://github.com/nestarc/data-subj
 ##### allowUnverified?
 
 ```ts
-optional allowUnverified?: boolean;
+allowUnverified?: boolean;
 ```
 
 Defined in: [src/data-subject.module.ts:24](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/data-subject.module.ts#L24)
@@ -2582,7 +2560,7 @@ Defined in: [src/data-subject.module.ts:24](https://github.com/nestarc/data-subj
 ##### artifactRetryTtlMs?
 
 ```ts
-optional artifactRetryTtlMs?: {
+artifactRetryTtlMs?: {
   erase?: number;
   export?: number;
 };
@@ -2593,13 +2571,13 @@ Defined in: [src/data-subject.module.ts:21](https://github.com/nestarc/data-subj
 ###### erase?
 
 ```ts
-optional erase?: number;
+erase?: number;
 ```
 
 ###### export?
 
 ```ts
-optional export?: number;
+export?: number;
 ```
 
 <a id="api-artifactstorage-1"></a>
@@ -2617,7 +2595,7 @@ Defined in: [src/data-subject.module.ts:14](https://github.com/nestarc/data-subj
 ##### definitions?
 
 ```ts
-optional definitions?: {
+definitions?: {
   definition: EntityDefinition;
   executor: EntityExecutor;
 }[];
@@ -2642,7 +2620,7 @@ executor: EntityExecutor;
 ##### durableStore?
 
 ```ts
-optional durableStore?: DurableExecutionStore;
+durableStore?: DurableExecutionStore;
 ```
 
 Defined in: [src/data-subject.module.ts:20](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/data-subject.module.ts#L20)
@@ -2652,7 +2630,7 @@ Defined in: [src/data-subject.module.ts:20](https://github.com/nestarc/data-subj
 ##### entities?
 
 ```ts
-optional entities?: RegisterInput[];
+entities?: RegisterInput[];
 ```
 
 Defined in: [src/data-subject.module.ts:18](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/data-subject.module.ts#L18)
@@ -2662,7 +2640,7 @@ Defined in: [src/data-subject.module.ts:18](https://github.com/nestarc/data-subj
 ##### previewSigningKey?
 
 ```ts
-optional previewSigningKey?: string | Buffer<ArrayBufferLike>;
+previewSigningKey?: string | Buffer<ArrayBufferLike>;
 ```
 
 Defined in: [src/data-subject.module.ts:22](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/data-subject.module.ts#L22)
@@ -2672,7 +2650,7 @@ Defined in: [src/data-subject.module.ts:22](https://github.com/nestarc/data-subj
 ##### previewTtlMs?
 
 ```ts
-optional previewTtlMs?: number;
+previewTtlMs?: number;
 ```
 
 Defined in: [src/data-subject.module.ts:23](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/data-subject.module.ts#L23)
@@ -2682,7 +2660,7 @@ Defined in: [src/data-subject.module.ts:23](https://github.com/nestarc/data-subj
 ##### publishAudit?
 
 ```ts
-optional publishAudit?: (event, data, delivery?) => Promise<void>;
+publishAudit?: (event, data, delivery?) => Promise<void>;
 ```
 
 Defined in: [src/data-subject.module.ts:26](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/data-subject.module.ts#L26)
@@ -2704,7 +2682,7 @@ Defined in: [src/data-subject.module.ts:26](https://github.com/nestarc/data-subj
 ##### publishOutbox?
 
 ```ts
-optional publishOutbox?: (type, payload, delivery?) => Promise<void>;
+publishOutbox?: (type, payload, delivery?) => Promise<void>;
 ```
 
 Defined in: [src/data-subject.module.ts:25](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/data-subject.module.ts#L25)
@@ -2736,7 +2714,7 @@ Defined in: [src/data-subject.module.ts:13](https://github.com/nestarc/data-subj
 ##### runInTransaction?
 
 ```ts
-optional runInTransaction?: <T>(work) => Promise<T>;
+runInTransaction?: <T>(work) => Promise<T>;
 ```
 
 Defined in: [src/data-subject.module.ts:27](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/data-subject.module.ts#L27)
@@ -2762,7 +2740,7 @@ Defined in: [src/data-subject.module.ts:27](https://github.com/nestarc/data-subj
 ##### singleTenantId?
 
 ```ts
-optional singleTenantId?: string;
+singleTenantId?: string;
 ```
 
 Defined in: [src/data-subject.module.ts:16](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/data-subject.module.ts#L16)
@@ -2772,7 +2750,7 @@ Defined in: [src/data-subject.module.ts:16](https://github.com/nestarc/data-subj
 ##### slaDays?
 
 ```ts
-optional slaDays?: number;
+slaDays?: number;
 ```
 
 Defined in: [src/data-subject.module.ts:15](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/data-subject.module.ts#L15)
@@ -2782,7 +2760,7 @@ Defined in: [src/data-subject.module.ts:15](https://github.com/nestarc/data-subj
 ##### strictLegalBasis?
 
 ```ts
-optional strictLegalBasis?: boolean;
+strictLegalBasis?: boolean;
 ```
 
 Defined in: [src/data-subject.module.ts:17](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/data-subject.module.ts#L17)
@@ -2952,7 +2930,7 @@ Defined in: [src/data-subject.service.ts:33](https://github.com/nestarc/data-sub
 ##### allowUnverified?
 
 ```ts
-optional allowUnverified?: boolean;
+allowUnverified?: boolean;
 ```
 
 Defined in: [src/data-subject.service.ts:46](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/data-subject.service.ts#L46)
@@ -2964,7 +2942,7 @@ Legacy integrations only. Durable execution always requires verification.
 ##### artifactRetryTtlMs?
 
 ```ts
-optional artifactRetryTtlMs?: {
+artifactRetryTtlMs?: {
   erase?: number;
   export?: number;
 };
@@ -2977,13 +2955,13 @@ Retry-payload TTL from request creation; remote artifact retention is separate.
 ###### erase?
 
 ```ts
-optional erase?: number;
+erase?: number;
 ```
 
 ###### export?
 
 ```ts
-optional export?: number;
+export?: number;
 ```
 
 <a id="api-artifactstorage-2"></a>
@@ -3001,7 +2979,7 @@ Defined in: [src/data-subject.service.ts:36](https://github.com/nestarc/data-sub
 ##### clock?
 
 ```ts
-optional clock?: () => Date;
+clock?: () => Date;
 ```
 
 Defined in: [src/data-subject.service.ts:48](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/data-subject.service.ts#L48)
@@ -3015,7 +2993,7 @@ Defined in: [src/data-subject.service.ts:48](https://github.com/nestarc/data-sub
 ##### durableStore?
 
 ```ts
-optional durableStore?: DurableExecutionStore;
+durableStore?: DurableExecutionStore;
 ```
 
 Defined in: [src/data-subject.service.ts:40](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/data-subject.service.ts#L40)
@@ -3025,7 +3003,7 @@ Defined in: [src/data-subject.service.ts:40](https://github.com/nestarc/data-sub
 ##### idFactory?
 
 ```ts
-optional idFactory?: () => string;
+idFactory?: () => string;
 ```
 
 Defined in: [src/data-subject.service.ts:47](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/data-subject.service.ts#L47)
@@ -3039,7 +3017,7 @@ Defined in: [src/data-subject.service.ts:47](https://github.com/nestarc/data-sub
 ##### previewSigningKey?
 
 ```ts
-optional previewSigningKey?: string | Buffer<ArrayBufferLike>;
+previewSigningKey?: string | Buffer<ArrayBufferLike>;
 ```
 
 Defined in: [src/data-subject.service.ts:43](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/data-subject.service.ts#L43)
@@ -3049,7 +3027,7 @@ Defined in: [src/data-subject.service.ts:43](https://github.com/nestarc/data-sub
 ##### previewTtlMs?
 
 ```ts
-optional previewTtlMs?: number;
+previewTtlMs?: number;
 ```
 
 Defined in: [src/data-subject.service.ts:44](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/data-subject.service.ts#L44)
@@ -3059,7 +3037,7 @@ Defined in: [src/data-subject.service.ts:44](https://github.com/nestarc/data-sub
 ##### publishAudit?
 
 ```ts
-optional publishAudit?: (event, data, delivery?) => Promise<void>;
+publishAudit?: (event, data, delivery?) => Promise<void>;
 ```
 
 Defined in: [src/data-subject.service.ts:50](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/data-subject.service.ts#L50)
@@ -3081,7 +3059,7 @@ Defined in: [src/data-subject.service.ts:50](https://github.com/nestarc/data-sub
 ##### publishOutbox?
 
 ```ts
-optional publishOutbox?: (type, payload, delivery?) => Promise<void>;
+publishOutbox?: (type, payload, delivery?) => Promise<void>;
 ```
 
 Defined in: [src/data-subject.service.ts:49](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/data-subject.service.ts#L49)
@@ -3123,7 +3101,7 @@ Defined in: [src/data-subject.service.ts:35](https://github.com/nestarc/data-sub
 ##### runInTransaction?
 
 ```ts
-optional runInTransaction?: <T>(work) => Promise<T>;
+runInTransaction?: <T>(work) => Promise<T>;
 ```
 
 Defined in: [src/data-subject.service.ts:56](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/data-subject.service.ts#L56)
@@ -3151,7 +3129,7 @@ Bind every executor to the transaction client; resolve only after commit.
 ##### singleTenantId?
 
 ```ts
-optional singleTenantId?: string;
+singleTenantId?: string;
 ```
 
 Defined in: [src/data-subject.service.ts:39](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/data-subject.service.ts#L39)
@@ -3245,7 +3223,7 @@ Defined in: [src/storage/durable-execution-store.interface.ts:7](https://github.
 ##### discardedAt?
 
 ```ts
-optional discardedAt?: string;
+discardedAt?: string;
 ```
 
 Defined in: [src/storage/durable-execution-store.interface.ts:12](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/storage/durable-execution-store.interface.ts#L12)
@@ -3255,7 +3233,7 @@ Defined in: [src/storage/durable-execution-store.interface.ts:12](https://github
 ##### expiresAt?
 
 ```ts
-optional expiresAt?: string;
+expiresAt?: string;
 ```
 
 Defined in: [src/storage/durable-execution-store.interface.ts:11](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/storage/durable-execution-store.interface.ts#L11)
@@ -3285,7 +3263,7 @@ Defined in: [src/storage/durable-execution-store.interface.ts:6](https://github.
 ##### url?
 
 ```ts
-optional url?: string;
+url?: string;
 ```
 
 Defined in: [src/storage/durable-execution-store.interface.ts:10](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/storage/durable-execution-store.interface.ts#L10)
@@ -3351,7 +3329,8 @@ Administrative metadata scan. Recheck expiry under withLock before clearing byte
 reserve(
    request,
    idempotencyKey,
-   payloadHash): Promise<{
+   payloadHash
+): Promise<{
   created: boolean;
   request: DataSubjectRequest;
 }>;
@@ -3382,7 +3361,8 @@ Defined in: [src/storage/durable-execution-store.interface.ts:49](https://github
 withLock<T>(
    requestId,
    tenantId,
-work): Promise<T>;
+   work
+): Promise<T>;
 ```
 
 Defined in: [src/storage/durable-execution-store.interface.ts:54](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/storage/durable-execution-store.interface.ts#L54)
@@ -3391,7 +3371,7 @@ Defined in: [src/storage/durable-execution-store.interface.ts:54](https://github
 
 | Type Parameter |
 | ------ |
-| `T` |
+| <a id="api-type-parameter-t"></a> `T` |
 
 ###### Parameters
 
@@ -3620,7 +3600,7 @@ One JSON-compatible policy source shared by registration and schema lint.
 ##### dependsOn?
 
 ```ts
-optional dependsOn?: string[];
+dependsOn?: string[];
 ```
 
 Defined in: [src/policy-compiler.ts:19](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/policy-compiler.ts#L19)
@@ -3650,7 +3630,7 @@ Defined in: [src/policy-compiler.ts:10](https://github.com/nestarc/data-subject/
 ##### exportFields?
 
 ```ts
-optional exportFields?: string[];
+exportFields?: string[];
 ```
 
 Defined in: [src/policy-compiler.ts:15](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/policy-compiler.ts#L15)
@@ -3680,7 +3660,7 @@ Defined in: [src/policy-compiler.ts:13](https://github.com/nestarc/data-subject/
 ##### ignoredFields?
 
 ```ts
-optional ignoredFields?: Record<string, string>;
+ignoredFields?: Record<string, string>;
 ```
 
 Defined in: [src/policy-definition.ts:9](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/policy-definition.ts#L9)
@@ -3692,7 +3672,7 @@ Every deliberate scalar-field exclusion has an auditable explanation.
 ##### relations?
 
 ```ts
-optional relations?: string[];
+relations?: string[];
 ```
 
 Defined in: [src/policy-definition.ts:11](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/policy-definition.ts#L11)
@@ -3704,7 +3684,7 @@ Explicit Prisma relation field names reviewed by schema lint.
 ##### rowLevel?
 
 ```ts
-optional rowLevel?: "delete-row" | "delete-fields";
+rowLevel?: "delete-row" | "delete-fields";
 ```
 
 Defined in: [src/policy-compiler.ts:12](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/policy-compiler.ts#L12)
@@ -3728,7 +3708,7 @@ Defined in: [src/policy-definition.ts:7](https://github.com/nestarc/data-subject
 ##### stableIdField?
 
 ```ts
-optional stableIdField?: string;
+stableIdField?: string;
 ```
 
 Defined in: [src/policy-compiler.ts:17](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/policy-compiler.ts#L17)
@@ -3768,7 +3748,7 @@ Defined in: [src/types.ts:35](https://github.com/nestarc/data-subject/blob/43915
 ##### identityField?
 
 ```ts
-optional identityField?: string;
+identityField?: string;
 ```
 
 Defined in: [src/types.ts:38](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/types.ts#L38)
@@ -3778,7 +3758,7 @@ Defined in: [src/types.ts:38](https://github.com/nestarc/data-subject/blob/43915
 ##### scope?
 
 ```ts
-optional scope?: TenantScope;
+scope?: TenantScope;
 ```
 
 Defined in: [src/types.ts:37](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/types.ts#L37)
@@ -3795,7 +3775,8 @@ Required at runtime by DataSubjectService; custom executors must enforce this sc
 anonymize(
    subjectId,
    tenantId,
-replacements): Promise<number>;
+   replacements
+): Promise<number>;
 ```
 
 Defined in: [src/types.ts:42](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/types.ts#L42)
@@ -3820,7 +3801,8 @@ Defined in: [src/types.ts:42](https://github.com/nestarc/data-subject/blob/43915
 erase(
    subjectId,
    tenantId,
-plan): Promise<number>;
+   plan
+): Promise<number>;
 ```
 
 Defined in: [src/types.ts:41](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/types.ts#L41)
@@ -3863,7 +3845,7 @@ Defined in: [src/types.ts:40](https://github.com/nestarc/data-subject/blob/43915
 ##### selectByIds()?
 
 ```ts
-optional selectByIds(ids, tenantId): Promise<Record<string, unknown>[]>;
+selectByIds?(ids, tenantId): Promise<Record<string, unknown>[]>;
 ```
 
 Defined in: [src/types.ts:39](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/types.ts#L39)
@@ -3894,7 +3876,7 @@ Defined in: [src/types.ts:16](https://github.com/nestarc/data-subject/blob/43915
 ##### dependsOn?
 
 ```ts
-optional dependsOn?: string[];
+dependsOn?: string[];
 ```
 
 Defined in: [src/types.ts:23](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/types.ts#L23)
@@ -3944,7 +3926,7 @@ Defined in: [src/types.ts:19](https://github.com/nestarc/data-subject/blob/43915
 ##### stableIdField?
 
 ```ts
-optional stableIdField?: string;
+stableIdField?: string;
 ```
 
 Defined in: [src/types.ts:22](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/types.ts#L22)
@@ -4083,7 +4065,7 @@ Defined in: [src/types.ts:130](https://github.com/nestarc/data-subject/blob/4391
 ##### anonymizedFields?
 
 ```ts
-optional anonymizedFields?: string[];
+anonymizedFields?: string[];
 ```
 
 Defined in: [src/types.ts:135](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/types.ts#L135)
@@ -4093,7 +4075,7 @@ Defined in: [src/types.ts:135](https://github.com/nestarc/data-subject/blob/4391
 ##### deleteFields?
 
 ```ts
-optional deleteFields?: string[];
+deleteFields?: string[];
 ```
 
 Defined in: [src/types.ts:134](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/types.ts#L134)
@@ -4103,7 +4085,7 @@ Defined in: [src/types.ts:134](https://github.com/nestarc/data-subject/blob/4391
 ##### effectiveRowStrategy?
 
 ```ts
-optional effectiveRowStrategy?: "retain" | "delete-row" | "update-fields";
+effectiveRowStrategy?: "retain" | "delete-row" | "update-fields";
 ```
 
 Defined in: [src/types.ts:132](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/types.ts#L132)
@@ -4123,7 +4105,7 @@ Defined in: [src/types.ts:128](https://github.com/nestarc/data-subject/blob/4391
 ##### retainedFields?
 
 ```ts
-optional retainedFields?: {
+retainedFields?: {
   count: number;
   field: string;
   legalBasis: string;
@@ -4154,7 +4136,7 @@ legalBasis: string;
 ###### until?
 
 ```ts
-optional until?: string;
+until?: string;
 ```
 
 <a id="api-rowlevel-3"></a>
@@ -4182,7 +4164,7 @@ Defined in: [src/types.ts:129](https://github.com/nestarc/data-subject/blob/4391
 ##### verification?
 
 ```ts
-optional verification?: EntityVerification;
+verification?: EntityVerification;
 ```
 
 Defined in: [src/types.ts:133](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/types.ts#L133)
@@ -4222,7 +4204,7 @@ Defined in: [src/types.ts:158](https://github.com/nestarc/data-subject/blob/4391
 ##### failureStage?
 
 ```ts
-optional failureStage?: FailureStage;
+failureStage?: FailureStage;
 ```
 
 Defined in: [src/types.ts:148](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/types.ts#L148)
@@ -4242,7 +4224,7 @@ Defined in: [src/types.ts:152](https://github.com/nestarc/data-subject/blob/4391
 ##### policyHash?
 
 ```ts
-optional policyHash?: string;
+policyHash?: string;
 ```
 
 Defined in: [src/types.ts:146](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/types.ts#L146)
@@ -4354,7 +4336,7 @@ Defined in: [src/types.ts:150](https://github.com/nestarc/data-subject/blob/4391
 ##### verificationOverall?
 
 ```ts
-optional verificationOverall?: "failed" | "verified" | "unverified";
+verificationOverall?: "failed" | "verified" | "unverified";
 ```
 
 Defined in: [src/types.ts:147](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/types.ts#L147)
@@ -4473,7 +4455,7 @@ legalBasis: string;
 ###### until?
 
 ```ts
-optional until?: string;
+until?: string;
 ```
 
 <a id="api-verification-1"></a>
@@ -4675,7 +4657,7 @@ Defined in: [src/storage/durable-execution-store.interface.ts:17](https://github
 ##### lastError?
 
 ```ts
-optional lastError?: string;
+lastError?: string;
 ```
 
 Defined in: [src/storage/durable-execution-store.interface.ts:22](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/storage/durable-execution-store.interface.ts#L22)
@@ -4869,7 +4851,7 @@ Defined in: [src/prisma/from-prisma.ts:18](https://github.com/nestarc/data-subje
 ##### singleTenantId?
 
 ```ts
-optional singleTenantId?: string;
+singleTenantId?: string;
 ```
 
 Defined in: [src/prisma/from-prisma.ts:22](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/prisma/from-prisma.ts#L22)
@@ -4881,7 +4863,7 @@ Explicit scope for databases which contain exactly one tenant.
 ##### stableIdField?
 
 ```ts
-optional stableIdField?: string;
+stableIdField?: string;
 ```
 
 Defined in: [src/prisma/from-prisma.ts:24](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/prisma/from-prisma.ts#L24)
@@ -4903,7 +4885,7 @@ Defined in: [src/prisma/from-prisma.ts:19](https://github.com/nestarc/data-subje
 ##### tenantField?
 
 ```ts
-optional tenantField?: string;
+tenantField?: string;
 ```
 
 Defined in: [src/prisma/from-prisma.ts:20](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/prisma/from-prisma.ts#L20)
@@ -4923,7 +4905,7 @@ Defined in: [src/jobs/types.ts:55](https://github.com/nestarc/data-subject/blob/
 ##### kind?
 
 ```ts
-optional kind?: string;
+kind?: string;
 ```
 
 Defined in: [src/jobs/types.ts:55](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/jobs/types.ts#L55)
@@ -4933,7 +4915,7 @@ Defined in: [src/jobs/types.ts:55](https://github.com/nestarc/data-subject/blob/
 ##### tenantId?
 
 ```ts
-optional tenantId?: string;
+tenantId?: string;
 ```
 
 Defined in: [src/jobs/types.ts:55](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/jobs/types.ts#L55)
@@ -5253,7 +5235,7 @@ Defined in: [src/jobs/types.ts:38](https://github.com/nestarc/data-subject/blob/
 ##### hasCommittedChanges?
 
 ```ts
-optional hasCommittedChanges?: boolean;
+hasCommittedChanges?: boolean;
 ```
 
 Defined in: [src/jobs/types.ts:43](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/jobs/types.ts#L43)
@@ -5277,7 +5259,7 @@ Number of scope rows processed by this page, not a cumulative total.
 ##### result?
 
 ```ts
-optional result?: JobJson;
+result?: JobJson;
 ```
 
 Defined in: [src/jobs/types.ts:44](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/jobs/types.ts#L44)
@@ -5407,7 +5389,7 @@ Defined in: [src/legal-basis.ts:1](https://github.com/nestarc/data-subject/blob/
 ##### strict?
 
 ```ts
-optional strict?: boolean;
+strict?: boolean;
 ```
 
 Defined in: [src/legal-basis.ts:2](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/legal-basis.ts#L2)
@@ -5517,7 +5499,8 @@ Defined in: [src/jobs/paged-privacy.ts:26](https://github.com/nestarc/data-subje
 selectByIds(
    ids,
    tenantId,
-fields?): Promise<Record<string, unknown>[]>;
+   fields?
+): Promise<Record<string, unknown>[]>;
 ```
 
 Defined in: [src/jobs/paged-privacy.ts:27](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/jobs/paged-privacy.ts#L27)
@@ -5542,7 +5525,8 @@ Defined in: [src/jobs/paged-privacy.ts:27](https://github.com/nestarc/data-subje
 updateByIds(
    ids,
    tenantId,
-replacements): Promise<number>;
+   replacements
+): Promise<number>;
 ```
 
 Defined in: [src/jobs/paged-privacy.ts:29](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/jobs/paged-privacy.ts#L29)
@@ -5584,7 +5568,7 @@ Defined in: [src/prisma/paged-from-prisma.ts:16](https://github.com/nestarc/data
 ##### singleTenantId?
 
 ```ts
-optional singleTenantId?: string;
+singleTenantId?: string;
 ```
 
 Defined in: [src/prisma/paged-from-prisma.ts:19](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/prisma/paged-from-prisma.ts#L19)
@@ -5594,7 +5578,7 @@ Defined in: [src/prisma/paged-from-prisma.ts:19](https://github.com/nestarc/data
 ##### stableIdField?
 
 ```ts
-optional stableIdField?: string;
+stableIdField?: string;
 ```
 
 Defined in: [src/prisma/paged-from-prisma.ts:21](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/prisma/paged-from-prisma.ts#L21)
@@ -5616,7 +5600,7 @@ Defined in: [src/prisma/paged-from-prisma.ts:17](https://github.com/nestarc/data
 ##### tenantField?
 
 ```ts
-optional tenantField?: string;
+tenantField?: string;
 ```
 
 Defined in: [src/prisma/paged-from-prisma.ts:18](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/prisma/paged-from-prisma.ts#L18)
@@ -5721,7 +5705,7 @@ Defined in: [src/jobs/paged-privacy.ts:40](https://github.com/nestarc/data-subje
 ##### batchSize?
 
 ```ts
-optional batchSize?: number;
+batchSize?: number;
 ```
 
 Defined in: [src/jobs/paged-privacy.ts:46](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/jobs/paged-privacy.ts#L46)
@@ -5731,7 +5715,7 @@ Defined in: [src/jobs/paged-privacy.ts:46](https://github.com/nestarc/data-subje
 ##### excludedModels?
 
 ```ts
-optional excludedModels?: Record<string, string>;
+excludedModels?: Record<string, string>;
 ```
 
 Defined in: [src/jobs/paged-privacy.ts:44](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/jobs/paged-privacy.ts#L44)
@@ -5753,7 +5737,7 @@ Defined in: [src/jobs/paged-privacy.ts:45](https://github.com/nestarc/data-subje
 ##### maxChunkBytes?
 
 ```ts
-optional maxChunkBytes?: number;
+maxChunkBytes?: number;
 ```
 
 Defined in: [src/jobs/paged-privacy.ts:47](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/jobs/paged-privacy.ts#L47)
@@ -5843,7 +5827,7 @@ Defined in: [src/jobs/paged-privacy.ts:13](https://github.com/nestarc/data-subje
 ##### after?
 
 ```ts
-optional after?: PagedId;
+after?: PagedId;
 ```
 
 Defined in: [src/jobs/paged-privacy.ts:16](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/jobs/paged-privacy.ts#L16)
@@ -5853,7 +5837,7 @@ Defined in: [src/jobs/paged-privacy.ts:16](https://github.com/nestarc/data-subje
 ##### fields?
 
 ```ts
-optional fields?: string[];
+fields?: string[];
 ```
 
 Defined in: [src/jobs/paged-privacy.ts:19](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/jobs/paged-privacy.ts#L19)
@@ -5908,7 +5892,7 @@ Defined in: [src/policy-compiler.ts:9](https://github.com/nestarc/data-subject/b
 
 #### Extended by
 
-- [`DataSubjectLintRegistryEntry`](lint.md#datasubjectlintregistryentry)
+- [`DataSubjectLintRegistryEntry`](lint.md#api-datasubjectlintregistryentry)
 - [`EntityDefinition`](#api-entitydefinition)
 
 #### Properties
@@ -5918,7 +5902,7 @@ Defined in: [src/policy-compiler.ts:9](https://github.com/nestarc/data-subject/b
 ##### dependsOn?
 
 ```ts
-optional dependsOn?: string[];
+dependsOn?: string[];
 ```
 
 Defined in: [src/policy-compiler.ts:19](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/policy-compiler.ts#L19)
@@ -5940,7 +5924,7 @@ Defined in: [src/policy-compiler.ts:10](https://github.com/nestarc/data-subject/
 ##### exportFields?
 
 ```ts
-optional exportFields?: string[];
+exportFields?: string[];
 ```
 
 Defined in: [src/policy-compiler.ts:15](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/policy-compiler.ts#L15)
@@ -5962,7 +5946,7 @@ Defined in: [src/policy-compiler.ts:13](https://github.com/nestarc/data-subject/
 ##### rowLevel?
 
 ```ts
-optional rowLevel?: "delete-row" | "delete-fields";
+rowLevel?: "delete-row" | "delete-fields";
 ```
 
 Defined in: [src/policy-compiler.ts:12](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/policy-compiler.ts#L12)
@@ -5972,7 +5956,7 @@ Defined in: [src/policy-compiler.ts:12](https://github.com/nestarc/data-subject/
 ##### stableIdField?
 
 ```ts
-optional stableIdField?: string;
+stableIdField?: string;
 ```
 
 Defined in: [src/policy-compiler.ts:17](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/policy-compiler.ts#L17)
@@ -6005,7 +5989,7 @@ Defined in: [src/jobs/postgres-job-store.ts:12](https://github.com/nestarc/data-
 
 | Type Parameter |
 | ------ |
-| `TTransaction` *extends* [`PostgresJobTransactionClient`](#api-postgresjobtransactionclient) |
+| <a id="api-type-parameter-ttransaction"></a> `TTransaction` *extends* [`PostgresJobTransactionClient`](#api-postgresjobtransactionclient) |
 
 #### Methods
 
@@ -6048,7 +6032,7 @@ Defined in: [src/jobs/postgres-job-store.ts:14](https://github.com/nestarc/data-
 
 | Type Parameter |
 | ------ |
-| `T` |
+| <a id="api-type-parameter-t-1"></a> `T` |
 
 ###### Parameters
 
@@ -6076,7 +6060,7 @@ Defined in: [src/jobs/postgres-job-store.ts:20](https://github.com/nestarc/data-
 
 | Type Parameter |
 | ------ |
-| `TTransaction` *extends* [`PostgresJobTransactionClient`](#api-postgresjobtransactionclient) |
+| <a id="api-type-parameter-ttransaction-2"></a> `TTransaction` *extends* [`PostgresJobTransactionClient`](#api-postgresjobtransactionclient) |
 
 #### Properties
 
@@ -6085,7 +6069,7 @@ Defined in: [src/jobs/postgres-job-store.ts:20](https://github.com/nestarc/data-
 ##### chunkTableName?
 
 ```ts
-optional chunkTableName?: string;
+chunkTableName?: string;
 ```
 
 Defined in: [src/jobs/postgres-job-store.ts:25](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/jobs/postgres-job-store.ts#L25)
@@ -6105,7 +6089,7 @@ Defined in: [src/jobs/postgres-job-store.ts:21](https://github.com/nestarc/data-
 ##### maxAttempts?
 
 ```ts
-optional maxAttempts?: number;
+maxAttempts?: number;
 ```
 
 Defined in: [src/jobs/postgres-job-store.ts:29](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/jobs/postgres-job-store.ts#L29)
@@ -6115,7 +6099,7 @@ Defined in: [src/jobs/postgres-job-store.ts:29](https://github.com/nestarc/data-
 ##### maxChunkBytes?
 
 ```ts
-optional maxChunkBytes?: number;
+maxChunkBytes?: number;
 ```
 
 Defined in: [src/jobs/postgres-job-store.ts:31](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/jobs/postgres-job-store.ts#L31)
@@ -6125,7 +6109,7 @@ Defined in: [src/jobs/postgres-job-store.ts:31](https://github.com/nestarc/data-
 ##### maxJsonBytes?
 
 ```ts
-optional maxJsonBytes?: number;
+maxJsonBytes?: number;
 ```
 
 Defined in: [src/jobs/postgres-job-store.ts:32](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/jobs/postgres-job-store.ts#L32)
@@ -6135,7 +6119,7 @@ Defined in: [src/jobs/postgres-job-store.ts:32](https://github.com/nestarc/data-
 ##### retentionMs?
 
 ```ts
-optional retentionMs?: number;
+retentionMs?: number;
 ```
 
 Defined in: [src/jobs/postgres-job-store.ts:34](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/jobs/postgres-job-store.ts#L34)
@@ -6147,7 +6131,7 @@ Immutable retention deadline for queued/terminal payloads and chunks; default se
 ##### retryDelayMs?
 
 ```ts
-optional retryDelayMs?: number;
+retryDelayMs?: number;
 ```
 
 Defined in: [src/jobs/postgres-job-store.ts:30](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/jobs/postgres-job-store.ts#L30)
@@ -6157,7 +6141,7 @@ Defined in: [src/jobs/postgres-job-store.ts:30](https://github.com/nestarc/data-
 ##### schemaName?
 
 ```ts
-optional schemaName?: string;
+schemaName?: string;
 ```
 
 Defined in: [src/jobs/postgres-job-store.ts:26](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/jobs/postgres-job-store.ts#L26)
@@ -6167,7 +6151,7 @@ Defined in: [src/jobs/postgres-job-store.ts:26](https://github.com/nestarc/data-
 ##### serializationAttempts?
 
 ```ts
-optional serializationAttempts?: number;
+serializationAttempts?: number;
 ```
 
 Defined in: [src/jobs/postgres-job-store.ts:28](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/jobs/postgres-job-store.ts#L28)
@@ -6177,7 +6161,7 @@ Defined in: [src/jobs/postgres-job-store.ts:28](https://github.com/nestarc/data-
 ##### tableName?
 
 ```ts
-optional tableName?: string;
+tableName?: string;
 ```
 
 Defined in: [src/jobs/postgres-job-store.ts:24](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/jobs/postgres-job-store.ts#L24)
@@ -6187,7 +6171,7 @@ Defined in: [src/jobs/postgres-job-store.ts:24](https://github.com/nestarc/data-
 ##### transactionOptions?
 
 ```ts
-optional transactionOptions?: {
+transactionOptions?: {
   maxWait?: number;
   timeout?: number;
 };
@@ -6198,13 +6182,13 @@ Defined in: [src/jobs/postgres-job-store.ts:27](https://github.com/nestarc/data-
 ###### maxWait?
 
 ```ts
-optional maxWait?: number;
+maxWait?: number;
 ```
 
 ###### timeout?
 
 ```ts
-optional timeout?: number;
+timeout?: number;
 ```
 
 #### Methods
@@ -6225,7 +6209,7 @@ Route every local business delegate to this transaction, e.g. through AsyncLocal
 
 | Type Parameter |
 | ------ |
-| `T` |
+| <a id="api-type-parameter-t-2"></a> `T` |
 
 ###### Parameters
 
@@ -6473,7 +6457,7 @@ Defined in: [src/storage/prisma-execution-store.ts:43](https://github.com/nestar
 
 | Type Parameter |
 | ------ |
-| `TTransaction` *extends* [`PrismaExecutionTransactionClient`](#api-prismaexecutiontransactionclient) |
+| <a id="api-type-parameter-ttransaction-3"></a> `TTransaction` *extends* [`PrismaExecutionTransactionClient`](#api-prismaexecutiontransactionclient) |
 
 #### Properties
 
@@ -6513,7 +6497,7 @@ Defined in: [src/storage/prisma-execution-store.ts:46](https://github.com/nestar
 
 | Type Parameter |
 | ------ |
-| `T` |
+| <a id="api-type-parameter-t-3"></a> `T` |
 
 ###### Parameters
 
@@ -6541,7 +6525,7 @@ Defined in: [src/storage/prisma-execution-store.ts:52](https://github.com/nestar
 
 | Type Parameter |
 | ------ |
-| `TTransaction` *extends* [`PrismaExecutionTransactionClient`](#api-prismaexecutiontransactionclient) |
+| <a id="api-type-parameter-ttransaction-5"></a> `TTransaction` *extends* [`PrismaExecutionTransactionClient`](#api-prismaexecutiontransactionclient) |
 
 #### Properties
 
@@ -6560,7 +6544,7 @@ Defined in: [src/storage/prisma-execution-store.ts:53](https://github.com/nestar
 ##### executionSchemaName?
 
 ```ts
-optional executionSchemaName?: string;
+executionSchemaName?: string;
 ```
 
 Defined in: [src/storage/prisma-execution-store.ts:63](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/storage/prisma-execution-store.ts#L63)
@@ -6572,7 +6556,7 @@ Set this when the model is outside the connection's default SQL search_path.
 ##### executionTableName?
 
 ```ts
-optional executionTableName?: string;
+executionTableName?: string;
 ```
 
 Defined in: [src/storage/prisma-execution-store.ts:61](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/storage/prisma-execution-store.ts#L61)
@@ -6584,7 +6568,7 @@ SQL table name when the Prisma model uses @@map. Schema-qualified names are not 
 ##### serializationAttempts?
 
 ```ts
-optional serializationAttempts?: number;
+serializationAttempts?: number;
 ```
 
 Defined in: [src/storage/prisma-execution-store.ts:59](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/storage/prisma-execution-store.ts#L59)
@@ -6596,7 +6580,7 @@ Known PostgreSQL serialization aborts only; default 8 total attempts with bounde
 ##### transactionOptions?
 
 ```ts
-optional transactionOptions?: {
+transactionOptions?: {
   maxWait?: number;
   timeout?: number;
 };
@@ -6609,13 +6593,13 @@ Increase timeout deliberately for bounded upload/delivery work; never run unboun
 ###### maxWait?
 
 ```ts
-optional maxWait?: number;
+maxWait?: number;
 ```
 
 ###### timeout?
 
 ```ts
-optional timeout?: number;
+timeout?: number;
 ```
 
 #### Methods
@@ -6636,7 +6620,7 @@ Required: route every executor to this transaction (for example with AsyncLocalS
 
 | Type Parameter |
 | ------ |
-| `T` |
+| <a id="api-type-parameter-t-5"></a> `T` |
 
 ###### Parameters
 
@@ -6797,7 +6781,7 @@ Defined in: [src/registry-validation.ts:6](https://github.com/nestarc/data-subje
 ##### requireTenantField?
 
 ```ts
-optional requireTenantField?: boolean;
+requireTenantField?: boolean;
 ```
 
 Defined in: [src/registry-validation.ts:7](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/registry-validation.ts#L7)
@@ -6807,7 +6791,7 @@ Defined in: [src/registry-validation.ts:7](https://github.com/nestarc/data-subje
 ##### schemaSource?
 
 ```ts
-optional schemaSource?: string;
+schemaSource?: string;
 ```
 
 Defined in: [src/registry-validation.ts:9](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/registry-validation.ts#L9)
@@ -6819,7 +6803,7 @@ Schema validation requires every entity to use registerDefinition.
 ##### strictCoverage?
 
 ```ts
-optional strictCoverage?: boolean;
+strictCoverage?: boolean;
 ```
 
 Defined in: [src/registry-validation.ts:10](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/registry-validation.ts#L10)
@@ -6829,7 +6813,7 @@ Defined in: [src/registry-validation.ts:10](https://github.com/nestarc/data-subj
 ##### suppressions?
 
 ```ts
-optional suppressions?: DataSubjectLintSuppression[];
+suppressions?: DataSubjectLintSuppression[];
 ```
 
 Defined in: [src/registry-validation.ts:12](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/registry-validation.ts#L12)
@@ -6881,7 +6865,7 @@ Defined in: [src/data-subject.service.ts:26](https://github.com/nestarc/data-sub
 ##### preview?
 
 ```ts
-optional preview?: ErasurePreview;
+preview?: ErasurePreview;
 ```
 
 Defined in: [src/data-subject.service.ts:30](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/data-subject.service.ts#L30)
@@ -6891,7 +6875,7 @@ Defined in: [src/data-subject.service.ts:30](https://github.com/nestarc/data-sub
 ##### requestedBy?
 
 ```ts
-optional requestedBy?: string;
+requestedBy?: string;
 ```
 
 Defined in: [src/data-subject.service.ts:28](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/data-subject.service.ts#L28)
@@ -6903,7 +6887,7 @@ The host must authenticate this actor and authorize the verified subject first.
 ##### requestKey?
 
 ```ts
-optional requestKey?: string;
+requestKey?: string;
 ```
 
 Defined in: [src/data-subject.service.ts:29](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/data-subject.service.ts#L29)
@@ -6923,7 +6907,7 @@ Defined in: [src/types.ts:108](https://github.com/nestarc/data-subject/blob/4391
 ##### artifactFailure?
 
 ```ts
-optional artifactFailure?: {
+artifactFailure?: {
   code: string;
   recovery: "retry_artifact" | "artifact_expired";
 };
@@ -6958,7 +6942,7 @@ Defined in: [src/types.ts:110](https://github.com/nestarc/data-subject/blob/4391
 ##### failureStage?
 
 ```ts
-optional failureStage?: FailureStage;
+failureStage?: FailureStage;
 ```
 
 Defined in: [src/types.ts:111](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/types.ts#L111)
@@ -6968,7 +6952,7 @@ Defined in: [src/types.ts:111](https://github.com/nestarc/data-subject/blob/4391
 ##### notificationFailures?
 
 ```ts
-optional notificationFailures?: {
+notificationFailures?: {
   channel: "outbox" | "audit";
   code: string;
   event: string;
@@ -7009,7 +6993,7 @@ recovery: "retry_notification";
 ##### recovery?
 
 ```ts
-optional recovery?:
+recovery?:
   | "retry_artifact"
   | "artifact_expired"
   | "retry_request"
@@ -7066,7 +7050,7 @@ strategy: RequestEntityStrategy;
 ##### evidence?
 
 ```ts
-optional evidence?: {
+evidence?: {
   artifactHash: string;
   artifactUrl: string;
   schemaVersion: "data-subject.evidence.v1" | "data-subject.evidence.v2";
@@ -7098,7 +7082,7 @@ schemaVersion: "data-subject.evidence.v1" | "data-subject.evidence.v2";
 ##### lifecycle?
 
 ```ts
-optional lifecycle?: RequestLifecycle;
+lifecycle?: RequestLifecycle;
 ```
 
 Defined in: [src/types.ts:78](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/types.ts#L78)
@@ -7110,7 +7094,7 @@ Stored in the existing stats JSON column; no schema migration is required.
 ##### policyHash?
 
 ```ts
-optional policyHash?: string;
+policyHash?: string;
 ```
 
 Defined in: [src/types.ts:75](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/types.ts#L75)
@@ -7120,7 +7104,7 @@ Defined in: [src/types.ts:75](https://github.com/nestarc/data-subject/blob/43915
 ##### postScan?
 
 ```ts
-optional postScan?: {
+postScan?: {
   count: number;
   entityName: string;
 }[];
@@ -7145,7 +7129,7 @@ entityName: string;
 ##### preScan?
 
 ```ts
-optional preScan?: {
+preScan?: {
   count: number;
   entityName: string;
 }[];
@@ -7170,7 +7154,7 @@ entityName: string;
 ##### retained?
 
 ```ts
-optional retained?: {
+retained?: {
   count: number;
   entityName: string;
   field: string;
@@ -7208,7 +7192,7 @@ legalBasis: string;
 ###### until?
 
 ```ts
-optional until?: string;
+until?: string;
 ```
 
 <a id="api-verification-2"></a>
@@ -7216,9 +7200,9 @@ optional until?: string;
 ##### verification?
 
 ```ts
-optional verification?: {
+verification?: ({
   entityName: string;
-} & EntityVerification[];
+} & EntityVerification)[];
 ```
 
 Defined in: [src/types.ts:76](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/types.ts#L76)
@@ -7228,7 +7212,7 @@ Defined in: [src/types.ts:76](https://github.com/nestarc/data-subject/blob/43915
 ##### verificationResidual?
 
 ```ts
-optional verificationResidual?: {
+verificationResidual?: {
   count: number;
   entityName: string;
 }[];
@@ -7351,7 +7335,8 @@ Defined in: [src/storage/request-storage.interface.ts:17](https://github.com/nes
 update(
    id,
    tenantId,
-patch): Promise<void>;
+   patch
+): Promise<void>;
 ```
 
 Defined in: [src/storage/request-storage.interface.ts:6](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/storage/request-storage.interface.ts#L6)
@@ -7395,7 +7380,7 @@ Defined in: [src/integrations/transcend.ts:66](https://github.com/nestarc/data-s
 ##### callbackTimeoutMs?
 
 ```ts
-optional callbackTimeoutMs?: number;
+callbackTimeoutMs?: number;
 ```
 
 Defined in: [src/integrations/transcend.ts:72](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/integrations/transcend.ts#L72)
@@ -7405,7 +7390,7 @@ Defined in: [src/integrations/transcend.ts:72](https://github.com/nestarc/data-s
 ##### clock?
 
 ```ts
-optional clock?: () => Date;
+clock?: () => Date;
 ```
 
 Defined in: [src/integrations/transcend.ts:71](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/integrations/transcend.ts#L71)
@@ -7419,7 +7404,7 @@ Defined in: [src/integrations/transcend.ts:71](https://github.com/nestarc/data-s
 ##### http?
 
 ```ts
-optional http?: (request) => Promise<{
+http?: (request) => Promise<{
   status: number;
 }>;
 ```
@@ -7487,7 +7472,7 @@ Defined in: [src/integrations/transcend.ts:35](https://github.com/nestarc/data-s
 ##### allowTestRequests?
 
 ```ts
-optional allowTestRequests?: boolean;
+allowTestRequests?: boolean;
 ```
 
 Defined in: [src/integrations/transcend.ts:52](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/integrations/transcend.ts#L52)
@@ -7581,7 +7566,7 @@ Defined in: [src/integrations/transcend.ts:42](https://github.com/nestarc/data-s
 ##### sombraApiKey?
 
 ```ts
-optional sombraApiKey?: string;
+sombraApiKey?: string;
 ```
 
 Defined in: [src/integrations/transcend.ts:48](https://github.com/nestarc/data-subject/blob/43915e549442bce9bca56b3546b20f2a29b8b672/src/integrations/transcend.ts#L48)
@@ -8094,7 +8079,7 @@ Defined in: [src/policy-compiler.ts:22](https://github.com/nestarc/data-subject/
 | Parameter | Type |
 | ------ | ------ |
 | `spec` | [`PolicySpec`](#api-policyspec) |
-| `opts` | [`CompileOptions`](#api-compileoptions) |
+| `opts?` | [`CompileOptions`](#api-compileoptions) |
 
 #### Returns
 
@@ -8240,7 +8225,7 @@ Defined in: [src/lint/lint.ts:454](https://github.com/nestarc/data-subject/blob/
 
 | Parameter | Type |
 | ------ | ------ |
-| `report` | [`DataSubjectLintReport`](lint.md#datasubjectlintreport) |
+| `report` | [`DataSubjectLintReport`](lint.md#api-datasubjectlintreport) |
 
 #### Returns
 
@@ -8307,11 +8292,11 @@ Defined in: [src/lint/lint.ts:25](https://github.com/nestarc/data-subject/blob/4
 | Parameter | Type |
 | ------ | ------ |
 | `schemaSource` | `string` |
-| `config` | [`DataSubjectLintConfig`](lint.md#datasubjectlintconfig) |
+| `config?` | [`DataSubjectLintConfig`](lint.md#api-datasubjectlintconfig) |
 
 #### Returns
 
-[`DataSubjectLintReport`](lint.md#datasubjectlintreport)
+[`DataSubjectLintReport`](lint.md#api-datasubjectlintreport)
 
 ***
 
@@ -8399,8 +8384,8 @@ Defined in: [src/lint/lint.ts:463](https://github.com/nestarc/data-subject/blob/
 
 | Parameter | Type |
 | ------ | ------ |
-| `report` | [`DataSubjectLintReport`](lint.md#datasubjectlintreport) |
-| `failOn` | [`DataSubjectLintSeverity`](lint.md#datasubjectlintseverity) |
+| `report` | [`DataSubjectLintReport`](lint.md#api-datasubjectlintreport) |
+| `failOn` | [`DataSubjectLintSeverity`](lint.md#api-datasubjectlintseverity) |
 
 #### Returns
 
@@ -8445,7 +8430,7 @@ Defined in: [src/legal-basis.ts:7](https://github.com/nestarc/data-subject/blob/
 | Parameter | Type |
 | ------ | ------ |
 | `value` | `string` |
-| `opts` | [`LegalBasisOptions`](#api-legalbasisoptions) |
+| `opts?` | [`LegalBasisOptions`](#api-legalbasisoptions) |
 
 #### Returns
 
@@ -8468,7 +8453,7 @@ Defined in: [src/registry-validation.ts:20](https://github.com/nestarc/data-subj
 | Parameter | Type |
 | ------ | ------ |
 | `registry` | [`Registry`](#api-registry-2) |
-| `opts` | [`RegistryValidationOptions`](#api-registryvalidationoptions) |
+| `opts?` | [`RegistryValidationOptions`](#api-registryvalidationoptions) |
 
 #### Returns
 
@@ -8480,7 +8465,7 @@ Defined in: [src/registry-validation.ts:20](https://github.com/nestarc/data-subj
 
 ### DataSubjectLintCode
 
-Re-exports [DataSubjectLintCode](lint.md#datasubjectlintcode)
+Re-exports [DataSubjectLintCode](lint.md#api-datasubjectlintcode)
 
 ***
 
@@ -8488,7 +8473,7 @@ Re-exports [DataSubjectLintCode](lint.md#datasubjectlintcode)
 
 ### DataSubjectLintConfig
 
-Re-exports [DataSubjectLintConfig](lint.md#datasubjectlintconfig)
+Re-exports [DataSubjectLintConfig](lint.md#api-datasubjectlintconfig)
 
 ***
 
@@ -8496,7 +8481,7 @@ Re-exports [DataSubjectLintConfig](lint.md#datasubjectlintconfig)
 
 ### DataSubjectLintFinding
 
-Re-exports [DataSubjectLintFinding](lint.md#datasubjectlintfinding)
+Re-exports [DataSubjectLintFinding](lint.md#api-datasubjectlintfinding)
 
 ***
 
@@ -8504,7 +8489,7 @@ Re-exports [DataSubjectLintFinding](lint.md#datasubjectlintfinding)
 
 ### DataSubjectLintRegistryEntry
 
-Re-exports [DataSubjectLintRegistryEntry](lint.md#datasubjectlintregistryentry)
+Re-exports [DataSubjectLintRegistryEntry](lint.md#api-datasubjectlintregistryentry)
 
 ***
 
@@ -8512,7 +8497,7 @@ Re-exports [DataSubjectLintRegistryEntry](lint.md#datasubjectlintregistryentry)
 
 ### DataSubjectLintReport
 
-Re-exports [DataSubjectLintReport](lint.md#datasubjectlintreport)
+Re-exports [DataSubjectLintReport](lint.md#api-datasubjectlintreport)
 
 ***
 
@@ -8520,7 +8505,7 @@ Re-exports [DataSubjectLintReport](lint.md#datasubjectlintreport)
 
 ### DataSubjectLintSeverity
 
-Re-exports [DataSubjectLintSeverity](lint.md#datasubjectlintseverity)
+Re-exports [DataSubjectLintSeverity](lint.md#api-datasubjectlintseverity)
 
 ***
 
@@ -8528,4 +8513,4 @@ Re-exports [DataSubjectLintSeverity](lint.md#datasubjectlintseverity)
 
 ### DataSubjectLintSuppression
 
-Re-exports [DataSubjectLintSuppression](lint.md#datasubjectlintsuppression)
+Re-exports [DataSubjectLintSuppression](lint.md#api-datasubjectlintsuppression)

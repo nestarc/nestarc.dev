@@ -38,7 +38,7 @@ npm ls @nestarc/soft-delete @nestjs/common @nestjs/core @prisma/client
 
 Use these pins in an empty project with a `package.json` and PostgreSQL. The trial uses Node.js 24.23.0, NestJS 11.2.12, Prisma 7.10.1 and PostgreSQL 16.16. Keep the Prisma CLI, client and driver adapter on the same release.
 
-For a reproducible trial, start with the [example and lockfile](#try-it). The example pins Prisma's transitive `effect` and `mysql2` dependencies through npm overrides. The commands below pin direct dependencies only. Review your lockfile and run `npm audit` before adopting those versions.
+For a reproducible trial, start with the [example and lockfile](#try-it). For a new project, merge the [Prisma 7.10.1 npm overrides](/guide/prisma-7#install-the-postgresql-adapter) for `effect` and `mysql2` before running these commands. Review your lockfile and run `npm audit --include=dev` before adopting those versions.
 
 ```bash
 npm install --strict-peer-deps --save-exact @nestarc/soft-delete@0.7.7 \

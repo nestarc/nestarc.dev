@@ -52,12 +52,13 @@ npm install --save-exact @nestarc/tenancy@0.18.0
 npm ls @nestarc/tenancy @nestjs/common @nestjs/core @prisma/client prisma
 ```
 
-Prisma를 처음 도입한다면 이 예제와 같은 버전의 클라이언트, PostgreSQL 어댑터, CLI를 설치하세요.
+Prisma를 처음 도입한다면 [Prisma 7.10.1용 npm 설정(영문)](/guide/prisma-7#install-the-postgresql-adapter)의 `overrides` 두 항목을 앱의 최상위 `package.json`에 먼저 추가하세요. 기존 설정은 유지합니다. 클라이언트, PostgreSQL 어댑터, CLI를 설치한 뒤 개발 의존성까지 함께 검사하세요.
 
 ```bash
 npm install --save-exact @nestarc/tenancy@0.18.0 @prisma/client@7.10.1 @prisma/adapter-pg@7.10.1
 npm install --save-dev --save-exact prisma@7.10.1
-npm install pg dotenv
+npm install --save-exact pg@8.23.1 dotenv@17.4.1
+npm audit --include=dev
 ```
 
 아래 코드는 Prisma 7의 생성 클라이언트와 `prisma.config.ts`를 사용합니다. 인증 미들웨어와 두 테넌트의 샘플 데이터까지 포함한 앱을 실행하려면 설치한 버전과 같은 태그를 사용하세요. [Prisma 7 설정](/guide/prisma-7) · [v0.18.0 실행 예제](https://github.com/nestarc/nestjs-tenancy/tree/v0.18.0/examples/quickstart)
