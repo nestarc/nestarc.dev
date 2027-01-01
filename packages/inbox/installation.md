@@ -1,18 +1,18 @@
 ---
 title: "Set Up a NestJS Inbox with Prisma 7"
-description: "Install Inbox 0.2.0, apply PostgreSQL schema v2, register a typed Prisma handler, and acknowledge incoming messages after durable acceptance."
+description: "Install Inbox 0.2.2, apply PostgreSQL schema v2, register a typed Prisma handler, and acknowledge incoming messages after durable acceptance."
 ---
 
 # Install Inbox with NestJS and Prisma
 
-This quickstart targets an existing NestJS 11 application with Prisma 7 and PostgreSQL. It follows the [0.2.0 release README](https://github.com/nestarc/inbox/blob/v0.2.0/README.md). Your application owns its Prisma client, migrations, transport, authentication, and shutdown lifecycle.
+This quickstart targets an existing NestJS 11 application with Prisma 7 and PostgreSQL. It follows the [0.2.2 release README](https://github.com/nestarc/inbox/blob/v0.2.2/README.md). Your application owns its Prisma client, migrations, transport, authentication, and shutdown lifecycle.
 
 ## 1. Install the package
 
-**Already using Tenancy 0.18.0?** Skip the 0.2.0 install below. Its optional peer range is `@nestarc/tenancy ^0.16.2`. To evaluate the unreleased Inbox 0.2.2 build in a test app, follow the [local tarball instructions](./operations#tenancy-018).
+Tenancy is optional. If you use it, Inbox 0.2.2 accepts `^0.16.2 || ^0.18.0`. Follow the [Tenancy 0.18.0 setup](./operations#tenancy-018) to install both packages together and configure PostgreSQL row-level security.
 
 ```bash
-npm install @nestarc/inbox@0.2.0
+npm install @nestarc/inbox@0.2.2
 npm install @prisma/adapter-pg@7.10.1
 ```
 
@@ -44,9 +44,9 @@ model OrderProjection {
 
 The composite primary key protects the business identity if two different event IDs refer to the same order. That constraint violation is a handler failure to resolve, not an Inbox duplicate.
 
-### Upgrade from 0.1.0
+### Upgrade from 0.1.0 or 0.2.0 {#upgrade-from-0-1-0}
 
-Version 0.2.0 keeps SQL schema v2 and the existing acceptance and processing contracts. Update the npm dependency; existing 0.1.0 installations need no schema migration. The new [testing helpers](./testing) are available from the separate `@nestarc/inbox/testing` import path.
+Install 0.2.2 without reapplying the SQL if the database already uses schema v2. The acceptance and processing contracts are unchanged. If you adjusted a cleanup cutoff to compensate for the PostgreSQL session time zone, [remove the adjustment before resuming cleanup](./operations#retain-deduplication-while-cleaning-payloads). The [testing helpers](./testing) remain available from `@nestarc/inbox/testing`.
 
 ### Upgrade a local schema v1 installation
 
@@ -56,7 +56,7 @@ Preview.0 and Preview.1 were local development baselines, not published npm rele
 node -p "require.resolve('@nestarc/inbox/sql/migrate-v1-to-v2.sql')"
 ```
 
-The transactional upgrade takes an exclusive table lock and preserves receipts, fingerprints, state, attempts, and claim tokens. Deploy 0.2.0 afterward and keep v1 workers stopped. Fresh installations use the creation SQL; local Preview.1 already uses v2 and needs no additional schema change. See the [release migration instructions](https://github.com/nestarc/inbox/blob/v0.2.0/CHANGELOG.md#upgrade-action-schema-version-2).
+The transactional upgrade takes an exclusive table lock and preserves receipts, fingerprints, state, attempts, and claim tokens. Deploy 0.2.2 afterward and keep v1 workers stopped. Fresh installations use the creation SQL; local Preview.1 already uses v2 and needs no additional schema change. See the [release migration instructions](https://github.com/nestarc/inbox/blob/v0.2.2/CHANGELOG.md#upgrade-action-schema-version-2).
 
 ## 3. Register a handler and ingress service
 
@@ -148,7 +148,7 @@ channel.ack(message);
 
 Both `accepted` and `duplicate` receipts permit acknowledgment because the receipt already exists durably. They do not imply that the handler completed. If acceptance throws or its commit result is uncertain, do not ACK; redeliver the same identity. Reject or dead-letter authentication failures, malformed input, and identity conflicts according to your transport policy.
 
-Inbox does not connect to a broker or send acknowledgments. Follow the [complete transport examples](https://github.com/nestarc/inbox/blob/v0.2.0/examples/README.md) and the [processing contract](./processing) when implementing that boundary.
+Inbox does not connect to a broker or send acknowledgments. Follow the [complete transport examples](https://github.com/nestarc/inbox/blob/v0.2.2/examples/README.md) and the [processing contract](./processing) when implementing that boundary.
 
 ## 5. Enable shutdown and verify progress
 
@@ -162,11 +162,12 @@ app.enableShutdownHooks();
 
 Close the Nest application before disconnecting its Prisma client. Inbox stops new claims and drains active work within its configured shutdown limit; it does not own or disconnect the Prisma pool.
 
-To evaluate the upstream package in a disposable local environment, use a checkout of [v0.2.0](https://github.com/nestarc/inbox/tree/v0.2.0), a compatible Node version, and Docker:
+To evaluate the upstream package in a disposable local environment, use a checkout of [v0.2.2](https://github.com/nestarc/inbox/tree/v0.2.2), a compatible Node version, and Docker:
 
 ```bash
 npm ci
 npm run test:package
+npm run test:tenancy
 npm run test:examples
 ```
 

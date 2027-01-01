@@ -9,7 +9,7 @@ description: "Compare existing controls, direct PostgreSQL RLS and Tenancy. Test
 
 If a Prisma query omits the company filter, can a customer see another company’s orders? Try that query using the application role and two companies with known orders. Repeat the test for writes.
 
-[`@nestarc/tenancy@0.18.0`](/packages/tenancy/) · Supported · 2026-12-28 · [Decision data (JSON)](/adoption/v1/tenancy/0.18.0.json)
+[`@nestarc/tenancy@0.18.0`](/packages/tenancy/) · Supported · 2027-01-01 · [Decision data (JSON)](/adoption/v1/tenancy/0.18.0.json)
 
 [Compare](#compare) · [Check compatibility](#compatibility) · [Verify two tenants](#verify)
 
@@ -41,13 +41,14 @@ Try each design against the same missing filter, unauthorized write and reused c
 
 Node.js `^22.23.4 || ^24.22.1` · NestJS common/core `^10.0.0 || ^11.0.0 || ^12.0.1` · Prisma Client `^6.0.0 || ^7.0.0`
 
-Check the lockfile and optional peers in both directions. Use NodeNext for NestJS 12. These package versions require a different Tenancy range. Keep strict peer checks enabled.
+Check the lockfile and optional peers in both directions. Use NodeNext for NestJS 12. Keep strict peer checks enabled and compare the Tenancy ranges accepted by each installed package.
 
 - `@nestarc/soft-delete@0.7.5` → `^0.15.0 || ^0.16.0`
 - `@nestarc/soft-delete@0.7.6` → `^0.15.0 || ^0.16.0`
 - `@nestarc/inbox@0.2.0` → `^0.16.2`
+- `@nestarc/inbox@0.2.2` → `^0.16.2 || ^0.18.0`
 
-For Tenancy 0.18.0, [upgrade soft-delete to 0.7.7](/packages/soft-delete/installation#upgrade-to-0-7-7) before upgrading Tenancy. The Inbox constraint still applies.
+Before moving to Tenancy 0.18.0, upgrade any installed [soft-delete to 0.7.7](/packages/soft-delete/installation#upgrade-to-0-7-7) and [Inbox to 0.2.2](/packages/inbox/operations#tenancy-018). Inbox requires NestJS 11 and Prisma 7.
 
 [Peer constraints](/packages/tenancy/migration#check-optional-integrations) · [Consumer tests](/packages/tenancy/migration#verified-package-combinations) · [Worker test](/packages/tenancy/installation#delegated-worker-transactions)
 

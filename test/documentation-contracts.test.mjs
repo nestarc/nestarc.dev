@@ -954,14 +954,18 @@ test('Pagination and Idempotency releases link matching English, Korean and gene
   }
 })
 
-test('Inbox guides keep the published install separate from the Tenancy 0.18 local candidate', async () => {
-  const [overview, install, operations, korean, migration, koTenancy, metadata] = await Promise.all([
+test('Inbox guides install the published release with and without Tenancy 0.18', async () => {
+  const [overview, install, operations, korean, migration, koTenancy, metadata, history, agents] = await Promise.all([
     'packages/inbox/index.md', 'packages/inbox/installation.md', 'packages/inbox/operations.md',
     'ko/packages/inbox/index.md', 'packages/tenancy/migration.md', 'ko/packages/tenancy/index.md',
-    'api/inbox/.generated.json',
+    'api/inbox/.generated.json', 'changelog.md', 'public/llms.txt',
   ].map(read))
   const { version } = packageCatalog.find(pkg => pkg.slug === 'inbox')
-  assert.equal(version, JSON.parse(metadata).version)
+  const api = JSON.parse(metadata)
+  assert.equal(api.version, version)
+  assert.equal(api.tag, 'v' + version)
+  assert.ok(history.includes('https://github.com/nestarc/inbox/releases/tag/' + api.tag))
+  assert.ok(agents.includes('## @nestarc/inbox ' + version))
   for (const page of [install, korean]) {
     assert.ok(page.includes('npm install @nestarc/inbox@' + version))
   }
@@ -969,20 +973,20 @@ test('Inbox guides keep the published install separate from the Tenancy 0.18 loc
     assert.ok(page.includes('#tenancy-018)'))
   }
   for (const page of [operations, korean]) {
-    const preview = page.split('{#tenancy-018}')[1]?.split(/^## /m)[0]
-    assert.ok(preview, 'Explain the local Inbox build on both sites')
-    assert.match(preview, /Unreleased local build|아직 npm에 배포되지 않은 로컬 후보/)
-    assert.ok(preview.includes('^0.16.2 || ^0.18.0'))
-    assert.ok(preview.includes('0.17.x'))
-    assert.ok(preview.includes('npm install --strict-peer-deps --save-exact ./nestarc-inbox-0.2.2.tgz @nestarc/tenancy@0.18.0'))
-    assert.ok(preview.includes('inject: [TenancyContext, TenancyService]'))
-    assert.ok(preview.includes('createInboxTenancyContext({ context, tenancy })'))
+    const setup = page.split('{#tenancy-018}')[1]?.split(/^## /m)[0]
+    assert.ok(setup, 'Explain the Tenancy integration in both languages')
+    assert.ok(setup.includes('^0.16.2 || ^0.18.0'))
+    assert.ok(setup.includes('0.17.x'))
+    assert.ok(setup.includes(`npm install --strict-peer-deps --save-exact @nestarc/inbox@${version} @nestarc/tenancy@0.18.0`))
+    assert.ok(setup.includes('inject: [TenancyContext, TenancyService]'))
+    assert.ok(setup.includes('createInboxTenancyContext({ context, tenancy })'))
     for (const detail of ['new TenancyContext()', 'context.tx', 'NOBYPASSRLS', 'npm run test:tenancy']) {
       assert.ok(page.includes(detail), 'Missing Inbox integration guidance for ' + detail)
     }
   }
-  for (const page of [overview, install, operations, korean, migration, koTenancy]) {
-    assert.doesNotMatch(page, /@nestarc\/inbox@0\.2\.2|nestarc\/inbox\/(?:tree|blob)\/v0\.2\.2/)
+  for (const page of [overview, install, operations, korean, migration, koTenancy, agents]) {
+    assert.doesNotMatch(page, /nestarc-inbox-0\.2\.2\.tgz|[Uu]nreleased Inbox 0\.2\.2|Inbox 0\.2\.2 (?:local candidate|후보|미배포)/)
+    assert.doesNotMatch(page, /nestarc\/inbox\/(?:tree|blob)\/v0\.2\.2\/docs\//)
   }
   const hash = '#tenancy-018'
   for (const file of ['getting-started.md', 'ko/getting-started.md', 'public/llms.txt']) {

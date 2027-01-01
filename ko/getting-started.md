@@ -43,7 +43,7 @@ Prisma와 PostgreSQL 행 수준 보안(RLS)을 적용한 NestJS `/users` API를 
 
 ### 1단계: 설치
 
-기존 앱에서 `interactiveTransactionSupport: true`를 사용한다면 0.16.7에서 먼저 [Prisma 트랜잭션 호출을 변경](/ko/packages/tenancy/#upgrade-to-0-17-0)하세요. Soft Delete 0.7.6을 사용 중이라면 Tenancy 0.18.0 설치 전에 0.7.7로 올리세요. Inbox 0.2.0을 함께 사용한다면 [호환되는 Tenancy 버전(영문)](/packages/tenancy/migration#check-optional-integrations)은 여전히 `^0.16.2`입니다. Tenancy 0.18.0과의 연동은 별도 테스트 앱에서 [아직 배포되지 않은 Inbox 0.2.2 후보](/ko/packages/inbox/#tenancy-018)로 확인하세요.
+기존 앱에서 `interactiveTransactionSupport: true`를 사용한다면 0.16.7에서 먼저 [Prisma 트랜잭션 호출을 변경](/ko/packages/tenancy/#upgrade-to-0-17-0)하세요. Soft Delete 0.7.6을 사용 중이라면 Tenancy 0.18.0 설치 전에 0.7.7로 올리세요. Inbox 0.2.0을 함께 사용한다면 [Inbox 0.2.2로 먼저 업그레이드](/ko/packages/inbox/#tenancy-018)하세요. NestJS 11과 Prisma 7 환경에서 Tenancy `^0.16.2 || ^0.18.0`을 지원합니다.
 
 NestJS 앱에서 PostgreSQL과 Prisma 6 또는 7을 이미 사용한다면 Tenancy만 설치하고 실제 의존성 버전을 확인하세요.
 

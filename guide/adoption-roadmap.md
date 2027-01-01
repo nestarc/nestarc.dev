@@ -62,7 +62,7 @@ Start a new service with the [multi-tenant API quickstart](/getting-started#saas
 Each command below installs a group of related packages. For individual setup and required peers, follow the package links or browse the [SaaS guides](/guide/#saas-guides).
 
 ::: warning Check Tenancy before combining stages
-On NestJS 10/11, [combine Tenancy 0.18.0, Soft-delete 0.7.7 and Audit Log 0.9.1](#prisma-extension-order) from Steps 1–3. If you also need Inbox 0.2.0 in Step 4, its optional Tenancy peer requires `^0.16.2`. Check the [Inbox tenant setup](/packages/inbox/operations#tenant-context-and-postgresql-rls) before choosing your Tenancy version. To try all four together, use the [unreleased Inbox 0.2.2 candidate](/packages/inbox/operations#tenancy-018) on NestJS 11 and Prisma 7.
+On NestJS 10/11, [combine Tenancy 0.18.0, Soft-delete 0.7.7 and Audit Log 0.9.1](#prisma-extension-order) from Steps 1–3. To add [Inbox 0.2.2 in Step 4](/packages/inbox/operations#tenancy-018), use NestJS `^11.2.8` and Prisma `^7.10.1`. Inbox accepts Tenancy `^0.16.2 || ^0.18.0`.
 :::
 
 ### 1. SaaS API foundation {#step-1-saas-api-foundation}
@@ -147,7 +147,7 @@ Add these when work needs to leave the request lifecycle.
 
 The combined command follows the supported Jobs/Outbox bridge versions. Add only the packages your application needs, and use each package's installation page for standalone setup and required peers.
 
-Including Inbox 0.2.0 requires **NestJS `^11.2.8` and Prisma `^7.10.1`** across this composition. Inbox records incoming events before transport acknowledgment, then commits handler writes and completion together; Outbox records outgoing events alongside business writes. Follow [Inbox installation](/packages/inbox/installation) and its [retry, replay, and retention guidance](/packages/inbox/operations) for the receiving side.
+Including Inbox 0.2.2 requires **NestJS `^11.2.8` and Prisma `^7.10.1`** across this composition. Inbox records incoming events before transport acknowledgment, then commits handler writes and completion together. Outbox records outgoing events alongside business writes. Follow [Inbox installation](/packages/inbox/installation) and its [retry, replay, and retention guidance](/packages/inbox/operations) for the receiving side.
 
 [Async Delivery Reference Workflow →](/guide/async-delivery-workflow)
 

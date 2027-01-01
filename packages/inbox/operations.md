@@ -1,11 +1,11 @@
 ---
 title: "Retries, Replay, and Tenant Operations"
-description: "Operate Inbox 0.2.0 workers with durable retries, version-checked DEAD requeue, explicit replay, tenant-bound administration, PostgreSQL RLS, and payload retention."
+description: "Operate Inbox 0.2.2 workers with durable retries, version-checked DEAD requeue, explicit replay, tenant-bound administration, PostgreSQL RLS, and payload retention."
 ---
 
 # Operate Inbox Workers and Recovery
 
-Inbox 0.2.0 stores processing state in PostgreSQL. Operators inspect retained receipts, recover DEAD work after correcting a failure, and explicitly replay completed messages when the business operation permits another execution.
+Inbox 0.2.2 stores processing state in PostgreSQL. Operators inspect retained receipts, recover DEAD work after correcting a failure, and explicitly replay completed messages when the business operation permits another execution.
 
 ## Configure workers and retries
 
@@ -90,7 +90,7 @@ A new replay request requires the retained COMPLETED payload and observed source
 
 ## Tenant context and PostgreSQL RLS
 
-Inbox works without [Tenancy](/packages/tenancy/). The published Inbox 0.2.0 accepts `@nestarc/tenancy ^0.16.2`. For Tenancy 0.18.0, see the [0.2.2 local candidate](#tenancy-018).
+Inbox works without [Tenancy](/packages/tenancy/). Inbox 0.2.2 supports Tenancy 0.16.x from 0.16.2 and [Tenancy 0.18.x](#tenancy-018).
 
 For either integration, authorize the tenant before `accept()` and derive the scope from trusted routing. Use the application's **raw Prisma client** for Inbox. The adapter sets the tenant with transaction-local `set_config` on the existing handler transaction. Make all business writes through `context.tx`. Commit or rollback clears the setting.
 
@@ -98,20 +98,20 @@ Provision RLS policies on application tables using the same setting key. Use a n
 
 Custom `handlerContext(context, next)` wrappers must invoke and await `next()` exactly once. Skipping or repeating it, swallowing a handler failure, or starting canceled work cannot produce successful completion.
 
-### Published Inbox 0.2.0 with Tenancy 0.16.x
+### Keep Tenancy 0.16.x
 
-In `InboxModule.forRootAsync`, import your configured Tenancy module and inject `TenancyService`. On 0.16.x, create the context with `new TenancyContext()` to share the service's async-local storage. See the [0.2.0 wiring](https://github.com/nestarc/inbox/blob/v0.2.0/docs/usage.md#tenant-context-in-the-handler-transaction) and [runnable examples](https://github.com/nestarc/inbox/blob/v0.2.0/examples/README.md).
+In `InboxModule.forRootAsync`, import your configured Tenancy module and inject `TenancyService`. On 0.16.x, create the context with `new TenancyContext()` to share the service's async-local storage. See the [0.2.0 wiring](https://github.com/nestarc/inbox/blob/v0.2.0/docs/usage.md#tenant-context-in-the-handler-transaction) and the [0.2.2 example with both registration paths](https://github.com/nestarc/inbox/blob/v0.2.2/examples/README.md#tenancy-and-http-idempotency-composition).
 
 If Tenancy 0.16.2 reports TS2307 for `@opentelemetry/api` with `skipLibCheck: false`, add `@opentelemetry/api@1.9.0` to the test app's development dependencies. Tenancy 0.18.0 checks its declarations without that package.
 
-### Try Tenancy 0.18.0 with the Inbox 0.2.2 candidate {#tenancy-018}
+### Use Tenancy 0.18.0 with Inbox 0.2.2 {#tenancy-018}
 
-**Unreleased local build.** The optional peer range is `^0.16.2 || ^0.18.0`. It excludes 0.17.x. Use Node `^22.23.4 || ^24.22.1`, NestJS `^11.2.8` and Prisma `^7.10.1`. If upgrading from 0.16.x, [migrate interactive transactions](/packages/tenancy/migration#migrate-interactive-transactions-on-0-16-7) before switching Tenancy. Inbox keeps SQL schema v2.
+The optional peer range is `^0.16.2 || ^0.18.0`. It excludes 0.17.x. Use Node `^22.23.4 || ^24.22.1`, NestJS `^11.2.8` and Prisma `^7.10.1`. If upgrading from 0.16.x, [migrate interactive transactions](/packages/tenancy/migration#migrate-interactive-transactions-on-0-16-7) before switching Tenancy. Inbox keeps SQL schema v2.
 
-Run `npm ci` and `npm pack` in an Inbox checkout whose `package.json` declares 0.2.2. Copy the tarball into your test application and install both packages together.
+From your application directory, install both packages with strict peer checks enabled.
 
 ```bash
-npm install --strict-peer-deps --save-exact ./nestarc-inbox-0.2.2.tgz @nestarc/tenancy@0.18.0
+npm install --strict-peer-deps --save-exact @nestarc/inbox@0.2.2 @nestarc/tenancy@0.18.0
 npm ls @nestarc/inbox @nestarc/tenancy
 ```
 
@@ -133,11 +133,13 @@ const inboxModule = InboxModule.forRootAsync({
 });
 ```
 
-With Docker running, use `npm run test:tenancy` in the candidate checkout to check the same Inbox tarball with Tenancy 0.16.2 and 0.18.0. Repeat the checks against your application policies in a test database. A handler for tenant A must see only A's rows. A write to B must fail and roll back earlier writes in that transaction. Reuse the connection after both commit and rollback and check that no tenant remains set. [한국어 안내](/ko/packages/inbox/#tenancy-018)
+To check the same Inbox tarball with Tenancy 0.16.2 and 0.18.0, start Docker and run `npm ci` followed by `npm run test:tenancy` in the [Inbox v0.2.2 checkout](https://github.com/nestarc/inbox/tree/v0.2.2). Repeat the checks against your application policies in a test database. A handler for tenant A must see only A's rows. A write to B must fail and roll back earlier writes in that transaction. Reuse the connection after both commit and rollback and check that no tenant remains set. [한국어 안내](/ko/packages/inbox/#tenancy-018)
 
 ## Retain deduplication while cleaning payloads
 
-On Inbox 0.2.0 with Prisma's PostgreSQL adapter 7.10.1, use UTC sessions for cleanup. Other session time zones can shift the cutoff and delete payloads early or late. The 0.2.2 candidate includes the time zone fix and retains payloads completed exactly at the cutoff. Upgrading cannot recover cleared payloads.
+Inbox 0.2.2 clears a completed payload only when `completed_at < before`, regardless of the PostgreSQL session time zone. A message completed exactly at the cutoff keeps its payload. Inbox also returns consistent `Date` values for receipts, replay requests and `stats().oldestPendingAt`.
+
+**Upgrading from 0.2.0?** With Prisma’s PostgreSQL adapter 7.10.1, use UTC sessions for cleanup until you upgrade. If you adjusted the cutoff to compensate for a time zone offset, remove the adjustment before resuming cleanup on 0.2.2. The upgrade cannot restore cleared payloads.
 
 Completed-payload cleanup is an explicit operator action:
 
@@ -162,9 +164,11 @@ Monitor backlog age, DEAD count, database pool pressure, and processing delay. A
 
 `maxPendingMessages` is approximate under concurrency and is not a strict quota. Duplicate acceptance remains valid at the limit. Admission rejection or database exhaustion must remain failed acceptance, never a success acknowledgment.
 
-## Operational validation in 0.2.0 {#operational-validation}
+## Operational validation {#operational-validation}
 
-Version 0.2.0 adds repeatable fault checks to the [release validation](https://github.com/nestarc/inbox/blob/v0.2.0/docs/validation.md). These checks exercise specific failure and recovery boundaries:
+The [0.2.2 release workflow](https://github.com/nestarc/inbox/actions/runs/53090850904) tested the same package on Node 22 and 24 with PostgreSQL 16 and 18, both without Tenancy and with Tenancy 0.16.2 and 0.18.0. The operational recovery job ran on Node 24 with PostgreSQL 16.
+
+Version 0.2.0 introduced repeatable fault checks in the [release validation](https://github.com/nestarc/inbox/blob/v0.2.0/docs/validation.md). These checks exercise specific failure and recovery boundaries:
 
 | Scenario | Verified scope |
 | --- | --- |

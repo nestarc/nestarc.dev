@@ -186,7 +186,7 @@ feature-flag 0.6 uses Prisma 7 for its default PostgreSQL repository. Create the
 
 ### inbox
 
-Inbox 0.2.0 requires Prisma `^7.10.1` and NestJS `^11.2.8`. Pass your application's generated Prisma client with a matching PostgreSQL adapter to `InboxModule`; perform handler writes through `context.tx` so they commit with inbox completion. Apply the packaged schema v2 SQL before startup: changing Prisma client construction does not create the Inbox tables. PostgreSQL 16 and 18 are the recorded integration-test targets. Follow [Inbox installation](/packages/inbox/installation) for the schema and client setup.
+Inbox 0.2.2 requires Prisma `^7.10.1` and NestJS `^11.2.8`. Pass your application's generated Prisma client with a matching PostgreSQL adapter to `InboxModule`. Perform handler writes through `context.tx` so they commit with inbox completion. For a new installation, apply the packaged schema v2 SQL before startup. Existing schema v2 installations require no migration. PostgreSQL 16 and 18 are the recorded integration-test targets. Follow [Inbox installation](/packages/inbox/installation) for the schema and client setup.
 
 ### data-subject
 

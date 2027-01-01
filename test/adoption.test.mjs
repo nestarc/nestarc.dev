@@ -96,7 +96,9 @@ test('the reviewed npm target, API commit and support policy agree', () => {
   assert.equal(result.kind, 'nestarc.adoption-card')
   assert.equal(result.forVersion, '0.18.0')
   assert.equal(result.release.gitHead, result.api.commit)
-  assert.equal(result.release.reversePeers['@nestarc/inbox']['0.2.0'], '^0.16.2')
+  assert.deepEqual(result.release.reversePeers['@nestarc/inbox'], {
+    '0.2.0': '^0.16.2', '0.2.2': '^0.16.2 || ^0.18.0',
+  })
   assert.deepEqual(result.release.reversePeers['@nestarc/soft-delete'], {
     '0.7.5': '^0.15.0 || ^0.16.0', '0.7.6': '^0.15.0 || ^0.16.0',
   })
@@ -149,6 +151,8 @@ test('English, Korean and JSON agree on evidence, versions and handoffs', async 
     assert.ok(llms.includes(data.guides[lang]))
     assert.ok(page.includes(data.package + '@' + data.forVersion))
     assert.ok(page.includes(json))
+    assert.ok(page.includes('`@nestarc/inbox@0.2.2` → `^0.16.2 || ^0.18.0`'))
+    assert.ok(page.includes((lang === 'ko' ? '/ko/packages/inbox/' : '/packages/inbox/operations') + '#tenancy-018'))
     for (const { url } of data.evidence) assert.ok(page.includes(new URL(url).pathname + new URL(url).hash))
     for (const step of Object.values(data.locales[lang].verification)) assert.ok(page.includes(step))
     for (const id of ['#compare', '#compatibility', '#ownership', '#verify', '#rollback']) {

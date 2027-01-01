@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "slug": "tenancy",
   "forVersion": "0.18.0",
-  "reviewedOn": "2026-12-28",
+  "reviewedOn": "2027-01-01",
   "searchTerms": [
     "Prisma RLS",
     "Prisma Postgres RLS",
@@ -262,7 +262,8 @@
         "0.7.6": "^0.15.0 || ^0.16.0"
       },
       "@nestarc/inbox": {
-        "0.2.0": "^0.16.2"
+        "0.2.0": "^0.16.2",
+        "0.2.2": "^0.16.2 || ^0.18.0"
       }
     },
     "engines": {

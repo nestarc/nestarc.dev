@@ -121,7 +121,7 @@ test('adoption commands pin reviewed Jobs and Outbox pairs without changing cata
 
   assert.match(command, /@nestarc\/outbox@0\.4\.1(?: |$)/)
   assert.match(command, /@nestarc\/jobs@0\.4\.2(?: |$)/)
-  assert.match(command, /@nestarc\/inbox@0\.2\.0(?: |$)/)
+  assert.match(command, /@nestarc\/inbox@0\.2\.2(?: |$)/)
   assert.match(command, /@nestarc\/webhook@0\.13\.3(?: |$)/)
   assert.equal(asyncPackages.find((pkg) => pkg.slug === 'outbox').version, '0.5.0')
   assert.deepEqual(asyncPackages, before)

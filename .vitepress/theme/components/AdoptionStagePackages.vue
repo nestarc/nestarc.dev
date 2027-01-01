@@ -1,6 +1,6 @@
 <script setup>
 import { onBeforeUnmount, ref } from 'vue'
-import { packageCatalog } from '../../../data/package-catalog.mjs'
+import { getPackage, packageCatalog } from '../../../data/package-catalog.mjs'
 import { buildAdoptionInstallCommand } from '../../../data/adoption-install.mjs'
 
 const validSteps = new Set(packageCatalog.map((pkg) => pkg.adoptionStage))
@@ -22,6 +22,7 @@ if (packages.length === 0) {
 }
 
 const installCommand = buildAdoptionInstallCommand(packages)
+const inboxVersion = getPackage('inbox').version
 const copied = ref(false)
 let resetTimer
 
@@ -69,7 +70,7 @@ onBeforeUnmount(() => window.clearTimeout(resetTimer))
       <pre class="vp-code" tabindex="0"><code><span class="line">{{ installCommand }}</span></code></pre>
     </div>
     <p v-if="step === 4">
-      Including Inbox 0.2.0 requires NestJS 11.2.8+ within 11.x and Prisma 7.10.1+ within 7.x.
+      Including Inbox {{ inboxVersion }} requires NestJS 11.2.8+ within 11.x and Prisma 7.10.1+ within 7.x.
       Follow the <a href="/packages/inbox/installation">Inbox installation guide</a> for its SQL schema and peers.
       This combined install pairs Outbox 0.4.1 with Jobs 0.4.2.
       Keep Outbox polling enabled and stop its poller before closing Jobs;

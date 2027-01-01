@@ -41,7 +41,7 @@ Not sure which module to adopt first? Start with the [package comparison](/packa
 
 This walkthrough uses [Tenancy 0.18.0](/packages/tenancy/). For NestJS 12, match `@nestjs/common` and `@nestjs/core` and set both TypeScript `module` and `moduleResolution` to `NodeNext`. Verify the deployed Node binary and application HTTP parser dependencies before rollout. [Runtime requirements](/packages/tenancy/migration#upgrade-to-0-16-2)
 
-Already using Tenancy? If you enabled `interactiveTransactionSupport`, [migrate your Prisma transactions on 0.16.7](/packages/tenancy/migration#upgrade-to-0-17-0) before installing 0.18.0. If you use soft-delete 0.7.6, upgrade it to 0.7.7 first. Inbox 0.2.0 still requires [Tenancy `^0.16.2`](/packages/tenancy/migration#check-optional-integrations). For Tenancy 0.18.0, [test the unreleased Inbox 0.2.2 tarball](/packages/inbox/operations#tenancy-018) in a separate app.
+Already using Tenancy? If you enabled `interactiveTransactionSupport`, [migrate your Prisma transactions on 0.16.7](/packages/tenancy/migration#upgrade-to-0-17-0) before installing 0.18.0. If you use soft-delete 0.7.6, upgrade it to 0.7.7 first. If you use Inbox 0.2.0, [upgrade to Inbox 0.2.2](/packages/inbox/operations#tenancy-018) before installing Tenancy 0.18.0. Inbox accepts `^0.16.2 || ^0.18.0` on NestJS 11 and Prisma 7.
 
 ### Step 1: Install
 
@@ -327,7 +327,7 @@ Your NestJS App
 | [@nestarc/jobs](/packages/jobs/) | Tenant-aware jobs with in-memory fairness, durable BullMQ retry/dedupe, and first-party outbox publishing |
 | [@nestarc/rag](/packages/rag/) | Search authorized knowledge bases and return passages with source revisions and citation offsets |
 
-For inbound webhooks or broker consumers, start with [Inbox installation](/packages/inbox/installation). Inbox 0.2.0 requires NestJS `^11.2.8` and Prisma `^7.10.1`; authenticate the sender and acknowledge only after durable acceptance. Its [processing contract](/packages/inbox/processing) explains how retained message identities protect committed database work independently of an HTTP response-cache TTL.
+For inbound webhooks or broker consumers, start with [Inbox installation](/packages/inbox/installation). Inbox 0.2.2 requires NestJS `^11.2.8` and Prisma `^7.10.1`. Authenticate the sender and acknowledge only after durable acceptance. Its [processing contract](/packages/inbox/processing) explains how retained message identities protect committed database work independently of an HTTP response-cache TTL.
 
 ### Tooling
 

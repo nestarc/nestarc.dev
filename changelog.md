@@ -25,7 +25,7 @@ All **17 published packages** (16 SaaS libraries and one Labs tool) matched npm'
 | [feature-flag](#nestarc-feature-flag) | [0.6.0](https://www.npmjs.com/package/@nestarc/feature-flag/v/0.6.0) · 2026-09-10 | 0.6.0 | Repository/tenant providers and corrected rollout targeting; [upgrade](./packages/feature-flag/agent-guide#version-boundary) |
 | [rbac](#nestarc-rbac) | [0.2.2](https://www.npmjs.com/package/@nestarc/rbac/v/0.2.2) · 2026-09-02 | 0.2.2 | Permission and storage fixes; [setup](./packages/rbac/installation) |
 | [outbox](#nestarc-outbox) | [0.5.0](https://www.npmjs.com/package/@nestarc/outbox/v/0.5.0) · 2026-12-18 | 0.5.0 | Track failure attempts and retry only the reviewed failure within the tenant transaction. [Enable tracking](/packages/outbox/retry-backoff#conditional-tenant-retry) |
-| [inbox](#nestarc-inbox) | [0.2.0](https://www.npmjs.com/package/@nestarc/inbox/v/0.2.0) · 2026-10-28 | 0.2.0 | Bounded application-testing helpers and operational recovery checks; schema v2 unchanged; [testing](./packages/inbox/testing) |
+| [inbox](#nestarc-inbox) | [0.2.2](https://www.npmjs.com/package/@nestarc/inbox/v/0.2.2) · 2027-01-01 | 0.2.2 | Correct PostgreSQL timestamps and cleanup cutoffs across time zones. [Use Tenancy 0.18.0](./packages/inbox/operations#tenancy-018). |
 | [jobs](#nestarc-jobs) | [0.4.2](https://www.npmjs.com/package/@nestarc/jobs/v/0.4.2) · 2026-10-31 | 0.4.2 | Outbox 0.4 support and verified stop-before-close composition; [setup](./packages/jobs/installation) |
 | [webhook](#nestarc-webhook) | [0.13.3](https://www.npmjs.com/package/@nestarc/webhook/v/0.13.3) · 2026-10-29 | 0.13.3 | Correct signing-key provisioning with encrypting vaults; [endpoint setup](./packages/webhook/endpoint-management) |
 | [data-subject](#nestarc-data-subject) | [0.3.0](https://www.npmjs.com/package/@nestarc/data-subject/v/0.3.0) · 2026-10-11 | 0.3.0 | Allowlisted export, verified erasure, signed previews, and durable recovery; [upgrade](./packages/data-subject/migration), [execution paths](./packages/data-subject/execution) |
@@ -782,6 +782,14 @@ The installation guide now covers adding tenancy to an existing PostgreSQL/Prism
 ---
 
 ## @nestarc/inbox
+
+### 0.2.2 — 2027-01-01
+
+- Fix early or delayed payload cleanup in PostgreSQL sessions outside UTC. `purgeCompletedPayload({ before })` keeps payloads completed exactly at the cutoff. Remove any manual time zone adjustments before resuming cleanup. An upgrade cannot restore cleared payloads.
+- Return consistent timestamps for receipts, replay requests and the oldest pending message across PostgreSQL session time zones. Existing SQL schema v2 installations need no migration.
+- Support optional `@nestarc/tenancy ^0.16.2 || ^0.18.0`. Use [Tenancy 0.18.0 with Inbox](/packages/inbox/operations#tenancy-018) to inject both `TenancyContext` and `TenancyService`. Tenancy 0.17.x remains outside the supported range.
+
+See the [0.2.2 release](https://github.com/nestarc/inbox/releases/tag/v0.2.2) and [installation guide](/packages/inbox/installation).
 
 ### 0.2.0 — 2026-10-28
 

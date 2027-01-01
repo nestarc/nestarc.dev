@@ -1,6 +1,6 @@
 # @nestarc/inbox
 
-> Published 0.2.0 API, SQL schema v2. Start with [Installation](/packages/inbox/installation), [message processing](/packages/inbox/processing), and [recovery and operations](/packages/inbox/operations). For application tests, see the [testing guide](/packages/inbox/testing) and [testing API](./testing.md). Signatures and source links come from the immutable release.
+> Published 0.2.2 API, SQL schema v2. Start with [Installation](/packages/inbox/installation), [message processing](/packages/inbox/processing), and [recovery and operations](/packages/inbox/operations). For application tests, see the [testing guide](/packages/inbox/testing) and [testing API](./testing.md). Signatures and source links come from the immutable release.
 
 
 ## Classes
@@ -9,7 +9,7 @@
 
 ### InboxAdminService
 
-Defined in: [src/inbox-admin.service.ts:130](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox-admin.service.ts#L130)
+Defined in: [src/inbox-admin.service.ts:130](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox-admin.service.ts#L130)
 
 #### Constructors
 
@@ -21,7 +21,7 @@ Defined in: [src/inbox-admin.service.ts:130](https://github.com/nestarc/inbox/bl
 new InboxAdminService(storage): InboxAdminService;
 ```
 
-Defined in: [src/inbox-admin.service.ts:131](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox-admin.service.ts#L131)
+Defined in: [src/inbox-admin.service.ts:131](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox-admin.service.ts#L131)
 
 ###### Parameters
 
@@ -43,7 +43,7 @@ Defined in: [src/inbox-admin.service.ts:131](https://github.com/nestarc/inbox/bl
 forGlobal(): InboxAdminView;
 ```
 
-Defined in: [src/inbox-admin.service.ts:138](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox-admin.service.ts#L138)
+Defined in: [src/inbox-admin.service.ts:138](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox-admin.service.ts#L138)
 
 ###### Returns
 
@@ -57,7 +57,7 @@ Defined in: [src/inbox-admin.service.ts:138](https://github.com/nestarc/inbox/bl
 forTenant(tenantId): InboxAdminView;
 ```
 
-Defined in: [src/inbox-admin.service.ts:132](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox-admin.service.ts#L132)
+Defined in: [src/inbox-admin.service.ts:132](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox-admin.service.ts#L132)
 
 ###### Parameters
 
@@ -75,7 +75,7 @@ Defined in: [src/inbox-admin.service.ts:132](https://github.com/nestarc/inbox/bl
 
 ### InboxBackpressureError
 
-Defined in: [src/contracts/errors.ts:52](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/errors.ts#L52)
+Defined in: [src/contracts/errors.ts:52](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/errors.ts#L52)
 
 #### Extends
 
@@ -91,7 +91,7 @@ Defined in: [src/contracts/errors.ts:52](https://github.com/nestarc/inbox/blob/c
 new InboxBackpressureError(): InboxBackpressureError;
 ```
 
-Defined in: [src/contracts/errors.ts:53](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/errors.ts#L53)
+Defined in: [src/contracts/errors.ts:53](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/errors.ts#L53)
 
 ###### Returns
 
@@ -125,7 +125,7 @@ Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
 readonly code: string;
 ```
 
-Defined in: [src/contracts/errors.ts:3](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/errors.ts#L3)
+Defined in: [src/contracts/errors.ts:3](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/errors.ts#L3)
 
 ###### Inherited from
 
@@ -303,7 +303,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 ### InboxConfigurationError
 
-Defined in: [src/contracts/errors.ts:68](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/errors.ts#L68)
+Defined in: [src/contracts/errors.ts:68](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/errors.ts#L68)
 
 #### Extends
 
@@ -319,7 +319,7 @@ Defined in: [src/contracts/errors.ts:68](https://github.com/nestarc/inbox/blob/c
 new InboxConfigurationError(message): InboxConfigurationError;
 ```
 
-Defined in: [src/contracts/errors.ts:69](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/errors.ts#L69)
+Defined in: [src/contracts/errors.ts:69](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/errors.ts#L69)
 
 ###### Parameters
 
@@ -359,7 +359,7 @@ Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
 readonly code: string;
 ```
 
-Defined in: [src/contracts/errors.ts:3](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/errors.ts#L3)
+Defined in: [src/contracts/errors.ts:3](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/errors.ts#L3)
 
 ###### Inherited from
 
@@ -537,7 +537,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 ### InboxConflictError
 
-Defined in: [src/contracts/errors.ts:15](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/errors.ts#L15)
+Defined in: [src/contracts/errors.ts:15](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/errors.ts#L15)
 
 #### Extends
 
@@ -553,7 +553,7 @@ Defined in: [src/contracts/errors.ts:15](https://github.com/nestarc/inbox/blob/c
 new InboxConflictError(): InboxConflictError;
 ```
 
-Defined in: [src/contracts/errors.ts:16](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/errors.ts#L16)
+Defined in: [src/contracts/errors.ts:16](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/errors.ts#L16)
 
 ###### Returns
 
@@ -587,7 +587,7 @@ Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
 readonly code: string;
 ```
 
-Defined in: [src/contracts/errors.ts:3](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/errors.ts#L3)
+Defined in: [src/contracts/errors.ts:3](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/errors.ts#L3)
 
 ###### Inherited from
 
@@ -765,7 +765,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 ### InboxError
 
-Defined in: [src/contracts/errors.ts:1](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/errors.ts#L1)
+Defined in: [src/contracts/errors.ts:1](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/errors.ts#L1)
 
 #### Extends
 
@@ -794,7 +794,7 @@ Defined in: [src/contracts/errors.ts:1](https://github.com/nestarc/inbox/blob/ca
 new InboxError(code, message): InboxError;
 ```
 
-Defined in: [src/contracts/errors.ts:2](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/errors.ts#L2)
+Defined in: [src/contracts/errors.ts:2](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/errors.ts#L2)
 
 ###### Parameters
 
@@ -839,7 +839,7 @@ Error.cause
 readonly code: string;
 ```
 
-Defined in: [src/contracts/errors.ts:3](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/errors.ts#L3)
+Defined in: [src/contracts/errors.ts:3](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/errors.ts#L3)
 
 <a id="api-message-3"></a>
 
@@ -1025,7 +1025,7 @@ Error.prepareStackTrace
 
 ### InboxLeaseLostError
 
-Defined in: [src/contracts/errors.ts:39](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/errors.ts#L39)
+Defined in: [src/contracts/errors.ts:39](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/errors.ts#L39)
 
 #### Extends
 
@@ -1041,7 +1041,7 @@ Defined in: [src/contracts/errors.ts:39](https://github.com/nestarc/inbox/blob/c
 new InboxLeaseLostError(): InboxLeaseLostError;
 ```
 
-Defined in: [src/contracts/errors.ts:40](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/errors.ts#L40)
+Defined in: [src/contracts/errors.ts:40](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/errors.ts#L40)
 
 ###### Returns
 
@@ -1075,7 +1075,7 @@ Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
 readonly code: string;
 ```
 
-Defined in: [src/contracts/errors.ts:3](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/errors.ts#L3)
+Defined in: [src/contracts/errors.ts:3](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/errors.ts#L3)
 
 ###### Inherited from
 
@@ -1253,7 +1253,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 ### InboxModule
 
-Defined in: [src/inbox.module.ts:26](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox.module.ts#L26)
+Defined in: [src/inbox.module.ts:26](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox.module.ts#L26)
 
 #### Constructors
 
@@ -1279,7 +1279,7 @@ new InboxModule(): InboxModule;
 static forRoot(options): DynamicModule;
 ```
 
-Defined in: [src/inbox.module.ts:27](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox.module.ts#L27)
+Defined in: [src/inbox.module.ts:27](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox.module.ts#L27)
 
 ###### Parameters
 
@@ -1299,7 +1299,7 @@ Defined in: [src/inbox.module.ts:27](https://github.com/nestarc/inbox/blob/ca73c
 static forRootAsync(options): DynamicModule;
 ```
 
-Defined in: [src/inbox.module.ts:34](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox.module.ts#L34)
+Defined in: [src/inbox.module.ts:34](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox.module.ts#L34)
 
 ###### Parameters
 
@@ -1317,7 +1317,7 @@ Defined in: [src/inbox.module.ts:34](https://github.com/nestarc/inbox/blob/ca73c
 
 ### InboxPermanentError
 
-Defined in: [src/contracts/errors.ts:31](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/errors.ts#L31)
+Defined in: [src/contracts/errors.ts:31](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/errors.ts#L31)
 
 #### Extends
 
@@ -1333,7 +1333,7 @@ Defined in: [src/contracts/errors.ts:31](https://github.com/nestarc/inbox/blob/c
 new InboxPermanentError(message?, code?): InboxPermanentError;
 ```
 
-Defined in: [src/contracts/errors.ts:32](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/errors.ts#L32)
+Defined in: [src/contracts/errors.ts:32](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/errors.ts#L32)
 
 ###### Parameters
 
@@ -1374,7 +1374,7 @@ Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
 readonly code: string;
 ```
 
-Defined in: [src/contracts/errors.ts:3](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/errors.ts#L3)
+Defined in: [src/contracts/errors.ts:3](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/errors.ts#L3)
 
 ###### Inherited from
 
@@ -1552,7 +1552,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 ### InboxPrivilegedAdminService
 
-Defined in: [src/inbox-admin.service.ts:143](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox-admin.service.ts#L143)
+Defined in: [src/inbox-admin.service.ts:143](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox-admin.service.ts#L143)
 
 Injected only when the module explicitly enables privilegedAdmin. Protect access in your app.
 
@@ -1570,7 +1570,7 @@ Injected only when the module explicitly enables privilegedAdmin. Protect access
 new InboxPrivilegedAdminService(storage): InboxPrivilegedAdminService;
 ```
 
-Defined in: [src/inbox-admin.service.ts:144](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox-admin.service.ts#L144)
+Defined in: [src/inbox-admin.service.ts:144](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox-admin.service.ts#L144)
 
 ###### Parameters
 
@@ -1598,7 +1598,7 @@ InboxAdminView.constructor
 get(recordId): Promise<InboxRecord | null>;
 ```
 
-Defined in: [src/inbox-admin.service.ts:54](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox-admin.service.ts#L54)
+Defined in: [src/inbox-admin.service.ts:54](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox-admin.service.ts#L54)
 
 ###### Parameters
 
@@ -1622,7 +1622,7 @@ Defined in: [src/inbox-admin.service.ts:54](https://github.com/nestarc/inbox/blo
 list(options?): Promise<InboxPage>;
 ```
 
-Defined in: [src/inbox-admin.service.ts:57](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox-admin.service.ts#L57)
+Defined in: [src/inbox-admin.service.ts:57](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox-admin.service.ts#L57)
 
 ###### Parameters
 
@@ -1646,7 +1646,7 @@ Defined in: [src/inbox-admin.service.ts:57](https://github.com/nestarc/inbox/blo
 purgeCompletedPayload(options): Promise<number>;
 ```
 
-Defined in: [src/inbox-admin.service.ts:120](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox-admin.service.ts#L120)
+Defined in: [src/inbox-admin.service.ts:120](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox-admin.service.ts#L120)
 
 ###### Parameters
 
@@ -1672,7 +1672,7 @@ Defined in: [src/inbox-admin.service.ts:120](https://github.com/nestarc/inbox/bl
 replay(options): Promise<InboxReplayResult>;
 ```
 
-Defined in: [src/inbox-admin.service.ts:76](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox-admin.service.ts#L76)
+Defined in: [src/inbox-admin.service.ts:76](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox-admin.service.ts#L76)
 
 An intentional new delivery; the original COMPLETED receipt stays immutable.
 
@@ -1698,7 +1698,7 @@ An intentional new delivery; the original COMPLETED receipt stays immutable.
 requeue(options): Promise<InboxRecord>;
 ```
 
-Defined in: [src/inbox-admin.service.ts:65](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox-admin.service.ts#L65)
+Defined in: [src/inbox-admin.service.ts:65](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox-admin.service.ts#L65)
 
 ###### Parameters
 
@@ -1722,7 +1722,7 @@ Defined in: [src/inbox-admin.service.ts:65](https://github.com/nestarc/inbox/blo
 stats(): Promise<InboxStats>;
 ```
 
-Defined in: [src/inbox-admin.service.ts:62](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox-admin.service.ts#L62)
+Defined in: [src/inbox-admin.service.ts:62](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox-admin.service.ts#L62)
 
 ###### Returns
 
@@ -1738,7 +1738,7 @@ Defined in: [src/inbox-admin.service.ts:62](https://github.com/nestarc/inbox/blo
 
 ### InboxReplayConflictError
 
-Defined in: [src/contracts/errors.ts:23](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/errors.ts#L23)
+Defined in: [src/contracts/errors.ts:23](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/errors.ts#L23)
 
 #### Extends
 
@@ -1754,7 +1754,7 @@ Defined in: [src/contracts/errors.ts:23](https://github.com/nestarc/inbox/blob/c
 new InboxReplayConflictError(): InboxReplayConflictError;
 ```
 
-Defined in: [src/contracts/errors.ts:24](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/errors.ts#L24)
+Defined in: [src/contracts/errors.ts:24](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/errors.ts#L24)
 
 ###### Returns
 
@@ -1788,7 +1788,7 @@ Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
 readonly code: string;
 ```
 
-Defined in: [src/contracts/errors.ts:3](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/errors.ts#L3)
+Defined in: [src/contracts/errors.ts:3](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/errors.ts#L3)
 
 ###### Inherited from
 
@@ -1966,7 +1966,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 ### InboxSchemaError
 
-Defined in: [src/contracts/errors.ts:60](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/errors.ts#L60)
+Defined in: [src/contracts/errors.ts:60](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/errors.ts#L60)
 
 #### Extends
 
@@ -1982,7 +1982,7 @@ Defined in: [src/contracts/errors.ts:60](https://github.com/nestarc/inbox/blob/c
 new InboxSchemaError(): InboxSchemaError;
 ```
 
-Defined in: [src/contracts/errors.ts:61](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/errors.ts#L61)
+Defined in: [src/contracts/errors.ts:61](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/errors.ts#L61)
 
 ###### Returns
 
@@ -2016,7 +2016,7 @@ Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
 readonly code: string;
 ```
 
-Defined in: [src/contracts/errors.ts:3](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/errors.ts#L3)
+Defined in: [src/contracts/errors.ts:3](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/errors.ts#L3)
 
 ###### Inherited from
 
@@ -2194,7 +2194,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 ### InboxService
 
-Defined in: [src/inbox.service.ts:17](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox.service.ts#L17)
+Defined in: [src/inbox.service.ts:17](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox.service.ts#L17)
 
 #### Implements
 
@@ -2211,7 +2211,7 @@ Defined in: [src/inbox.service.ts:17](https://github.com/nestarc/inbox/blob/ca73
 new InboxService(options): InboxService;
 ```
 
-Defined in: [src/inbox.service.ts:26](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox.service.ts#L26)
+Defined in: [src/inbox.service.ts:26](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox.service.ts#L26)
 
 ###### Parameters
 
@@ -2233,7 +2233,7 @@ Defined in: [src/inbox.service.ts:26](https://github.com/nestarc/inbox/blob/ca73
 readonly admin: InboxAdminService;
 ```
 
-Defined in: [src/inbox.service.ts:23](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox.service.ts#L23)
+Defined in: [src/inbox.service.ts:23](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox.service.ts#L23)
 
 <a id="api-privilegedadmin-2"></a>
 
@@ -2243,7 +2243,7 @@ Defined in: [src/inbox.service.ts:23](https://github.com/nestarc/inbox/blob/ca73
 readonly optional privilegedAdmin?: InboxPrivilegedAdminService;
 ```
 
-Defined in: [src/inbox.service.ts:24](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox.service.ts#L24)
+Defined in: [src/inbox.service.ts:24](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox.service.ts#L24)
 
 #### Methods
 
@@ -2255,7 +2255,7 @@ Defined in: [src/inbox.service.ts:24](https://github.com/nestarc/inbox/blob/ca73
 accept(envelope): Promise<InboxReceipt>;
 ```
 
-Defined in: [src/inbox.service.ts:59](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox.service.ts#L59)
+Defined in: [src/inbox.service.ts:59](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox.service.ts#L59)
 
 ###### Parameters
 
@@ -2275,7 +2275,7 @@ Defined in: [src/inbox.service.ts:59](https://github.com/nestarc/inbox/blob/ca73
 close(): Promise<void>;
 ```
 
-Defined in: [src/inbox.service.ts:77](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox.service.ts#L77)
+Defined in: [src/inbox.service.ts:77](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox.service.ts#L77)
 
 ###### Returns
 
@@ -2289,7 +2289,7 @@ Defined in: [src/inbox.service.ts:77](https://github.com/nestarc/inbox/blob/ca73
 initialize(): Promise<void>;
 ```
 
-Defined in: [src/inbox.service.ts:49](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox.service.ts#L49)
+Defined in: [src/inbox.service.ts:49](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox.service.ts#L49)
 
 ###### Returns
 
@@ -2303,7 +2303,7 @@ Defined in: [src/inbox.service.ts:49](https://github.com/nestarc/inbox/blob/ca73
 onModuleDestroy(): Promise<void>;
 ```
 
-Defined in: [src/inbox.service.ts:46](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox.service.ts#L46)
+Defined in: [src/inbox.service.ts:46](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox.service.ts#L46)
 
 ###### Returns
 
@@ -2323,7 +2323,7 @@ OnModuleDestroy.onModuleDestroy
 onModuleInit(): Promise<void>;
 ```
 
-Defined in: [src/inbox.service.ts:43](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox.service.ts#L43)
+Defined in: [src/inbox.service.ts:43](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox.service.ts#L43)
 
 ###### Returns
 
@@ -2343,7 +2343,7 @@ OnModuleInit.onModuleInit
 runOnce(): Promise<number>;
 ```
 
-Defined in: [src/inbox.service.ts:73](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox.service.ts#L73)
+Defined in: [src/inbox.service.ts:73](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox.service.ts#L73)
 
 Explicit bounded processing for managed workers and tests; automatic polling is optional.
 
@@ -2357,7 +2357,7 @@ Explicit bounded processing for managed workers and tests; automatic polling is 
 
 ### InboxStateConflictError
 
-Defined in: [src/contracts/errors.ts:44](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/errors.ts#L44)
+Defined in: [src/contracts/errors.ts:44](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/errors.ts#L44)
 
 #### Extends
 
@@ -2373,7 +2373,7 @@ Defined in: [src/contracts/errors.ts:44](https://github.com/nestarc/inbox/blob/c
 new InboxStateConflictError(): InboxStateConflictError;
 ```
 
-Defined in: [src/contracts/errors.ts:45](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/errors.ts#L45)
+Defined in: [src/contracts/errors.ts:45](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/errors.ts#L45)
 
 ###### Returns
 
@@ -2407,7 +2407,7 @@ Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
 readonly code: string;
 ```
 
-Defined in: [src/contracts/errors.ts:3](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/errors.ts#L3)
+Defined in: [src/contracts/errors.ts:3](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/errors.ts#L3)
 
 ###### Inherited from
 
@@ -2585,7 +2585,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 ### InboxTimeoutError
 
-Defined in: [src/contracts/errors.ts:73](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/errors.ts#L73)
+Defined in: [src/contracts/errors.ts:73](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/errors.ts#L73)
 
 #### Extends
 
@@ -2601,7 +2601,7 @@ Defined in: [src/contracts/errors.ts:73](https://github.com/nestarc/inbox/blob/c
 new InboxTimeoutError(): InboxTimeoutError;
 ```
 
-Defined in: [src/contracts/errors.ts:74](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/errors.ts#L74)
+Defined in: [src/contracts/errors.ts:74](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/errors.ts#L74)
 
 ###### Returns
 
@@ -2635,7 +2635,7 @@ Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
 readonly code: string;
 ```
 
-Defined in: [src/contracts/errors.ts:3](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/errors.ts#L3)
+Defined in: [src/contracts/errors.ts:3](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/errors.ts#L3)
 
 ###### Inherited from
 
@@ -2813,7 +2813,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 ### InboxValidationError
 
-Defined in: [src/contracts/errors.ts:10](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/errors.ts#L10)
+Defined in: [src/contracts/errors.ts:10](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/errors.ts#L10)
 
 #### Extends
 
@@ -2829,7 +2829,7 @@ Defined in: [src/contracts/errors.ts:10](https://github.com/nestarc/inbox/blob/c
 new InboxValidationError(message): InboxValidationError;
 ```
 
-Defined in: [src/contracts/errors.ts:11](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/errors.ts#L11)
+Defined in: [src/contracts/errors.ts:11](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/errors.ts#L11)
 
 ###### Parameters
 
@@ -2869,7 +2869,7 @@ Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
 readonly code: string;
 ```
 
-Defined in: [src/contracts/errors.ts:3](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/errors.ts#L3)
+Defined in: [src/contracts/errors.ts:3](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/errors.ts#L3)
 
 ###### Inherited from
 
@@ -3047,7 +3047,7 @@ https://v8.dev/docs/stack-trace-api#customizing-stack-traces
 
 ### InboxAdminView
 
-Defined in: [src/inbox-admin.service.ts:49](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox-admin.service.ts#L49)
+Defined in: [src/inbox-admin.service.ts:49](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox-admin.service.ts#L49)
 
 A fixed scope is captured when this view is constructed. It is never read from request payloads.
 
@@ -3065,7 +3065,7 @@ A fixed scope is captured when this view is constructed. It is never read from r
 get(recordId): Promise<InboxRecord | null>;
 ```
 
-Defined in: [src/inbox-admin.service.ts:54](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox-admin.service.ts#L54)
+Defined in: [src/inbox-admin.service.ts:54](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox-admin.service.ts#L54)
 
 ###### Parameters
 
@@ -3085,7 +3085,7 @@ Defined in: [src/inbox-admin.service.ts:54](https://github.com/nestarc/inbox/blo
 list(options?): Promise<InboxPage>;
 ```
 
-Defined in: [src/inbox-admin.service.ts:57](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox-admin.service.ts#L57)
+Defined in: [src/inbox-admin.service.ts:57](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox-admin.service.ts#L57)
 
 ###### Parameters
 
@@ -3105,7 +3105,7 @@ Defined in: [src/inbox-admin.service.ts:57](https://github.com/nestarc/inbox/blo
 purgeCompletedPayload(options): Promise<number>;
 ```
 
-Defined in: [src/inbox-admin.service.ts:120](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox-admin.service.ts#L120)
+Defined in: [src/inbox-admin.service.ts:120](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox-admin.service.ts#L120)
 
 ###### Parameters
 
@@ -3127,7 +3127,7 @@ Defined in: [src/inbox-admin.service.ts:120](https://github.com/nestarc/inbox/bl
 replay(options): Promise<InboxReplayResult>;
 ```
 
-Defined in: [src/inbox-admin.service.ts:76](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox-admin.service.ts#L76)
+Defined in: [src/inbox-admin.service.ts:76](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox-admin.service.ts#L76)
 
 An intentional new delivery; the original COMPLETED receipt stays immutable.
 
@@ -3149,7 +3149,7 @@ An intentional new delivery; the original COMPLETED receipt stays immutable.
 requeue(options): Promise<InboxRecord>;
 ```
 
-Defined in: [src/inbox-admin.service.ts:65](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox-admin.service.ts#L65)
+Defined in: [src/inbox-admin.service.ts:65](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox-admin.service.ts#L65)
 
 ###### Parameters
 
@@ -3169,7 +3169,7 @@ Defined in: [src/inbox-admin.service.ts:65](https://github.com/nestarc/inbox/blo
 stats(): Promise<InboxStats>;
 ```
 
-Defined in: [src/inbox-admin.service.ts:62](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox-admin.service.ts#L62)
+Defined in: [src/inbox-admin.service.ts:62](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox-admin.service.ts#L62)
 
 ###### Returns
 
@@ -3181,7 +3181,7 @@ Defined in: [src/inbox-admin.service.ts:62](https://github.com/nestarc/inbox/blo
 
 ### InboxContext
 
-Defined in: [src/contracts/types.ts:89](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L89)
+Defined in: [src/contracts/types.ts:89](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L89)
 
 #### Type Parameters
 
@@ -3199,7 +3199,7 @@ Defined in: [src/contracts/types.ts:89](https://github.com/nestarc/inbox/blob/ca
 attempt: number;
 ```
 
-Defined in: [src/contracts/types.ts:96](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L96)
+Defined in: [src/contracts/types.ts:96](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L96)
 
 <a id="api-causationid"></a>
 
@@ -3209,7 +3209,7 @@ Defined in: [src/contracts/types.ts:96](https://github.com/nestarc/inbox/blob/ca
 optional causationId?: string;
 ```
 
-Defined in: [src/contracts/types.ts:100](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L100)
+Defined in: [src/contracts/types.ts:100](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L100)
 
 <a id="api-consumer"></a>
 
@@ -3219,7 +3219,7 @@ Defined in: [src/contracts/types.ts:100](https://github.com/nestarc/inbox/blob/c
 consumer: string;
 ```
 
-Defined in: [src/contracts/types.ts:94](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L94)
+Defined in: [src/contracts/types.ts:94](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L94)
 
 <a id="api-correlationid"></a>
 
@@ -3229,7 +3229,7 @@ Defined in: [src/contracts/types.ts:94](https://github.com/nestarc/inbox/blob/ca
 optional correlationId?: string;
 ```
 
-Defined in: [src/contracts/types.ts:99](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L99)
+Defined in: [src/contracts/types.ts:99](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L99)
 
 <a id="api-inboxid"></a>
 
@@ -3239,7 +3239,7 @@ Defined in: [src/contracts/types.ts:99](https://github.com/nestarc/inbox/blob/ca
 inboxId: string;
 ```
 
-Defined in: [src/contracts/types.ts:95](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L95)
+Defined in: [src/contracts/types.ts:95](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L95)
 
 <a id="api-messageid"></a>
 
@@ -3249,7 +3249,7 @@ Defined in: [src/contracts/types.ts:95](https://github.com/nestarc/inbox/blob/ca
 messageId: string;
 ```
 
-Defined in: [src/contracts/types.ts:92](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L92)
+Defined in: [src/contracts/types.ts:92](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L92)
 
 <a id="api-replay-1"></a>
 
@@ -3266,7 +3266,7 @@ optional replay?: {
 };
 ```
 
-Defined in: [src/contracts/types.ts:98](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L98)
+Defined in: [src/contracts/types.ts:98](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L98)
 
 ###### actor
 
@@ -3312,7 +3312,7 @@ sourceVersion: string;
 scope: InboxScope;
 ```
 
-Defined in: [src/contracts/types.ts:91](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L91)
+Defined in: [src/contracts/types.ts:91](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L91)
 
 <a id="api-signal"></a>
 
@@ -3322,7 +3322,7 @@ Defined in: [src/contracts/types.ts:91](https://github.com/nestarc/inbox/blob/ca
 signal: AbortSignal;
 ```
 
-Defined in: [src/contracts/types.ts:97](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L97)
+Defined in: [src/contracts/types.ts:97](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L97)
 
 <a id="api-source"></a>
 
@@ -3332,7 +3332,7 @@ Defined in: [src/contracts/types.ts:97](https://github.com/nestarc/inbox/blob/ca
 source: string;
 ```
 
-Defined in: [src/contracts/types.ts:93](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L93)
+Defined in: [src/contracts/types.ts:93](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L93)
 
 <a id="api-tx"></a>
 
@@ -3342,7 +3342,7 @@ Defined in: [src/contracts/types.ts:93](https://github.com/nestarc/inbox/blob/ca
 tx: TTx;
 ```
 
-Defined in: [src/contracts/types.ts:90](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L90)
+Defined in: [src/contracts/types.ts:90](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L90)
 
 ***
 
@@ -3350,7 +3350,7 @@ Defined in: [src/contracts/types.ts:90](https://github.com/nestarc/inbox/blob/ca
 
 ### InboxEnvelope
 
-Defined in: [src/contracts/types.ts:31](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L31)
+Defined in: [src/contracts/types.ts:31](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L31)
 
 #### Type Parameters
 
@@ -3368,7 +3368,7 @@ Defined in: [src/contracts/types.ts:31](https://github.com/nestarc/inbox/blob/ca
 optional causationId?: string;
 ```
 
-Defined in: [src/contracts/types.ts:40](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L40)
+Defined in: [src/contracts/types.ts:40](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L40)
 
 <a id="api-consumer-1"></a>
 
@@ -3378,7 +3378,7 @@ Defined in: [src/contracts/types.ts:40](https://github.com/nestarc/inbox/blob/ca
 consumer: string;
 ```
 
-Defined in: [src/contracts/types.ts:34](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L34)
+Defined in: [src/contracts/types.ts:34](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L34)
 
 <a id="api-correlationid-1"></a>
 
@@ -3388,7 +3388,7 @@ Defined in: [src/contracts/types.ts:34](https://github.com/nestarc/inbox/blob/ca
 optional correlationId?: string;
 ```
 
-Defined in: [src/contracts/types.ts:39](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L39)
+Defined in: [src/contracts/types.ts:39](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L39)
 
 <a id="api-eventtype"></a>
 
@@ -3398,7 +3398,7 @@ Defined in: [src/contracts/types.ts:39](https://github.com/nestarc/inbox/blob/ca
 eventType: string;
 ```
 
-Defined in: [src/contracts/types.ts:36](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L36)
+Defined in: [src/contracts/types.ts:36](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L36)
 
 <a id="api-headers"></a>
 
@@ -3411,7 +3411,7 @@ optional headers?: {
 };
 ```
 
-Defined in: [src/contracts/types.ts:41](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L41)
+Defined in: [src/contracts/types.ts:41](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L41)
 
 ###### traceparent?
 
@@ -3433,7 +3433,7 @@ optional tracestate?: string;
 messageId: string;
 ```
 
-Defined in: [src/contracts/types.ts:35](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L35)
+Defined in: [src/contracts/types.ts:35](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L35)
 
 <a id="api-payload"></a>
 
@@ -3443,7 +3443,7 @@ Defined in: [src/contracts/types.ts:35](https://github.com/nestarc/inbox/blob/ca
 payload: T;
 ```
 
-Defined in: [src/contracts/types.ts:38](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L38)
+Defined in: [src/contracts/types.ts:38](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L38)
 
 <a id="api-schemaversion"></a>
 
@@ -3453,7 +3453,7 @@ Defined in: [src/contracts/types.ts:38](https://github.com/nestarc/inbox/blob/ca
 schemaVersion: number;
 ```
 
-Defined in: [src/contracts/types.ts:37](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L37)
+Defined in: [src/contracts/types.ts:37](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L37)
 
 <a id="api-scope-1"></a>
 
@@ -3463,7 +3463,7 @@ Defined in: [src/contracts/types.ts:37](https://github.com/nestarc/inbox/blob/ca
 scope: InboxScope;
 ```
 
-Defined in: [src/contracts/types.ts:32](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L32)
+Defined in: [src/contracts/types.ts:32](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L32)
 
 <a id="api-source-1"></a>
 
@@ -3473,7 +3473,7 @@ Defined in: [src/contracts/types.ts:32](https://github.com/nestarc/inbox/blob/ca
 source: string;
 ```
 
-Defined in: [src/contracts/types.ts:33](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L33)
+Defined in: [src/contracts/types.ts:33](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L33)
 
 ***
 
@@ -3481,7 +3481,7 @@ Defined in: [src/contracts/types.ts:33](https://github.com/nestarc/inbox/blob/ca
 
 ### InboxHandler
 
-Defined in: [src/contracts/types.ts:102](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L102)
+Defined in: [src/contracts/types.ts:102](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L102)
 
 #### Type Parameters
 
@@ -3500,7 +3500,7 @@ Defined in: [src/contracts/types.ts:102](https://github.com/nestarc/inbox/blob/c
 consumer: string;
 ```
 
-Defined in: [src/contracts/types.ts:106](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L106)
+Defined in: [src/contracts/types.ts:106](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L106)
 
 <a id="api-eventtype-1"></a>
 
@@ -3510,7 +3510,7 @@ Defined in: [src/contracts/types.ts:106](https://github.com/nestarc/inbox/blob/c
 eventType: string;
 ```
 
-Defined in: [src/contracts/types.ts:107](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L107)
+Defined in: [src/contracts/types.ts:107](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L107)
 
 <a id="api-schemaversion-1"></a>
 
@@ -3520,7 +3520,7 @@ Defined in: [src/contracts/types.ts:107](https://github.com/nestarc/inbox/blob/c
 schemaVersion: number;
 ```
 
-Defined in: [src/contracts/types.ts:108](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L108)
+Defined in: [src/contracts/types.ts:108](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L108)
 
 <a id="api-validate"></a>
 
@@ -3530,7 +3530,7 @@ Defined in: [src/contracts/types.ts:108](https://github.com/nestarc/inbox/blob/c
 optional validate?: (payload) => boolean | void;
 ```
 
-Defined in: [src/contracts/types.ts:110](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L110)
+Defined in: [src/contracts/types.ts:110](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L110)
 
 Return false or throw to quarantine invalid payloads. Must be synchronous and side-effect free.
 
@@ -3554,7 +3554,7 @@ Return false or throw to quarantine invalid payloads. Must be synchronous and si
 handle(payload, context): Promise<void>;
 ```
 
-Defined in: [src/contracts/types.ts:111](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L111)
+Defined in: [src/contracts/types.ts:111](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L111)
 
 ###### Parameters
 
@@ -3573,7 +3573,7 @@ Defined in: [src/contracts/types.ts:111](https://github.com/nestarc/inbox/blob/c
 
 ### InboxListOptions
 
-Defined in: [src/contracts/types.ts:118](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L118)
+Defined in: [src/contracts/types.ts:118](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L118)
 
 #### Properties
 
@@ -3585,7 +3585,7 @@ Defined in: [src/contracts/types.ts:118](https://github.com/nestarc/inbox/blob/c
 optional consumer?: string;
 ```
 
-Defined in: [src/contracts/types.ts:120](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L120)
+Defined in: [src/contracts/types.ts:120](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L120)
 
 <a id="api-cursor"></a>
 
@@ -3595,7 +3595,7 @@ Defined in: [src/contracts/types.ts:120](https://github.com/nestarc/inbox/blob/c
 optional cursor?: string;
 ```
 
-Defined in: [src/contracts/types.ts:121](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L121)
+Defined in: [src/contracts/types.ts:121](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L121)
 
 <a id="api-limit"></a>
 
@@ -3605,7 +3605,7 @@ Defined in: [src/contracts/types.ts:121](https://github.com/nestarc/inbox/blob/c
 optional limit?: number;
 ```
 
-Defined in: [src/contracts/types.ts:122](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L122)
+Defined in: [src/contracts/types.ts:122](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L122)
 
 <a id="api-status"></a>
 
@@ -3615,7 +3615,7 @@ Defined in: [src/contracts/types.ts:122](https://github.com/nestarc/inbox/blob/c
 optional status?: InboxStatus;
 ```
 
-Defined in: [src/contracts/types.ts:119](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L119)
+Defined in: [src/contracts/types.ts:119](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L119)
 
 ***
 
@@ -3623,7 +3623,7 @@ Defined in: [src/contracts/types.ts:119](https://github.com/nestarc/inbox/blob/c
 
 ### InboxModuleAsyncOptions
 
-Defined in: [src/inbox.module.ts:16](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox.module.ts#L16)
+Defined in: [src/inbox.module.ts:16](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox.module.ts#L16)
 
 #### Extends
 
@@ -3662,7 +3662,7 @@ Pick.imports
 optional inject?: (InjectionToken | OptionalFactoryDependency)[];
 ```
 
-Defined in: [src/inbox.module.ts:20](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox.module.ts#L20)
+Defined in: [src/inbox.module.ts:20](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox.module.ts#L20)
 
 <a id="api-privilegedadmin"></a>
 
@@ -3672,7 +3672,7 @@ Defined in: [src/inbox.module.ts:20](https://github.com/nestarc/inbox/blob/ca73c
 optional privilegedAdmin?: boolean;
 ```
 
-Defined in: [src/inbox.module.ts:23](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox.module.ts#L23)
+Defined in: [src/inbox.module.ts:23](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox.module.ts#L23)
 
 Explicit module-level opt-in is required to register the cross-tenant admin provider.
 
@@ -3686,7 +3686,7 @@ useFactory: (...dependencies) =>
 | Promise<InboxOptions>;
 ```
 
-Defined in: [src/inbox.module.ts:21](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox.module.ts#L21)
+Defined in: [src/inbox.module.ts:21](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox.module.ts#L21)
 
 ###### Parameters
 
@@ -3705,7 +3705,7 @@ Defined in: [src/inbox.module.ts:21](https://github.com/nestarc/inbox/blob/ca73c
 
 ### InboxObservation
 
-Defined in: [src/contracts/types.ts:133](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L133)
+Defined in: [src/contracts/types.ts:133](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L133)
 
 No payloads, tenant IDs, or raw exceptions are passed to observation hooks.
 
@@ -3719,7 +3719,7 @@ No payloads, tenant IDs, or raw exceptions are passed to observation hooks.
 optional code?: string;
 ```
 
-Defined in: [src/contracts/types.ts:143](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L143)
+Defined in: [src/contracts/types.ts:143](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L143)
 
 <a id="api-consumer-4"></a>
 
@@ -3729,7 +3729,7 @@ Defined in: [src/contracts/types.ts:143](https://github.com/nestarc/inbox/blob/c
 optional consumer?: string;
 ```
 
-Defined in: [src/contracts/types.ts:142](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L142)
+Defined in: [src/contracts/types.ts:142](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L142)
 
 <a id="api-type"></a>
 
@@ -3746,7 +3746,7 @@ type:
   | "error";
 ```
 
-Defined in: [src/contracts/types.ts:134](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L134)
+Defined in: [src/contracts/types.ts:134](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L134)
 
 ***
 
@@ -3754,7 +3754,7 @@ Defined in: [src/contracts/types.ts:134](https://github.com/nestarc/inbox/blob/c
 
 ### InboxOptions
 
-Defined in: [src/contracts/types.ts:160](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L160)
+Defined in: [src/contracts/types.ts:160](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L160)
 
 #### Properties
 
@@ -3766,7 +3766,7 @@ Defined in: [src/contracts/types.ts:160](https://github.com/nestarc/inbox/blob/c
 optional consumers?: string[];
 ```
 
-Defined in: [src/contracts/types.ts:164](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L164)
+Defined in: [src/contracts/types.ts:164](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L164)
 
 Accepted consumer names; defaults to registered handler names. Required for ingress-only apps.
 
@@ -3778,7 +3778,7 @@ Accepted consumer names; defaults to registered handler names. Required for ingr
 optional handlerContext?: InboxHandlerContextRunner;
 ```
 
-Defined in: [src/contracts/types.ts:170](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L170)
+Defined in: [src/contracts/types.ts:170](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L170)
 
 <a id="api-handlers"></a>
 
@@ -3788,7 +3788,7 @@ Defined in: [src/contracts/types.ts:170](https://github.com/nestarc/inbox/blob/c
 optional handlers?: InboxHandler<any, any>[];
 ```
 
-Defined in: [src/contracts/types.ts:162](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L162)
+Defined in: [src/contracts/types.ts:162](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L162)
 
 <a id="api-maxpayloadbytes"></a>
 
@@ -3798,7 +3798,7 @@ Defined in: [src/contracts/types.ts:162](https://github.com/nestarc/inbox/blob/c
 optional maxPayloadBytes?: number;
 ```
 
-Defined in: [src/contracts/types.ts:166](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L166)
+Defined in: [src/contracts/types.ts:166](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L166)
 
 <a id="api-maxpendingmessages"></a>
 
@@ -3808,7 +3808,7 @@ Defined in: [src/contracts/types.ts:166](https://github.com/nestarc/inbox/blob/c
 optional maxPendingMessages?: number;
 ```
 
-Defined in: [src/contracts/types.ts:168](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L168)
+Defined in: [src/contracts/types.ts:168](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L168)
 
 Optional approximate admission limit; concurrently accepted messages may exceed it.
 
@@ -3820,7 +3820,7 @@ Optional approximate admission limit; concurrently accepted messages may exceed 
 optional observer?: (event) => void | Promise<void>;
 ```
 
-Defined in: [src/contracts/types.ts:169](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L169)
+Defined in: [src/contracts/types.ts:169](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L169)
 
 ###### Parameters
 
@@ -3840,7 +3840,7 @@ Defined in: [src/contracts/types.ts:169](https://github.com/nestarc/inbox/blob/c
 prisma: InboxPrismaClient;
 ```
 
-Defined in: [src/contracts/types.ts:161](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L161)
+Defined in: [src/contracts/types.ts:161](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L161)
 
 <a id="api-privilegedadmin-1"></a>
 
@@ -3850,7 +3850,7 @@ Defined in: [src/contracts/types.ts:161](https://github.com/nestarc/inbox/blob/c
 optional privilegedAdmin?: boolean;
 ```
 
-Defined in: [src/contracts/types.ts:171](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L171)
+Defined in: [src/contracts/types.ts:171](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L171)
 
 <a id="api-worker"></a>
 
@@ -3860,7 +3860,7 @@ Defined in: [src/contracts/types.ts:171](https://github.com/nestarc/inbox/blob/c
 optional worker?: InboxWorkerOptions;
 ```
 
-Defined in: [src/contracts/types.ts:165](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L165)
+Defined in: [src/contracts/types.ts:165](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L165)
 
 ***
 
@@ -3868,7 +3868,7 @@ Defined in: [src/contracts/types.ts:165](https://github.com/nestarc/inbox/blob/c
 
 ### InboxPage
 
-Defined in: [src/contracts/types.ts:124](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L124)
+Defined in: [src/contracts/types.ts:124](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L124)
 
 #### Properties
 
@@ -3880,7 +3880,7 @@ Defined in: [src/contracts/types.ts:124](https://github.com/nestarc/inbox/blob/c
 nextCursor: string | null;
 ```
 
-Defined in: [src/contracts/types.ts:126](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L126)
+Defined in: [src/contracts/types.ts:126](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L126)
 
 <a id="api-records"></a>
 
@@ -3890,7 +3890,7 @@ Defined in: [src/contracts/types.ts:126](https://github.com/nestarc/inbox/blob/c
 records: InboxRecord[];
 ```
 
-Defined in: [src/contracts/types.ts:125](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L125)
+Defined in: [src/contracts/types.ts:125](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L125)
 
 ***
 
@@ -3898,7 +3898,7 @@ Defined in: [src/contracts/types.ts:125](https://github.com/nestarc/inbox/blob/c
 
 ### InboxPrismaClient
 
-Defined in: [src/contracts/types.ts:21](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L21)
+Defined in: [src/contracts/types.ts:21](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L21)
 
 The subset of a Prisma interactive transaction used by the inbox.
 
@@ -3916,7 +3916,7 @@ The subset of a Prisma interactive transaction used by the inbox.
 $executeRawUnsafe(query, ...values): Promise<number>;
 ```
 
-Defined in: [src/contracts/types.ts:19](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L19)
+Defined in: [src/contracts/types.ts:19](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L19)
 
 ###### Parameters
 
@@ -3941,7 +3941,7 @@ Defined in: [src/contracts/types.ts:19](https://github.com/nestarc/inbox/blob/ca
 $queryRawUnsafe<T>(query, ...values): Promise<T>;
 ```
 
-Defined in: [src/contracts/types.ts:18](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L18)
+Defined in: [src/contracts/types.ts:18](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L18)
 
 ###### Type Parameters
 
@@ -3972,7 +3972,7 @@ Defined in: [src/contracts/types.ts:18](https://github.com/nestarc/inbox/blob/ca
 $transaction<T>(fn, options?): Promise<T>;
 ```
 
-Defined in: [src/contracts/types.ts:22](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L22)
+Defined in: [src/contracts/types.ts:22](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L22)
 
 ###### Type Parameters
 
@@ -4000,7 +4000,7 @@ Defined in: [src/contracts/types.ts:22](https://github.com/nestarc/inbox/blob/ca
 
 ### InboxReceipt
 
-Defined in: [src/contracts/types.ts:84](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L84)
+Defined in: [src/contracts/types.ts:84](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L84)
 
 #### Properties
 
@@ -4012,7 +4012,7 @@ Defined in: [src/contracts/types.ts:84](https://github.com/nestarc/inbox/blob/ca
 id: string;
 ```
 
-Defined in: [src/contracts/types.ts:86](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L86)
+Defined in: [src/contracts/types.ts:86](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L86)
 
 <a id="api-kind"></a>
 
@@ -4022,7 +4022,7 @@ Defined in: [src/contracts/types.ts:86](https://github.com/nestarc/inbox/blob/ca
 kind: "accepted" | "duplicate";
 ```
 
-Defined in: [src/contracts/types.ts:85](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L85)
+Defined in: [src/contracts/types.ts:85](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L85)
 
 <a id="api-status-1"></a>
 
@@ -4032,7 +4032,7 @@ Defined in: [src/contracts/types.ts:85](https://github.com/nestarc/inbox/blob/ca
 status: InboxStatus;
 ```
 
-Defined in: [src/contracts/types.ts:87](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L87)
+Defined in: [src/contracts/types.ts:87](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L87)
 
 ***
 
@@ -4040,7 +4040,7 @@ Defined in: [src/contracts/types.ts:87](https://github.com/nestarc/inbox/blob/ca
 
 ### InboxRecord
 
-Defined in: [src/contracts/types.ts:43](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L43)
+Defined in: [src/contracts/types.ts:43](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L43)
 
 #### Properties
 
@@ -4052,7 +4052,7 @@ Defined in: [src/contracts/types.ts:43](https://github.com/nestarc/inbox/blob/ca
 attemptCount: number;
 ```
 
-Defined in: [src/contracts/types.ts:58](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L58)
+Defined in: [src/contracts/types.ts:58](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L58)
 
 <a id="api-causationid-2"></a>
 
@@ -4062,7 +4062,7 @@ Defined in: [src/contracts/types.ts:58](https://github.com/nestarc/inbox/blob/ca
 optional causationId?: string;
 ```
 
-Defined in: [src/contracts/types.ts:72](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L72)
+Defined in: [src/contracts/types.ts:72](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L72)
 
 <a id="api-claimtoken"></a>
 
@@ -4072,7 +4072,7 @@ Defined in: [src/contracts/types.ts:72](https://github.com/nestarc/inbox/blob/ca
 claimToken: string;
 ```
 
-Defined in: [src/contracts/types.ts:56](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L56)
+Defined in: [src/contracts/types.ts:56](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L56)
 
 <a id="api-completedat"></a>
 
@@ -4082,7 +4082,7 @@ Defined in: [src/contracts/types.ts:56](https://github.com/nestarc/inbox/blob/ca
 completedAt: Date | null;
 ```
 
-Defined in: [src/contracts/types.ts:62](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L62)
+Defined in: [src/contracts/types.ts:62](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L62)
 
 <a id="api-consumer-5"></a>
 
@@ -4092,7 +4092,7 @@ Defined in: [src/contracts/types.ts:62](https://github.com/nestarc/inbox/blob/ca
 consumer: string;
 ```
 
-Defined in: [src/contracts/types.ts:47](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L47)
+Defined in: [src/contracts/types.ts:47](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L47)
 
 <a id="api-correlationid-2"></a>
 
@@ -4102,7 +4102,7 @@ Defined in: [src/contracts/types.ts:47](https://github.com/nestarc/inbox/blob/ca
 optional correlationId?: string;
 ```
 
-Defined in: [src/contracts/types.ts:71](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L71)
+Defined in: [src/contracts/types.ts:71](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L71)
 
 <a id="api-cycleattemptcount"></a>
 
@@ -4112,7 +4112,7 @@ Defined in: [src/contracts/types.ts:71](https://github.com/nestarc/inbox/blob/ca
 cycleAttemptCount: number;
 ```
 
-Defined in: [src/contracts/types.ts:59](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L59)
+Defined in: [src/contracts/types.ts:59](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L59)
 
 <a id="api-eventtype-2"></a>
 
@@ -4122,7 +4122,7 @@ Defined in: [src/contracts/types.ts:59](https://github.com/nestarc/inbox/blob/ca
 eventType: string;
 ```
 
-Defined in: [src/contracts/types.ts:49](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L49)
+Defined in: [src/contracts/types.ts:49](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L49)
 
 <a id="api-fingerprint"></a>
 
@@ -4132,7 +4132,7 @@ Defined in: [src/contracts/types.ts:49](https://github.com/nestarc/inbox/blob/ca
 fingerprint: string;
 ```
 
-Defined in: [src/contracts/types.ts:53](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L53)
+Defined in: [src/contracts/types.ts:53](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L53)
 
 <a id="api-fingerprintversion"></a>
 
@@ -4142,7 +4142,7 @@ Defined in: [src/contracts/types.ts:53](https://github.com/nestarc/inbox/blob/ca
 fingerprintVersion: number;
 ```
 
-Defined in: [src/contracts/types.ts:54](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L54)
+Defined in: [src/contracts/types.ts:54](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L54)
 
 <a id="api-headers-1"></a>
 
@@ -4155,7 +4155,7 @@ optional headers?: {
 };
 ```
 
-Defined in: [src/contracts/types.ts:73](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L73)
+Defined in: [src/contracts/types.ts:73](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L73)
 
 ###### traceparent?
 
@@ -4177,7 +4177,7 @@ optional tracestate?: string;
 id: string;
 ```
 
-Defined in: [src/contracts/types.ts:44](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L44)
+Defined in: [src/contracts/types.ts:44](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L44)
 
 <a id="api-lasterrorcode"></a>
 
@@ -4187,7 +4187,7 @@ Defined in: [src/contracts/types.ts:44](https://github.com/nestarc/inbox/blob/ca
 lastErrorCode: string | null;
 ```
 
-Defined in: [src/contracts/types.ts:66](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L66)
+Defined in: [src/contracts/types.ts:66](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L66)
 
 <a id="api-lasterrormessage"></a>
 
@@ -4197,7 +4197,7 @@ Defined in: [src/contracts/types.ts:66](https://github.com/nestarc/inbox/blob/ca
 lastErrorMessage: string | null;
 ```
 
-Defined in: [src/contracts/types.ts:67](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L67)
+Defined in: [src/contracts/types.ts:67](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L67)
 
 <a id="api-lastrequeueactor"></a>
 
@@ -4207,7 +4207,7 @@ Defined in: [src/contracts/types.ts:67](https://github.com/nestarc/inbox/blob/ca
 lastRequeueActor: string | null;
 ```
 
-Defined in: [src/contracts/types.ts:69](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L69)
+Defined in: [src/contracts/types.ts:69](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L69)
 
 <a id="api-lastrequeueat"></a>
 
@@ -4217,7 +4217,7 @@ Defined in: [src/contracts/types.ts:69](https://github.com/nestarc/inbox/blob/ca
 lastRequeueAt: Date | null;
 ```
 
-Defined in: [src/contracts/types.ts:70](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L70)
+Defined in: [src/contracts/types.ts:70](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L70)
 
 <a id="api-lastrequeuereason"></a>
 
@@ -4227,7 +4227,7 @@ Defined in: [src/contracts/types.ts:70](https://github.com/nestarc/inbox/blob/ca
 lastRequeueReason: string | null;
 ```
 
-Defined in: [src/contracts/types.ts:68](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L68)
+Defined in: [src/contracts/types.ts:68](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L68)
 
 <a id="api-leaseexpiresat"></a>
 
@@ -4237,7 +4237,7 @@ Defined in: [src/contracts/types.ts:68](https://github.com/nestarc/inbox/blob/ca
 leaseExpiresAt: Date | null;
 ```
 
-Defined in: [src/contracts/types.ts:64](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L64)
+Defined in: [src/contracts/types.ts:64](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L64)
 
 <a id="api-messageid-2"></a>
 
@@ -4247,7 +4247,7 @@ Defined in: [src/contracts/types.ts:64](https://github.com/nestarc/inbox/blob/ca
 messageId: string;
 ```
 
-Defined in: [src/contracts/types.ts:48](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L48)
+Defined in: [src/contracts/types.ts:48](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L48)
 
 <a id="api-nextattemptat"></a>
 
@@ -4257,7 +4257,7 @@ Defined in: [src/contracts/types.ts:48](https://github.com/nestarc/inbox/blob/ca
 nextAttemptAt: Date;
 ```
 
-Defined in: [src/contracts/types.ts:63](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L63)
+Defined in: [src/contracts/types.ts:63](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L63)
 
 <a id="api-payload-1"></a>
 
@@ -4267,7 +4267,7 @@ Defined in: [src/contracts/types.ts:63](https://github.com/nestarc/inbox/blob/ca
 payload: JsonValue;
 ```
 
-Defined in: [src/contracts/types.ts:51](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L51)
+Defined in: [src/contracts/types.ts:51](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L51)
 
 <a id="api-payloadpurged"></a>
 
@@ -4277,7 +4277,7 @@ Defined in: [src/contracts/types.ts:51](https://github.com/nestarc/inbox/blob/ca
 payloadPurged: boolean;
 ```
 
-Defined in: [src/contracts/types.ts:52](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L52)
+Defined in: [src/contracts/types.ts:52](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L52)
 
 <a id="api-receivedat"></a>
 
@@ -4287,7 +4287,7 @@ Defined in: [src/contracts/types.ts:52](https://github.com/nestarc/inbox/blob/ca
 receivedAt: Date;
 ```
 
-Defined in: [src/contracts/types.ts:61](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L61)
+Defined in: [src/contracts/types.ts:61](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L61)
 
 <a id="api-replay-3"></a>
 
@@ -4304,7 +4304,7 @@ optional replay?: {
 };
 ```
 
-Defined in: [src/contracts/types.ts:75](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L75)
+Defined in: [src/contracts/types.ts:75](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L75)
 
 Present only for an explicitly requested replay; the original receipt is retained.
 
@@ -4352,7 +4352,7 @@ sourceVersion: string;
 requeueCount: number;
 ```
 
-Defined in: [src/contracts/types.ts:60](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L60)
+Defined in: [src/contracts/types.ts:60](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L60)
 
 <a id="api-rowversion"></a>
 
@@ -4362,7 +4362,7 @@ Defined in: [src/contracts/types.ts:60](https://github.com/nestarc/inbox/blob/ca
 rowVersion: string;
 ```
 
-Defined in: [src/contracts/types.ts:57](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L57)
+Defined in: [src/contracts/types.ts:57](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L57)
 
 <a id="api-schemaversion-2"></a>
 
@@ -4372,7 +4372,7 @@ Defined in: [src/contracts/types.ts:57](https://github.com/nestarc/inbox/blob/ca
 schemaVersion: number;
 ```
 
-Defined in: [src/contracts/types.ts:50](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L50)
+Defined in: [src/contracts/types.ts:50](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L50)
 
 <a id="api-scope-2"></a>
 
@@ -4382,7 +4382,7 @@ Defined in: [src/contracts/types.ts:50](https://github.com/nestarc/inbox/blob/ca
 scope: InboxScope;
 ```
 
-Defined in: [src/contracts/types.ts:45](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L45)
+Defined in: [src/contracts/types.ts:45](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L45)
 
 <a id="api-source-2"></a>
 
@@ -4392,7 +4392,7 @@ Defined in: [src/contracts/types.ts:45](https://github.com/nestarc/inbox/blob/ca
 source: string;
 ```
 
-Defined in: [src/contracts/types.ts:46](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L46)
+Defined in: [src/contracts/types.ts:46](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L46)
 
 <a id="api-status-2"></a>
 
@@ -4402,7 +4402,7 @@ Defined in: [src/contracts/types.ts:46](https://github.com/nestarc/inbox/blob/ca
 status: InboxStatus;
 ```
 
-Defined in: [src/contracts/types.ts:55](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L55)
+Defined in: [src/contracts/types.ts:55](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L55)
 
 <a id="api-workerid"></a>
 
@@ -4412,7 +4412,7 @@ Defined in: [src/contracts/types.ts:55](https://github.com/nestarc/inbox/blob/ca
 workerId: string | null;
 ```
 
-Defined in: [src/contracts/types.ts:65](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L65)
+Defined in: [src/contracts/types.ts:65](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L65)
 
 ***
 
@@ -4420,7 +4420,7 @@ Defined in: [src/contracts/types.ts:65](https://github.com/nestarc/inbox/blob/ca
 
 ### InboxReplayOptions
 
-Defined in: [src/inbox-admin.service.ts:16](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox-admin.service.ts#L16)
+Defined in: [src/inbox-admin.service.ts:16](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox-admin.service.ts#L16)
 
 #### Extends
 
@@ -4436,7 +4436,7 @@ Defined in: [src/inbox-admin.service.ts:16](https://github.com/nestarc/inbox/blo
 actor: string;
 ```
 
-Defined in: [src/inbox-admin.service.ts:14](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox-admin.service.ts#L14)
+Defined in: [src/inbox-admin.service.ts:14](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox-admin.service.ts#L14)
 
 ###### Inherited from
 
@@ -4450,7 +4450,7 @@ Defined in: [src/inbox-admin.service.ts:14](https://github.com/nestarc/inbox/blo
 expectedVersion: string;
 ```
 
-Defined in: [src/inbox-admin.service.ts:12](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox-admin.service.ts#L12)
+Defined in: [src/inbox-admin.service.ts:12](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox-admin.service.ts#L12)
 
 ###### Inherited from
 
@@ -4464,7 +4464,7 @@ Defined in: [src/inbox-admin.service.ts:12](https://github.com/nestarc/inbox/blo
 id: string;
 ```
 
-Defined in: [src/inbox-admin.service.ts:11](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox-admin.service.ts#L11)
+Defined in: [src/inbox-admin.service.ts:11](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox-admin.service.ts#L11)
 
 ###### Inherited from
 
@@ -4478,7 +4478,7 @@ Defined in: [src/inbox-admin.service.ts:11](https://github.com/nestarc/inbox/blo
 reason: string;
 ```
 
-Defined in: [src/inbox-admin.service.ts:13](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox-admin.service.ts#L13)
+Defined in: [src/inbox-admin.service.ts:13](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox-admin.service.ts#L13)
 
 ###### Inherited from
 
@@ -4492,7 +4492,7 @@ Defined in: [src/inbox-admin.service.ts:13](https://github.com/nestarc/inbox/blo
 requestId: string;
 ```
 
-Defined in: [src/inbox-admin.service.ts:18](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox-admin.service.ts#L18)
+Defined in: [src/inbox-admin.service.ts:18](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox-admin.service.ts#L18)
 
 Stable UUID identifying one operator request within the original record's scope.
 
@@ -4504,7 +4504,7 @@ Stable UUID identifying one operator request within the original record's scope.
 targetConsumer: string;
 ```
 
-Defined in: [src/inbox-admin.service.ts:20](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox-admin.service.ts#L20)
+Defined in: [src/inbox-admin.service.ts:20](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox-admin.service.ts#L20)
 
 May name the original consumer or a separately registered projection consumer.
 
@@ -4514,7 +4514,7 @@ May name the original consumer or a separately registered projection consumer.
 
 ### InboxReplayResult
 
-Defined in: [src/inbox-admin.service.ts:22](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox-admin.service.ts#L22)
+Defined in: [src/inbox-admin.service.ts:22](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox-admin.service.ts#L22)
 
 #### Properties
 
@@ -4526,7 +4526,7 @@ Defined in: [src/inbox-admin.service.ts:22](https://github.com/nestarc/inbox/blo
 kind: "accepted" | "duplicate";
 ```
 
-Defined in: [src/inbox-admin.service.ts:23](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox-admin.service.ts#L23)
+Defined in: [src/inbox-admin.service.ts:23](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox-admin.service.ts#L23)
 
 <a id="api-record"></a>
 
@@ -4536,7 +4536,7 @@ Defined in: [src/inbox-admin.service.ts:23](https://github.com/nestarc/inbox/blo
 record: InboxRecord;
 ```
 
-Defined in: [src/inbox-admin.service.ts:24](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox-admin.service.ts#L24)
+Defined in: [src/inbox-admin.service.ts:24](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox-admin.service.ts#L24)
 
 ***
 
@@ -4544,7 +4544,7 @@ Defined in: [src/inbox-admin.service.ts:24](https://github.com/nestarc/inbox/blo
 
 ### InboxRequeueOptions
 
-Defined in: [src/inbox-admin.service.ts:10](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox-admin.service.ts#L10)
+Defined in: [src/inbox-admin.service.ts:10](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox-admin.service.ts#L10)
 
 #### Extended by
 
@@ -4560,7 +4560,7 @@ Defined in: [src/inbox-admin.service.ts:10](https://github.com/nestarc/inbox/blo
 actor: string;
 ```
 
-Defined in: [src/inbox-admin.service.ts:14](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox-admin.service.ts#L14)
+Defined in: [src/inbox-admin.service.ts:14](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox-admin.service.ts#L14)
 
 <a id="api-expectedversion-1"></a>
 
@@ -4570,7 +4570,7 @@ Defined in: [src/inbox-admin.service.ts:14](https://github.com/nestarc/inbox/blo
 expectedVersion: string;
 ```
 
-Defined in: [src/inbox-admin.service.ts:12](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox-admin.service.ts#L12)
+Defined in: [src/inbox-admin.service.ts:12](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox-admin.service.ts#L12)
 
 <a id="api-id-3"></a>
 
@@ -4580,7 +4580,7 @@ Defined in: [src/inbox-admin.service.ts:12](https://github.com/nestarc/inbox/blo
 id: string;
 ```
 
-Defined in: [src/inbox-admin.service.ts:11](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox-admin.service.ts#L11)
+Defined in: [src/inbox-admin.service.ts:11](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox-admin.service.ts#L11)
 
 <a id="api-reason-1"></a>
 
@@ -4590,7 +4590,7 @@ Defined in: [src/inbox-admin.service.ts:11](https://github.com/nestarc/inbox/blo
 reason: string;
 ```
 
-Defined in: [src/inbox-admin.service.ts:13](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/inbox-admin.service.ts#L13)
+Defined in: [src/inbox-admin.service.ts:13](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/inbox-admin.service.ts#L13)
 
 ***
 
@@ -4598,7 +4598,7 @@ Defined in: [src/inbox-admin.service.ts:13](https://github.com/nestarc/inbox/blo
 
 ### InboxStats
 
-Defined in: [src/contracts/types.ts:128](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L128)
+Defined in: [src/contracts/types.ts:128](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L128)
 
 #### Properties
 
@@ -4610,7 +4610,7 @@ Defined in: [src/contracts/types.ts:128](https://github.com/nestarc/inbox/blob/c
 counts: Record<InboxStatus, number>;
 ```
 
-Defined in: [src/contracts/types.ts:129](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L129)
+Defined in: [src/contracts/types.ts:129](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L129)
 
 <a id="api-oldestpendingat"></a>
 
@@ -4620,7 +4620,7 @@ Defined in: [src/contracts/types.ts:129](https://github.com/nestarc/inbox/blob/c
 oldestPendingAt: Date | null;
 ```
 
-Defined in: [src/contracts/types.ts:130](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L130)
+Defined in: [src/contracts/types.ts:130](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L130)
 
 ***
 
@@ -4628,7 +4628,7 @@ Defined in: [src/contracts/types.ts:130](https://github.com/nestarc/inbox/blob/c
 
 ### InboxTenancyOptions
 
-Defined in: [src/integrations/tenancy.ts:8](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/integrations/tenancy.ts#L8)
+Defined in: [src/integrations/tenancy.ts:8](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/integrations/tenancy.ts#L8)
 
 #### Properties
 
@@ -4642,7 +4642,7 @@ context: {
 };
 ```
 
-Defined in: [src/integrations/tenancy.ts:10](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/integrations/tenancy.ts#L10)
+Defined in: [src/integrations/tenancy.ts:10](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/integrations/tenancy.ts#L10)
 
 Public TenancyContext methods; structural so the integration stays optional.
 
@@ -4677,7 +4677,7 @@ run<T>(tenantId, callback): Promise<T>;
 optional global?: "reject" | "shared";
 ```
 
-Defined in: [src/integrations/tenancy.ts:20](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/integrations/tenancy.ts#L20)
+Defined in: [src/integrations/tenancy.ts:20](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/integrations/tenancy.ts#L20)
 
 Reject global messages by default. Shared work still obeys database RLS.
 
@@ -4693,7 +4693,7 @@ tenancy: {
 };
 ```
 
-Defined in: [src/integrations/tenancy.ts:14](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/integrations/tenancy.ts#L14)
+Defined in: [src/integrations/tenancy.ts:14](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/integrations/tenancy.ts#L14)
 
 Public TenancyService methods, supplied by the application's TenancyModule.
 
@@ -4745,7 +4745,7 @@ withoutTenant<T>(callback): Promise<T>;
 
 ### InboxTransaction
 
-Defined in: [src/contracts/types.ts:17](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L17)
+Defined in: [src/contracts/types.ts:17](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L17)
 
 The subset of a Prisma interactive transaction used by the inbox.
 
@@ -4763,7 +4763,7 @@ The subset of a Prisma interactive transaction used by the inbox.
 $executeRawUnsafe(query, ...values): Promise<number>;
 ```
 
-Defined in: [src/contracts/types.ts:19](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L19)
+Defined in: [src/contracts/types.ts:19](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L19)
 
 ###### Parameters
 
@@ -4784,7 +4784,7 @@ Defined in: [src/contracts/types.ts:19](https://github.com/nestarc/inbox/blob/ca
 $queryRawUnsafe<T>(query, ...values): Promise<T>;
 ```
 
-Defined in: [src/contracts/types.ts:18](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L18)
+Defined in: [src/contracts/types.ts:18](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L18)
 
 ###### Type Parameters
 
@@ -4809,7 +4809,7 @@ Defined in: [src/contracts/types.ts:18](https://github.com/nestarc/inbox/blob/ca
 
 ### InboxWorkerOptions
 
-Defined in: [src/contracts/types.ts:145](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L145)
+Defined in: [src/contracts/types.ts:145](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L145)
 
 #### Properties
 
@@ -4821,7 +4821,7 @@ Defined in: [src/contracts/types.ts:145](https://github.com/nestarc/inbox/blob/c
 optional concurrency?: number;
 ```
 
-Defined in: [src/contracts/types.ts:148](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L148)
+Defined in: [src/contracts/types.ts:148](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L148)
 
 <a id="api-consumers-1"></a>
 
@@ -4831,7 +4831,7 @@ Defined in: [src/contracts/types.ts:148](https://github.com/nestarc/inbox/blob/c
 optional consumers?: string[];
 ```
 
-Defined in: [src/contracts/types.ts:147](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L147)
+Defined in: [src/contracts/types.ts:147](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L147)
 
 <a id="api-enabled"></a>
 
@@ -4841,7 +4841,7 @@ Defined in: [src/contracts/types.ts:147](https://github.com/nestarc/inbox/blob/c
 optional enabled?: boolean;
 ```
 
-Defined in: [src/contracts/types.ts:146](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L146)
+Defined in: [src/contracts/types.ts:146](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L146)
 
 <a id="api-heartbeatintervalms"></a>
 
@@ -4851,7 +4851,7 @@ Defined in: [src/contracts/types.ts:146](https://github.com/nestarc/inbox/blob/c
 optional heartbeatIntervalMs?: number;
 ```
 
-Defined in: [src/contracts/types.ts:151](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L151)
+Defined in: [src/contracts/types.ts:151](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L151)
 
 <a id="api-leasems"></a>
 
@@ -4861,7 +4861,7 @@ Defined in: [src/contracts/types.ts:151](https://github.com/nestarc/inbox/blob/c
 optional leaseMs?: number;
 ```
 
-Defined in: [src/contracts/types.ts:150](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L150)
+Defined in: [src/contracts/types.ts:150](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L150)
 
 <a id="api-locktimeoutms"></a>
 
@@ -4871,7 +4871,7 @@ Defined in: [src/contracts/types.ts:150](https://github.com/nestarc/inbox/blob/c
 optional lockTimeoutMs?: number;
 ```
 
-Defined in: [src/contracts/types.ts:154](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L154)
+Defined in: [src/contracts/types.ts:154](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L154)
 
 <a id="api-maxattempts"></a>
 
@@ -4881,7 +4881,7 @@ Defined in: [src/contracts/types.ts:154](https://github.com/nestarc/inbox/blob/c
 optional maxAttempts?: number;
 ```
 
-Defined in: [src/contracts/types.ts:156](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L156)
+Defined in: [src/contracts/types.ts:156](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L156)
 
 <a id="api-pollintervalms"></a>
 
@@ -4891,7 +4891,7 @@ Defined in: [src/contracts/types.ts:156](https://github.com/nestarc/inbox/blob/c
 optional pollIntervalMs?: number;
 ```
 
-Defined in: [src/contracts/types.ts:149](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L149)
+Defined in: [src/contracts/types.ts:149](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L149)
 
 <a id="api-retrybasems"></a>
 
@@ -4901,7 +4901,7 @@ Defined in: [src/contracts/types.ts:149](https://github.com/nestarc/inbox/blob/c
 optional retryBaseMs?: number;
 ```
 
-Defined in: [src/contracts/types.ts:157](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L157)
+Defined in: [src/contracts/types.ts:157](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L157)
 
 <a id="api-retrymaxms"></a>
 
@@ -4911,7 +4911,7 @@ Defined in: [src/contracts/types.ts:157](https://github.com/nestarc/inbox/blob/c
 optional retryMaxMs?: number;
 ```
 
-Defined in: [src/contracts/types.ts:158](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L158)
+Defined in: [src/contracts/types.ts:158](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L158)
 
 <a id="api-shutdowntimeoutms"></a>
 
@@ -4921,7 +4921,7 @@ Defined in: [src/contracts/types.ts:158](https://github.com/nestarc/inbox/blob/c
 optional shutdownTimeoutMs?: number;
 ```
 
-Defined in: [src/contracts/types.ts:155](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L155)
+Defined in: [src/contracts/types.ts:155](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L155)
 
 <a id="api-transactionmaxwaitms"></a>
 
@@ -4931,7 +4931,7 @@ Defined in: [src/contracts/types.ts:155](https://github.com/nestarc/inbox/blob/c
 optional transactionMaxWaitMs?: number;
 ```
 
-Defined in: [src/contracts/types.ts:153](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L153)
+Defined in: [src/contracts/types.ts:153](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L153)
 
 <a id="api-transactiontimeoutms"></a>
 
@@ -4941,7 +4941,7 @@ Defined in: [src/contracts/types.ts:153](https://github.com/nestarc/inbox/blob/c
 optional transactionTimeoutMs?: number;
 ```
 
-Defined in: [src/contracts/types.ts:152](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L152)
+Defined in: [src/contracts/types.ts:152](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L152)
 
 ## Type Aliases
 
@@ -4953,7 +4953,7 @@ Defined in: [src/contracts/types.ts:152](https://github.com/nestarc/inbox/blob/c
 type InboxHandlerContextRunner = (context, next) => Promise<void>;
 ```
 
-Defined in: [src/contracts/types.ts:114](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L114)
+Defined in: [src/contracts/types.ts:114](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L114)
 
 Wrap handler execution inside its existing transaction, e.g. with tenant context.
 
@@ -4985,7 +4985,7 @@ type InboxScope =
 };
 ```
 
-Defined in: [src/contracts/types.ts:8](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L8)
+Defined in: [src/contracts/types.ts:8](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L8)
 
 ***
 
@@ -4997,7 +4997,7 @@ Defined in: [src/contracts/types.ts:8](https://github.com/nestarc/inbox/blob/ca7
 type InboxStatus = "PENDING" | "PROCESSING" | "RETRYABLE" | "COMPLETED" | "DEAD";
 ```
 
-Defined in: [src/contracts/types.ts:9](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L9)
+Defined in: [src/contracts/types.ts:9](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L9)
 
 ***
 
@@ -5017,7 +5017,7 @@ type JsonValue =
 };
 ```
 
-Defined in: [src/contracts/types.ts:1](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/contracts/types.ts#L1)
+Defined in: [src/contracts/types.ts:1](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/contracts/types.ts#L1)
 
 ## Functions
 
@@ -5029,7 +5029,7 @@ Defined in: [src/contracts/types.ts:1](https://github.com/nestarc/inbox/blob/ca7
 function createInboxTenancyContext(options): (context, next) => Promise<void>;
 ```
 
-Defined in: [src/integrations/tenancy.ts:32](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/integrations/tenancy.ts#L32)
+Defined in: [src/integrations/tenancy.ts:32](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/integrations/tenancy.ts#L32)
 
 Bind @nestarc/tenancy context to the durable message scope and set the canonical
 PostgreSQL setting on Inbox's existing transaction before running the handler.

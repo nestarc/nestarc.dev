@@ -1,13 +1,13 @@
 ---
 title: "Test Inbox Handlers with PostgreSQL"
-description: "Use Inbox 0.2.0 testing helpers to drain receipts, observe COMPLETED or DEAD outcomes, and verify real Prisma business effects with bounded waits."
+description: "Use Inbox 0.2.2 testing helpers to drain receipts, observe COMPLETED or DEAD outcomes, and verify real Prisma business effects with bounded waits."
 ---
 
 # Test Inbox Application Handlers
 
-Inbox 0.2.0 adds `@nestarc/inbox/testing` for integration tests using the real `InboxService` and an application's PostgreSQL test database. The helpers work with any test runner and add no runtime dependencies. They wait for processing outcomes; your tests still assert the business effects.
+Inbox 0.2.2 provides `@nestarc/inbox/testing` for integration tests using the real `InboxService` and an application's PostgreSQL test database. The helpers work with any test runner and add no runtime dependencies. They wait for processing outcomes; your tests still assert the business effects.
 
-Prepare an isolated test database with the [Inbox SQL schema v2 and application migrations](./installation#_2-apply-postgresql-schema-v2). The helpers do not create, migrate, or reset a database. Existing 0.1.0 schema v2 installations need no migration for 0.2.0.
+Prepare an isolated test database with the [Inbox SQL schema v2 and application migrations](./installation#_2-apply-postgresql-schema-v2). The helpers do not create, migrate, or reset a database. If you already use schema v2, no migration is required.
 
 ## Process receipts with the real worker
 
@@ -126,4 +126,4 @@ Use **real timers** with PostgreSQL. Advancing a test runner's fake clock does n
 
 Underlying database errors propagate unchanged. Treat those errors as a failed fixture or database operation instead of an unfinished receipt.
 
-Read the [published helper source](https://github.com/nestarc/inbox/blob/v0.2.0/src/testing/index.ts), [upstream testing guide](https://github.com/nestarc/inbox/blob/v0.2.0/docs/testing.md), and [testing API reference](/api/inbox/testing) for the full contracts. Continue with [operational recovery checks](./operations#operational-validation) to evaluate failure scenarios beyond application tests.
+Read the [published helper source](https://github.com/nestarc/inbox/blob/v0.2.2/src/testing/index.ts), [0.2.0 testing guide](https://github.com/nestarc/inbox/blob/v0.2.0/docs/testing.md), and [testing API reference](/api/inbox/testing) for the full contracts. Continue with [operational recovery checks](./operations#operational-validation) to evaluate failure scenarios beyond application tests.

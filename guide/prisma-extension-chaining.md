@@ -10,7 +10,7 @@ When you delete or restore a user, the change and its audit record should commit
 ::: info Version scope
 Use `@nestarc/tenancy` 0.18.0, `@nestarc/audit-log` 0.9.1, and `@nestarc/soft-delete` 0.7.7 with Node.js `^22.23.4 || ^24.22.1`, NestJS 10/11 and Prisma 6/7. Soft-delete 0.7.7 adds the optional peer ranges `@nestarc/tenancy ^0.18.0` and `@nestarc/audit-log ^0.9.1`. NestJS 12, Tenancy 0.17.x and Audit Log 0.9.0 remain outside its supported ranges.
 
-If you already use soft-delete 0.7.6, [upgrade in stages](#interactive-transactions-with-tenancy). Soft-delete 0.7.7 requires no schema migration. If you also use Inbox 0.2.0, keep [Tenancy within its `^0.16.2` peer range](/packages/tenancy/migration#check-optional-integrations) and skip the command below.
+If you already use soft-delete 0.7.6, [upgrade in stages](#interactive-transactions-with-tenancy). Soft-delete 0.7.7 requires no schema migration. If you also use Inbox 0.2.0, [upgrade to Inbox 0.2.2](/packages/inbox/operations#tenancy-018) on NestJS `^11.2.8` and Prisma `^7.10.1` before running the command below.
 :::
 
 ```bash

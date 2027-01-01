@@ -45,9 +45,9 @@ and tagged commit before generating the [core and PostgreSQL API](./api/actions/
 The [approval guide](./packages/actions/approval.md) covers the optional
 `bindApproval` helper and migration 003. Existing policies can keep using migration 001 alone.
 
-Inbox 0.2.0 uses a **Generated** API reference after verification of its npm SLSA provenance
-against the immutable release source. It includes the root runtime API and the new
-`@nestarc/inbox/testing` entry point. SQL schema v2 is unchanged from 0.1.0. Generation
+Run `npm run api:generate -- inbox` to verify Inbox 0.2.2's npm signature, package digest
+and SLSA provenance against the release tag. The generated reference covers both the
+root runtime API and `@nestarc/inbox/testing`. SQL schema v2 is unchanged from 0.1.0. Generation
 links to the maintained usage and testing guides without copying upstream docs and
 benchmark reports into the API tree. The initial 0.1.0 reference was curated because that
 publication had neither `gitHead` nor SLSA provenance.

@@ -147,7 +147,7 @@ function guide(card, lang, json) {
   const link = (label, i) => `[${label}](${card.evidence[i].url.slice(origin.length)})`
   const code = value => '`' + value + '`'
   const { release, forVersion: version } = card
-  const conflicts = Object.entries(release.reversePeers).flatMap(([name, entries]) =>
+  const peerRanges = Object.entries(release.reversePeers).flatMap(([name, entries]) =>
     Object.entries(entries).map(([v, range]) => `${code(name + '@' + v)} → ${code(range)}`))
   const worker = card.combinations.filter(c => c.postgresWorker === 'passed')
     .map(c => `NestJS ${c.nest} + Prisma ${c.prisma}`).join(', ')
@@ -174,11 +174,11 @@ function guide(card, lang, json) {
     '### ' + t('When to skip it', '도입을 건너뛸 때'), '', list(copy.avoidWhen), '',
     '## ' + t('Check versions before installing', '설치 전 버전 확인하기') + ' {#compatibility}', '',
     `Node.js ${code(release.engines.node)} · NestJS common/core ${code(release.peerDependencies['@nestjs/core'])} · Prisma Client ${code(release.peerDependencies['@prisma/client'])}`, '',
-    t('Check the lockfile and optional peers in both directions. Use NodeNext for NestJS 12. These package versions require a different Tenancy range. Keep strict peer checks enabled.',
-      '잠금 파일에서 선택 의존성까지 양방향으로 확인하세요. NestJS 12에는 NodeNext를 사용하세요. 다음 버전은 다른 Tenancy 범위를 요구하므로 함께 설치하지 마세요. 엄격한 peer 검사를 유지하세요.'), '',
-    list(conflicts), '',
-    t('For Tenancy 0.18.0, [upgrade soft-delete to 0.7.7](/packages/soft-delete/installation#upgrade-to-0-7-7) before upgrading Tenancy. The Inbox constraint still applies.',
-      'Tenancy 0.18.0을 도입하려면 먼저 [소프트 삭제 패키지를 0.7.7로 업그레이드](/ko/packages/soft-delete/agent-guide#install)하세요. Inbox의 버전 제약은 그대로 적용됩니다.'), '',
+    t('Check the lockfile and optional peers in both directions. Use NodeNext for NestJS 12. Keep strict peer checks enabled and compare the Tenancy ranges accepted by each installed package.',
+      '잠금 파일에서 선택 의존성까지 양방향으로 확인하세요. NestJS 12에는 NodeNext를 사용하세요. 엄격한 peer 검사를 유지하고 설치한 각 패키지에서 허용하는 Tenancy 버전을 확인하세요.'), '',
+    list(peerRanges), '',
+    t('Before moving to Tenancy 0.18.0, upgrade any installed [soft-delete to 0.7.7](/packages/soft-delete/installation#upgrade-to-0-7-7) and [Inbox to 0.2.2](/packages/inbox/operations#tenancy-018). Inbox requires NestJS 11 and Prisma 7.',
+      'Tenancy 0.18.0으로 전환하기 전에 함께 사용하는 [소프트 삭제 패키지는 0.7.7](/ko/packages/soft-delete/agent-guide#install)로, [Inbox는 0.2.2](/ko/packages/inbox/#tenancy-018)로 올리세요. Inbox에는 NestJS 11과 Prisma 7이 필요합니다.'), '',
     link(t('Peer constraints', '버전 제약'), 0) + ' · ' + link(t('Consumer tests', '설치·컴파일 시험'), 1) + ' · ' + link(t('Worker test', '워커 시험'), 2), '',
     t(`The ${card.combinations.length} consumer combinations simulate transactions. The separate PostgreSQL worker test covers ${worker}. Other database combinations are unverified here.`,
       `설치·컴파일 시험 ${card.combinations.length}개 조합은 트랜잭션을 모의 실행합니다. 별도 PostgreSQL 워커 시험은 ${worker} 조합에서 수행했습니다. 나머지 조합의 DB 동작은 이 자료로 확인할 수 없습니다.`), '',

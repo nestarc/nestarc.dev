@@ -280,7 +280,7 @@ export const packageCatalog = [
   {
     slug: 'inbox',
     repository: 'inbox',
-    version: '0.2.0',
+    version: '0.2.2',
     releaseProvenance: 'slsa',
     supportStatus: 'Preview',
     apiStatus: 'Generated',

@@ -6,7 +6,7 @@
 
 ### InboxTestError
 
-Defined in: [src/testing/index.ts:36](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/testing/index.ts#L36)
+Defined in: [src/testing/index.ts:36](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/testing/index.ts#L36)
 
 #### Extends
 
@@ -25,7 +25,7 @@ new InboxTestError(
    records?): InboxTestError;
 ```
 
-Defined in: [src/testing/index.ts:39](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/testing/index.ts#L39)
+Defined in: [src/testing/index.ts:39](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/testing/index.ts#L39)
 
 ###### Parameters
 
@@ -71,7 +71,7 @@ Error.cause
 readonly code: InboxTestErrorCode;
 ```
 
-Defined in: [src/testing/index.ts:40](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/testing/index.ts#L40)
+Defined in: [src/testing/index.ts:40](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/testing/index.ts#L40)
 
 <a id="api-message"></a>
 
@@ -113,7 +113,7 @@ Error.name
 readonly records: readonly InboxTestSnapshot[];
 ```
 
-Defined in: [src/testing/index.ts:37](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/testing/index.ts#L37)
+Defined in: [src/testing/index.ts:37](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/testing/index.ts#L37)
 
 <a id="api-stack"></a>
 
@@ -267,7 +267,7 @@ Error.prepareStackTrace
 
 ### InboxTestOptions
 
-Defined in: [src/testing/index.ts:6](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/testing/index.ts#L6)
+Defined in: [src/testing/index.ts:6](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/testing/index.ts#L6)
 
 #### Extended by
 
@@ -283,7 +283,7 @@ Defined in: [src/testing/index.ts:6](https://github.com/nestarc/inbox/blob/ca73c
 optional maxPasses?: number;
 ```
 
-Defined in: [src/testing/index.ts:12](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/testing/index.ts#L12)
+Defined in: [src/testing/index.ts:12](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/testing/index.ts#L12)
 
 Maximum state-check passes. Default: 1,000.
 
@@ -295,7 +295,7 @@ Maximum state-check passes. Default: 1,000.
 optional pollIntervalMs?: number;
 ```
 
-Defined in: [src/testing/index.ts:10](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/testing/index.ts#L10)
+Defined in: [src/testing/index.ts:10](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/testing/index.ts#L10)
 
 Delay between state checks. Default: 10.
 
@@ -307,7 +307,7 @@ Delay between state checks. Default: 10.
 optional signal?: AbortSignal;
 ```
 
-Defined in: [src/testing/index.ts:13](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/testing/index.ts#L13)
+Defined in: [src/testing/index.ts:13](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/testing/index.ts#L13)
 
 <a id="api-timeoutms"></a>
 
@@ -317,7 +317,7 @@ Defined in: [src/testing/index.ts:13](https://github.com/nestarc/inbox/blob/ca73
 optional timeoutMs?: number;
 ```
 
-Defined in: [src/testing/index.ts:8](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/testing/index.ts#L8)
+Defined in: [src/testing/index.ts:8](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/testing/index.ts#L8)
 
 Overall wait budget, including database reads and worker execution. Default: 5,000.
 
@@ -327,7 +327,7 @@ Overall wait budget, including database reads and worker execution. Default: 5,0
 
 ### InboxTestSnapshot
 
-Defined in: [src/testing/index.ts:22](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/testing/index.ts#L22)
+Defined in: [src/testing/index.ts:22](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/testing/index.ts#L22)
 
 Safe diagnostics; deliberately excludes payloads, scope and handler error text.
 
@@ -341,7 +341,7 @@ Safe diagnostics; deliberately excludes payloads, scope and handler error text.
 attemptCount: number | null;
 ```
 
-Defined in: [src/testing/index.ts:25](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/testing/index.ts#L25)
+Defined in: [src/testing/index.ts:25](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/testing/index.ts#L25)
 
 <a id="api-cycleattemptcount"></a>
 
@@ -351,7 +351,7 @@ Defined in: [src/testing/index.ts:25](https://github.com/nestarc/inbox/blob/ca73
 cycleAttemptCount: number | null;
 ```
 
-Defined in: [src/testing/index.ts:26](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/testing/index.ts#L26)
+Defined in: [src/testing/index.ts:26](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/testing/index.ts#L26)
 
 <a id="api-id"></a>
 
@@ -361,7 +361,7 @@ Defined in: [src/testing/index.ts:26](https://github.com/nestarc/inbox/blob/ca73
 id: string;
 ```
 
-Defined in: [src/testing/index.ts:23](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/testing/index.ts#L23)
+Defined in: [src/testing/index.ts:23](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/testing/index.ts#L23)
 
 <a id="api-status"></a>
 
@@ -371,7 +371,7 @@ Defined in: [src/testing/index.ts:23](https://github.com/nestarc/inbox/blob/ca73
 status: InboxStatus | null;
 ```
 
-Defined in: [src/testing/index.ts:24](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/testing/index.ts#L24)
+Defined in: [src/testing/index.ts:24](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/testing/index.ts#L24)
 
 ***
 
@@ -379,7 +379,7 @@ Defined in: [src/testing/index.ts:24](https://github.com/nestarc/inbox/blob/ca73
 
 ### InboxWaitOptions
 
-Defined in: [src/testing/index.ts:16](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/testing/index.ts#L16)
+Defined in: [src/testing/index.ts:16](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/testing/index.ts#L16)
 
 #### Extends
 
@@ -395,7 +395,7 @@ Defined in: [src/testing/index.ts:16](https://github.com/nestarc/inbox/blob/ca73
 optional maxPasses?: number;
 ```
 
-Defined in: [src/testing/index.ts:12](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/testing/index.ts#L12)
+Defined in: [src/testing/index.ts:12](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/testing/index.ts#L12)
 
 Maximum state-check passes. Default: 1,000.
 
@@ -411,7 +411,7 @@ Maximum state-check passes. Default: 1,000.
 optional pollIntervalMs?: number;
 ```
 
-Defined in: [src/testing/index.ts:10](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/testing/index.ts#L10)
+Defined in: [src/testing/index.ts:10](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/testing/index.ts#L10)
 
 Delay between state checks. Default: 10.
 
@@ -427,7 +427,7 @@ Delay between state checks. Default: 10.
 optional signal?: AbortSignal;
 ```
 
-Defined in: [src/testing/index.ts:13](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/testing/index.ts#L13)
+Defined in: [src/testing/index.ts:13](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/testing/index.ts#L13)
 
 ###### Inherited from
 
@@ -441,7 +441,7 @@ Defined in: [src/testing/index.ts:13](https://github.com/nestarc/inbox/blob/ca73
 optional status?: "COMPLETED" | "DEAD";
 ```
 
-Defined in: [src/testing/index.ts:18](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/testing/index.ts#L18)
+Defined in: [src/testing/index.ts:18](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/testing/index.ts#L18)
 
 The terminal state to wait for. Default: COMPLETED.
 
@@ -453,7 +453,7 @@ The terminal state to wait for. Default: COMPLETED.
 optional timeoutMs?: number;
 ```
 
-Defined in: [src/testing/index.ts:8](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/testing/index.ts#L8)
+Defined in: [src/testing/index.ts:8](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/testing/index.ts#L8)
 
 Overall wait budget, including database reads and worker execution. Default: 5,000.
 
@@ -476,7 +476,7 @@ type InboxTestErrorCode =
   | "UNEXPECTED_TERMINAL_STATE";
 ```
 
-Defined in: [src/testing/index.ts:29](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/testing/index.ts#L29)
+Defined in: [src/testing/index.ts:29](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/testing/index.ts#L29)
 
 ## Functions
 
@@ -492,7 +492,7 @@ function drainInbox(
 options?): Promise<InboxRecord[]>;
 ```
 
-Defined in: [src/testing/index.ts:189](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/testing/index.ts#L189)
+Defined in: [src/testing/index.ts:189](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/testing/index.ts#L189)
 
 Run the real worker until the requested receipts are COMPLETED.
 IDs select assertions, not claims: runOnce may process other owned receipts.
@@ -524,7 +524,7 @@ function waitForInboxRecord(
 options?): Promise<InboxRecord>;
 ```
 
-Defined in: [src/testing/index.ts:204](https://github.com/nestarc/inbox/blob/ca73c142c3857967b9d30a6063736f5805331bb8/src/testing/index.ts#L204)
+Defined in: [src/testing/index.ts:204](https://github.com/nestarc/inbox/blob/929639a06c3a73a3ad3e2ff50fdc8e25ef528de2/src/testing/index.ts#L204)
 
 Observe an existing worker without starting processing or changing the receipt.
 

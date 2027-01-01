@@ -623,14 +623,14 @@ npm ls @nestarc/tenancy @nestarc/soft-delete @nestarc/inbox
 | --- | --- | --- |
 | [Soft-delete 0.7.7](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.7/package.json) | `^0.15.0 \|\| ^0.16.0 \|\| ^0.18.0` | 0.18.0 only |
 | [Soft-delete 0.7.5](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.5/package.json) or [0.7.6](https://github.com/nestarc/nestjs-soft-delete/blob/v0.7.6/package.json) | `^0.15.0 \|\| ^0.16.0` | No |
+| [Inbox 0.2.2](/packages/inbox/operations#tenancy-018) | `^0.16.2 \|\| ^0.18.0` | 0.18.0 only |
 | [Inbox 0.2.0](https://github.com/nestarc/inbox/blob/v0.2.0/package.json) | `^0.16.2` | No |
-| [Inbox 0.2.2 local candidate](/packages/inbox/operations#tenancy-018) (unreleased) | `^0.16.2 \|\| ^0.18.0` | 0.18.0 only |
 
 The [audit and soft-delete example](./installation#use-a-transaction-opened-by-audit-log) uses Tenancy 0.18.0, audit-log 0.9.1 and soft-delete 0.7.7 on NestJS 10/11 and Prisma 6/7. Soft-delete 0.7.7 excludes Tenancy 0.17.x, audit-log 0.9.0 and NestJS 12.
 
 If you use soft-delete 0.7.6, [upgrade soft-delete first](/packages/audit-log/migration#upgrade-audited-deletes-and-restores). Pass `tenancyTransactionCallback(tenancyService, work)` to `withAuditTransaction()` and follow the transaction migration below. Once all peers accept Tenancy 0.18.0, skip the 0.17.0 install command and [install 0.18.0](./installation) directly.
 
-If Inbox 0.2.0 blocks the upgrade, keep strict peer checks enabled. You can test the local Inbox 0.2.2 tarball alongside Tenancy 0.18.0 on NestJS 11 and Prisma 7. Plan the move to a compatible release because the [Tenancy security policy](https://github.com/nestarc/nestjs-tenancy/blob/v0.18.0/SECURITY.md#supported-versions) covers only the latest published minor line, now 0.18.x.
+If you use Inbox 0.2.0, [upgrade Inbox to 0.2.2](/packages/inbox/operations#tenancy-018) before or alongside Tenancy 0.18.0. Keep strict peer checks enabled. Inbox requires NestJS 11 and Prisma 7. The [Tenancy security policy](https://github.com/nestarc/nestjs-tenancy/blob/v0.18.0/SECURITY.md#supported-versions) covers only the latest published minor line, now 0.18.x.
 
 ### Migrate interactive transactions on 0.16.7
 

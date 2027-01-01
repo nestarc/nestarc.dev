@@ -9,7 +9,7 @@ description: "Prisma에서 회사 조건을 빠뜨린 쿼리와 타사 쓰기를
 
 Prisma 쿼리에서 회사 조건을 빠뜨리면 다른 고객사의 주문까지 보일까요? 두 회사에 주문을 한 건씩 넣고 실제 앱 역할로 조건 없이 조회하세요. 다른 회사의 주문을 변경할 수 있는지도 확인하세요.
 
-[`@nestarc/tenancy@0.18.0`](/ko/packages/tenancy/) · Supported · 2026-12-28 · [판단 자료 (JSON)](/adoption/v1/tenancy/0.18.0.json)
+[`@nestarc/tenancy@0.18.0`](/ko/packages/tenancy/) · Supported · 2027-01-01 · [판단 자료 (JSON)](/adoption/v1/tenancy/0.18.0.json)
 
 [대안 비교](#compare) · [호환성 확인](#compatibility) · [두 고객사로 검증](#verify)
 
@@ -41,13 +41,14 @@ Prisma 쿼리에서 회사 조건을 빠뜨리면 다른 고객사의 주문까�
 
 Node.js `^22.23.4 || ^24.22.1` · NestJS common/core `^10.0.0 || ^11.0.0 || ^12.0.1` · Prisma Client `^6.0.0 || ^7.0.0`
 
-잠금 파일에서 선택 의존성까지 양방향으로 확인하세요. NestJS 12에는 NodeNext를 사용하세요. 다음 버전은 다른 Tenancy 범위를 요구하므로 함께 설치하지 마세요. 엄격한 peer 검사를 유지하세요.
+잠금 파일에서 선택 의존성까지 양방향으로 확인하세요. NestJS 12에는 NodeNext를 사용하세요. 엄격한 peer 검사를 유지하고 설치한 각 패키지에서 허용하는 Tenancy 버전을 확인하세요.
 
 - `@nestarc/soft-delete@0.7.5` → `^0.15.0 || ^0.16.0`
 - `@nestarc/soft-delete@0.7.6` → `^0.15.0 || ^0.16.0`
 - `@nestarc/inbox@0.2.0` → `^0.16.2`
+- `@nestarc/inbox@0.2.2` → `^0.16.2 || ^0.18.0`
 
-Tenancy 0.18.0을 도입하려면 먼저 [소프트 삭제 패키지를 0.7.7로 업그레이드](/ko/packages/soft-delete/agent-guide#install)하세요. Inbox의 버전 제약은 그대로 적용됩니다.
+Tenancy 0.18.0으로 전환하기 전에 함께 사용하는 [소프트 삭제 패키지는 0.7.7](/ko/packages/soft-delete/agent-guide#install)로, [Inbox는 0.2.2](/ko/packages/inbox/#tenancy-018)로 올리세요. Inbox에는 NestJS 11과 Prisma 7이 필요합니다.
 
 [버전 제약](/packages/tenancy/migration#check-optional-integrations) · [설치·컴파일 시험](/packages/tenancy/migration#verified-package-combinations) · [워커 시험](/packages/tenancy/installation#delegated-worker-transactions)
 

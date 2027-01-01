@@ -71,7 +71,9 @@ Actions 0.2.0은 **Preview**로 배포됐으며 API와 운영 조건이 바뀔 �
 | [Pagination](/ko/packages/pagination/) 0.4.0 | 10, 11 또는 `^12.0.1` | 5, 6, 7 |
 | [Idempotency](/ko/packages/idempotency/) 1.2.0 | 10, 11 또는 `^12.7.2` | 필요 없음 |
 | [Audit Log](/ko/packages/audit-log/) 0.9.1 | 10, 11 또는 `^12.0.1` | 5, 6, 7 |
-| [Inbox](/ko/packages/inbox/) 0.2.0 | `^11.2.8` | `^7.10.1` |
+| [Inbox](/ko/packages/inbox/) 0.2.2 | `^11.2.8` | `^7.10.1` |
+
+Inbox는 Tenancy 없이도 동작합니다. [Inbox 0.2.2와 함께 설치](/ko/packages/inbox/#tenancy-018)할 때는 Tenancy `^0.16.2 || ^0.18.0`을 사용하세요. 0.17.x는 지원하지 않습니다.
 
 다른 조합은 [패키지별 지원 버전(영문)](/faq#which-nestjs-versions-are-supported)과 [Prisma 호환성 표(영문)](/guide/prisma-7#compatibility-matrix)에서 확인하세요.
 
