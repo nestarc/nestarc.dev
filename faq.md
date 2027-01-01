@@ -70,7 +70,7 @@ Each package works on its own. When combining them, check the optional peer rang
 
 - The [Jobs 0.4.2 bridge](/packages/jobs/outbox-bridge) accepts Outbox `^0.2.1 || ^0.3.0 || ^0.4.0`. Its shutdown example uses **0.4.1**. Keep that pairing separate from the **0.5.0** conditional retry example.
 - The [soft-delete lifecycle recipe](/guide/prisma-extension-chaining) pins tenancy **0.18.0**, audit-log **0.9.1** and soft-delete **0.7.7**. Together they require Node.js `^22.23.4 || ^24.22.1`, NestJS 10/11 and Prisma 6/7.
-- Inbox 0.2.0 still requires Tenancy `^0.16.2` when both packages are installed. [Check optional integrations](/packages/tenancy/migration#check-optional-integrations) before changing Tenancy.
+- Inbox 0.2.0 still requires Tenancy `^0.16.2` when both packages are installed. [Check optional integrations](/packages/tenancy/migration#check-optional-integrations) before changing Tenancy. The [unreleased Inbox 0.2.2 candidate](/packages/inbox/operations#tenancy-018) supports Tenancy 0.18.0.
 
 ### Which NestJS versions are supported?
 

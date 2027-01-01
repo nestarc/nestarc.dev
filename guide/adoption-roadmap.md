@@ -62,7 +62,7 @@ Start a new service with the [multi-tenant API quickstart](/getting-started#saas
 Each command below installs a group of related packages. For individual setup and required peers, follow the package links or browse the [SaaS guides](/guide/#saas-guides).
 
 ::: warning Check Tenancy before combining stages
-On NestJS 10/11, [combine Tenancy 0.18.0, Soft-delete 0.7.7 and Audit Log 0.9.1](#prisma-extension-order) from Steps 1–3. If you also need Inbox 0.2.0 in Step 4, its optional Tenancy peer requires `^0.16.2`. Check the [Inbox tenant setup](/packages/inbox/operations#tenant-context-and-postgresql-rls) before choosing your Tenancy version.
+On NestJS 10/11, [combine Tenancy 0.18.0, Soft-delete 0.7.7 and Audit Log 0.9.1](#prisma-extension-order) from Steps 1–3. If you also need Inbox 0.2.0 in Step 4, its optional Tenancy peer requires `^0.16.2`. Check the [Inbox tenant setup](/packages/inbox/operations#tenant-context-and-postgresql-rls) before choosing your Tenancy version. To try all four together, use the [unreleased Inbox 0.2.2 candidate](/packages/inbox/operations#tenancy-018) on NestJS 11 and Prisma 7.
 :::
 
 ### 1. SaaS API foundation {#step-1-saas-api-foundation}

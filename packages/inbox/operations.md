@@ -90,33 +90,54 @@ A new replay request requires the retained COMPLETED payload and observed source
 
 ## Tenant context and PostgreSQL RLS
 
-Inbox scope is an identity and administration boundary, not authentication or a database RLS policy. To restore [Tenancy](/packages/tenancy/) context inside the existing handler transaction, install the optional `@nestarc/tenancy ^0.16.2` peer and use `createInboxTenancyContext()` from `@nestarc/inbox`:
+Inbox works without [Tenancy](/packages/tenancy/). The published Inbox 0.2.0 accepts `@nestarc/tenancy ^0.16.2`. For Tenancy 0.18.0, see the [0.2.2 local candidate](#tenancy-018).
 
-```typescript
-import { createInboxTenancyContext } from '@nestarc/inbox';
-import { TenancyContext } from '@nestarc/tenancy';
+For either integration, authorize the tenant before `accept()` and derive the scope from trusted routing. Use the application's **raw Prisma client** for Inbox. The adapter sets the tenant with transaction-local `set_config` on the existing handler transaction. Make all business writes through `context.tx`. Commit or rollback clears the setting.
 
-// Inside the async factory receiving the application's raw Prisma client
-// and injected TenancyService:
-handlerContext: createInboxTenancyContext({
-  context: new TenancyContext(),
-  tenancy,
-}),
-```
-
-Return this property from the `forRootAsync` factory. Import the configured tenancy module and the application’s Prisma provider module, then inject their exported services. With Tenancy 0.16.6, inject `TenancyService` and construct `new TenancyContext()` to access the same async-local storage.
-
-Tenancy 0.17.0 adds direct injection of `TenancyContext` but falls outside the optional peer range of Inbox 0.2.0. Keep a compatible 0.16.x version when installing both packages together.
-
-Pass the application's **raw Prisma client**, not the tenancy extension that starts transactions of its own. The adapter sets the service's canonical PostgreSQL tenant setting with transaction-local `set_config` and invokes the handler on the same `context.tx`. The setting clears on commit or rollback.
-
-Your application still authenticates the scope, installs RLS policies using that setting, and runs with a non-owner, non-superuser, non-BYPASSRLS role. Inbox control tables are worker-owned; the application-data policies enforce tenant isolation. Global messages are permanently rejected by default. Explicit `global: 'shared'` permits shared-table work with an empty tenant setting and does not bypass RLS.
-
-Use Node 22.23.4+ on Node 22 or 24.22.1+ on Node 24 for this optional integration, matching Tenancy's stricter engine range. Follow the [complete versioned tenancy wiring](https://github.com/nestarc/inbox/blob/v0.2.0/docs/usage.md#tenant-context-in-the-handler-transaction) and [runnable examples](https://github.com/nestarc/inbox/blob/v0.2.0/examples/README.md).
+Provision RLS policies on application tables using the same setting key. Use a non-owner, non-superuser role with `NOBYPASSRLS`. Workers own Inbox control tables. Global messages are permanently rejected by default. Explicit `global: 'shared'` permits shared-table work with an empty tenant setting and still enforces RLS.
 
 Custom `handlerContext(context, next)` wrappers must invoke and await `next()` exactly once. Skipping or repeating it, swallowing a handler failure, or starting canceled work cannot produce successful completion.
 
+### Published Inbox 0.2.0 with Tenancy 0.16.x
+
+In `InboxModule.forRootAsync`, import your configured Tenancy module and inject `TenancyService`. On 0.16.x, create the context with `new TenancyContext()` to share the service's async-local storage. See the [0.2.0 wiring](https://github.com/nestarc/inbox/blob/v0.2.0/docs/usage.md#tenant-context-in-the-handler-transaction) and [runnable examples](https://github.com/nestarc/inbox/blob/v0.2.0/examples/README.md).
+
+If Tenancy 0.16.2 reports TS2307 for `@opentelemetry/api` with `skipLibCheck: false`, add `@opentelemetry/api@1.9.0` to the test app's development dependencies. Tenancy 0.18.0 checks its declarations without that package.
+
+### Try Tenancy 0.18.0 with the Inbox 0.2.2 candidate {#tenancy-018}
+
+**Unreleased local build.** The optional peer range is `^0.16.2 || ^0.18.0`. It excludes 0.17.x. Use Node `^22.23.4 || ^24.22.1`, NestJS `^11.2.8` and Prisma `^7.10.1`. If upgrading from 0.16.x, [migrate interactive transactions](/packages/tenancy/migration#migrate-interactive-transactions-on-0-16-7) before switching Tenancy. Inbox keeps SQL schema v2.
+
+Run `npm ci` and `npm pack` in an Inbox checkout whose `package.json` declares 0.2.2. Copy the tarball into your test application and install both packages together.
+
+```bash
+npm install --strict-peer-deps --save-exact ./nestarc-inbox-0.2.2.tgz @nestarc/tenancy@0.18.0
+npm ls @nestarc/inbox @nestarc/tenancy
+```
+
+In the [orders example](./installation#_3-register-a-handler-and-ingress-service), keep `prisma` and `orderCreated`. Replace the existing `InboxModule.forRoot(...)` entry with `inboxModule` below. Reuse the `tenancyModule` you configured with `TenancyModule.forRoot(...)` or `forRootAsync(...)`.
+
+```typescript
+import { createInboxTenancyContext } from '@nestarc/inbox';
+import { TenancyContext, TenancyService } from '@nestarc/tenancy';
+
+const inboxModule = InboxModule.forRootAsync({
+  imports: [tenancyModule],
+  inject: [TenancyContext, TenancyService],
+  useFactory: (context: TenancyContext, tenancy: TenancyService) => ({
+    prisma,
+    handlers: [orderCreated],
+    handlerContext: createInboxTenancyContext({ context, tenancy }),
+    worker: { enabled: true },
+  }),
+});
+```
+
+With Docker running, use `npm run test:tenancy` in the candidate checkout to check the same Inbox tarball with Tenancy 0.16.2 and 0.18.0. Repeat the checks against your application policies in a test database. A handler for tenant A must see only A's rows. A write to B must fail and roll back earlier writes in that transaction. Reuse the connection after both commit and rollback and check that no tenant remains set. [한국어 안내](/ko/packages/inbox/#tenancy-018)
+
 ## Retain deduplication while cleaning payloads
+
+On Inbox 0.2.0 with Prisma's PostgreSQL adapter 7.10.1, use UTC sessions for cleanup. Other session time zones can shift the cutoff and delete payloads early or late. The 0.2.2 candidate includes the time zone fix and retains payloads completed exactly at the cutoff. Upgrading cannot recover cleared payloads.
 
 Completed-payload cleanup is an explicit operator action:
 

@@ -59,7 +59,7 @@ An inbox handler can write a follow-up [outbox event](./processing#combine-inbox
 | Prisma | `@prisma/client` `^7.10.1`; tested at 7.10.1 with its PostgreSQL driver adapter. |
 | PostgreSQL | Database and crash-recovery checks exercised 16 and 18. |
 | Other peers | `reflect-metadata ^0.2.2`, `rxjs ^7.8.2`. |
-| Optional tenancy | `@nestarc/tenancy ^0.16.2` excludes 0.18.0. Core Inbox works without Tenancy. |
+| Optional tenancy | Inbox 0.2.0 accepts `@nestarc/tenancy ^0.16.2` and works without Tenancy. For 0.18.0, see the [Inbox 0.2.2 local candidate](./operations#tenancy-018). |
 
 Inbox does not claim the broader Prisma or NestJS compatibility ranges of other Nestarc packages. See the [release package metadata](https://github.com/nestarc/inbox/blob/v0.2.0/package.json).
 

@@ -52,6 +52,7 @@ const approvalDetails = ['#approval-binding', '#recover-a-lost-response']
 
 // Korean package overviews include upgrade sections from separate English guides.
 const packageUpgrades = {
+  '#tenancy-018': ['inbox', 'operations'],
   '#upgrade-to-0-18-0': ['tenancy', 'migration'],
   '#upgrade-to-0-17-0': ['tenancy', 'migration'],
   '#upgrading-to-0-4-0': ['pagination', 'installation'],

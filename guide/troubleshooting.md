@@ -13,7 +13,7 @@ Step-by-step debugging guides for common issues. Each section starts with the **
 Run `npm ls @nestarc/tenancy @nestarc/soft-delete @nestarc/audit-log @nestarc/inbox` to identify the installed versions. Keep strict peer checks enabled.
 
 - **Soft-delete 0.7.6** excludes Tenancy 0.18.0 and Audit Log 0.9.1. [Upgrade soft-delete to 0.7.7 first](/guide/prisma-extension-chaining#interactive-transactions-with-tenancy). The three packages share support for NestJS 10/11 and Prisma 6/7. Soft-delete 0.7.7 excludes NestJS 12, Tenancy 0.17.x and Audit Log 0.9.0.
-- **Inbox 0.2.0** still requires Tenancy `^0.16.2` when both are installed. [Check all optional peers](/packages/tenancy/migration#check-optional-integrations) before changing Tenancy.
+- **Inbox 0.2.0** still requires Tenancy `^0.16.2` when both are installed. [Check all optional peers](/packages/tenancy/migration#check-optional-integrations) before changing Tenancy. To test Tenancy 0.18.0, [install the local Inbox 0.2.2 candidate](/packages/inbox/operations#tenancy-018) with strict peer checks enabled.
 
 ### Prisma rejects `interactiveTransactionSupport` after upgrading
 

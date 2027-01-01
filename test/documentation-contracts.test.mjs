@@ -954,6 +954,46 @@ test('Pagination and Idempotency releases link matching English, Korean and gene
   }
 })
 
+test('Inbox guides keep the published install separate from the Tenancy 0.18 local candidate', async () => {
+  const [overview, install, operations, korean, migration, koTenancy, metadata] = await Promise.all([
+    'packages/inbox/index.md', 'packages/inbox/installation.md', 'packages/inbox/operations.md',
+    'ko/packages/inbox/index.md', 'packages/tenancy/migration.md', 'ko/packages/tenancy/index.md',
+    'api/inbox/.generated.json',
+  ].map(read))
+  const { version } = packageCatalog.find(pkg => pkg.slug === 'inbox')
+  assert.equal(version, JSON.parse(metadata).version)
+  for (const page of [install, korean]) {
+    assert.ok(page.includes('npm install @nestarc/inbox@' + version))
+  }
+  for (const page of [overview, install, migration, koTenancy]) {
+    assert.ok(page.includes('#tenancy-018)'))
+  }
+  for (const page of [operations, korean]) {
+    const preview = page.split('{#tenancy-018}')[1]?.split(/^## /m)[0]
+    assert.ok(preview, 'Explain the local Inbox build on both sites')
+    assert.match(preview, /Unreleased local build|아직 npm에 배포되지 않은 로컬 후보/)
+    assert.ok(preview.includes('^0.16.2 || ^0.18.0'))
+    assert.ok(preview.includes('0.17.x'))
+    assert.ok(preview.includes('npm install --strict-peer-deps --save-exact ./nestarc-inbox-0.2.2.tgz @nestarc/tenancy@0.18.0'))
+    assert.ok(preview.includes('inject: [TenancyContext, TenancyService]'))
+    assert.ok(preview.includes('createInboxTenancyContext({ context, tenancy })'))
+    for (const detail of ['new TenancyContext()', 'context.tx', 'NOBYPASSRLS', 'npm run test:tenancy']) {
+      assert.ok(page.includes(detail), 'Missing Inbox integration guidance for ' + detail)
+    }
+  }
+  for (const page of [overview, install, operations, korean, migration, koTenancy]) {
+    assert.doesNotMatch(page, /@nestarc\/inbox@0\.2\.2|nestarc\/inbox\/(?:tree|blob)\/v0\.2\.2/)
+  }
+  const hash = '#tenancy-018'
+  for (const file of ['getting-started.md', 'ko/getting-started.md', 'public/llms.txt']) {
+    const page = await read(file)
+    const target = file.startsWith('ko/') ? '/ko/packages/inbox/' : '/packages/inbox/operations'
+    assert.ok(page.includes(target + hash), 'Missing Inbox compatibility link in ' + file)
+  }
+  assert.equal(localeSwitchLink('packages/inbox/operations.md', 'ko', hash), '/ko/packages/inbox/' + hash)
+  assert.equal(localeSwitchLink('ko/packages/inbox/index.md', 'root', hash), '/packages/inbox/operations' + hash)
+})
+
 test('Tenancy migration guidance matches the published API and both quickstarts', async () => {
   const { version } = packageCatalog.find(pkg => pkg.slug === 'tenancy')
   const [api, migration, korean, agents, englishStart, koreanStart, history] = await Promise.all([

@@ -47,9 +47,11 @@ description: "@nestarc/inbox 0.2.0으로 NestJS·Prisma·PostgreSQL에서 웹훅
 | Prisma client | `^7.10.1` |
 | PostgreSQL | 통합·프로세스 종료 복구 테스트는 16과 18에서 수행 |
 | Node.js | 패키지 engine은 `>=22.12.0`; 전체 검증과 선택적 tenancy 예제는 22.23.4+ 또는 24.22.1+ 기준 |
-| 선택적 Tenancy | `@nestarc/tenancy ^0.16.2` (0.18.0 제외). Inbox는 Tenancy 없이도 실행할 수 있습니다. |
+| 선택적 Tenancy | Inbox 0.2.0은 `@nestarc/tenancy ^0.16.2`를 허용하며 Tenancy 없이도 실행됩니다. |
 
 Nest core, `reflect-metadata`, `rxjs`도 peer로 선언되어 있습니다. 실제 의존성 범위는 [배포 버전의 package.json](https://github.com/nestarc/inbox/blob/v0.2.0/package.json)에서 확인하세요.
+
+**이미 Tenancy 0.18.0을 사용 중이라면** 아래 0.2.0 설치 명령을 건너뛰세요. 두 버전은 함께 설치할 수 없습니다. 테스트 앱에서는 [Inbox 0.2.2 후보](#tenancy-018)를 사용할 수 있습니다.
 
 기존 NestJS 11·Prisma 7 애플리케이션에서 설치합니다.
 
@@ -71,9 +73,46 @@ PostgreSQL lease와 claim token이 worker 소유권을 관리하고, 재시도 �
 
 완료된 메시지의 명시적 replay는 원본을 보존하면서 **새 수신 기록**을 만듭니다. 비즈니스 작업을 다시 실행하도록 허용하는 동작이므로 일반적인 중복 수신과 구분하세요. 완료 payload 정리는 중복 판정 fingerprint와 replay 계보를 유지하지만, 수신 기록 자체를 삭제하면 그 이력을 잃습니다.
 
+Inbox 0.2.0과 Prisma PostgreSQL 어댑터 7.10.1로 본문을 정리할 때는 **UTC 세션**을 사용하세요. 다른 시간대에서는 삭제 시각이 앞당겨지거나 늦어질 수 있습니다. 0.2.2 후보에는 시간대 수정이 포함되어 있어 기준 시각에 정확히 완료된 본문은 유지됩니다. 이미 삭제된 본문은 업그레이드로 복구할 수 없습니다.
+
 테넌트 관리는 인증된 ID로 `InboxAdminService.forTenant(id)`를 사용합니다. scope가 메시지 식별자에 포함되는 것만으로 DB의 RLS가 구성되지는 않습니다. RLS 정책과 제한된 DB 역할은 애플리케이션이 준비하며, 선택적 `createInboxTenancyContext()` adapter로 context 적용을 연결할 수 있습니다.
 
 [재시도·DEAD·replay·보존 정책](/packages/inbox/operations) · [검증 기록과 남은 운영 검증](https://github.com/nestarc/inbox/blob/v0.2.0/docs/validation.md)
+
+### Inbox 0.2.2 후보에서 Tenancy 0.18.0 시험하기 {#tenancy-018}
+
+**0.2.2는 아직 npm에 배포되지 않은 로컬 후보입니다.** 선택적 Tenancy 의존성 범위는 `^0.16.2 || ^0.18.0`이며 0.17.x는 제외됩니다. Node.js `^22.23.4 || ^24.22.1`, NestJS `^11.2.8`, Prisma `^7.10.1`에서 사용하세요. 0.16.x에서 올린다면 [기존 Prisma 트랜잭션 코드부터 전환](/ko/packages/tenancy/#upgrade-to-0-17-0)하세요. Inbox의 SQL 스키마 v2는 그대로 사용합니다.
+
+Inbox 저장소에서 `package.json`의 버전이 0.2.2인지 확인한 뒤 `npm ci`와 `npm pack`을 실행하세요. 생성된 파일을 테스트 앱으로 복사하고 앱의 루트에서 두 패키지를 함께 설치합니다.
+
+```sh
+npm install --strict-peer-deps --save-exact ./nestarc-inbox-0.2.2.tgz @nestarc/tenancy@0.18.0
+npm ls @nestarc/inbox @nestarc/tenancy
+```
+
+Tenancy 0.16.x에서는 `TenancyService`를 주입하고 `new TenancyContext()`로 컨텍스트를 만듭니다. 0.16.2에서 `skipLibCheck: false`로 검사할 때 `@opentelemetry/api` 관련 TS2307 오류가 발생하면 테스트 앱의 개발 의존성에 `@opentelemetry/api@1.9.0`을 추가하세요. 0.18.0에는 이 의존성이 필요하지 않습니다.
+
+0.18.0에서는 `TenancyModule.forRoot(...)` 또는 `forRootAsync(...)`로 설정한 `tenancyModule`에서 두 객체를 모두 주입할 수 있습니다. [주문 예제(영문)](/packages/inbox/installation#_3-register-a-handler-and-ingress-service)의 `prisma`와 `orderCreated`는 유지하고 `InboxModule.forRoot(...)` 자리에 아래 `inboxModule`을 등록하세요.
+
+```typescript
+import { createInboxTenancyContext } from '@nestarc/inbox';
+import { TenancyContext, TenancyService } from '@nestarc/tenancy';
+
+const inboxModule = InboxModule.forRootAsync({
+  imports: [tenancyModule],
+  inject: [TenancyContext, TenancyService],
+  useFactory: (context: TenancyContext, tenancy: TenancyService) => ({
+    prisma,
+    handlers: [orderCreated],
+    handlerContext: createInboxTenancyContext({ context, tenancy }),
+    worker: { enabled: true },
+  }),
+});
+```
+
+`accept()` 호출 전에 테넌트 권한을 확인하세요. Inbox에는 확장을 적용하기 전의 Prisma 클라이언트를 전달하고 핸들러의 업무 쿼리는 모두 `context.tx`로 실행합니다. 어댑터는 이 트랜잭션에만 테넌트를 설정합니다. 업무 테이블에 같은 설정 키를 쓰는 RLS 정책을 적용하고, 테이블 소유권과 슈퍼유저 권한이 없는 `NOBYPASSRLS` 역할로 실행하세요. 전역 메시지는 기본적으로 거부됩니다. `global: 'shared'`를 명시해도 RLS는 계속 적용됩니다.
+
+Docker를 시작하고 후보 저장소에서 `npm run test:tenancy`를 실행하면 같은 Inbox 설치 파일로 Tenancy 0.16.2와 0.18.0을 각각 검사합니다. 앱의 테스트 DB에서도 다른 테넌트의 행이 보이지 않는지, 교차 쓰기가 거부되면 앞선 변경까지 롤백되는지, 커밋·롤백 뒤 재사용한 연결에서 테넌트 설정이 비워지는지 확인하세요. [영문 연동 안내](/packages/inbox/operations#tenancy-018)
 
 ## 0.2.0 테스트 헬퍼와 운영 검증
 

@@ -39,7 +39,7 @@ description: "@nestarc/tenancy 0.18.0에서 Prisma 트랜잭션 자동 감지를
 ::: warning 함께 설치한 패키지의 지원 범위를 확인하세요
 soft-delete 0.7.5와 0.7.6이 허용하는 Tenancy 버전은 `^0.15.0 || ^0.16.0`입니다. [soft-delete를 먼저 0.7.7로 올리면](/packages/audit-log/migration#upgrade-audited-deletes-and-restores) Tenancy `^0.18.0`도 사용할 수 있습니다. 트랜잭션 코드를 전환하고 다른 패키지도 호환되면 Tenancy 0.18.0으로 바로 업그레이드하세요. soft-delete 0.7.7은 Tenancy 0.17.x와 audit-log 0.9.0을 지원하지 않습니다.
 
-[Inbox 0.2.0](/ko/packages/inbox/)의 선택적 연동에는 여전히 Tenancy `^0.16.2`가 필요합니다. Inbox를 함께 쓴다면 [호환되는 0.16.x 조합(영문)](/packages/tenancy/migration#check-optional-integrations)을 당분간 유지하세요. [보안 수정 지원 대상](https://github.com/nestarc/nestjs-tenancy/blob/v0.18.0/SECURITY.md#supported-versions)은 0.18.x로 바뀌었으므로 호환 버전이 나오면 함께 업그레이드하세요.
+배포된 [Inbox 0.2.0](/ko/packages/inbox/)의 선택적 연동은 Tenancy `^0.16.2`만 허용합니다. NestJS 11·Prisma 7 테스트 앱에서는 아직 배포되지 않은 [Inbox 0.2.2 로컬 후보](/ko/packages/inbox/#tenancy-018)와 Tenancy 0.18.0을 함께 시험할 수 있습니다. 후보도 0.17.x는 제외합니다. [보안 수정 지원 대상](https://github.com/nestarc/nestjs-tenancy/blob/v0.18.0/SECURITY.md#supported-versions)은 0.18.x이므로 호환 버전이 배포되면 엄격한 의존성 검사를 유지하며 업그레이드하세요.
 :::
 
 ## 0.18.0 설치

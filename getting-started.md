@@ -41,7 +41,7 @@ Not sure which module to adopt first? Start with the [package comparison](/packa
 
 This walkthrough uses [Tenancy 0.18.0](/packages/tenancy/). For NestJS 12, match `@nestjs/common` and `@nestjs/core` and set both TypeScript `module` and `moduleResolution` to `NodeNext`. Verify the deployed Node binary and application HTTP parser dependencies before rollout. [Runtime requirements](/packages/tenancy/migration#upgrade-to-0-16-2)
 
-Already using Tenancy? If you enabled `interactiveTransactionSupport`, [migrate your Prisma transactions on 0.16.7](/packages/tenancy/migration#upgrade-to-0-17-0) before installing 0.18.0. If you use soft-delete 0.7.6, upgrade it to 0.7.7 first. Inbox 0.2.0 still requires [Tenancy `^0.16.2`](/packages/tenancy/migration#check-optional-integrations).
+Already using Tenancy? If you enabled `interactiveTransactionSupport`, [migrate your Prisma transactions on 0.16.7](/packages/tenancy/migration#upgrade-to-0-17-0) before installing 0.18.0. If you use soft-delete 0.7.6, upgrade it to 0.7.7 first. Inbox 0.2.0 still requires [Tenancy `^0.16.2`](/packages/tenancy/migration#check-optional-integrations). For Tenancy 0.18.0, [test the unreleased Inbox 0.2.2 tarball](/packages/inbox/operations#tenancy-018) in a separate app.
 
 ### Step 1: Install
 
