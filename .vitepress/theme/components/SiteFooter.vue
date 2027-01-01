@@ -10,7 +10,7 @@ const ko = computed(() => lang.value === 'ko')
   <footer class="site-footer">
     <div class="site-footer__inner">
       <div class="site-footer__about">
-        <span>© 2026 Nestarc</span>
+        <span>© 2027 Nestarc</span>
         <p>{{ ko
           ? '문서 사이트에는 MIT 라이선스가 적용됩니다. 패키지별 라이선스를 확인하세요.'
           : 'The documentation site uses the MIT License. Check each package for its license.' }}</p>
